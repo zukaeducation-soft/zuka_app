@@ -33,7 +33,7 @@ const EN_ARRANQUE = new Set(['js/games/kit.js', 'js/games/formula.js', 'js/games
 // Listas que nombran lecciones entre comillas sin usar su código (js/explora-voces.js: qué lecciones tienen voz). Si se
 // contaran como dependencias, arrastrarían al común las explicaciones de esas lecciones (pasó con 30 de Ciencias, 2026-12-05).
 const SIN_DEPENDENCIAS = new Set(['js/explora-voces.js']);
-const esDiferido = f => (f.startsWith('js/games/') || /^js\/(explora|tutor(-|\.js$))/.test(f)) && !EN_ARRANQUE.has(f);   // tutor: la clase con tutor (js/tutor.js y sus guiones)
+const esDiferido = f => (f.startsWith('js/games/') || /^js\/(explora|tutor(-|\.js$)|tres(-|\.js$)|habla\.js$)/.test(f)) && !EN_ARRANQUE.has(f);   // tutor: la clase con tutor (js/tutor.js y sus guiones), su escenario 3D (tres) y su voz (habla)
 
 // DATOS DE LOS CURSOS (spec 2026-11-30-datos-por-curso). El contenido tampoco va en el arranque. En su lugar va un
 // ESQUELETO (lo que pintan el inicio, los mapas, el gimnasio, la lista de simulacros y la Tienda: títulos, ids, videos y,
@@ -187,6 +187,8 @@ function plan() {
   // xpSuma('<lección>', …) añade pasos a una lección que quizá ya tenía entrada en XP_SUMA (no aparece como clave nueva):
   // ese archivo también es del curso de la lección. Sin esto quedaba sin curso y arrastraba al común lo que nombra.
   for (const f of dif) for (const m of txt[f].matchAll(/\bxp(?:Suma|Cambia|Detalla|Amplia)\(\s*'([\w-]+)'/g)) if (leccion[m[1]]) de[f].add(leccion[m[1]]);
+  // La maqueta 3D de un mundo (js/tres-<mundo>.js) va con el curso de las lecciones de ese mundo.
+  for (const f of dif) { const m = f.match(/^js\/tres-([\w-]+)\.js$/); if (m) for (const id in leccion) if (id.replace(/-\d+$/, '') === m[1]) de[f].add(leccion[id]); }
   for (const [after, juegos] of corre("typeof GYM_RETOS === 'undefined' ? [] : GYM_RETOS.map(r => [r.after, r.steps.map(s => s.ex && s.ex.game).filter(Boolean)])")) {
     for (const id of after) for (const g of juegos) if (leccion[id] && de[dueño[g]]) de[dueño[g]].add(leccion[id]);
   }
@@ -194,7 +196,7 @@ function plan() {
   // escena 'figura' entre comillas) o un juego que g registra. Sobran dependencias (palabras iguales); no faltan.
   const decl = {}, apo = {};
   for (const f of dif) {
-    for (const n of declara(txt[f])) if (n.length > 1) decl[n] = f;
+    if (f !== 'js/habla.js') for (const n of declara(txt[f])) if (n.length > 1) decl[n] = f;   // habla.js no exporta sus nombres internos (hablar, DICHO…): solo zukaHablar
     for (const a of aporta[f] || []) apo[a] = f;
   }
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -208,8 +210,11 @@ function plan() {
       const k = a.slice(a.indexOf('.') + 1);
       if (t.includes(a) || (k.length >= 4 && (t.includes(`'${k}'`) || t.includes(`"${k}"`)))) deps[f].add(apo[a]);
     }
-    for (const g in dueño) if (dueño[g] !== f && de[dueño[g]] && t.includes(`'${g}'`)) deps[f].add(dueño[g]);
+    if (!/^js\/tres-/.test(f))   // una maqueta 3D no monta juegos: sus palabras entre comillas ('balanza') no son juegos
+      for (const g in dueño) if (dueño[g] !== f && de[dueño[g]] && t.includes(`'${g}'`)) deps[f].add(dueño[g]);
   }
+  // La voz (habla.js) y el escenario 3D (tres.js) solo los usa la clase con tutor: van donde vaya ella.
+  if (deps['js/tutor.js']) for (const g of ['js/habla.js', 'js/tres.js']) if (deps[g]) deps['js/tutor.js'].add(g);
   const propaga = () => {
     for (let cambio = true; cambio;) {
       cambio = false;
@@ -224,6 +229,7 @@ function plan() {
   for (const a of paraArranque) cursos.forEach(c => de[apo[a]].add(c));
   for (const f of dif) {
     if ((registra[f] || []).length || (aporta[f] || []).some(a => /^(EXPLORA|TUTOR|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\./.test(a))) continue;
+    if (/^js\/tres-/.test(f)) continue;
     for (const g of deps[f]) if ((registra[g] || []).length) for (const c of de[g]) de[f].add(c);
   }
   propaga();

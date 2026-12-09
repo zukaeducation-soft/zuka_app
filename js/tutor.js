@@ -68,6 +68,76 @@ const tutorClave = (k, j) => `${k}:${j}`;
 
 // Ritmo de la conversación (pedido del 2026-12-09: «las explicaciones pasan muy rápido»). El tutor escribe palabra a palabra a
 // TU_PALABRA ms y después deja leer: 0.6 s más 0.15 s por palabra, hasta 4.5 s. Un toque en la conversación adelanta.
+// Narración (spec 2026-12-09-clase-3d-narrada): las letras aparecen una a una, a la velocidad de la voz si está encendida.
+const TU_LETRA = 34;
+// La voz habla por frases cortas (algunos navegadores cortan una frase larga a los 15 s): se parte en puntos y, si hace falta,
+// en comas, sin pasar de `max` letras.
+function tutorFrases(txt, max = 180) {
+  const out = [];
+  for (const f of String(txt).replace(/\s+/g, ' ').trim().match(/[^.!?…]+[.!?…]*\s*/g) || []) {
+    let resto = f.trim();
+    while (resto.length > max) {
+      const corte = Math.max(resto.lastIndexOf(', ', max), resto.lastIndexOf('; ', max), resto.lastIndexOf(': ', max));
+      const k = corte > 40 ? corte + 1 : resto.lastIndexOf(' ', max) > 40 ? resto.lastIndexOf(' ', max) : max;
+      out.push(resto.slice(0, k).trim()); resto = resto.slice(k).trim();
+    }
+    if (resto) out.push(resto);
+  }
+  return out;
+}
+// Voz del tutor: la del navegador (Web Speech API, la misma de los artefactos educativos de Claude). Prefiere una voz en
+// español de Colombia o de América; `avance(f)` dice cuánto va dicho (0 a 1) para que las letras la sigan.
+const TUVOZ = {
+  hay: () => typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined',
+  voz: null,
+  elige() {
+    if (!TUVOZ.hay()) return null;
+    const rango = v => (/-CO$/i.test(v.lang) ? 0 : /-(419|MX|US|AR|CL|PE|VE)$/i.test(v.lang) ? 10 : /-ES$/i.test(v.lang) ? 30 : 20)
+      - (/natural|online|neural|google/i.test(v.name) ? 6 : 0) - (v.localService ? 4 : 0);
+    return (TUVOZ.voz = speechSynthesis.getVoices().filter(v => /^es([-_]|$)/i.test(v.lang)).sort((a, b) => rango(a) - rango(b))[0] || null);
+  },
+  para() { if (TUVOZ.hay()) speechSynthesis.cancel(); },
+  // Devuelve una promesa: true si habló todo, false si no pudo (sin voz, bloqueada o detenida).
+  // Si el navegador no la deja arrancar o da error, la voz se apaga el resto de la visita (TUVOZ.falla) y la clase sigue escrita.
+  falla: false,
+  di(txt, avance = () => {}) {
+    if (!TUVOZ.hay() || TUVOZ.falla) return Promise.resolve(false);
+    const dicho = typeof zukaHablar === 'function' ? zukaHablar(txt) : String(txt).replace(/\$|\*\*/g, '');
+    const partes = tutorFrases(dicho), total = partes.reduce((n, p) => n + p.length + 1, 0) || 1;
+    if (!partes.length) return Promise.resolve(false);
+    const voz = TUVOZ.voz || TUVOZ.elige();
+    speechSynthesis.cancel();
+    let hecho = 0, vivo = true;
+    return new Promise(res => {
+      const acaba = ok => { if (!vivo) return; vivo = false; res(ok); };
+      const va = i => {
+        if (!vivo) return;
+        if (i >= partes.length) { avance(1); return acaba(true); }
+        const u = new SpeechSynthesisUtterance(partes[i]);
+        u.lang = voz?.lang || 'es-CO'; if (voz) u.voice = voz; u.rate = 1.03; u.pitch = 1;
+        let empezo = false, listo = false, tope = 0, reloj = 0, t0 = 0, bordes = false;
+        const limpia = () => { clearTimeout(tope); clearInterval(reloj); };
+        const sigue = () => { if (listo) return; listo = true; limpia(); hecho += partes[i].length + 1; avance(hecho / total); va(i + 1); };
+        const falla = () => { if (listo) return; listo = true; limpia(); TUVOZ.falla = true; acaba(false); };
+        // Si no arranca en 1.5 s, el navegador la bloqueó: se sigue sin voz. Ya arrancada, el tope va por el largo de la frase.
+        tope = setTimeout(falla, 1500);
+        u.onstart = () => {
+          if (empezo) return; empezo = true; clearTimeout(tope); t0 = Date.now();
+          tope = setTimeout(sigue, 2500 + partes[i].length * 95);
+          // Sin marcas de palabra (muchas voces de Android), las letras avanzan por tiempo: unas 14 por segundo.
+          reloj = setInterval(() => { if (!bordes) avance(Math.min((hecho + partes[i].length) / total - 0.002, (hecho + (Date.now() - t0) * 0.014) / total)); }, 120);
+        };
+        u.onboundary = e => { if (!empezo) u.onstart(); bordes = true; avance(Math.min(0.995, (hecho + e.charIndex) / total)); };
+        u.onend = sigue;
+        u.onerror = e => (e.error === 'interrupted' || e.error === 'canceled' ? (limpia(), acaba(false)) : falla());
+        speechSynthesis.speak(u);
+      };
+      va(0);
+    });
+  },
+};
+if (TUVOZ.hay() && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => TUVOZ.elige());
+
 const TU_PALABRA = 70;
 const tutorLectura = txt => Math.min(4500, 600 + 150 * String(txt).split(/\s+/).filter(Boolean).length);
 function tutorRepaso(guion, errores, lo, max = 2) {
@@ -153,6 +223,7 @@ function tutorPlayer(host, lesson, course, opts) {
   lesEl?.classList.add('has-explora');
   const keys = e => {
     if (!['Enter', ' ', 'ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
+    if (e.target.closest?.('.tres')) return;   // el escenario 3D (girar con flechas, mandos) las recibe; se frenan al subir (abajo)
     e.stopPropagation();   // la lección no avanza con estas teclas; la escena sí las recibe
     if (e.target.closest?.('.xp-stage') && e.target.onkeydown) e.target.onkeydown(e);
   };
@@ -164,10 +235,11 @@ function tutorPlayer(host, lesson, course, opts) {
       <div class="xp-segs">${def.caps.map(() => '<i><b></b></i>').join('')}</div>
       <div class="xp-meta tu-barra"><span class="tu-av" aria-hidden="true"><img src="brand/robot/hola.webp" alt=""></span>
         <span class="tu-quien"><b>Tu tutor</b><span class="xp-cap"></span></span>
+        <button type="button" class="tu-btn tu-voz" aria-pressed="true" aria-label="Voz del tutor" title="Voz del tutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
         <button type="button" class="tu-btn tu-otra" aria-label="Empezar de nuevo esta parte" title="Empezar de nuevo esta parte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button></div>
     </header>
     <div class="tu-cuerpo">
-      <section class="tu-fig" aria-label="Figura de la clase"><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p></section>
+      <section class="tu-fig" aria-label="Figura de la clase"><div class="tu-tres"></div><div class="tu-maq"></div><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p></section>
       <section class="tu-chat" aria-label="Conversación con el tutor"><div class="tu-ajustes"><button type="button" class="tu-btn tu-nivel" hidden></button><button type="button" class="tu-btn tu-clasica">Ver la explicación clásica</button></div><div class="tu-msgs" role="log" aria-live="polite"></div></section>
     </div>
     <footer class="xp-foot"><button type="button" class="btn xp-next" hidden></button></footer>
@@ -175,6 +247,8 @@ function tutorPlayer(host, lesson, course, opts) {
   const $x = q => host.querySelector(q);
   const root = $x('.tutor'), stage = $x('.xp-stage'), read = $x('.xp-read'), nota = $x('.xp-nota'), chat = $x('.tu-chat'), msgs = $x('.tu-msgs'), next = $x('.xp-next');
   root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+  root.addEventListener('keydown', e => { if (e.target.closest?.('.tres')) e.stopPropagation(); });
+  if (typeof TRES !== 'undefined' && TRES.puede()) TRES.cargar().catch(() => {});   // three.js empieza a bajar ya: ningún paso lo espera
   if (typeof ATM !== 'undefined') ATM.pon(root, lesson.id);
 
   // El robot acompaña con el gesto: piensa mientras pregunta, duda con un error y celebra un acierto.
@@ -194,12 +268,14 @@ function tutorPlayer(host, lesson, course, opts) {
   }
 
   // --- conversación ---
-  const baja = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: xpStill() ? 'auto' : 'smooth' }); };
+  let leyendoArriba = false;
+  chat.addEventListener('scroll', () => { leyendoArriba = chat.scrollHeight - chat.scrollTop - chat.clientHeight > 120; }, { passive: true });
+  const baja = (forzar = false) => { if (leyendoArriba && !forzar) return; chat.scrollTo({ top: chat.scrollHeight, behavior: xpStill() ? 'auto' : 'smooth' }); };
   function burbuja(quien, html, cls = '') {
     const d = document.createElement('div');
     d.className = `tu-b tu-${quien}${cls ? ' ' + cls : ''}`;
     d.innerHTML = html;
-    msgs.appendChild(d); baja();
+    msgs.appendChild(d); baja(quien !== 't');
     return d;
   }
   const chk = r => { if (r !== run || muerto) throw ALTO; };
@@ -210,14 +286,61 @@ function tutorPlayer(host, lesson, course, opts) {
     timers.push(id); soltar = fin;
   }).then(() => chk(r));
   chat.addEventListener('click', e => { if (!e.target.closest('button, input, a')) { root.classList.add('tu-prisa'); soltar?.(); } });
-  // El tutor escribe: primero los tres puntos, después el texto palabra a palabra.
+  // Voz: encendida salvo que el estudiante la apague (S.tutorVoz = false). Se apaga y se prende en la barra.
+  const conVoz = () => st.tutorVoz !== false && TUVOZ.hay() && !TUVOZ.falla;   // la voz no es movimiento: solo la apaga el botón
+  const pintaVoz = () => { const b = $x('.tu-voz'); b.hidden = !TUVOZ.hay(); b.setAttribute('aria-pressed', String(st.tutorVoz !== false)); b.classList.toggle('apagada', st.tutorVoz === false); };
+  // Las letras de una burbuja, una a una (cada fórmula entra entera).
+  function letras(el) {
+    const out = [];
+    (function anda(n) {
+      for (const c of [...n.childNodes]) {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const ch of c.textContent) { const sp = document.createElement('span'); sp.className = 'tu-l'; sp.textContent = ch; frag.appendChild(sp); out.push(sp); }
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) {
+          if (c.classList.contains('katex') || c.classList.contains('katex-display')) { c.classList.add('tu-l'); out.push(c); } else anda(c);
+        }
+      }
+    })(el);
+    return out;
+  }
+  // Narra: las letras aparecen como si se fueran diciendo. Con voz, siguen a la voz; sin voz, a TU_LETRA ms por letra.
+  // Un toque en la conversación la adelanta (y calla la voz).
+  function narra(b, txt, r) {
+    const ls = letras(b), N = ls.length;
+    if (xpStill() || !N) {   // sin animación: el texto entero de una vez (y la voz, si está)
+      ls.forEach(l => l.classList.add('on'));
+      if (!N || !conVoz()) return Promise.resolve();
+      return new Promise(res => { soltar = () => { TUVOZ.para(); soltar = null; res(); }; TUVOZ.di(txt).then(() => { soltar = null; res(); }); }).then(() => chk(r));
+    }
+    let vistas = 0, meta = 0, acabo = false, rafId = 0, voz = null;
+    const muestra = n => { n = Math.min(N, n | 0); for (; vistas < n; vistas++) ls[vistas].classList.add('on'); if (vistas % 12 === 0) baja(); };
+    return new Promise(res => {
+      const t0 = performance.now();
+      const fin = () => { cancelAnimationFrame(rafId); soltar = null; muestra(N); baja(); res(); };
+      soltar = () => { acabo = true; TUVOZ.para(); fin(); };
+      if (conVoz()) voz = TUVOZ.di(txt, f => { meta = f; }).then(ok => { acabo = true; if (!ok) voz = null; });
+      const paso = t => {
+        if (r !== run || muerto) { cancelAnimationFrame(rafId); return res(); }
+        const porTiempo = (t - t0) / TU_LETRA;
+        if (voz) muestra(acabo ? vistas + 3 : Math.max(vistas, Math.min(meta * N + 2, porTiempo * 0.55, N - 1)));
+        else muestra(porTiempo);
+        if (vistas >= N && (!voz || acabo)) return fin();
+        rafId = requestAnimationFrame(paso);
+      };
+      rafId = requestAnimationFrame(paso);
+    }).then(() => chk(r));
+  }
+  // El tutor escribe: primero los tres puntos, después el texto narrado letra a letra.
   async function di(txt, r, cls = '', lee = true) {   // lee: deja tiempo de lectura (sin él, cuando después viene «Sigue»)
     chk(r); txt = String(txt ?? '');
     const still = xpStill(), b = burbuja('t', '<span class="tu-dots" aria-label="Escribiendo"><i></i><i></i><i></i></span>', cls);
     root.classList.remove('tu-prisa');
-    await espera(still ? 0 : Math.min(1200, 380 + txt.length * 6), r);
-    b.innerHTML = xpPalabras(txt, TU_PALABRA); baja();
-    await espera(still ? 0 : b.querySelectorAll('.xp-w').length * TU_PALABRA + (lee ? tutorLectura(txt) : 300), r);
+    await espera(still ? 0 : Math.min(700, 280 + txt.length * 3), r);
+    b.innerHTML = tex(txt); b.classList.add('tu-narra'); b.setAttribute('aria-hidden', 'true'); baja();
+    try { await narra(b, txt, r); } finally { b.innerHTML = tex(txt); b.removeAttribute('aria-hidden'); }   // sin letras sueltas: el lector la lee entera
+    if (!still && lee && !conVoz()) await espera(tutorLectura(txt) * 0.6, r);   // con voz, el tiempo de leer ya pasó al oírla
     b.classList.add('tu-ya'); baja();
     return b;
   }
@@ -264,6 +387,65 @@ function tutorPlayer(host, lesson, course, opts) {
       caja.classList.remove('tu-espera'); msgs.appendChild(caja); baja(); foco(caja);   // las opciones quedan de últimas, para intentar otra vez
     }
   }
+  // Escenario 3D (spec 2026-12-09-clase-3d-narrada): un solo escenario por clase; en una explicación con dibujo, el dibujo de
+  // siempre corre oculto y la lámina 3D lo sigue. En los demás pasos el escenario se pausa y la figura 2D ocupa su lugar.
+  let T3 = null, lam = null;
+  const tresHost = $x('.tu-tres');
+  async function con3d(r) {
+    if (!TRES.puede()) return false;
+    if (!T3) {
+      if (typeof THREE === 'undefined') return false;   // aún baja: este paso va en 2D (nunca se espera)
+      try { T3 = TRES.monta(tresHost, { fijo: true, titulo: 'Dibujo de la explicación en 3D: arrastra para girarlo, toca una pieza' }); }
+      catch (e) { TRES.apagado = true; return false; }
+    }
+    T3.pausa(false); root.classList.add('tu-3d');
+    return true;
+  }
+  function sin3d() { lam?.destruye(); lam = null; root.classList.remove('tu-3d'); T3?.pausa(true); }
+  // La maqueta del mundo (TRES.escenas): un acto antes de algunos pasos. El tutor invita a manipularla («gira», «toca»,
+  // «arrastra») y, si hay meta, espera a que se cumpla; si no, a que el estudiante diga que ya la vio.
+  let M3 = null, maq = null;
+  const maqHost = $x('.tu-maq');
+  async function acto3d(k, r) {
+    if (!TRES.escena(lesson.id) || !TRES.escena(lesson.id).actos?.[lesson.id]?.[k] || !TRES.puede()) return;
+    if (!M3) {
+      if (!(await TRES.listo(1500))) return;   // la maqueta sí vale una espera corta, pero nunca larga
+      chk(r);
+      try { M3 = TRES.monta(maqHost, { titulo: TRES.escena(lesson.id).titulo || 'Maqueta en 3D' }); maq = TRES.maqueta(M3, lesson.id); }
+      catch (e) { M3?.destruye(); M3 = null; maq = null; return; }
+      M3.alDecir = t => { if (conVoz()) TUVOZ.di(t); };
+    }
+    sin3d();
+    M3.pausa(false); root.classList.add('tu-maqueta');
+    let a;
+    try { a = maq.ve(k); } catch (e) { maq.suelta(); root.classList.remove('tu-maqueta'); M3.pausa(true); console.warn('maqueta', lesson.id, k, e); return; }
+    gesto('hola');
+    try {
+      await di(a.invita, r, 'tu-invita');
+      if (a.meta && maq.cumple(k)) { XS.idea(); gesto('cheer'); await di(a.meta.bien || 'Eso es.', r); }   // lo logró mientras el tutor hablaba
+      else if (a.meta) {
+        ahora = { maqueta: k, resuelve: () => a.meta.resuelve?.(maq.ctx) };
+        await new Promise((res, rej) => {
+          const id = setInterval(() => { if (r !== run || muerto) { clearInterval(id); rej(ALTO); } else if (maq.cumple(k)) { clearInterval(id); res(); } }, 200);
+          timers.push(id);
+          // Quien no lo logra no se queda atascado: puede seguir igual.
+          const caja = burbuja('ops', '<button type="button" class="tu-op">Prefiero seguir</button>', 'tu-ayuda tu-salta');
+          caja.hidden = true; const t = setTimeout(() => { caja.hidden = false; baja(); }, 25000); timers.push(t);
+          caja.onclick = () => { clearInterval(id); clearTimeout(t); res(); };
+          pendiente = () => { clearInterval(id); caja.remove(); pendiente = null; rej(ALTO); };
+          fin3 = () => caja.remove();
+        });
+        fin3?.(); fin3 = null; pendiente = null; ahora = null; chk(r);
+        if (maq.cumple(k)) { XS.idea(); gesto('cheer'); await di(a.meta.bien || 'Eso es.', r); }
+      } else {
+        ahora = { maqueta: k };
+        await sigue(r, 'Ya lo vi');
+        ahora = null;
+      }
+    } finally { maq?.suelta(); root.classList.remove('tu-maqueta'); M3?.pausa(true); }
+  }
+  let fin3 = null;
+
   // Un paso de Explora dentro de la conversación: la escena arriba, el tutor lo plantea y espera a que se cumpla.
   async function paso(k, r) {
     chk(r);
@@ -299,7 +481,15 @@ function tutorPlayer(host, lesson, course, opts) {
       clean = XPD[p.tipo](stage, p, s, api) || null;
       if (!sola) leer();
       XS.whoosh(1);
+      if (en3d) {   // la lámina sigue al dibujo que corre oculto
+        const svg = stage.querySelector('svg.xp-svg');
+        if (svg) { try { lam = TRES.lamina(T3, svg); } catch (e) { sin3d(); } } else sin3d();
+      }
     };
+    await acto3d(k, r);
+    sin3d();
+    const en3d = sola && p.escena === 'dibujo' && await con3d(r);
+    chk(r);
     if (sola) { await di(p.texto, r); monta(); }   // primero la frase, después corre la figura
     else { monta(); const b = await di(p.texto, r, p.tipo === 'cierre' ? '' : 'tu-turno'); if (p.tipo !== 'cierre') b.insertAdjacentHTML('afterbegin', '<small>Tu turno, arriba en la figura</small>'); }
     if (p.tipo === 'cierre') { hechos[k] = true; chrome(); return; }
@@ -397,9 +587,10 @@ function tutorPlayer(host, lesson, course, opts) {
       chk(r);
       if (hi === def.pasos.length - 1 && guion.nota) burbuja('t', tex(guion.nota), 'tu-honesto');
       chrome(); fin();
+      if (!lam) T3?.pausa(true);
     } catch (e) { if (e !== ALTO) throw e; }
   }
-  const para = () => { run++; pendiente?.(); timers.forEach(clearTimeout); timers = []; soltar = null; clean?.(); clean = null; };
+  const para = () => { run++; pendiente?.(); timers.forEach(clearTimeout); timers = []; soltar = null; clean?.(); clean = null; TUVOZ.para(); sin3d(); };
   function reinicia(preguntaNivel) {
     para();
     for (let k = lo; k <= hi; k++) { estados[k] = undefined; hechos[k] = false; }
@@ -408,11 +599,14 @@ function tutorPlayer(host, lesson, course, opts) {
     clase(run, preguntaNivel);
   }
   $x('.tu-otra').onclick = () => { XS.pop(); reinicia(false); };
+  $x('.tu-voz').onclick = () => { XS.pop(); st.tutorVoz = st.tutorVoz === false; if (st.tutorVoz === false) TUVOZ.para(); pintaVoz(); guarda(); };
+  pintaVoz();
   $x('.tu-nivel').onclick = () => { XS.pop(); reinicia(true); };
   next.onclick = () => opts.onEnd?.();
   // Volver a la explicación de siempre: Explora toma el mismo lugar, con la misma memoria de lo ya hecho.
   $x('.tu-clasica').onclick = () => {
     para(); suelta(); st.tutor = false; guarda();
+    T3?.destruye(); T3 = null; maq?.destruye(); M3?.destruye(); M3 = null; maq = null;
     host.innerHTML = '';
     otro = exploraPlayer(host, lesson, course, opts);
     otro?.play();
@@ -433,6 +627,6 @@ function tutorPlayer(host, lesson, course, opts) {
       fin();
     },
     peek: () => ({ i, ahora, fin: !next.hidden, hechos: hechos.slice(lo, hi + 1) }),
-    destroy() { muerto = true; para(); suelta(); otro?.destroy(); host.innerHTML = ''; },
+    destroy() { muerto = true; para(); T3?.destruye(); T3 = null; maq?.destruye(); M3?.destruye(); M3 = null; suelta(); otro?.destroy(); host.innerHTML = ''; },
   };
 }

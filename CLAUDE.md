@@ -282,6 +282,29 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   botón «Dame una pista»), diario de errores (`S.tutorErr`: lo fallado vuelve como calentamiento en la parte siguiente,
   `tutorRepaso`), cada `{ vamos }` lleva `otra` (otra comparación; la prueba lo exige), rachas de tres a la primera y el robot
   cambia de gesto.
+  **Clase en 3D y narrada** (pedido del 2026-12-09, spec `2026-12-09-clase-3d-narrada`, pruebas `tests/tres.test.js`, robot
+  `tests/robot-tres.js`: `await __tres.todas('icf-')` recorre todos los actos con three.js de verdad, `__tres.maqueta(id, k)` y
+  `__tres.lamina(id, k)` muestran uno):
+  - **Pantalla.** La figura ocupa el 60 % de alto en el celular (64 % en computador) y el chat va abajo.
+  - **Narración.** Las letras aparecen como narradas (`.tu-l`, `TU_LETRA`).
+  - **Voz.** Es la del navegador (`TUVOZ`: speechSynthesis, prefiere es-CO; botón `.tu-voz`, `S.tutorVoz`). Dice cada frase
+    sincronizada con las letras. El texto hablado sale de `js/habla.js` (`zukaHablar`; `tools/explora-habla.js` solo lo
+    reexporta). Si el navegador no deja hablar, la clase sigue escrita.
+  - **three.js** está permitido en la app, solo para la clase con tutor. `js/vendor/three.min.js` es r187 con
+    RoundedBoxGeometry y SVGLoader; lo genera `sh tools/three/construir.sh` desde `Documents/estudio_3d`. Se baja al abrir la
+    clase, nunca al arrancar.
+  - **Kit `TRES`** (`js/tres.js`). Piezas con la gama por nombre: `a b c d n`, `gris`, `blanco`, `oro`.
+    - Gira con el dedo y encuadra solo: se aleja hasta que cabe lo visible y las etiquetas.
+    - Las etiquetas HTML no se enciman.
+    - Mandos con deslizador accesible (`T.arrastra`). Toques con botón de teclado (`T.toca`, `.tres-tecla`).
+  - **Lámina 3D.** `TRES.lamina` convierte cada dibujo SVG de una explicación en una lámina 3D que se arma pieza por pieza.
+  - **Maqueta por mundo** (`js/tres-<mundo>.js`, **las 66 del Preicfes**). Se declara así:
+    `TRES.escenas['<mundo>'] = { titulo, camara, monta(T), actos: { '<lección>': { k: { invita, pon, meta: { cumple, bien, resuelve } } } } }`.
+    - Antes del paso k, el tutor invita a manipular. Con meta, la clase espera a que se logre; tras 25 s ofrece «Prefiero seguir».
+    - Lo que `pon` añade se quita solo al terminar el acto (`T.alcance`).
+    - Mundo nuevo del Preicfes = su maqueta (la prueba lo exige), registrada en `index.html` entre `tres.js` y `tutor.js`.
+    - El reparto en paquetes lo hace `tools/empaquetar.js` por el nombre del archivo.
+  - **Sin WebGL**, con «reducir movimiento» o con `TRES.apagado`, todo sigue en 2D.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

@@ -1,5 +1,5171 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/tutor-icf-en-verbos-1.js
+// Clase con tutor de icf-en-verbos-1 (presente simple: sujeto y verbo, la -s, do/does, frecuencia y deducir con horas).
+// Errores de hispanohablante: quitar el sujeto, olvidar la -s, «Does she walks?», «She don't», «isn't cook» y doble negación.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-en-verbos-1'] = {
+    saludo: 'Hoy vas a contar en inglés lo que la gente hace todos los días: la famosa -s, «do» y «does», y qué tan seguido pasa algo. Tú predices primero.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+    pasos: {
+      0: q('En «Samuel swims every day», ¿cuál es la palabra de la acción?', [
+        no('«Samuel»', 'Samuel es quien la hace. Pregúntate: ¿qué hace Samuel?'),
+        si('«swims»'),
+        no('«every day»', 'Eso dice cuándo pasa, no qué pasa.'),
+      ], 'Esa palabra es el verbo. Mira otros.'),
+      1: q('En español decimos «llueve» sin sujeto. ¿Cómo crees que lo dice el inglés?', [
+        no('«Rains»', 'En inglés el sujeto no se quita nunca, ni con la lluvia. ¿Qué palabrita le pondrías?'),
+        si('«It rains»'),
+        no('«Is rain»', 'Lluvia no «es»: llueve, es una acción. Y también le falta el sujeto.'),
+      ]),
+      2: { pistas: ['Busca en cada línea qué se hace.'] },
+      3: q('«My parents» son tus papás. ¿Con qué pronombre los cambias?', [
+        no('«he», porque mi papá es hombre', 'Tu papá solo sería «he», pero son dos personas. ¿Qué pronombre es para varios?'),
+        si('«they»'),
+        no('«we»', '«We» te incluye a ti. ¿Tú eres uno de tus papás?'),
+      ]),
+      4: { antes: [{ solo: 'cero', di: 'Cuenta primero: ¿uno o varios? Si es uno, ¿hombre, mujer o cosa? Un bus es una cosa.' }] },
+      5: q('«Go to bed» suena a «ir a la cama». ¿Qué quiere decir?', [
+        no('Hacer la cama', 'Hacer la cama es otra cosa: «make the bed». Esto pasa al final del día.'),
+        si('Acostarse'),
+        no('Levantarse', 'Es lo contrario: levantarse es «get up».'),
+      ]),
+      6: q('«My neighbour has a fish shop.» ¿Quién tiene la pescadería?', [
+        no('Mi hijo', 'Hijo es «son». «Neighbour» vive en la casa de al lado.'),
+        si('Mi vecino'),
+        no('Mi esposa', 'Esposa es «wife». Piensa en quien vive cerca de ti.'),
+      ]),
+      7: { pistas: ['En cada línea busca la acción y la persona.'] },
+      8: q('Para contar lo que haces todos los días, ¿cómo crees que cambia el verbo con «I», «we» o «they»?', [
+        no('Lleva una -s', 'La -s es solo para un grupo de sujetos, y no es este.'),
+        si('No cambia: va igual'),
+        no('Lleva -ing', 'El -ing es para lo que está pasando ahora mismo, no para costumbres.'),
+      ]),
+      9: { pistas: ['Busca «every» o un día en plural.'] },
+      10: { pistas: ['El verbo es la segunda palabra de cada oración.'] },
+      11: q('«I work from eight to four.» ¿Qué dice?', [
+        no('Trabajo ocho horas, desde las cuatro', 'No se cuentan horas. «From» y «to» marcan el comienzo y el final.'),
+        si('Trabajo desde las ocho hasta las cuatro'),
+        no('Trabajo a las ocho y a las cuatro', 'No son dos momentos sueltos: es un tramo, de una hora a otra.'),
+      ]),
+      12: { pistas: ['Una palabra dice primero y otra al final.'] },
+      13: {
+        antes: [{ elige: '«I study» es yo estudio. ¿Cómo crees que se dice «ella estudia»?', opciones: [
+          no('«She study»', 'Igual que con «I» no puede ser: con él o ella el verbo cambia un poco.'),
+          no('«She studys»', 'Casi: la -s sí va, pero «study» termina en consonante y «y». Esa «y» cambia.'),
+          si('«She studies»'),
+        ], bien: 'Mira la regla de la -s.' }],
+        despues: [{ vamos: 13, otra: 'Piensa en la -s como un sello que solo reciben los que van solos y no son ni tú ni yo: él, ella o una cosa. A los demás no se les pone.' }],
+      },
+      14: { pistas: ['Mira cuántos hacen la acción y si el verbo lleva -s.'] },
+      15: q('«Wash» termina en «sh». ¿Cómo queda con «she»?', [
+        no('«washs»', 'Dilo en voz alta: se traba. Tras «sh» se mete una vocal para que suene.'),
+        si('«washes»'),
+        no('«wash», sin cambio', 'Con «she» siempre hay marca. Solo falta saber cuál.'),
+      ]),
+      16: { pistas: ['Mira cómo termina cada verbo y aplica su regla.'] },
+      17: q('¿Con qué sujeto va «teaches»?', [
+        no('Con «they»', 'Con varios el verbo va sin marca. «Teaches» tiene una.'),
+        si('Con «he»'),
+        no('Con «I»', 'Con «I» el verbo va solo, sin -s ni -es.'),
+      ]),
+      18: { pistas: ['Mira solo la terminación de cada forma.'] },
+      19: {
+        antes: [{ elige: '«My aunt ___ the bus every day.» ¿Cuál va: «take», «takes» o «taking»?', opciones: [
+          no('«take»', 'Tu tía es una sola mujer, como «she». ¿Qué marca le toca?'),
+          si('«takes»'),
+          no('«taking»', 'El -ing no va solo, y es para lo que pasa ahora. Esto es costumbre.'),
+        ], bien: 'Primero cuenta el sujeto. Mira.' }],
+        despues: [{ vamos: 19, otra: 'Como en un mostrador: primero preguntas «¿para cuántos?». Si es para uno solo (él, ella), le sirves el verbo con -s; si es para varios, sin -s.' }],
+      },
+      20: { pistas: ['Cuenta quién hace la acción en cada línea.'] },
+      21: q('¿Cuál pregunta crees que está bien?', [
+        no('«Does she dances?»', 'Ya hay una -s en «does». ¿Hace falta otra en el verbo?'),
+        si('«Does she dance?»'),
+        no('«Do she dance?»', 'Con «she» la palabra de ayuda también cambia.'),
+      ]),
+      22: { pistas: ['Mira el sujeto y si la oración pregunta o niega.'] },
+      23: { antes: [{ solo: 'cero', di: 'Si te preguntan con «Do you…?», contestas con «I do» o «I don\'t». Si es tu hermano, «he does» o «he doesn\'t».' }] },
+      24: q('«___ Mr. Silva play chess?» ¿Qué va al comienzo?', [
+        no('«Do»', 'El señor Silva es uno solo, como «he». ¿Qué palabra le toca?'),
+        si('«Does»'),
+        no('«Is»', '«Is» va con descripciones, no con un verbo de acción como «play».'),
+      ]),
+      25: { pistas: ['Mira el sujeto de cada una y decide cuál palabra le toca.'] },
+      26: {
+        antes: [{ elige: 'Quieres decir «Lina no cocina». ¿Cuál está bien?', opciones: [
+          no('«Lina isn\'t cook»', 'Es mezclar el «ser» con una acción. Para negar acciones hay otra palabra.'),
+          no('«Lina don\'t cook»', 'Lina es una sola mujer. ¿Esa forma va con ella?'),
+          si('«Lina doesn\'t cook»'),
+        ], bien: 'Mira la negación.' }],
+        despues: [{ vamos: 26, otra: '«Does» y «doesn\'t» son como una mochila que carga la -s: si la mochila ya la lleva, el verbo camina liviano, sin -s.' }],
+      },
+      27: { pistas: ['Dos preguntan y dos niegan. Cuenta el sujeto de cada una.'] },
+      28: q('«Does Paola sell cheese?» Ella sí vende. ¿Qué respondes en corto?', [
+        no('«Yes, she sells»', 'La respuesta corta no repite el verbo de la acción: repite la palabra de ayuda.'),
+        si('«Yes, she does»'),
+        no('«Yes, she is»', '«Is» respondería una pregunta con «Is». Esta empezó con «Does».'),
+      ]),
+      29: { pistas: ['La respuesta repite la palabra de ayuda de la pregunta.'] },
+      30: q('«I never eat fish.» ¿Cuántas veces comes pescado?', [
+        no('A veces', 'A veces sería «sometimes». «Never» es más fuerte.'),
+        si('Ninguna vez'),
+        no('Siempre', 'Siempre es «always». Este es lo contrario.'),
+      ]),
+      31: { pistas: ['Una es todos los días, otra de vez en cuando y otra ninguna vez.'] },
+      32: q('Lina come fruta cinco días de siete. ¿Qué palabra usas?', [
+        no('«always»', 'Esa es para los siete días. Le faltan dos.'),
+        si('«usually»'),
+        no('«sometimes»', 'Esa es para unos pocos días. Cinco de siete es mucho más.'),
+      ]),
+      33: { pistas: ['Ni ninguno ni casi todos: unos pocos días.'] },
+      34: q('¿Cuál está bien para decir que Iván nunca va caminando?', [
+        no('«Iván doesn\'t never walk»', 'Son dos negaciones juntas. En español se usan, pero en inglés una sola basta.'),
+        si('«Iván never walks»'),
+        no('«Iván never walk»', '«Never» no se lleva la -s. Iván sigue siendo uno solo.'),
+      ]),
+      35: { pistas: ['Busca la que habla de Sara y niega.'] },
+      36: q('Quieres saber dónde vive tu amiga. ¿Con qué palabra empiezas?', [
+        no('«What»', 'Esa pregunta qué cosa. Tú buscas un lugar.'),
+        si('«Where»'),
+        no('«When»', 'Esa pregunta cuándo, un momento.'),
+      ]),
+      37: { pistas: ['La primera palabra dice qué se busca.'] },
+      38: {
+        antes: [{ elige: 'Una enfermera trabaja de 10 de la noche a 6 de la mañana. ¿Qué pasa con «She works at midnight»?', opciones: [
+          no('Está escrita', 'Busca «midnight» en el texto: ¿aparece?'),
+          si('Se deduce'),
+          no('No aparece', 'Piensa: la medianoche, ¿está entre las 10 de la noche y las 6?'),
+        ], bien: 'Mira cómo se deduce con horas.' }],
+      },
+      39: { antes: [{ solo: 'cero', di: 'Pon las horas en una línea: de 7 a 12 está en clase. Luego mira dónde cae cada hora que te nombran.' }], pistas: ['¿Las 9 caen entre las 7 y las 12?'] },
+      40: q('¿Cuál está bien?', [
+        no('«He walk home»', 'Con «he» falta el sello de siempre.'),
+        no('«She don\'t walk home»', 'Con «she» la negación cambia de forma.'),
+        si('«He walks home»'),
+      ]),
+      41: { pistas: ['Mira el sujeto de cada una y la forma que lo sigue.'] },
+      42: q('«Paula ___ English on Mondays.» ¿Qué va?', [
+        no('«study»', 'Paula es una sola: le falta el sello del verbo.'),
+        si('«studies»'),
+        no('«studying»', 'El -ing no va solo, y «on Mondays» es una costumbre.'),
+      ]),
+      43: { pistas: ['«My friends» son varias personas.'] },
+      44: { pistas: ['«My father» es uno; «go» termina en «o».'] },
+    },
+    final: { elige: 'Para cerrar: tu hermana va al colegio en bus casi todos los días y nunca camina. ¿Cuál lo dice bien?', opciones: [
+      no('«She usually go by bus and she doesn\'t never walk»', 'Le falta la marca a «go», y sobra una negación con «never».'),
+      si('«She usually goes by bus and she never walks»'),
+      no('«She always goes by bus and she don\'t walk»', '«Always» es todos los días, y con «she» la negación es otra.'),
+    ], bien: 'Sujeto, la -s, «does» y la frecuencia: ya cuentas una rutina en inglés.' },
+    nota: '«Neighbour» es la forma británica; en Estados Unidos se escribe «neighbor». Las pronunciaciones con letras del español son aproximadas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-en-verbos-2.js
+// Clase con tutor de icf-en-verbos-2 (presente continuo: am/is/are + -ing, negar, preguntar, ahora o costumbre).
+// Errores de hispanohablante: «She singing» sin «is», «Do you dancing?», «I am like it», «makeing», «siting».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-en-verbos-2'] = {
+    saludo: 'Hoy vas a contar en inglés lo que está pasando ahora mismo y a separarlo de lo que pasa siempre. Yo pregunto antes; tú predices.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    pasos: {
+      0: q('«Tomo café» y «estoy tomando café». ¿Crees que en inglés también son dos formas distintas?', [
+        no('No, en inglés se dice igual', 'En español ya cambia la forma según si es costumbre o es ahora. ¿Por qué el inglés no lo marcaría?'),
+        si('Sí: una para costumbre y otra para ahora'),
+        no('Sí, pero solo cambia la palabra de tiempo', 'La palabra de tiempo ayuda, pero el verbo también cambia de forma.'),
+      ], 'Mira la diferencia.'),
+      1: { pistas: ['Busca la forma del verbo y la palabra de tiempo.'] },
+      2: q('«My brother and I ___.» ¿Qué forma de «to be» va?', [
+        no('«am», porque está «I» al lado', 'No mires solo la palabra más cercana: el sujeto completo es tu hermano y tú.'),
+        si('«are»'),
+        no('«is», porque es mi hermano', 'Tu hermano solo sería «is», pero estás tú también. ¿Cuántos son?'),
+      ]),
+      3: { pistas: ['Cuenta el sujeto de cada una antes de decidir.'] },
+      4: q('«Dad is fixing the bicycle.» ¿Qué hace papá?', [
+        no('Pinta la bicicleta', 'Pintar es «paint». «Fix» tiene que ver con herramientas.'),
+        si('Arregla la bicicleta'),
+        no('Monta en bicicleta', 'Montar es «ride». «Fix» es dejar algo funcionando otra vez.'),
+      ]),
+      5: q('«The baby is asleep.» ¿Cómo está el bebé?', [
+        no('Despierto', 'Es lo contrario. Fíjate en la raíz «sleep», dormir.'),
+        si('Dormido'),
+        no('Llorando', 'Llorar es «cry». «Asleep» viene de «sleep».'),
+      ]),
+      6: { pistas: ['Busca el verbo de cada oración y recuerda su sentido.'] },
+      7: {
+        antes: [{ elige: 'Para decir «estoy cocinando», ¿qué piezas crees que necesitas?', opciones: [
+          no('Solo «cooking»', 'En español tampoco basta «cocinando»: falta el «estoy». ¿Cuál es su pareja inglesa?'),
+          si('«am» y «cooking»'),
+          no('«do» y «cook»', '«Do» ayuda en las costumbres, no en lo que pasa ahora.'),
+        ], bien: 'Son dos piezas. Mira.' }],
+        despues: [{ vamos: 7, otra: 'Es como un tren de dos vagones: el primero (am, is, are) dice quién va, y el segundo (verbo con -ing) dice qué está pasando. Sin uno de los dos, no arranca.' }],
+      },
+      8: { antes: [{ solo: 'cero', di: 'Es la misma regla de «to be»: «I» con am, una persona o cosa con is y varios con are.' }] },
+      9: { pistas: ['Busca «am» o «is» antes de un verbo con -ing.'] },
+      10: q('«Felipe and Nico ___ dancing.» ¿Qué va?', [
+        no('«is», porque Nico va al lado', 'El verbo mira a todo el sujeto, no solo a la palabra vecina.'),
+        si('«are»'),
+        no('«do»', '«Do» no va con un verbo en -ing.'),
+      ]),
+      11: { pistas: ['Cuenta cuántos son en cada línea.'] },
+      12: q('«Make» termina en «e». ¿Cómo crees que queda con -ing?', [
+        no('«makeing»', 'Dilo en voz alta: la «e» no suena y estorba. ¿Qué le pasará?'),
+        si('«making»'),
+        no('«makking»', 'Doblar la consonante es para otros verbos cortos, como «sit». Aquí el cambio es otro.'),
+      ]),
+      13: { pistas: ['Una pierde la «e», otra dobla la «m» y otra no cambia.'] },
+      14: {
+        antes: [{ elige: '«Mónica is ___ a letter.» ¿Cuál va: «read», «reads» o «reading»?', opciones: [
+          no('«read»', 'Después de «is» el verbo solo no dice que está pasando. Le falta algo.'),
+          no('«reads»', 'La -s es de costumbre, y ya hay un «is». ¿Qué terminación pide «is»?'),
+          si('«reading»'),
+        ], bien: 'Mira por qué.' }],
+        despues: [{ vamos: 14, otra: 'Piensa en un enchufe: «is» es el enchufe y solo encaja la clavija con -ing. La forma sola o con -s es de otro aparato, el de las costumbres.' }],
+      },
+      15: { pistas: ['Mira lo que está antes del hueco: is o are.'] },
+      16: q('¿Cómo crees que se pregunta «¿está durmiendo el bebé?»?', [
+        no('«Does the baby sleeping?»', '«Does» es para costumbres y no va con -ing. ¿Qué palabra ya está en la oración?'),
+        si('«Is the baby sleeping?»'),
+        no('«The baby is sleeping?»', 'Así solo cambias el tono. En inglés la pregunta reordena las palabras.'),
+      ]),
+      17: { pistas: ['Las preguntas empiezan con «to be».'] },
+      18: q('«She ___ studying.» Quieres decir que NO está estudiando. ¿Qué va?', [
+        no('«doesn\'t»', 'Esa niega costumbres. Con -ing, la negación se pega a otra palabra.'),
+        si('«isn\'t»'),
+        no('«not is»', 'El «not» va después de «is», no antes.'),
+      ]),
+      19: { pistas: ['Cuenta el sujeto de cada línea.'] },
+      20: q('«Is Sara baking?» Sí está horneando. ¿Qué respondes?', [
+        no('«Yes, she does»', 'La pregunta empezó con «Is», no con «Does». ¿Qué palabra se repite?'),
+        si('«Yes, she is»'),
+        no('«Yes, she\'s»', 'Con «yes» la respuesta corta no se junta: va completa.'),
+      ]),
+      21: { pistas: ['Mira con qué palabra empieza la pregunta.'] },
+      22: q('«Every day she ___.» ¿Cuál va: «runs» o «is running»?', [
+        no('«is running»', '«Every day» habla de lo que se repite. ¿Esa forma es de ahora o de siempre?'),
+        si('«runs»'),
+        no('Las dos van igual', 'Cada palabra de tiempo pide su forma. Esta es de costumbre.'),
+      ]),
+      23: { pistas: ['Una pasa ahora y la otra es una costumbre.'] },
+      24: {
+        antes: [{ elige: '«He cooks on Mondays.» ¿En qué punto de la línea va?', opciones: [
+          no('«right now»', 'No tiene «is» ni -ing. ¿Pasa en este instante?'),
+          si('«usually»'),
+          no('«in the past»', 'El verbo no termina en -ed. ¿Ya pasó?'),
+        ], bien: 'Mira la línea.' }],
+      },
+      25: { antes: [{ solo: 'cero', di: 'Tres pistas: con -ed, ya pasó; con am, is o are y -ing, es ahora; solo o con -s, es costumbre.' }] },
+      26: q('«She skates.» ¿Pasa ahora mismo?', [
+        no('Sí, porque tiene -s', 'La -s sola es la marca de costumbre con «she». ¿Hay «is» delante?'),
+        si('No: dice lo que hace en general'),
+        no('Sí, porque no dice cuándo', 'Que no haya palabra de tiempo no la vuelve de ahora. Mira la forma.'),
+      ]),
+      27: { pistas: ['Busca la pareja de «to be» con un verbo en -ing.'] },
+      28: q('Un párrafo empieza «And me?». ¿De quién habla?', [
+        no('Del profesor', 'El profesor sería «my teacher». «Me» es otra persona.'),
+        si('De quien escribe'),
+        no('De un amigo', 'Un amigo sería «my friend». «Me» es yo.'),
+      ]),
+      29: { pistas: ['Mira cómo empieza cada uno: yo, otra persona o un saludo.'] },
+      30: {
+        antes: [{ elige: 'El texto dice que Valentina barre. Alguien dice: «Her brother is sweeping». ¿Qué cambió?', opciones: [
+          no('Qué hace', 'La acción, barrer, es la misma. Mira la persona.'),
+          si('Quién lo hace'),
+          no('Cuándo lo hace', 'Las dos frases son de ahora. ¿Quién barre?'),
+        ], bien: 'Mira cómo se desmiente.' }],
+        despues: [{ vamos: 30, otra: 'Como revisar una foto del grupo: si alguien dice que tu primo tiene el balón, miras la foto y ves quién lo tiene de verdad. Esa imagen lo desmiente.' }],
+      },
+      31: { pistas: ['Busca la que dice qué está haciendo Mateo.'] },
+      32: q('«Sit» y «stop» son cortos. ¿Cómo quedan con -ing?', [
+        no('«siting» y «stoping»', 'Así la vocal sonaría larga. El inglés protege su sonido corto con un truco.'),
+        si('«sitting» y «stopping»'),
+        no('«sitng» y «stopng»', 'No se quita nada: se agrega -ing completo.'),
+      ]),
+      33: { pistas: ['Revisa la «e» final y las consonantes dobles.'] },
+      34: q('Te gusta la pizza ahora mismo. ¿Cuál está bien?', [
+        no('«I am liking pizza»', '«Like» es un gusto, no una acción que dure. No se pone en -ing.'),
+        no('«I am like pizza»', 'Sobra el «am»: con «like» no se usa «to be».'),
+        si('«I like pizza»'),
+      ]),
+      35: { pistas: ['Revisa que estén las dos piezas y que «to be» concuerde.'] },
+      36: q('«Listen! Someone ___ the piano.» ¿Qué va?', [
+        no('«plays»', '«Listen!» avisa que pasa en este instante. ¿Esa forma es de ahora?'),
+        si('«is playing»'),
+        no('«are playing»', '«Someone» es una sola persona.'),
+      ]),
+      37: { pistas: ['«At the moment» es ahora y «we» son varios.'] },
+      38: { pistas: ['«Be quiet!» avisa que pasa ahora; «the children» son varios.'] },
+    },
+    final: { elige: 'Para cerrar: tu hermano siempre juega fútbol los sábados, pero hoy está estudiando. ¿Cuál lo dice bien?', opciones: [
+      no('«He is playing football on Saturdays, but today he studies»', 'Las formas quedaron cruzadas: la costumbre lleva la -s y lo de hoy lleva «is» con -ing.'),
+      si('«He plays football on Saturdays, but today he is studying»'),
+      no('«He plays football on Saturdays, but today he studying»', 'Casi. A lo de hoy le falta una pieza antes del -ing.'),
+    ], bien: 'Costumbre con la -s, lo de ahora con «is» y -ing: ya distingues los dos presentes.' },
+    nota: '«Lie», acostarse, también es «mentir»: las dos dan «lying». Las pronunciaciones con letras del español son aproximadas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-en-verbos-3.js
+// Clase con tutor de icf-en-verbos-3 (el pasado: was y were, -ed, irregulares, did y didn't, leer una historia).
+// Antes de cada explicación el estudiante predice; los errores son los de un hispanohablante (goed, didn't went, «no» delante).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-en-verbos-3'] = {
+    saludo: 'Hoy vas a contar lo que **ya pasó** en inglés: un paseo al campo, ayer y la semana pasada. Yo te pregunto primero y tú adivinas antes de ver.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6, 7] },
+    pasos: {
+      0: q('En «I saw her two days ago», ¿qué crees que quiere decir «ago»?', [
+        no('Dentro de (dos días)', 'Fíjate en «saw»: es algo que ya viste. ¿Puede ser algo que todavía no llega?'),
+        si('Hace (dos días)'),
+        no('Durante (dos días)', 'No dice cuánto duró, sino cuándo fue. Piensa en el reloj mirando hacia atrás.'),
+      ], 'Mira las palabras que anuncian el pasado.'),
+      2: q('En una historia del campo aparece «The weather was warm». ¿De qué habla?', [
+        no('Del tiempo que duró el viaje', 'En español «tiempo» sirve para las dos cosas, pero en inglés no. «Warm» es una sensación del aire.'),
+        si('Del clima: estaba tibio'),
+        no('De que el viaje fue aburrido', 'Aburrido es otra palabra de la lista. «Warm» habla de la temperatura, no del ánimo.'),
+      ], 'Estas son las palabras del paseo.'),
+      3: q('«Lose» y «look for» se parecen en la historia de un balón perdido. ¿Qué crees que es «look for»?', [
+        no('Mirar hacia', '«Look» solo es mirar, pero con «for» cambia. ¿Qué haces cuando algo se te perdió?'),
+        si('Buscar'),
+        no('Encontrar', 'Encontrar es el final feliz. Antes de eso, ¿qué estás haciendo con los ojos y las manos?'),
+      ], 'Los verbos del paseo, en su forma normal.'),
+      5: q('Hoy dirías «I am at home». ¿Cómo crees que se dice «yo estaba en casa»?', [
+        no('I were at home', 'Hay dos formas del pasado de «to be». Cuenta: ¿«I» es uno o son varios?'),
+        si('I was at home'),
+        no('I am at home yesterday', 'Una palabra de tiempo no basta: el verbo mismo tiene que cambiar a pasado.'),
+      ], 'Mira con quién va cada forma.'),
+      8: q('«You» puede ser una sola persona. En pasado, ¿qué crees que lleva: «you was» o «you were»?', [
+        no('«You was», porque es uno', 'Contar funciona con casi todos, pero «you» tiene su propia costumbre. ¿Qué lleva hoy: «you is» o «you are»?'),
+        si('«You were», siempre'),
+        no('Depende de si es hombre o mujer', 'El inglés no cambia el verbo por eso. Piensa en qué forma lleva «you» en el presente.'),
+      ], 'Hay un truco que conecta hoy con ayer.'),
+      10: q('¿Cómo dirías «los perros no estaban adentro»?', [
+        no('The dogs no were inside', 'En español el «no» va delante, pero en inglés el «not» se pega después del verbo.'),
+        no('The dogs wasn\'t inside', 'La negación está bien puesta, pero cuenta: ¿cuántos perros son?'),
+        si('The dogs weren\'t inside'),
+      ], 'Mira las cuatro formas juntas.'),
+      12: q('«Play» es jugar. ¿Cómo crees que se dice «jugó»?', [
+        no('Plays', 'Esa -s es de costumbre: «she plays every day». ¿Habla de algo que ya terminó?'),
+        si('Played'),
+        no('Playing', 'Con -ing la acción sigue en curso. Buscas algo que ya acabó.'),
+      ], 'Muchos verbos hacen lo mismo.'),
+      14: q('«Stop» es parar. ¿Cómo crees que se escribe «paró»?', [
+        no('Stoped', 'Suena bien, pero mira el final: consonante, vocal, consonante. Hay algo que se repite antes de la terminación.'),
+        si('Stopped'),
+        no('Stopt', 'Así suena, sí, pero no se escribe como suena. La terminación del pasado es la de siempre.'),
+      ], 'Hay unas pocas reglas para escribir y oír la -ed.'),
+      16: q('«Yesterday Mateo ___ soccer.» ¿Qué forma va?', [
+        no('Play', 'La forma normal no dice que ya pasó. ¿Qué te avisa «yesterday»?'),
+        no('Plays', 'La -s es de lo que se hace siempre. ¿Ayer es una costumbre?'),
+        si('Played'),
+      ], 'Mira cómo se descarta cada una.'),
+      18: q('«Go» es ir. Muchos dicen «goed» para «fue». ¿Crees que está bien?', [
+        no('Sí, todos los verbos suman -ed', 'Muchos sí, pero no todos. ¿Has oído «goed» en alguna canción o serie?'),
+        si('No, «go» tiene su propio pasado'),
+        no('Sí, pero solo al hablar', 'Ni al hablar ni al escribir. Algunos verbos muy comunes no siguen la regla.'),
+      ], 'Estos son los que cambian a su manera.'),
+      20: q('«Find» es encontrar. ¿Cuál crees que es su pasado?', [
+        no('Finded', 'La regla de -ed no le sirve a este verbo. Busca una forma que cambie por dentro.'),
+        si('Found'),
+        no('Fand', 'Cambiar solo una vocal funciona con «drink, drank», pero este verbo cambia más.'),
+      ], 'Más parejas de presente y pasado.'),
+      22: q('¿«Bought» es regular o irregular?', [
+        no('Regular, porque termina en «t»', 'Los regulares terminan en una letra fija, y no es esa. ¿Se parece «bought» a «buy» más una terminación?'),
+        si('Irregular'),
+        no('No es pasado', '«Bought» sí es pasado: compró. La pregunta es si siguió la regla para llegar ahí.'),
+      ], 'Mira cómo se clasifica uno por uno.'),
+      24: q('«She gave me a book», sin palabra de tiempo. ¿Cuándo pasó?', [
+        no('Pasa ahora mismo', 'Para «ahora mismo» haría falta «is» y -ing. ¿Ves algo de eso?'),
+        no('Lo hace siempre', 'Para costumbre sería «gives», con -s. Mira bien la forma del verbo.'),
+        si('Ya pasó'),
+      ], 'Ubiquemos todo en la línea del tiempo.'),
+      26: q('Para preguntar «¿dormiste?», ¿cuál crees que va?', [
+        no('You slept?', 'Así se pregunta en español, solo con el tono. En inglés hace falta una palabra que abra la pregunta.'),
+        si('Did you sleep?'),
+        no('Did you slept?', 'Vas bien con la palabra de adelante, pero ¿hace falta marcar el pasado dos veces?'),
+      ], 'Una sola palabrita lleva el pasado.'),
+      28: {
+        antes: [{ elige: '¿Cómo dirías «no encontramos el balón»?', opciones: [
+          no('We didn\'t found the ball', 'La negación ya está y ya marca el pasado. ¿Necesita el verbo marcarlo otra vez?'),
+          no('We no found the ball', 'Ese «no» delante es la costumbre del español. En inglés la negación pide su ayudante.'),
+          si('We didn\'t find the ball'),
+        ], bien: 'Míralo en la historia.' }],
+        despues: [{ vamos: 28, otra: 'Piensa en una mochila que solo carga una cosa: si «did» ya lleva el pasado, el verbo va con las manos vacías, en su forma normal.' }],
+      },
+      29: { antes: [{ solo: 'cero', di: 'Truco: busca «did» o su negación. Si aparece, el verbo que sigue va **sin** -ed y sin cambiar.' }], pistas: ['Revisa el verbo que va justo después de «did».', 'Si ese verbo ya está en pasado, la oración marca el pasado dos veces.'] },
+      30: q('En «We arrived at the farm and I took photos», ¿qué tienen de distinto los dos verbos?', [
+        no('Nada: los dos suman -ed', 'Mira el segundo: ¿termina en -ed? ¿Se parece a «take»?'),
+        si('Uno suma -ed y el otro cambia'),
+        no('Uno es pasado y el otro presente', 'Los dos cuentan lo que ya pasó en el paseo. La diferencia está en cómo llegaron al pasado.'),
+      ], 'En una historia se mezclan.'),
+      32: q('Una historia dice «In the evening we ate fish» y luego «In the morning we packed». ¿Qué pasó primero?', [
+        no('Comer pescado, porque se lee primero', 'El orden del texto no siempre es el orden de los hechos. ¿Qué parte del día llega antes?'),
+        si('Empacar'),
+        no('No se puede saber', 'Sí se puede: las palabras de tiempo lo dicen. ¿Cuál es antes, «morning» o «evening»?'),
+      ], 'Las palabras de tiempo ordenan la historia.'),
+      34: {
+        antes: [{ elige: 'Una niña compartió la mitad de su comida con un amigo. La historia no dice «kind». ¿Se puede decir que fue amable?', opciones: [
+          no('No, porque no está escrito', 'No todo lo que se sabe está escrito. ¿Qué te dicen sus acciones de ella?'),
+          si('Sí, se deduce de lo que hizo'),
+          no('Sí, porque está escrito', 'Busca la palabra «kind» en la historia: no aparece. Entonces, ¿de dónde sale?'),
+        ], bien: 'Hay tres casos. Míralos.' }],
+        despues: [{ vamos: 34, otra: 'Como un detective: si ves huellas de barro en el piso, nadie te dijo que alguien entró, pero lo deduces. Si no hay nada, no puedes afirmarlo.' }],
+      },
+      36: q('Te preguntan qué pasó en la historia, EXCEPT. ¿Qué buscas?', [
+        no('Lo que más se repite', 'EXCEPT pide lo contrario de lo común. ¿Qué frase se queda sin lugar en el texto?'),
+        si('La frase que no está en ningún párrafo'),
+        no('Lo que pasó al final', 'El orden no importa aquí. Ata cada opción a su párrafo y mira cuál sobra.'),
+      ], 'Así se hace, párrafo por párrafo.'),
+      38: q('¿Cuál de estas oraciones está bien escrita?', [
+        no('Did she came?', 'Tras «did» el verbo vuelve a su forma normal. ¿Está así aquí?'),
+        no('They was late', 'Mira el sujeto: ¿es uno o son varios?'),
+        si('We were hungry'),
+      ], 'Estos son los tropiezos más comunes.'),
+      40: q('«Last year we ___ to the sea.» ¿Qué palabra decide la respuesta?', [
+        no('«We», el sujeto', 'En pasado la forma es igual para todos. ¿Qué parte de la oración dice cuándo pasó?'),
+        si('«Last year»'),
+        no('«The sea», el lugar', 'El lugar no cambia el verbo. Busca la que dice cuándo.'),
+      ], 'Mira cómo se descartan las opciones.'),
+      41: { pistas: ['Es una pregunta en pasado: ¿qué palabra la abre?', 'Fíjate en «see»: no cambió. Eso pasa solo con un ayudante.'] },
+    },
+    final: { elige: 'Para cerrar: «___ your brother call you yesterday? No, he ___.» ¿Qué va en los dos huecos?', opciones: [
+      no('Was / wasn\'t', 'Esas son del verbo «to be». Aquí ya hay otro verbo, «call». ¿Qué ayudante pide?'),
+      si('Did / didn\'t'),
+      no('Did / didn\'t called', 'El ayudante ya marca el pasado. ¿Hace falta repetirlo en el verbo?'),
+    ], bien: 'Was y were, -ed, irregulares y did: ya cuentas el pasado.' },
+    nota: 'Los sonidos de la -ed se escribieron como suenan en español («jelpt», «uónted»): son aproximados.',
+  };
+})();
+;
+//#archivo js/tutor-icf-en-vocabulario-1.js
+// Clase con tutor de icf-en-vocabulario-1 (contexto, la palabra que encaja, parejas de palabras, partículas y falsos amigos).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-en-vocabulario-1'] = {
+    saludo: 'Hoy vas a escoger la palabra justa en inglés sin diccionario: mirando lo que la rodea y desconfiando de las que se parecen al español.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('«I drink milk from a glass» y «The window is made of glass». ¿Qué pasa con «glass»?', [
+        no('Significa lo mismo en las dos', 'Tomar leche de una ventana sería raro. ¿Qué cosa sostienes al tomar leche?'),
+        si('Cambia de sentido: vaso en una y vidrio en otra'),
+        no('Una de las dos frases está mal escrita', 'Las dos son correctas. En español también pasa: «banco» para sentarse y para guardar plata.'),
+      ], 'Las palabras de alrededor deciden. Mira.'),
+      2: {
+        antes: [{ elige: '«It was raining, so I took my ___.» ¿Qué encaja?', opciones: [
+          no('sunglasses', 'Mira lo que va antes: «raining». ¿Para qué sirven unas gafas de sol con lluvia?'),
+          si('umbrella'),
+          no('sing', 'Fíjate en «my»: después va una cosa tuya. ¿«Mi cantar» suena bien?'),
+        ], bien: 'Mira cómo se revisan sentido y gramática.' }],
+        despues: [{ vamos: 2, otra: 'Es como una pieza de rompecabezas: tiene que tener el dibujo correcto y también la forma de los bordes. Sentido es el dibujo; gramática, el borde.' }],
+      },
+      3: { pistas: ['Si algo está muy caliente, ¿qué haces antes de comerlo?', 'Busca una acción que tenga que ver con el tiempo, un minuto.'] },
+      4: q('Quieres decir «hacer la tarea». ¿Cómo va en inglés?', [
+        no('«make my homework»', 'En español todo es «hacer», pero en inglés «make» es para crear algo nuevo, como un pastel. ¿La tarea se fabrica o se realiza?'),
+        si('«do my homework»'),
+        no('Las dos valen igual', 'Un hablante nativo nota la diferencia de inmediato. Algunas palabras tienen su compañía fija.'),
+      ], 'En inglés, cada verbo tiene su compañía.'),
+      5: { antes: [{ solo: 'cero', di: 'Truco: «say» va con lo que se dice («say hello») y «tell» va con **a quién** se le dice («tell me»).' }] },
+      6: q('«My grandmother looks after my little brother.» ¿Qué hace la abuela?', [
+        no('Lo mira por detrás', 'Es traducir pieza por pieza: «look» y «after». Juntos dicen otra cosa. ¿Qué hace una abuela con un niño pequeño?'),
+        si('Lo cuida'),
+        no('Lo busca', 'Buscar sería «look for». Aquí la partícula es otra y cambia el sentido.'),
+      ], 'La partícula manda. Mira.'),
+      7: { pistas: ['No encuentra las llaves: ¿qué está haciendo?', 'Recuerda los verbos con partícula que acabas de ver.'] },
+      8: {
+        antes: [{ elige: '«Actually, I don\'t like coffee.» ¿Qué significa «actually»?', opciones: [
+          no('Actualmente', 'Se parece al español, pero aquí es un falso amigo. ¿Tiene sentido «actualmente no me gusta el café» como corrección?'),
+          si('En realidad'),
+          no('Activamente', 'Ni la forma ni el sentido cuadran. La frase corrige algo que el otro creía.'),
+        ], bien: 'Hay más disfrazadas. Mira.' }],
+        despues: [{ vamos: 8, otra: 'Son como gemelos que no son la misma persona: se parecen por fuera, pero cada uno tiene su nombre. Si el sentido no encaja, desconfía del parecido.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: '«Embarrassed» parece «embarazada», pero no tiene nada que ver con bebés. Piensa en lo que se siente al olvidar un nombre.' }] },
+      10: q('«We missed the bus, so we ___ a taxi.» ¿Qué verbo encaja?', [
+        no('missed', 'Esa palabra ya está antes en la oración. Copiar una palabra del texto no la hace correcta.'),
+        no('made', '«Make» es fabricar. ¿Alguien fabrica un taxi para ir a casa?'),
+        si('took'),
+      ], 'Mira cómo el examen pone cada trampa.'),
+      12: { pistas: ['Le ofrecieron un trabajo y luego hay un «but». ¿Lo aceptó?', 'Recuerda «turn down» del paso de las partículas.'] },
+    },
+    final: { elige: 'Para cerrar: «I was so ___ when I fell in front of the whole class.» ¿Qué completa?', opciones: [
+      no('pregnant', 'Esa sería la palabra para «embarazada». ¿Tiene que ver con caerse en clase?'),
+      si('embarrassed'),
+      no('excited', 'Emocionado es una alegría. ¿Te alegra caerte frente a todos?'),
+      no('library', 'Además del sentido, mira la gramática: después de «so» va cómo te sientes, no un lugar.'),
+    ], bien: 'Contexto, compañía, partícula y desconfianza del parecido: así se escoge la palabra.' },
+    nota: 'Las parejas como «make» y «do» tienen excepciones; aquí van las más comunes.',
+  };
+})();
+;
+//#archivo js/tutor-icf-en-vocabulario-2.js
+// Clase con tutor de icf-en-vocabulario-2 (clases de palabras, familias por el final, prefijos, -ed o -ing y conectores).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-en-vocabulario-2'] = {
+    saludo: 'Hoy vas a ver que el final de una palabra en inglés te dice qué clase es, y que un conector decide si dos ideas chocan o se suman.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('En «The music is loud», ¿qué hace la palabra «loud»?', [
+        no('Nombra una cosa', 'La cosa ya está nombrada: «music». ¿«Loud» es otra cosa o dice algo de ella?'),
+        si('Dice cómo es la música'),
+        no('Es una acción', 'La acción de la frase es «is». ¿Se puede «loud» algo, como se puede «play»?'),
+      ], 'Hay cuatro clases que se usan todo el tiempo. Mira.'),
+      2: {
+        antes: [{ elige: '«care» es cuidado. Si alguien maneja «con cuidado», ¿qué palabra usas?', opciones: [
+          no('careful', 'Esa dice cómo es una persona: «a careful driver». Aquí preguntas cómo se hace la acción.'),
+          si('carefully'),
+          no('caretion', 'Ese final forma cosas, no maneras, y esa palabra ni existe. ¿Qué final dice cómo se hace algo?'),
+        ], bien: 'Mira qué dice cada final.' }],
+        despues: [{ vamos: 2, otra: 'Los finales son como uniformes: por la camiseta sabes de qué equipo es el jugador. «-ly» es el uniforme de los que dicen cómo se hace algo.' }],
+      },
+      3: { pistas: ['Pregúntate: ¿la palabra dice cómo es él o cómo maneja?', 'Busca el final que viste para «cómo se hace».'] },
+      4: q('La película no te gustó: te dio sueño. ¿Qué dices?', [
+        no('«I am boring»', 'Así dices que tú aburres a los demás. ¿Eres tú el que causa el aburrimiento?'),
+        si('«I am bored» y «The film is boring»'),
+        no('«The film is bored»', 'Una película no siente nada. El final que dice «siente» va con personas.'),
+      ], 'Mira los prefijos y los finales -ed e -ing.'),
+      5: { antes: [{ solo: 'cero', di: 'Regla corta: **-ed** es como se siente alguien; **-ing** es lo que causa ese sentimiento. Una noticia no siente: causa.' }] },
+      6: q('«It was raining. ___, we went to the beach.» ¿Qué conector va?', [
+        no('Therefore', '¿La lluvia es la razón para ir a la playa? «Therefore» presenta un resultado esperado.'),
+        no('Moreover', '«Moreover» suma algo del mismo lado. ¿Ir a la playa va en la misma dirección que la lluvia?'),
+        si('However'),
+      ], 'Cada conector hace un trabajo distinto.'),
+      7: { pistas: ['¿Pequeño y cómodo van en la misma dirección o chocan?', 'Busca el conector de contraste que viste.'] },
+      8: {
+        antes: [{ elige: '«She studied a lot. ___, she passed the exam.» ¿Qué conector va?', opciones: [
+          no('However', 'Suena bien, pero «however» anuncia una sorpresa. ¿Te sorprende que pase quien estudió?'),
+          si('Therefore'),
+          no('Although', '«Although» une dos ideas que chocan en una sola oración. ¿Estudiar y pasar chocan?'),
+        ], bien: 'Mira cómo un conector cambia la lógica.' }],
+        despues: [{ vamos: 8, otra: 'Piensa en una carretera: «therefore» sigue derecho, hacia lo que se esperaba; «however» es una curva, un giro que no se esperaba. Antes de escoger, mira si el camino gira.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: 'Pregúntate siempre: ¿lo segundo se esperaba después de lo primero? Si sí, es un resultado; si no, es una sorpresa.' }] },
+      10: q('«She is very ___. She always smiles.» Las opciones son friend, friendship, unfriendly y friendly. ¿Cuál?', [
+        no('friend', 'Después de «very» va cómo es alguien, no una cosa. ¿Se puede ser «muy amigo» con esa palabra en inglés?'),
+        no('unfriendly', 'La clase está bien, pero «un-» voltea el sentido. ¿Alguien que siempre sonríe es antipático?'),
+        si('friendly'),
+        no('friendship', 'El final «-ship» nombra una cosa, la amistad. Después de «very» no va una cosa.'),
+      ], 'Primero la clase, luego el sentido. Mira.'),
+      12: { pistas: ['«Although» pide algo que choque con «delicious».', '¿Cómo esperarías que no estuviera una sopa rica?'] },
+    },
+    final: { elige: 'Para cerrar: «The trip was long. ___, the children were not ___.» ¿Qué pareja completa?', opciones: [
+      no('Therefore / bored', 'Si fue un viaje largo, lo esperado sería aburrirse. ¿Decir «por eso no se aburrieron» tiene lógica?'),
+      si('However / bored'),
+      no('However / boring', 'El conector va bien, pero los niños sienten, no causan. Revisa el final.'),
+      no('Moreover / boringly', 'Ese conector suma del mismo lado y después de «were» no va un «cómo se hace».'),
+    ], bien: 'Clase de palabra, final y conector: cada pista dice qué va en el hueco.' },
+    nota: 'Los finales son una guía: hay palabras como «friendly», que termina en -ly y es adjetivo, no adverbio.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-argumento-1.js
+// Clase con tutor de icf-lc-argumento-1 (tesis, tema, razones, objeción y respuesta, premisas y tesis al final).
+// Antes de cada explicación, el estudiante predice qué parte de un argumento es cada oración.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-argumento-1'] = {
+    saludo: 'Hoy vas a ver el esqueleto de un argumento: qué se defiende y con qué se sostiene. Es lo mismo que haces cuando pides permiso para salir. Yo pregunto y tú lo armas.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Le pides a tu mamá ir al paseo: «Ya hice las tareas y vuelvo antes de las seis». ¿Qué quieres que ella acepte?', [
+        no('Que ya hiciste las tareas', 'Eso lo dices para algo, no es lo que buscas. ¿Para qué le cuentas lo de las tareas?'),
+        no('Que vuelves a las seis', 'Esa también es una de las cosas que das para convencerla. ¿Qué es lo que pides?'),
+        si('Que te deje ir al paseo'),
+      ], 'Eso que se quiere lograr tiene nombre. Mira.'),
+      2: q('¿Cuál de estas es una tesis?', [
+        no('«El reciclaje en el colegio»', 'Eso dice de qué se habla, pero no afirma nada. ¿Alguien podría decir «no estoy de acuerdo» con eso?'),
+        no('«El colegio tiene tres canecas»', 'Eso se cuenta y se comprueba contando. ¿Hay algo que discutir?'),
+        si('«El colegio debería separar la basura»'),
+      ], 'Hay una prueba sencilla para reconocerla.'),
+      1: { antes: [{ solo: 'cero', di: 'La tesis es lo que se **pide** o se **defiende**. Las razones responden «¿por qué?». Busca la oración que pide algo.' }] },
+      4: {
+        antes: [{ elige: 'Tesis: «Hay que cerrar la calle los domingos para jugar». ¿Cuál NO es una razón?', opciones: [
+          no('«Los niños no tienen dónde jugar»', 'Prueba: «Hay que cerrarla porque los niños no tienen dónde jugar». ¿Suena bien?'),
+          si('«La calle es la número 12»'),
+          no('«En otro barrio funcionó»', 'Prueba unirla con «porque». ¿Que haya funcionado en otra parte apoya la idea?'),
+        ], bien: 'Una razón responde «¿por qué?».' }],
+        despues: [{ vamos: 4, otra: 'Piensa en una mesa: la tesis es el tablero y las razones son las patas. El color del mantel no sostiene nada, aunque esté encima.' }],
+      },
+      5: { pistas: ['Une cada oración con la tesis usando «porque» y escucha si suena.', 'Las puertas y el calendario no dicen por qué abrir el sábado.'] },
+      6: q('Propones una huerta en el colegio. ¿Por qué conviene nombrar lo que diría alguien que no está de acuerdo?', [
+        no('Para darle la razón y cambiar de idea', 'Nombrar una objeción no es rendirse. ¿Qué pasa si la contestas bien?'),
+        si('Para contestarla y que la propuesta quede más firme'),
+        no('No conviene: debilita la propuesta', 'Si nadie la nombra, el que no está de acuerdo igual la piensa. ¿Quién gana si ya tienes la respuesta?'),
+      ], 'Mira cómo se hace con tres palabras.'),
+      7: { antes: [{ solo: 'cero', di: 'Tres marcas: «conviene» propone, «dirán» trae lo que piensa otro y «sin embargo» le contesta.' }] },
+      8: { pistas: ['Empieza por lo que el texto pide: esa es la tesis.', 'Luego busca la voz contraria y la oración que le contesta.'] },
+      9: {
+        antes: [{ elige: '«El río se desborda cada invierno. Las casas están en la orilla. Por eso, hay que reubicar a las familias». ¿Dónde está la tesis?', opciones: [
+          no('En la primera oración, porque la tesis siempre va primero', 'No siempre. ¿La primera pide algo o da un dato?'),
+          si('En la última'),
+          no('En la segunda', 'Esa dice dónde están las casas. ¿Pide algo que se pueda discutir?'),
+        ], bien: 'Mira cómo la anuncia «por eso».' }],
+        despues: [{ vamos: 9, otra: 'Es como un detective que reúne pistas y al final dice quién fue. Las pistas son las premisas; el «fue él» es la tesis, aunque llegue de último.' }],
+      },
+      10: { pistas: ['Busca un verbo que pida: «debería», «hay que», «conviene».', 'Las demás oraciones dan datos que la apoyan.'] },
+      11: { pistas: ['Pregúntale a cada oración: ¿a cuál de las otras estás sosteniendo?', 'La tesis es la única a la que todas apuntan.'] },
+      12: q('Te preguntan «¿cuál es la tesis?» de un texto sobre los parques. ¿Qué opción es la trampa más común?', [
+        no('La que pide algo y se puede discutir', 'Esa es justo lo que buscas. La trampa se le parece, pero no pide nada.'),
+        si('La que solo dice el tema: «los parques del barrio»'),
+        no('La más larga', 'El largo no es la trampa típica. Piensa qué se confunde con la tesis.'),
+      ], 'Así se resuelve en el examen.'),
+      14: { pistas: ['Busca la oración que dice «hay que».', '«Aunque sea bonito» le reconoce algo al otro lado: no es la tesis.'] },
+    },
+    final: { elige: 'Para cerrar: «Muchos estudiantes llegan sin desayunar. Les cuesta concentrarse. El colegio debería dar desayuno». ¿Cuál es la tesis y qué hacen las otras?', opciones: [
+      no('La tesis es «llegan sin desayunar»; las otras la explican', 'Esa es un dato. ¿Pide algo que se pueda discutir?'),
+      si('La tesis es dar desayuno; las otras dos son las razones'),
+      no('La tesis es el desayuno; no hay razones', '«El desayuno» es el tema. Y las otras dos sí responden «¿por qué?».'),
+    ], bien: 'Tesis que se defiende y premisas que la sostienen: ya ves el esqueleto.' },
+    nota: 'Aquí razones y premisas se tratan como lo mismo; en lógica formal hay diferencias que no hacen falta para leer.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-argumento-2.js
+// Clase con tutor de icf-lc-argumento-2 (pesar un argumento: razones firmes y débiles, fortalecer y debilitar, otra causa,
+// generalizar de pocos casos, dato, ejemplo, imagen y autoridad). Antes de cada explicación, el estudiante predice qué pesa.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-argumento-2'] = {
+    saludo: 'Hoy vas a pesar argumentos: qué razones sostienen de verdad y qué dato hace que una idea se tambalee. Yo pregunto y tú pruebas en la hoja.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Tesis: «Esta tienda es la más barata del barrio». ¿Cuál razón te convence más?', [
+        no('«Me lo dijo el dueño»', 'Piensa: ¿al dueño le conviene que creas eso? Una razón pesa menos si quien la da gana algo.'),
+        si('«Comparé diez productos y aquí costaban menos»'),
+        no('Las dos pesan igual', 'Una se puede comprobar y la otra no. ¿Cuál revisarías tú mismo si quisieras?'),
+      ], 'Un argumento es como una mesa: unas patas sostienen más que otras.'),
+      2: {
+        antes: [{ elige: 'Tesis: «Leer de noche ayuda a dormir». Te cuentan que quienes leyeron también apagaron el celular. ¿Qué le pasa a la tesis?', opciones: [
+          no('Se hace más firme', 'Pregúntate: si durmieron mejor, ¿fue por el libro o por algo más que hicieron?'),
+          si('Se debilita: quizá fue el celular'),
+          no('Nada: el celular no tiene que ver', 'Las pantallas también cambian el sueño. ¿Puede haber otra explicación?'),
+        ], bien: 'Un dato nuevo cambia cuánto crees. Mira.' }],
+        despues: [{ vamos: 2, otra: 'Es como cuando alguien jura que su amuleto le hizo ganar el partido, y luego ves que también entrenó toda la semana. El amuleto ya no explica tanto.' }],
+      },
+      3: { pistas: ['Pregúntate si algo distinto del semáforo pudo bajar los choques.', 'Si la avenida estaba cerrada, ¿habría tantos carros para chocar?'] },
+      4: { antes: [{ solo: 'cero', di: 'Primero busca la tesis: lo que se pide. Después mira qué oraciones dicen por qué, y cuál solo cuenta un gusto personal.' }] },
+      5: q('Tres vecinos tuyos madrugan y son alegres. ¿Qué puedes concluir?', [
+        no('Que todo el que madruga es alegre', 'Viste tres casos. ¿Conoces a todos los que madrugan en el mundo?'),
+        si('Que esos tres madrugan y son alegres'),
+        no('Que madrugar da alegría', 'Eso pone una causa que nadie probó. ¿Y si son alegres por otra cosa y además madrugan?'),
+      ], 'La conclusión no puede ser más grande que la prueba.'),
+      6: { pistas: ['Busca palabras que lleguen más lejos de lo visto: «todos», «siempre».', 'Una de las tres dice justo lo que pasó en los dos colegios.'] },
+      7: q('«El agua es como la paciencia: se acaba». ¿Eso prueba que hay que ahorrar agua?', [
+        no('Sí, porque es una comparación muy clara', 'Que se entienda fácil no la vuelve prueba. ¿Contó algo o solo te hizo ver?'),
+        si('No: hace ver la idea, pero no la prueba'),
+        no('Sí, porque todos lo saben', 'Que algo suene sabido no lo prueba. ¿Hay algún conteo o caso ahí?'),
+      ], 'No todo lo que convence prueba. Mira cuatro maneras.'),
+      8: { antes: [{ solo: 'cero', di: 'Un número o un conteo es un **dato**; un caso de una persona es un **ejemplo**; un «es como» es una **imagen**.' }] },
+      9: {
+        antes: [{ elige: 'Tesis: «La música subió las notas de matemáticas». ¿Qué dato la haría MÁS firme?', opciones: [
+          no('Que los de música tenían más tutorías', 'Ese dato trae otra explicación posible de las notas. ¿Eso ayuda o estorba a la música?'),
+          si('Que los dos grupos tenían las mismas tutorías'),
+          no('Que la profesora de música es nueva', 'Que sea nueva, ¿cambia algo de por qué subieron las notas?'),
+        ], bien: 'Quitar la duda también fortalece.' }],
+        despues: [{ vamos: 9, otra: 'Como en un experimento de cocina: si cambias la sal y además el horno, no sabes cuál mejoró el pan. Si solo cambiaste la sal, ya sabes a quién darle el crédito.' }],
+      },
+      10: { pistas: ['Busca el dato que deja al horario solo, sin otra explicación.', 'Un puente nuevo es otra causa; lo que buscas dice que nada más cambió.'] },
+      11: q('«Desde que hay cámaras, bajaron los robos. Las cámaras evitan el delito». ¿Qué dato lo debilitaría?', [
+        no('«Las cámaras son costosas»', 'El precio habla de cámaras, pero ¿cambia por qué bajaron los robos?'),
+        si('«Ese año llegó una patrulla fija al barrio»'),
+        no('«Los vecinos están contentos con las cámaras»', 'El gusto de los vecinos no explica los robos. ¿Pesa sobre la causa?'),
+      ], 'Así se resuelve en el examen.'),
+      12: { pistas: ['Busca otra cosa que también podría subir las notas.', 'Si los que desayunan también duermen más, ¿qué explica las notas?'] },
+      13: { pistas: ['Descarta lo que no pesa y lo que va en contra.', 'Busca el dato que deja todo lo demás igual.'] },
+    },
+    final: { elige: 'Para cerrar: «Desde que pintaron el salón, los estudiantes se portan mejor. El color calma». ¿Qué lo debilita más?', opciones: [
+      no('«El color es azul claro»', 'Saber el color no cambia la causa. ¿Pesa?'),
+      no('«Todos los salones deberían pintarse»', 'Eso es otra propuesta, no un dato sobre por qué se portan mejor.'),
+      si('«Ese mes también cambiaron de profesor»'),
+    ], bien: 'Pesar, buscar otra causa y cuidar el alcance: ya mides la fuerza de un argumento.' },
+    nota: 'Aquí «fortalecer» y «debilitar» se tratan como más o menos creíble; un dato no prueba ni tumba una tesis del todo.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-bases-1.js
+// Clase con tutor de icf-lc-bases-1 (texto, oración y párrafo; leer rápido; tema e idea principal; talla justa de un resumen;
+// columnas y adornos; lo escrito frente a lo que suena cierto; la idea que hay que armar).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-bases-1'] = {
+    saludo: 'Hoy vas a encontrar **de qué habla** un texto y **qué dice** de eso, con la medida justa. Yo te pregunto antes y tú lo compruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 6, 7, 8] },
+    pasos: {
+      0: q('Ves un bloque de cuatro renglones con dos puntos seguidos adentro. ¿Cuántas oraciones tiene ese bloque?', [
+        no('Cuatro: una por renglón', 'Un renglón se acaba porque se llena la hoja, no porque acabe la idea. ¿Qué marca el final de una idea?'),
+        si('Dos: una por cada punto'),
+        no('Una: todo el bloque', 'El bloque entero tiene su propio nombre. Adentro, ¿cuántas veces se cierra una idea?'),
+      ], 'Tres palabras que vamos a usar todo el tiempo. Mira.'),
+      3: q('Tienes poco tiempo para leer un texto. ¿Cómo se lee rápido sin perderse?', [
+        no('Saltando palabras al azar', 'Si saltas al azar, puedes saltarte justo el dato que importa. ¿Y si en vez de palabras sueltas lees bloques?'),
+        si('Por grupos de palabras, y más despacio donde se complica'),
+        no('Leyendo todo igual de rápido', 'Una cifra o una palabra nueva no se lee igual que «había una vez». ¿Dónde conviene frenar?'),
+      ], 'Mira el orden: título, primera oración y grupos.'),
+      5: { antes: [{ solo: 'cero', di: 'Frena cuando veas un número o una palabra que no usas a diario. Lo sencillo se puede leer de corrido.' }] },
+      6: q('«Los gatos duermen mucho. Cazan de noche. Buscan lugares tibios.» ¿Cuál es el tema?', [
+        no('El sueño', 'Dormir sale en una oración, pero ¿cazar también es dormir? Busca lo que está en las tres.'),
+        si('Los gatos'),
+        no('La noche', 'La noche aparece en una sola oración. ¿De qué hablan las tres?'),
+      ], 'El título lo suele avisar. Mira.'),
+      9: {
+        antes: [{ elige: 'Tres oraciones cuentan lo que hace la tortuga para poner huevos en la arena. ¿Qué tema tiene la medida justa?', opciones: [
+          no('Los animales', 'Ahí caben perros, vacas y mil más. ¿Es un cajón del tamaño de lo que cuenta el texto?'),
+          no('La arena', 'La arena es solo una parte del cuento. ¿Las tres oraciones hablan de arena?'),
+          si('Los huevos de la tortuga marina'),
+        ], bien: 'Ni tan grande ni tan pequeño. Mira cómo se mide.' }],
+        despues: [{ vamos: 9, otra: 'Es como escoger una caja para una camisa: la de nevera es enorme, la de anillo no le cabe; buscas la que le queda justa.' }],
+      },
+      11: q('Ves el título «Del silencio al aplauso: el coro de Mompox». ¿Qué apuestas que cuenta el texto?', [
+        no('Que el coro siempre fue famoso', '«Del silencio» dice cómo empezó. ¿Fue siempre aplaudido?'),
+        si('Cómo un coro pasó de nadie oírlo a ser aplaudido'),
+        no('Que en Mompox no hay ruido', 'Lee el título completo: habla de un coro, no del ruido del pueblo. ¿Qué cambio anuncia?'),
+      ], 'Con el título y la ficha se apuesta. Mira.'),
+      13: q('«Las abejas llevan polen de flor en flor. Sin él, muchas plantas no darían fruto.» ¿Cuál es la idea principal?', [
+        no('Las abejas', 'Eso dice de qué se habla. Pero la idea principal dice algo más: ¿qué afirma el texto de ellas?'),
+        si('Las abejas ayudan a que las plantas den fruto'),
+        no('El polen es amarillo', 'Busca eso en el texto: ¿dónde dice de qué color es el polen?'),
+      ], 'Tema e idea principal no son lo mismo. Mira.'),
+      15: q('Quieres un título que diga la idea de un texto sobre una banda de pueblo. ¿Qué preguntas te ayudan a armarlo?', [
+        no('¿Cuándo?, ¿a qué hora? y ¿con qué ropa?', 'Esas preguntas dan detalles. Un título con la idea no habla del horario: ¿de qué habla?'),
+        si('¿Quién?, ¿qué hace? y ¿con qué efecto?'),
+        no('¿Cuántas palabras?, ¿rima?, ¿es corto?', 'Eso es sobre la forma del título, no sobre lo que dice el texto. Piensa en el contenido.'),
+      ], 'Mira cómo se arma con tres respuestas.'),
+      18: q('¿Dónde crees que suele estar la oración que dice la idea principal?', [
+        no('Siempre en el medio', 'En el medio suelen ir los ejemplos y los hechos. ¿Dónde se presenta o se recoge todo?'),
+        si('Al comienzo o al final'),
+        no('En cualquier lado, al azar', 'Los textos tienen un orden. ¿Dónde pondrías tú una oración que presenta o recoge todo?'),
+      ], 'Mira los dos casos.'),
+      19: { pistas: ['Pregúntale a cada oración: ¿hablas de un solo hecho o de todos juntos?', 'Basura, limpieza y flores son hechos sueltos. Busca la que dice qué lograron todos.'] },
+      20: q('«Le tenía miedo al agua. Tragó mucha. Aprendió a flotar. Hoy nada y ya no siente miedo.» ¿Cuál sirve para todo el texto?', [
+        no('«Tragó mucha agua»', 'Es un momento difícil, pero uno solo. ¿Dice algo del final?'),
+        no('«Aprendió a flotar»', 'Es un avance, sí. ¿Habla del miedo del comienzo y de cómo terminó?'),
+        si('La última, que vuelve al miedo del comienzo'),
+      ], 'La que sirve para el comienzo y para el final. Mira.'),
+      22: q('Un texto cuenta cómo varias veredas cuidan el agua. Un resumen dice «todo el país cuida el agua». ¿Qué tal?', [
+        no('Justo: cubre todo', 'El texto habla de unas veredas. ¿«Todo el país» es lo mismo?'),
+        no('Corto: es un detalle', 'Un detalle se queda en una parte. Este, ¿se queda corto o se pasa?'),
+        si('Exagera: dice más que el texto'),
+      ], 'La talla justa no se queda ni se pasa. Mira.'),
+      24: {
+        antes: [{ elige: 'Antes de comparar resúmenes de un párrafo, ¿qué conviene hacer primero?', opciones: [
+          no('Leer las opciones y elegir la más larga', 'El largo no mide si cubre el párrafo. ¿Con qué vas a comparar cada resumen?'),
+          si('Decir tú de qué trata el párrafo entero'),
+          no('Buscar la opción que copie más palabras', 'Copiar palabras no garantiza la talla. Un detalle copiado sigue siendo un detalle.'),
+        ], bien: 'Con eso en la mano, cada resumen se mide. Mira.' }],
+        despues: [{ vamos: 24, otra: 'Piensa en una cobija: si tapa solo los pies es corta, si cubre la cama y medio cuarto es enorme; la justa tapa la cama entera.' }],
+      },
+      26: q('Idea: «el comedor ayudó a los niños». La oración «las sillas son azules», ¿la sostiene?', [
+        no('Sí: está en el texto', 'Estar en el texto no la vuelve prueba. Si las sillas fueran verdes, ¿cambiaría la idea?'),
+        si('No: solo adorna'),
+        no('Sí: sin sillas no hay comedor', 'Las sillas existen, claro. Pero ¿el color prueba que el comedor ayudó?'),
+      ], 'Columnas y adornos. Mira.'),
+      28: q('Texto: «Las calles están más limpias y los vecinos aprendieron a separar el vidrio». Frase: «ahora ahorran dinero». ¿Está?', [
+        no('Sí: limpiar ahorra', 'Puede pasar en la vida, pero ¿puedes señalar la palabra «dinero» en el texto?'),
+        si('No: no se puede señalar'),
+        no('Sí: se entiende entre líneas', 'Entre líneas solo cabe lo que sale a la fuerza. ¿Separar vidrio obliga a ahorrar?'),
+      ], 'Regla: está solo si lo puedes señalar. Mira.'),
+      30: q('Al resumir la historia de un equipo de barrio, ¿qué se puede quitar sin perder nada?', [
+        no('El problema que tenían', 'Sin el problema, la solución no tiene sentido. ¿Qué parte puedes quitar y la historia se entiende igual?'),
+        si('Un detalle como el color de las camisetas'),
+        no('El final: cómo quedó todo', 'Una historia sin final queda en el aire. Busca algo que no cambie nada.'),
+      ], 'Mira qué no puede faltar.'),
+      31: { antes: [{ solo: 'cero', di: 'Prueba tapar cada oración con el dedo. Si la historia se entiende igual sin ella, esa sobra.' }] },
+      32: q('«Ana aprendió a arreglar celulares. Beto aprendió carpintería. Luz aprendió a coser.» ¿Qué tienen en común?', [
+        no('Arreglar celulares', 'Eso solo lo hizo Ana. ¿Qué comparten los tres?'),
+        si('Los tres aprendieron un oficio'),
+        no('Los tres ya ganan dinero', 'Busca el dinero en las tres oraciones. ¿Alguna lo dice?'),
+      ], 'Lo común se junta sin agregar nada. Mira.'),
+      34: q('«La quebrada se secó. Los peces murieron. Ahora compran agua.» Ninguna oración resume. ¿Qué haces?', [
+        no('Elijo la primera: siempre es la principal', 'Aquí la primera cuenta solo el comienzo. ¿Dice algo de los peces o del agua comprada?'),
+        no('Digo que no hay idea principal', 'Siempre la hay, aunque no esté escrita. ¿Qué une a las tres?'),
+        si('La armo con lo que tienen en común'),
+      ], 'Mira cómo se arma.'),
+      36: q('Entre cuatro opciones de idea principal, una copia una frase del texto palabra por palabra. ¿Es la correcta?', [
+        no('Sí: si está escrita, es la principal', 'Un detalle también está escrito igual. ¿Copiar asegura que cubra todo?'),
+        si('No necesariamente: puede ser un detalle'),
+        no('Sí, siempre es la que más se parece', 'La correcta puede decir lo mismo con otras palabras. ¿Qué tiene que cubrir?'),
+      ], 'Mira las cuatro trampas.'),
+      38: q('Pregunta del examen: ¿cuál expresa mejor la idea principal de un texto sobre una radio comunitaria? ¿Cuál descartas primero?', [
+        no('La que dice lo mismo con otras palabras', 'Decirlo distinto no es un error. ¿Qué opciones se quedan cortas, se pasan o cambian de tema?'),
+        si('La que habla de otro tema'),
+        no('La más corta', 'El largo no dice nada. Busca primero la que ni siquiera habla de la radio.'),
+      ], 'Descarta y queda la justa. Mira.'),
+    },
+    final: { elige: 'Para cerrar: un texto cuenta que un grupo de jóvenes pintó murales y que ahora el barrio recibe turistas. ¿Cuál es la idea principal?', opciones: [
+      no('Los jóvenes usaron pintura azul', 'Eso, si estuviera, sería un adorno. ¿Cubre lo que pasó con el barrio?'),
+      no('El arte salva a todos los barrios del país', 'El texto habla de un barrio. ¿«Todos los del país» es la talla justa?'),
+      si('Los murales de unos jóvenes atrajeron visitantes al barrio'),
+    ], bien: 'Tema, idea principal con la talla justa y apoyada en lo que se puede señalar: ya tienes la base.' },
+    nota: 'Los textos de la lección son cortos para ver la idea. En textos largos la idea puede repartirse en varios párrafos; el método de medir la talla es el mismo.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-bases-2.js
+// Clase con tutor de icf-lc-bases-2 (palabras desconocidas: pistas de contexto, signos que explican, referentes por género y
+// número, significado que encaja, expresiones que no se dicen en serio y comprobar con el texto).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-bases-2'] = {
+    saludo: 'Hoy vas a perderle el miedo a las palabras que no conoces: casi siempre el texto mismo te explica lo que quieren decir. Yo pregunto y tú lo buscas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3, 4, 14, 15] },
+    pasos: {
+      0: q('«La vecina compró una **totuma** para echarle agua al bebé cuando lo baña.» No conoces la palabra. ¿Qué es una totuma?', [
+        no('Una comida para bebés', 'Mira para qué la usa: ¿el bebé se la come o con ella le echan algo?'),
+        si('Un recipiente para echar agua'),
+        no('No se puede saber sin diccionario', 'El resto de la oración ya te cuenta para qué sirve. ¿Qué cosa sirve para echar agua?'),
+      ], 'Las palabras de alrededor te lo dijeron. Mira.'),
+      2: q('Lees «el chulo es un ave carroñera» y no sabes qué es carroñera. ¿Qué haces?', [
+        no('Dejo de leer: sin esa palabra no entiendo', 'Una palabra rara no es una pared. ¿Qué podría venir justo después?'),
+        si('Sigo leyendo: la explicación suele estar al lado'),
+        no('Me la salto y nunca vuelvo', 'Saltarla sin mirar alrededor puede dejarte sin el dato. Busca primero cerca.'),
+      ], 'Mira qué viene después de los dos puntos.'),
+      5: q('Un párrafo dice: «Los patos nadan en el juncal, es decir, un grupo apretado de juncos». ¿Qué te anuncia «es decir»?', [
+        no('Que viene un ejemplo', 'Un ejemplo sería un caso, como «por ejemplo, el de mi finca». ¿Aquí dan un caso o lo dicen con otras palabras?'),
+        si('Que lo anterior se va a decir con otras palabras'),
+        no('Que viene algo contrario', 'Lo contrario lo anunciaría un «pero» o un «en cambio». ¿Choca lo que sigue con el juncal?'),
+      ], 'Se busca en dos pasos. Mira.'),
+      7: {
+        antes: [{ elige: '«Su alegría fue **efímera**; en cambio, la tristeza le duró años.» ¿Qué quiere decir efímera?', opciones: [
+          no('Muy grande', 'Mira lo que se le opone: «le duró años». ¿Eso habla de tamaño o de tiempo?'),
+          si('Que dura poco'),
+          no('Que dura para siempre', 'Eso es lo que se dice de la tristeza. «En cambio» avisa que la alegría es lo opuesto.'),
+        ], bien: 'Ese «en cambio» fue la pista. Mira las demás.' }],
+        despues: [{ vamos: 7, otra: 'Es como adivinar quién llegó por las huellas: una explicación es que te lo digan, un ejemplo es ver otros zapatos iguales y un contraste es saber quién no fue.' }],
+      },
+      9: q('«El búho es **nocturno**, como el murciélago.» ¿Qué clase de pista te da el murciélago?', [
+        no('Una explicación con otras palabras', 'Una explicación diría qué es nocturno. ¿Aquí lo definen o te muestran otro animal parecido?'),
+        si('Un ejemplo de algo parecido'),
+        no('Un contraste', 'Un contraste pone al lado algo distinto. ¿El murciélago es lo opuesto del búho en esto?'),
+      ], 'Vamos con calma por las cuatro pistas.'),
+      10: { pistas: ['Para cada oración, busca la palabrita clave: «es decir», «como», «en apariencia» o un caso con nombre.', 'Si compara con algo de otra clase, como un cuchillo, es la pista que pone dos cosas al lado.'] },
+      11: q('«Vende **chócolo** (maíz tierno) en la esquina.» Si quitas lo del paréntesis, ¿qué pasa?', [
+        no('La oración queda rota', 'Léela sin el paréntesis: «Vende chócolo en la esquina». ¿Le falta algo para entenderse?'),
+        si('La oración sigue completa, pero sin la aclaración'),
+        no('Cambia lo que vende', 'Sigue vendiendo lo mismo. Lo de adentro, ¿agrega un producto o explica la palabra?'),
+      ], 'Los signos también explican. Mira.'),
+      14: q('¿Qué tienen en común «las flores» y «estas»?', [
+        no('Que las dos son masculinas', 'Pon «las» al lado de «el». ¿Cuál de los dos acompaña a «flores»?'),
+        si('Femenino y plural'),
+        no('Que las dos son singulares', '«Flores» habla de varias. ¿Singular es una sola o varias?'),
+      ], 'Género y número, dos datos que vamos a usar. Mira.'),
+      16: q('«Laura encontró un perro en la calle y **lo** llevó a su casa.» ¿Qué llevó?', [
+        no('La calle', '«Lo» es masculino. ¿«La calle» lo es? Y además, ¿se puede llevar una calle?'),
+        si('El perro'),
+        no('A Laura', 'Laura es quien lleva. «Lo» apunta a lo que fue llevado.'),
+      ], 'Se busca hacia atrás lo que concuerde. Mira.'),
+      18: q('«Las hormigas hallaron un terrón de azúcar y **ellas** lo llevaron al nido.» Para hallar a «ellas», ¿qué buscas hacia atrás?', [
+        no('Lo último que se nombró', 'Lo último es el terrón. ¿Concuerda con «ellas»?'),
+        si('Algo femenino y plural'),
+        no('Algo masculino y singular', 'Mira la forma de «ellas»: ¿es masculina?, ¿es una sola?'),
+      ], 'Con calma y comprobando al final. Mira.'),
+      19: { antes: [{ solo: 'cero', di: 'Para cada palabra, dilo así: «los» busca algo masculino y varios; «ella», una mujer; «él», un hombre. Luego cámbiala y lee.' }] },
+      20: q('«Me senté en el **banco** del parque» y «fui al **banco** a pagar». ¿Cómo sabes qué banco es cada uno?', [
+        no('Siempre es el de sentarse', 'Fíjate en «a pagar». ¿Pagas en un asiento?'),
+        si('Probando el significado dentro de cada oración'),
+        no('Por la primera vez que aparece', 'La palabra no se queda con un sentido fijo. ¿Qué deciden las palabras de al lado?'),
+      ], 'Se queda el que encaja. Mira.'),
+      22: {
+        antes: [{ elige: '«La junta **aprobó** la idea.» ¿Cuál la reemplaza sin cambiar el sentido?', opciones: [
+          no('Rechazó', 'Ponla en la oración: «La junta rechazó la idea». ¿Dice lo mismo o lo contrario?'),
+          no('Pasó', 'Aprobar una materia es pasarla. Pero aquí se habla de una idea en una junta: ¿una idea se pasa?'),
+          si('Aceptó'),
+        ], bien: 'Sinónimo y antónimo tienen nombre. Mira.' }],
+        despues: [{ vamos: 22, otra: 'Es como probarse unos zapatos: no basta que sean de tu talla en la caja; hay que caminar con ellos. La palabra se prueba dentro de la oración.' }],
+      },
+      24: q('«La noticia le cayó como un **balde de agua fría** a la familia.» ¿Qué pasó?', [
+        no('Les echaron agua fría encima', 'Al pie de la letra no tiene sentido: ¿quién mojaría a una familia por una noticia?'),
+        si('La noticia los sorprendió y les dolió'),
+        no('La noticia los refrescó', 'Mira la situación: es una noticia para una familia. ¿Se siente bien o la golpea?'),
+      ], 'Hay frases que no se dicen en serio. Mira.'),
+      26: q('«El mangle **respira por sus raíces**: algunas salen del barro y toman aire.» ¿Qué quiere decir?', [
+        no('Que hace ruido al respirar', 'Busca ruido en el texto. ¿Lo mencionan?'),
+        no('Que tiene pulmones en las raíces', 'Eso es tomarlo palabra por palabra. Lee lo que viene después de los dos puntos.'),
+        si('Que sus raíces salen del barro y toman aire'),
+      ], 'El mismo texto lo explica. Mira.'),
+      28: q('Alguien cree que **ileso** quiere decir «muy herido». ¿Qué oración lo desmentiría?', [
+        no('«Se levantó enseguida»', 'Uno herido también puede levantarse. ¿Esa oración habla de heridas?'),
+        no('«La bicicleta quedó con un golpe»', 'Esa habla de la bicicleta, no de la persona. ¿De quién se dice que está ileso?'),
+        si('«No tenía ni un raspón»'),
+      ], 'Comprobar es buscar la oración que choca de frente. Mira.'),
+      30: q('«El enfermo sigue **estable**: la fiebre no subía ni bajaba.» Alguien piensa en un establo. ¿Qué error comete?', [
+        no('Ninguno: suena parecido, debe ser eso', 'Que suene parecido no es una pista del texto. ¿Qué dicen los dos puntos?'),
+        si('Guiarse por el sonido y no por la pista'),
+        no('Leer muy despacio', 'Leer despacio no es el problema. El problema es de dónde saca el significado.'),
+      ], 'Hay tres errores típicos. Míralos.'),
+      31: { pistas: ['Lee lo que sigue a los dos puntos: «tenía varios días y estaba duro».', 'Pan de varios días no es recién hecho. ¿Qué significado habla de tiempo?'] },
+      32: q('«El bosque es muy **húmedo**: las nubes lo atraviesan todos los días.» En el examen, ¿qué opción buscas?', [
+        no('La que dice algo cierto de cualquier bosque', 'Algo puede ser cierto de los bosques y no ser lo que dice la palabra. ¿Con qué pista la pruebas?'),
+        si('La que encaja con la pista de las nubes'),
+        no('La que dice lo contrario, por si acaso', '¿Con nubes todos los días puede ser seco? Prueba la opción en la oración.'),
+      ], 'Se prueba cada una. Mira.'),
+    },
+    final: { elige: 'Para cerrar: «Las calles quedaron **desiertas**: por el aguacero nadie salió de su casa». ¿Qué hiciste para saber qué es desiertas?', opciones: [
+      no('Pensé en el desierto de arena', 'Eso es guiarse por el sonido. ¿Hay arena en esas calles?'),
+      no('Me salté la palabra', 'Saltarla sin mirar alrededor te deja sin dato. ¿Qué venía justo después?'),
+      si('Leí lo que sigue a los dos puntos: sin gente'),
+    ], bien: 'Sigue leyendo, busca la pista y prueba la palabra en su oración: así ninguna palabra te detiene.' },
+    nota: 'Los ejemplos traen la pista muy cerca para ver el método. En textos reales a veces está una o dos oraciones más allá: igual se busca alrededor.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-bases-3.js
+// Clase con tutor de icf-lc-bases-3 (conectores: causa y consecuencia, sumar y oponer, las cuatro familias, llenar el hueco,
+// ejemplo y orden, línea del tiempo, «aunque» y qué hace cada párrafo).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-bases-3'] = {
+    saludo: 'Hoy vas a mirar las palabritas que unen ideas: un «pero» o un «por eso» cambian todo lo que se entiende. Yo pregunto primero y tú lo pruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('«Sonó la alarma. Todos salieron.» Así, sueltas, ¿qué sabes de cómo se relacionan?', [
+        no('Que salir causó la alarma', 'Nada en esas dos oraciones lo dice. ¿Hay alguna palabra entre ellas que diga cuál vino por cuál?'),
+        si('Nada seguro: falta algo que las una'),
+        no('Que no tienen nada que ver', 'Pueden tener mucho que ver. El problema es que, sueltas, nadie te lo dice.'),
+      ], 'Mira qué pasa cuando se les pone un puente.'),
+      2: q('«Llovió; **por eso** se suspendió el partido.» ¿Qué te dice «por eso»?', [
+        no('Que las dos cosas pasaron por casualidad', 'Si fuera casualidad, no haría falta unirlas así. ¿Qué tiene que ver la lluvia con suspender?'),
+        si('Que se suspendió a causa de la lluvia'),
+        no('Que el partido hizo llover', 'Lee el orden: primero la lluvia, luego la suspensión. ¿Qué vino primero?'),
+      ], 'Esa bisagra tiene nombre. Mira.'),
+      4: q('«El puente se cayó **porque** el río creció.» Lo que sigue a «porque», ¿qué es?', [
+        no('Lo que resultó', 'Pregúntale a la oración: ¿por qué se cayó el puente? ¿Qué te contesta lo que sigue a «porque»?'),
+        si('La razón: la causa'),
+        no('Un ejemplo', 'Un ejemplo sería un caso de otra cosa. ¿El río crecido es un caso o la razón?'),
+      ], 'La misma historia se puede contar de dos maneras. Mira.'),
+      6: {
+        antes: [{ elige: '«Los cuadernos se mojaron porque dejaron la ventana abierta.» ¿Cuál es la causa?', opciones: [
+          no('Los cuadernos mojados', 'Eso es lo que pasó al final. Pregunta: ¿por qué se mojaron?'),
+          si('La ventana abierta'),
+          no('La palabra «porque»', '«Porque» es el puente que anuncia algo. ¿Qué viene después de él?'),
+        ], bien: 'Mira cómo se distinguen sin enredos.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en dominós: la ficha que empuja es la causa; la que cae, la consecuencia. Puedes contarlo empezando por cualquiera, pero la que empuja es siempre la misma.' }],
+      },
+      7: { antes: [{ solo: 'cero', di: 'Truco: pregunta «¿por qué pasó esto?». Lo que conteste esa pregunta es la causa.' }] },
+      8: q('«Ana estudia mucho; **sin embargo**, perdió el examen.» ¿Qué hace «sin embargo»?', [
+        no('Suma otra cosa buena de Ana', 'Sumar sería «además». ¿Perder el examen va en la misma dirección que estudiar mucho?'),
+        si('Opone: pasó algo que no se esperaba'),
+        no('Da la causa de perder', 'Estudiar mucho no es razón para perder. ¿Esperabas que perdiera?'),
+      ], 'Unos suman y otros oponen. Mira.'),
+      10: q('«Allá hace frío; **en cambio**, aquí hace calor.» ¿En qué familia guardas «en cambio»?', [
+        no('En la que suma', 'Frío y calor, ¿van en la misma dirección o son distintos?'),
+        si('En la que opone'),
+        no('En la que da la consecuencia', '¿El calor de aquí resulta del frío de allá? Mira qué hace con los dos lugares.'),
+      ], 'Cuatro familias, cuatro trabajos. Mira.'),
+      12: {
+        antes: [{ elige: '«Entrenó poco; ___, ganó la carrera.» ¿Qué conector va en el hueco?', opciones: [
+          no('por eso', 'Con «por eso» diría que ganó gracias a entrenar poco. ¿Eso tiene lógica?'),
+          no('además', '«Además» suma algo del mismo lado. Aquí hay una sorpresa: ¿qué se esperaba?'),
+          si('sin embargo'),
+        ], bien: 'Mira los cuatro pasos para no adivinar.' }],
+        despues: [{ vamos: 12, otra: 'Es como armar un rompecabezas: primero miras la forma del hueco (la relación) y solo después buscas la ficha (el conector) que encaja.' }],
+      },
+      13: { pistas: ['Para cada oración, di primero si las ideas chocan, si una resulta de la otra o si una explica por qué.', 'Tener sed lleva a tomar agua; la llave seca choca con querer agua. Busca el conector de cada relación.'] },
+      14: q('«Pintaron la casa **ya que** estaba muy vieja.» ¿Qué marca «ya que»?', [
+        no('Consecuencia', 'Pregunta: ¿por qué la pintaron? ¿Qué te contesta lo que sigue a «ya que»?'),
+        si('Causa'),
+        no('Contraste', 'Un contraste pone dos cosas que chocan. ¿Pintar y estar vieja chocan?'),
+      ], 'Ahora al revés: la oración ya está completa. Mira.'),
+      16: q('«Hay deportes de equipo, **por ejemplo**, el fútbol.» ¿Qué trae «por ejemplo»?', [
+        no('Un orden de pasos', 'Ordenar sería «primero, luego, al final». ¿El fútbol es un paso?'),
+        si('Un caso de lo que se acaba de decir'),
+        no('Una consecuencia', '¿El fútbol resulta de que existan deportes de equipo? ¿O es uno de ellos?'),
+      ], 'Unos traen casos y otros ordenan. Mira.'),
+      18: q('Un texto empieza con «hoy la calle está pavimentada» y luego dice «hace veinte años era de barro». ¿Qué pasó primero?', [
+        no('El pavimento, porque se cuenta primero', 'El orden en que se cuenta no siempre es el orden en que pasó. ¿Qué dice «hace veinte años»?'),
+        si('El barro'),
+        no('No se puede saber', 'Las palabras de tiempo te lo dicen. Busca «hoy» y «hace veinte años».'),
+      ], 'Las palabras de tiempo arman la línea. Mira.'),
+      20: q('Un texto revuelto trae: «En segundo lugar…», «En resumen…», «En primer lugar…». ¿Cuál va de último?', [
+        no('«En segundo lugar»', 'Después de una segunda razón todavía puede venir algo que recoja todo. ¿Cuál lo recoge?'),
+        si('«En resumen»'),
+        no('«En primer lugar»', '«Primer lugar» abre la lista de razones. ¿Abrir va al final?'),
+      ], 'Hay un orden muy común. Mira.'),
+      21: { antes: [{ solo: 'cero', di: 'La presentación no suele traer conector: solo dice de qué se va a hablar. Ubícala primero y el resto se ordena con sus señales.' }] },
+      22: q('«**Aunque** el camino era largo, llegamos a tiempo.» ¿Qué es lo que de verdad quiere decir quien escribe?', [
+        no('Que el camino era largo', 'Eso lo reconoce, sí. Pero ¿es lo que más le importa contar?'),
+        si('Que llegaron a tiempo'),
+        no('Que el camino era corto', 'El texto dice que era largo. Nadie lo niega: ¿qué pesa más en la oración?'),
+      ], 'Con «aunque», lo importante está en la otra parte. Mira.'),
+      24: q('Frase falsa: «**Nadie** se molesta con la feria». ¿Qué basta para tumbarla?', [
+        no('Que a muchos les guste la feria', 'Que a muchos les guste no dice nada de los que se molestan. ¿Qué tendrías que encontrar?'),
+        si('Encontrar a una sola persona que sí se moleste'),
+        no('Que el texto diga que la feria es grande', 'El tamaño no tiene que ver con molestarse. Busca algo que hable de quejas.'),
+      ], '«Nadie» y «solo» caen con un caso en contra. Mira.'),
+      26: q('Un párrafo empieza con «**Sin embargo**, el ruido de la feria…». ¿Qué crees que hace ese párrafo?', [
+        no('Presenta el tema', 'Para presentar no hace falta oponerse a nada. ¿Qué anuncia «sin embargo»?'),
+        no('Suma un beneficio', 'Sumar sería «además». ¿El ruido suena a beneficio?'),
+        si('Muestra el lado malo'),
+      ], 'El conector de cada párrafo dice su oficio. Mira.'),
+      28: q('«Estudió toda la noche, ___ se durmió en clase.» Si pones «pero» o «por eso», ¿cambia lo que se entiende?', [
+        no('No: los dos dicen casi lo mismo', 'Con «pero», dormirse choca con el esfuerzo. Con «por eso», es su resultado. ¿Es lo mismo?'),
+        si('Sí: uno opone y el otro da el resultado'),
+        no('Solo cambia el sonido', 'El conector no es adorno: decide cómo se relacionan las ideas.'),
+      ], 'Mira los errores más comunes.'),
+      30: q('En el examen: «El bus es popular; ___, de noche casi nadie lo toma». Antes de ver las opciones, ¿qué haces?', [
+        no('Elijo el conector que más suene', 'Elegir por el sonido es uno de los errores. ¿Qué te conviene decir antes de mirar?'),
+        si('Digo si la segunda idea suma, opone o resulta'),
+        no('Busco el conector más largo', 'El largo no dice nada. La relación entre las ideas es la que decide.'),
+      ], 'Mira cómo caen las opciones.'),
+    },
+    final: { elige: 'Para cerrar: «El río creció ___ evacuaron el barrio. Aunque fue difícil, nadie salió herido». ¿Qué es lo correcto?', opciones: [
+      no('En el hueco va «porque» y lo importante es que fue difícil', 'Evacuar no es la causa de que el río crezca. Y con «aunque», ¿qué parte pesa más?'),
+      si('En el hueco va «así que» y lo importante es que nadie salió herido'),
+      no('En el hueco va «sin embargo» y lo importante es el río', 'Evacuar por una creciente no es una sorpresa. ¿Choca o resulta?'),
+    ], bien: 'Causa, consecuencia, oposición y lo que pesa tras «aunque»: ya sigues los puentes de un texto.' },
+    nota: 'Las familias de conectores son una guía. Algunos conectores cambian de trabajo según la oración, por eso siempre se prueban dentro de ella.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-bases-4.js
+// Clase con tutor de icf-lc-bases-4 (textos largos: un párrafo a la vez, el mapa, leer primero la pregunta, resumir, la palabra
+// clave, ordenar un proceso y sellar cada opción en las preguntas EXCEPTO).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-bases-4'] = {
+    saludo: 'Hoy vas a ver que un texto largo no es un muro: con un mapa de sus párrafos y leyendo bien la pregunta, vas derecho a la respuesta. Yo pregunto y tú lo pruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('Una pregunta dice: «**Según el párrafo 2**, ¿dónde hacen nido los pájaros?». ¿Por dónde empiezas a buscar?', [
+        no('Releo todo el texto desde el principio', 'La pregunta ya te dio una dirección. ¿Para qué recorrer todo el texto?'),
+        si('Voy derecho al párrafo 2'),
+        no('Respondo con lo que sé de pájaros', '«Según» pide lo que dice esa parte del texto, no lo que tú sabes. ¿Qué parte te señala?'),
+      ], 'Así van juntos el texto y sus preguntas. Mira.'),
+      2: q('Te toca un texto de cinco párrafos. ¿Cuál es la mejor forma de leerlo?', [
+        no('De un tirón, sin parar', 'Al final de un tirón se te mezclan las partes. ¿Y si te detienes un momento en cada una?'),
+        si('Párrafo a párrafo, poniéndole a cada uno una etiqueta'),
+        no('Solo el primero y el último', 'En los del medio puede estar justo el dato que te piden. ¿Cómo los tienes presentes sin releer?'),
+      ], 'Mira cómo se etiqueta cada párrafo.'),
+      4: q('El párrafo 3 de un texto sobre el agua dice cómo la limpian antes de llegar a las casas. ¿Qué etiqueta le pones?', [
+        no('Presenta el tema', 'Presentar es lo que hace el que abre el texto. Este ya está en la mitad: ¿qué cuenta?'),
+        si('Explica cómo se limpia el agua'),
+        no('Cierra con una invitación', 'Un cierre suele ir al final y pedirte algo. ¿Este te pide algo?'),
+      ], 'Cinco etiquetas cortas forman el mapa. Mira.'),
+      6: q('Ante un texto largo con preguntas, ¿qué lees primero?', [
+        no('Las opciones de respuesta', 'Sin saber qué te piden, las opciones solo confunden. ¿Qué te dice dónde y qué buscar?'),
+        si('La pregunta'),
+        no('Solo el título', 'El título dice el tema, pero no qué te van a preguntar. ¿Qué te guía hacia un párrafo?'),
+      ], 'La pregunta tiene partes que guían. Mira.'),
+      8: {
+        antes: [{ elige: '«En el párrafo 4 están todos los animales de la finca, **EXCEPTO**…» ¿Qué te piden de verdad?', opciones: [
+          no('Todos los animales del párrafo 4', '«Están todos» anuncia una lista, pero ¿qué pide la palabra en mayúsculas?'),
+          si('El animal que no se nombra en el párrafo 4'),
+          no('El animal más importante de la finca', 'Nadie habla de importancia. «Excepto» significa «menos»: ¿menos cuál?'),
+        ], bien: 'Dónde, de qué y cuál: las tres partes de la orden. Mira.' }],
+        despues: [{ vamos: 8, otra: 'Es como una dirección: «calle 4» es dónde, «la casa azul» es de qué, y «la que NO tiene perro» es cuál. Si te saltas el NO, tocas la puerta equivocada.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: 'Busca tres cosas en la pregunta: un número de párrafo (dónde), el asunto (de qué) y una palabra como NO o EXCEPTO (cuál).' }] },
+      10: q('Tienes el mapa de un texto: empezó pequeña, creció, hoy es grande, quiere ir a los barrios. ¿Qué es un buen resumen?', [
+        no('Copiar el párrafo más largo', 'Un párrafo es una sola parte. ¿Cubre lo de los otros?'),
+        si('Juntar las etiquetas en orden'),
+        no('Contar todos los detalles', 'Un resumen con todos los detalles ya no es corto. ¿Qué dejas por fuera?'),
+      ], 'Las etiquetas juntas son el resumen. Mira.'),
+      12: q('Un párrafo habla del cuidado al transportar banano. Un resumen dice «**ningún** banano se daña nunca». ¿Qué tal?', [
+        no('Justo: cubre todo', '¿El párrafo promete que ninguno se daña? Busca esa promesa.'),
+        no('Corto: un detalle', 'Un detalle se queda en una parte. Este, ¿se queda corto o promete de más?'),
+        si('Exagera'),
+      ], 'Corto, justo o exagerado. Mira.'),
+      14: q('Resumes cómo se hace la sal: entra el agua, se seca y se vende. Una oración dice que el trabajador usa botas negras. ¿Va?', [
+        no('Sí: todo lo del texto va', 'Si todo fuera, el resumen sería igual de largo que el texto. ¿Las botas cambian el viaje de la sal?'),
+        si('No: no es un paso del proceso'),
+        no('Sí: da color a la historia', 'Dar color no es lo que busca un resumen. ¿Qué pasa si la quitas?'),
+      ], 'Una idea por cada parte, lo demás se tacha. Mira.'),
+      15: { pistas: ['Tapa cada oración con el dedo: si el camino de la lana se entiende igual, esa sobra.', 'Una tienda y un perro, ¿cambian lo que le pasa a la lana?'] },
+      16: q('Preguntan «¿qué **quieren hacer** los organizadores?» y tu mapa dice: 1 inicio, 2 crecimiento, 3 hoy, 4 planes. ¿A cuál vas?', [
+        no('Al 1: ahí empieza todo', 'El comienzo cuenta cómo nació. ¿«Quieren hacer» habla del pasado o del futuro?'),
+        no('Al 3: lo que pasa hoy', 'Hoy es lo que ya es. Lo que quieren hacer todavía no pasa: ¿qué etiqueta habla de eso?'),
+        si('Al 4'),
+      ], 'El mapa te lleva directo. Mira.'),
+      18: q('Pregunta: «¿Qué **dificultad** tiene el museo?». Ningún comienzo de párrafo dice «dificultad». ¿Qué buscas?', [
+        no('Me rindo: no está', 'El texto puede decir lo mismo con otra palabra. ¿Cómo más se le dice a una dificultad?'),
+        si('Un comienzo con una palabra parecida, como «problema»'),
+        no('El primer párrafo, por si acaso', 'Ir por si acaso es adivinar. Busca la palabra que signifique casi lo mismo.'),
+      ], 'La palabra clave puede venir disfrazada. Mira.'),
+      20: q('Para hacer queso: echar cuajo, calentar la leche, llenar el molde, sacar el suero. ¿Qué va primero?', [
+        no('Llenar el molde', '¿Qué echarías en el molde si la leche todavía no ha cambiado?'),
+        no('Sacar el suero', 'El suero es lo que queda después de que la leche espesa. ¿Ya espesó al empezar?'),
+        si('Calentar la leche'),
+      ], 'Las palabras de tiempo y la lógica ordenan. Mira.'),
+      21: { pistas: ['Fíjate en la palabra de tiempo con que empieza cada paso.', 'No se fríe algo antes de lavarlo y salarlo. ¿Qué paso tiene que ir antes de la sartén?'] },
+      22: q('«El mercado vende frutas, verduras y queso.» Pregunta: vende todo esto, **EXCEPTO**: frutas, verduras, queso, pescado. ¿Cómo la resuelves?', [
+        no('Elijo lo que un mercado no suele vender', 'Lo que suele o no suele no importa. ¿Qué dice este texto?'),
+        si('Busco cada opción en el texto: la que no está es la respuesta'),
+        no('Elijo la primera que encuentre en el texto', 'La que encuentras está, y te piden la que no. Lee otra vez «excepto».'),
+      ], 'Así se resuelve un EXCEPTO. Mira.'),
+      24: {
+        antes: [{ elige: 'Un taller presta herramientas y enseña a arreglar frenos. Opción: «vende bicicletas nuevas». Un taller podría venderlas. ¿La sellas?', opciones: [
+          no('Sí: es lógico que un taller venda', 'Lo lógico no es un párrafo. ¿Puedes ponerle al lado el número donde lo dice?'),
+          si('No: ningún párrafo la dice'),
+          no('Sí, en el párrafo 1, con las herramientas', 'El párrafo 1 habla de prestar, no de vender. ¿Prestar y vender son lo mismo?'),
+        ], bien: 'Sellar es ponerle a cada opción su párrafo. Mira.' }],
+        despues: [{ vamos: 24, otra: 'Es como revisar el equipaje en el aeropuerto: cada maleta lleva su etiqueta con el número del vuelo. La que llega sin etiqueta no viajó en ese avión.' }],
+      },
+      26: q('Te preguntan por el párrafo 1 y recuerdas un dato muy claro del párrafo 2. ¿Lo usas?', [
+        no('Sí: un dato claro es un buen dato', 'Claro, pero ¿de qué párrafo te preguntaron? Un dato de otro lado responde otra pregunta.'),
+        si('No: vuelvo al párrafo 1'),
+        no('Sí, si suena a respuesta', 'Sonar bien no basta. ¿De dónde tiene que salir la respuesta?'),
+      ], 'Ese es uno de cuatro errores por afán. Mira.'),
+      28: q('Mapa: 1 cómo nació el club, 2 quiénes van, 3 qué leen, 4 qué les falta. ¿Dónde buscas qué libros leen?', [
+        no('En el 2: ahí están los lectores', 'El 2 habla de las personas. ¿Habla de los libros?'),
+        si('En el 3'),
+        no('En el 4: ahí piden libros', 'El 4 habla de lo que les falta. Te preguntan lo que ya leen.'),
+      ], 'El mapa responde. Mira cómo caen las opciones.'),
+    },
+    final: { elige: 'Para cerrar: texto de 5 párrafos y la pregunta «En el párrafo 3, el colegio hace todo esto, EXCEPTO…». ¿Qué haces?', opciones: [
+      no('Leo las opciones y elijo la más rara', 'La más rara para ti no es la que falta en el texto. ¿Dónde tienes que buscar?'),
+      no('Releo los cinco párrafos con calma', 'La pregunta ya te dijo dónde. ¿Para qué gastar tiempo en los otros cuatro?'),
+      si('Voy al párrafo 3 y sello cada opción: la que no tiene sitio es la respuesta'),
+    ], bien: 'Dónde, de qué y cuál; mapa, resumen y sellos: un texto largo ya no te asusta.' },
+    nota: 'En la lección los textos son cortos y los mapas ya vienen hechos para ver el método. Con un texto real, el mapa lo armas tú en una pasada.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-comparar-1.js
+// Clase con tutor de icf-lc-comparar-1 (leer dos textos a la vez: tema común, propósito y tono, y si uno ejemplifica,
+// amplía, matiza o contradice al otro). Antes de cada explicación, una predicción sobre cómo se relacionan.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-comparar-1'] = {
+    saludo: 'Hoy vas a leer dos textos a la vez, como quien compara dos fotos del mismo lugar. Yo pregunto primero y tú buscas qué se repite y qué cambia.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('T1: «La plaza de mercado abre a las cinco y vende frutas de la región». T2: «Desde niña voy a la plaza con mi abuela; huele a guayaba». ¿Qué tienen en común?', [
+        no('Los dos cuentan un recuerdo', 'T1 da horarios y productos. ¿Eso es un recuerdo de alguien?'),
+        si('Los dos hablan de la plaza de mercado'),
+        no('Los dos hablan de la abuela', 'La abuela solo aparece en uno. Busca algo que puedas señalar en los dos.'),
+      ], 'Mira qué hace distinto cada uno.'),
+      2: q('T1: «Las bicicletas reducen el ruido y el humo». T2: «Mi bicicleta cruje, pero me lleva». ¿Qué se puede decir de los dos?', [
+        no('Los dos hablan del humo', 'Busca la palabra humo en T2. ¿Aparece?'),
+        si('Los dos hablan de bicicletas'),
+        no('Los dos informan un efecto', 'T2 cuenta algo de su propia bicicleta. ¿Eso es informar un efecto?'),
+      ], 'Para decir «los dos», tiene que estar en los dos. Mira.'),
+      4: q('Tres textos sobre el agua: «Hierva el agua cinco minutos», una broma de una tía y «El 30 % de los pozos no es potable». ¿Qué cambia entre ellos?', [
+        no('El tema', 'Los tres hablan del agua. Busca lo que cambia en lo que cada uno quiere de ti.'),
+        si('Lo que cada uno busca en el lector'),
+        no('Nada: los tres dicen lo mismo', 'Uno da una orden, otro hace reír y otro da un número. ¿Eso es decir lo mismo?'),
+      ], 'Mismo tema, otro propósito y otro tono. Mira.'),
+      5: { antes: [{ solo: 'cero', di: 'Para cada texto pregúntate: ¿me da datos?, ¿me hace sentir algo?, ¿me avisa para que actúe? Esa respuesta es su propósito.' }] },
+      6: {
+        antes: [{ elige: 'T1: «Caminar hace bien». Otro texto: «Caminar hace bien, salvo con calor extremo». ¿Qué hace el segundo con T1?', opciones: [
+          no('Lo contradice', 'Contradecir sería decir que caminar no hace bien. ¿El segundo niega eso?'),
+          si('Lo acepta, pero le pone un límite'),
+          no('Lo repite igual', 'Lee el final: «salvo con calor extremo». Eso no estaba en T1.'),
+        ], bien: 'Hay cuatro relaciones posibles. Mira.' }],
+        despues: [{ vamos: 6, otra: 'Es como «puedes salir a jugar». Si tu mamá agrega «pero vuelve antes de las seis», no te prohibió salir: le puso una condición.' }],
+      },
+      7: { pistas: ['¿T2 dice que las redes NO informan rápido?', 'Si acepta lo de T1 y le agrega un cuidado, ¿cómo se llama esa relación?'] },
+      8: {
+        antes: [{ elige: 'T1: «Caminar media hora protege el corazón». Otro: «Mi tío camina cada mañana y su médico lo felicitó». ¿Qué hace con T1?', opciones: [
+          no('Lo amplía: agrega un beneficio nuevo', 'El tío no trae un beneficio distinto. ¿Es una idea nueva o una persona que vive lo mismo?'),
+          si('Lo ejemplifica: muestra un caso'),
+          no('Lo contradice', 'El tío y su médico están del mismo lado que T1. ¿Dónde hay una negación?'),
+        ], bien: 'Mira la diferencia entre un caso, algo nuevo y lo mismo.' }],
+        despues: [{ vamos: 8, otra: 'Piensa en una receta de arepas: ejemplificar es mostrar una arepa hecha; ampliar es decir «además se pueden rellenar»; repetir es leer la receta otra vez.' }],
+      },
+      9: { pistas: ['Para cada texto pregunta: ¿es una persona concreta, una idea nueva o lo mismo con otras palabras?', 'Fíjate cuál trae una palabra como «además».'] },
+      10: q('T1: «Las vacunas protegen a los niños». T2: «Las vacunas protegen, pero hay que ponerlas a tiempo». ¿Qué relación hay?', [
+        no('T2 contradice a T1', 'T2 empieza diciendo «las vacunas protegen». ¿Eso niega a T1?'),
+        si('T2 matiza a T1: le agrega una condición'),
+        no('T2 repite a T1', 'Mira lo que viene después del «pero». ¿Eso estaba en T1?'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['¿T2 niega el reciclaje, le pone un límite o cuenta algo que pasó?', 'El conjunto de T2 es un lugar concreto donde se vio lo que dice T1.'] },
+    },
+    final: { elige: 'Para cerrar: T1: «Leer antes de dormir relaja». T2: «Leer antes de dormir relaja, aunque en pantalla puede quitar el sueño». ¿Qué hace T2?', opciones: [
+      no('Contradice a T1', 'T2 empieza diciendo lo mismo que T1. ¿Dónde está la negación?'),
+      no('Muestra un caso de T1', 'Un caso sería una persona concreta. ¿T2 habla de alguien?'),
+      si('Matiza a T1: acepta la idea y le pone un límite'),
+    ], bien: 'Tema común, propósito de cada uno y cómo se relacionan: ya comparas dos textos.' },
+    nota: 'En textos reales las relaciones se mezclan: un texto puede ejemplificar y matizar a la vez. Aquí se pide la que domina.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-comparar-2.js
+// Clase con tutor de icf-lc-comparar-2 (posturas de dos autores: tesis de cada uno, cómo responde uno al otro, lo que
+// nadie contestó y qué le diría uno al otro). Antes de cada explicación, una predicción sobre el debate.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-comparar-2'] = {
+    saludo: 'Hoy vas a leer un debate entre dos textos: qué defiende cada uno, cómo se responden y qué quedó sin contestar. Yo pregunto y tú lo encuentras.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Asunto: ¿uniforme obligatorio? Sara dice: «Sí, pero solo para las salidas». ¿Cuál es su postura?', [
+        no('A favor, sin más', 'Fíjate en el «pero». ¿Acepta el uniforme en todos los casos?'),
+        no('En contra', 'Empieza con «sí». ¿Alguien en contra diría sí?'),
+        si('A favor, con una condición'),
+      ], 'Hay tres lados posibles. Mira.'),
+      2: q('T1: «Cierren la pista: hace ruido». T2: «No la cierren: pónganle horario». ¿Cuál es la mejor comparación?', [
+        no('T1 habla de ruido y T2 de horas', 'Eso nombra temas, no lo que propone cada uno. ¿Qué pide hacer cada texto?'),
+        si('T1 pide cerrar; T2, regular'),
+        no('Los dos quieren cerrar la pista', 'T2 empieza con «no la cierren». Vuelve a leer.'),
+      ], 'Tesis contra tesis, no tema contra tema. Mira.'),
+      3: { pistas: ['Busca la opción que dice qué pone primero cada uno.', 'Una comparación buena nombra lo que defiende T1 y lo que defiende T2, no solo el tema.'] },
+      4: {
+        antes: [{ elige: 'Alguien critica unos paneles solares por caros. Le responden: «Su propio dato dice que se pagan en seis años». ¿Qué hace esa respuesta?', opciones: [
+          no('Ataca a la persona', 'No dice nada de quién habla. ¿De dónde saca la razón?'),
+          si('Usa el dato del otro para responderle'),
+          no('Le da toda la razón', 'No acepta que sea mala idea. Le devuelve algo que el otro mismo dijo.'),
+        ], bien: 'Hay varias formas de responder. Mira.' }],
+        despues: [{ vamos: 4, otra: 'Es como en un partido: conceder es aceptar que el rival hizo un buen pase; refutar, quitarle el balón; atacar, empujar al jugador. Usar su dato es meter gol con su propio pase.' }],
+      },
+      5: { antes: [{ solo: 'cero', di: 'Para cada frase pregúntate: ¿reconoce algo del otro?, ¿le da una razón en contra? o ¿habla de la persona y no de la idea?' }] },
+      6: q('A defiende una obra con dos razones: da empleo y acorta el viaje. B solo discute lo del viaje. ¿Qué pasa con la razón del empleo?', [
+        no('B la refutó', 'Mira lo que dice B: ¿menciona el empleo?'),
+        si('Quedó en pie: nadie la contestó'),
+        no('Ya no cuenta, porque B respondió', 'B respondió una sola de las dos. La otra, ¿desapareció?'),
+      ], 'Eso no da toda la razón a A, pero dice algo. Mira.'),
+      7: { pistas: ['Pon cada razón de A al lado de la respuesta de B.', 'Una alarma cuida, sí. ¿Hace también lo otro que dice A del perro?'] },
+      8: {
+        antes: [{ elige: 'T1: «Hay que construir más vías para acabar el trancón». T2: «Más vías atraen más carros; el trancón vuelve». ¿Qué le diría T2 a T1?', opciones: [
+          no('Hagan vías más anchas', 'Eso le da la razón a T1. ¿T2 cree que más espacio para carros arregla algo?'),
+          si('Las vías nuevas se llenarán pronto'),
+          no('El trancón no existe', 'T2 habla de que el trancón vuelve: sí cree que existe.'),
+        ], bien: 'Usa la idea de uno contra la propuesta del otro. Mira.' }],
+        despues: [{ vamos: 8, otra: 'Es como un clóset: si compras uno más grande porque tienes mucha ropa, y sigues comprando ropa, al poco tiempo también se llena.' }],
+      },
+      9: { pistas: ['Primero di qué causa la basura según T2.', 'Si la causa es otra, ¿multar ataca esa causa?'] },
+      10: q('T1: «El festival del río debe cancelarse: deja toneladas de basura». T2: «La basura es un problema, sí; pongamos canecas en vez de cancelarlo». ¿En qué coinciden?', [
+        no('Los dos quieren cancelar el festival', 'T2 dice «en vez de cancelarlo». ¿Eso es querer cancelarlo?'),
+        si('En que hay un problema de basura, no en la salida'),
+        no('En que hay que poner canecas', 'Las canecas son la salida de uno solo. ¿Cuál?'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['Busca el «sí» de T2: ¿qué acepta de T1?', 'Lo que aceptan los dos está antes del «pero».'] },
+    },
+    final: { elige: 'Para cerrar: T1: «Hay que prohibir el celular en clase: distrae». T2: «Distrae, es cierto; enseñemos a usarlo para aprender». ¿Qué hace T2 con T1?', opciones: [
+      no('Le da toda la razón', 'T2 no pide prohibirlo. ¿Qué propone en cambio?'),
+      no('Niega que el celular distraiga', 'T2 dice «es cierto». ¿Eso es negar?'),
+      si('Concede el problema y propone otra salida'),
+    ], bien: 'Tesis de cada uno, cómo se responden y qué quedó sin contestar: ya lees un debate.' },
+    nota: 'Los debates de la lección son de una o dos frases; en textos largos la tesis puede estar al final o repartida.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-discontinuo-1.js
+// Clase con tutor de icf-lc-discontinuo-1 (textos discontinuos: infografías, tamaño y color, números con su total y lo
+// que una tabla no dice). Antes de cada explicación, una predicción sobre cómo se lee la pieza.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-discontinuo-1'] = {
+    saludo: 'Hoy vas a leer textos que no van en fila: carteles, tablas, etiquetas. Yo pregunto, tú miras cada pieza y descubrimos juntos qué dice y qué no.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Una noticia y un cartel de precios de la tienda. ¿Cómo lees el cartel?', [
+        no('Renglón por renglón, de principio a fin, como la noticia', 'Piensa en la última vez que miraste un menú. ¿Leíste todo en orden o fuiste directo al plato?'),
+        si('Saltando al dato que buscas'),
+        no('Solo miro los dibujos', 'En un cartel los números importan mucho. ¿Cómo encuentras el precio que te interesa?'),
+      ], 'Esa forma de leer tiene nombre. Mira.'),
+      2: q('Una infografía sobre el sueño de los perros trae al final, en letra chica: «Datos de 60 perros de ciudad». ¿Para qué sirve esa nota?', [
+        no('Para rellenar el espacio', 'Si sobrara, no la pondrían. ¿Valdrían igual los datos para un perro de finca?'),
+        si('Para decir de dónde salen los datos'),
+        no('Para dar la idea principal', 'La idea principal suele estar arriba y en grande. La nota hace un oficio más chiquito, pero importante.'),
+      ], 'Cada parte tiene su oficio. Mira las demás.'),
+      4: q('Un aviso dice «¡Gratis!» en letra enorme y, abajo, en letra diminuta: «Aplican condiciones». ¿Por qué crees que lo diseñaron así?', [
+        no('Porque no cabía más grande', 'Había espacio de sobra para la palabra gratis. ¿Qué querían que vieras primero y qué de último?'),
+        si('Para que veas lo que conviene y casi no leas lo demás'),
+        no('Porque lo pequeño no importa', 'Las condiciones pueden cambiarlo todo. ¿Será que no importa, o que no conviene que lo mires?'),
+      ], 'La forma también habla. Mira.'),
+      6: {
+        antes: [{ elige: 'Barrio A: 30 robos. Barrio B: 20. ¿En cuál es más peligroso vivir?', opciones: [
+          no('En el A, porque tiene más robos', 'Te falta un dato: ¿cuánta gente vive en cada barrio? Treinta entre muchísimos no es lo mismo que treinta entre pocos.'),
+          no('Son iguales: la diferencia es pequeña', 'No se puede decir sin saber de cuántas personas hablamos. ¿Qué número te hace falta?'),
+          si('No se sabe todavía: falta saber cuánta gente vive en cada uno'),
+        ], bien: 'Mira qué pasa cuando aparece ese dato.' }],
+        despues: [{ vamos: 6, otra: 'Es como dos ollas de sopa: 3 cucharadas de sal en una olla gigante saben suave; 2 en una ollita quedan saladísimas.' }],
+      },
+      7: { pistas: ['No compares 6 con 5: compara qué parte del curso es cada número.', 'Saca la fracción de cada curso y simplifícala: ¿cuál parte es mayor?'] },
+      8: {
+        antes: [{ elige: 'En abril se vendió el triple de sombrillas y hubo el triple de gripas que en enero. ¿Qué puedes afirmar con solo esa tabla?', opciones: [
+          no('Que las sombrillas causan gripa', 'Que dos cosas suban juntas no dice que una cause la otra. ¿La tabla habla de causas?'),
+          no('Que en abril llovió más', 'Puede ser cierto, pero mira bien: ¿la tabla dice algo de lluvia?'),
+          si('Que en abril se vendió el triple de sombrillas'),
+        ], bien: 'Mira cuál se queda en los números.' }],
+        despues: [{ vamos: 8, otra: 'En verano se vende más helado y hay más quemaduras de sol. Nadie se quema por comer helado: las dos cosas suben por otra razón.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: 'Un truco: lee cada opción y pregúntate «¿esto lo veo en los números o lo estoy suponiendo yo?». Quédate con lo que ves.' }] },
+      10: q('Grado 6 (40 estudiantes): 20 van a pie. Grado 11 (100 estudiantes): 30 van a pie. ¿Qué es correcto?', [
+        no('En grado 11 caminan más, porque son 30', 'Treinta es más que veinte, sí. Pero ¿de cuántos estudiantes sale cada número?'),
+        si('En grado 6 camina la mitad; en grado 11, menos de un tercio'),
+        no('Nadie en grado 11 llega en bus', 'La tabla solo cuenta a los que caminan. ¿Dice algo del bus?'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['No te quedes con el número más grande: busca cuántos hay en cada barrio.', 'Pasa cada cantidad a «tantos de cada 10» y compara.'] },
+    },
+    final: { elige: 'Para cerrar: un cartel dice en grande «¡El 90 % lo recomienda!» y en letra chica: «Encuesta a 10 empleados de la marca». ¿Qué se concluye?', opciones: [
+      no('Que el producto es excelente para todos', 'El número grande impresiona. ¿A cuántas personas y a quiénes les preguntaron?'),
+      si('Que el dato vale poco: son pocos y trabajan para la marca'),
+      no('Que la letra chica no importa', 'Ahí está justo de dónde salen los datos. ¿Qué oficio cumple una nota así?'),
+    ], bien: 'Mira cada pieza, compara con el total y no leas lo que no está: ya lees un texto discontinuo.' },
+    nota: 'Las tablas y carteles de la lección son inventados y muy simples, para que se vea la idea; uno real trae más datos y notas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-discontinuo-2.js
+// Clase con tutor de icf-lc-discontinuo-2 (cómics y caricaturas: viñetas, globos, planos y color, lo que pasa entre
+// viñetas e ironía). Antes de cada explicación, una predicción sobre cómo se lee el dibujo.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-discontinuo-2'] = {
+    saludo: 'Hoy vas a leer cómics como un detective: el borde de un globo, un color o un cuadro vacío también dicen cosas. Yo pregunto y tú miras.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Tres cuadros: una niña mira la lluvia, busca sus botas y salta en un charco. ¿En qué orden se leen?', [
+        no('En cualquier orden: son dibujos sueltos', 'Si saltara al charco antes de buscar las botas, ¿la historia tendría sentido?'),
+        si('De izquierda a derecha, como los renglones'),
+        no('Primero el más llamativo', 'Lo llamativo atrae la vista, pero no cuenta la historia. ¿Cómo lees una página de un libro?'),
+      ], 'Cada cuadro tiene su nombre. Mira.'),
+      2: q('Un personaje dice «Ya voy» en un globo con forma de nube. ¿Qué significa esa nube?', [
+        no('Que lo grita', 'Para gritar, los cómics usan otra forma, con puntas. ¿Qué pasa con lo que va dentro de una nube?'),
+        no('Que lo dice el narrador', 'El narrador va en un recuadro, no en un globo. Este sale del personaje.'),
+        si('Que lo piensa y nadie lo oye'),
+      ], 'El borde dice cómo habla cada uno. Mira los cuatro.'),
+      4: q('Primero se ve una niña diminuta en un patio enorme, todo en gris. ¿Qué te hace sentir ese dibujo?', [
+        no('Que es muy importante', 'Lo importante suele verse grande y de cerca. Aquí es diminuta. ¿Cómo se siente alguien así?'),
+        si('Que está sola'),
+        no('Nada: el tamaño no dice nada', 'Prueba: ¿se siente igual un patio vacío y enorme que uno lleno de amigos?'),
+      ], 'Nadie escribió una emoción. Mira cómo la dice el dibujo.'),
+      6: {
+        antes: [{ elige: 'Viñeta 1: un jarrón en la mesa y un balón en el aire. Viñeta 2: un niño barre con cara inocente. ¿Qué pasó entre las dos?', opciones: [
+          no('Nada: el niño solo barre', 'Si no pasó nada, ¿por qué el balón estaba en el aire y por qué esa cara de inocente?'),
+          si('El balón rompió el jarrón'),
+          no('No se puede saber nada', 'No se dibujó, pero las pistas están. ¿Qué une el balón volando con alguien que barre?'),
+        ], bien: 'No se ve, pero lo completas tú. Mira.' }],
+        despues: [{ vamos: 6, otra: 'Es como llegar a la cocina y ver harina en el piso y a tu hermano con la cara blanca: nadie te lo contó, pero lo sabes.' }],
+      },
+      8: {
+        antes: [{ elige: 'Una calle llena de huecos, un carro hundido hasta el techo y el alcalde diciendo: «¡Nuestras vías son un ejemplo!». ¿Qué piensa el caricaturista?', opciones: [
+          no('Que las vías están muy bien', 'Eso dice el alcalde. Pero mira el dibujo: ¿el autor nos muestra vías buenas?'),
+          si('Que las vías están mal y el alcalde no lo reconoce'),
+          no('Que los carros son muy pesados', 'El carro no es el tema. ¿Qué choca entre lo que dice el globo y lo que se ve?'),
+        ], bien: 'Ese choque tiene nombre. Mira.' }],
+        despues: [{ vamos: 8, otra: 'Es como cuando llueve a cántaros y alguien dice «qué día tan lindo para ir a la playa»: dice lo contrario y todos entienden la burla.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: 'Separa dos voces: la del personaje, que va en el globo, y la del autor, que es todo el dibujo. Si no coinciden, cree al dibujo.' }] },
+      10: q('Un señor carga diez bolsas plásticas y dice: «Yo sí cuido el planeta: traje mi termo». ¿Qué critica la caricatura?', [
+        no('Nada: el señor cuida el planeta, como dice', 'Esa es la voz del personaje. ¿Qué muestran sus manos cargadas?'),
+        no('Que los termos dañan el planeta', 'El termo aparece, pero no es lo criticado. ¿Qué contradice al señor en el dibujo?'),
+        si('A quien dice cuidar el planeta y no lo hace'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['Lee el globo del gerente y luego mira qué hay alrededor en el dibujo.', 'Si lo dicho y lo dibujado no coinciden, ¿a quién le cree el autor?'] },
+    },
+    final: { elige: 'Para cerrar: en una viñeta, un estudiante rodeado de libros cerrados y el celular en la mano dice: «Llevo cinco horas estudiando». ¿Qué expresa?', opciones: [
+      no('Que el estudiante es muy juicioso', 'Esa es su voz. ¿Qué muestran los libros cerrados y el celular?'),
+      si('Una burla: lo que dice no coincide con lo que hace'),
+      no('Que los libros son aburridos', 'El autor no opina de los libros. Compara el globo con lo que se ve.'),
+    ], bien: 'Viñetas en orden, globos, lo que falta y la ironía: ya lees un cómic de verdad.' },
+    nota: 'En los cómics reales los globos y los planos se usan con más libertad; aquí se muestran las formas más comunes.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-discontinuo-3.js
+// Clase con tutor de icf-lc-discontinuo-3 (textos mixtos: titular, dato, voz y foto; piezas que se completan o se
+// contradicen; la conclusión que cabe en todas; la foto que no prueba). Antes de cada explicación, una predicción.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-discontinuo-3'] = {
+    saludo: 'Hoy vas a leer una página con muchas piezas a la vez: titular, foto, datos y voces. Yo pregunto y tú pruebas qué aporta cada una.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('En una página de periódico hay titular, foto y texto largo. ¿Cuál da los datos con detalle?', [
+        no('El titular', 'El titular es corto a propósito. ¿Caben ahí todos los detalles?'),
+        no('La foto', 'La foto deja ver, pero no cuenta cifras ni explica. ¿Dónde se explica con calma?'),
+        si('El texto'),
+      ], 'Cada pieza aporta algo distinto. Mira.'),
+      2: q('Una noticia del río trae: titular, «de 3 especies a 11 en cinco años», la voz de un pescador y una foto. ¿Qué pieza dice **cuánto** cambió?', [
+        no('El titular', 'El titular da la noticia, pero ¿trae algún número?'),
+        si('El dato de las especies'),
+        no('La voz del pescador', 'Luis cuenta lo que significó para él. ¿Dice cuántas especies hay?'),
+      ], 'Cada una aporta lo que las otras no tienen. Mira.'),
+      4: {
+        antes: [{ elige: 'Una encuesta dice: «9 de cada 10 exalumnos que contestaron tienen empleo». ¿Qué te preguntarías antes de creer que casi todos tienen empleo?', opciones: [
+          no('Nada: 9 de 10 es un número claro', 'Fíjate en «que contestaron». ¿Contestaron todos?'),
+          si('Quiénes no contestaron y por qué'),
+          no('Cuánto gana cada uno', 'El sueldo es otro tema. La duda está en el grupo que respondió.'),
+        ], bien: 'Mira qué trae la otra pieza.' }],
+        despues: [{ vamos: 4, otra: 'Es como preguntar en un salón «¿quién trajo la tarea?» y contar solo las manos levantadas: los que no la trajeron no levantan la mano.' }],
+      },
+      5: { pistas: ['Piensa en cómo se respondía esa encuesta.', '¿Qué necesitaba una persona para poder contestar en una página web?'] },
+      6: q('Una tabla dice: menos basura en el parque y más en el río. Un niño del parque dice: «Da gusto jugar aquí». ¿Qué conclusión es justa?', [
+        no('La basura se acabó', 'Esa cabe en la voz del niño, pero choca con una parte de la tabla. ¿Qué pasó en el río?'),
+        si('La basura bajó en el parque y subió en el río'),
+        no('El parque está igual que antes', 'Choca con la tabla y con el niño. Revisa qué dice cada pieza.'),
+      ], 'La buena cabe en todas las piezas. Mira.'),
+      7: { antes: [{ solo: 'cero', di: 'Un método: toma cada conclusión y pásala por la tabla y luego por la voz. Si una de las dos la contradice, descártala.' }] },
+      8: {
+        antes: [{ elige: 'Foto: una cancha llena de niños. Pie: «Domingo en el barrio Las Flores». ¿Qué puedes afirmar?', opciones: [
+          no('Que en la ciudad los niños juegan mucho', 'La foto es de un barrio. ¿Sabes qué pasa en los demás?'),
+          no('Que la cancha siempre está llena', 'La foto es de un día. ¿Sabes cómo está el lunes?'),
+          si('Que ese domingo había niños jugando en esa cancha'),
+        ], bien: 'Mira por qué las otras dicen de más.' }],
+        despues: [{ vamos: 8, otra: 'Una foto es como una ventana abierta un segundo: ves ese pedacito, en ese momento. No ves la calle entera ni lo que pasa mañana.' }],
+      },
+      9: { pistas: ['Busca las palabras que agrandan: «nadie», «toda la ciudad», «siempre».', 'La que se queda solo en lo que el pie de foto dice (cuándo y dónde) no se tacha.'] },
+      10: q('Titular: «Más turistas en el pueblo». Gráfica: de 2 000 a 5 000. Una vendedora: «Vendo más, pero el arriendo se me duplicó». ¿Qué se concluye?', [
+        no('A todos en el pueblo les fue mejor', 'Pruébala con la voz de la vendedora. ¿A ella todo le salió mejor?'),
+        no('La vendedora vende menos que antes', 'Ella misma dice lo contrario. Vuelve a leer su frase.'),
+        si('Llegaron más turistas, aunque no todo fue ganancia'),
+      ], 'Mira cómo se prueba cada opción con las tres piezas.'),
+    },
+    final: { elige: 'Para cerrar: titular «Los jóvenes ya no leen». Gráfica: libros prestados bajaron. Voz: «Leo todo en el celular», dice una joven. ¿Qué crítica al titular es justa?', opciones: [
+      no('Ninguna: la gráfica lo prueba', 'La gráfica habla de libros prestados. ¿Y lo que cuenta la joven?'),
+      si('Dice de más: bajó el préstamo, pero algunos leen de otra forma'),
+      no('Que la joven miente', 'Nada en las piezas dice que mienta. Pon la conclusión a prueba con cada una.'),
+    ], bien: 'Qué aporta cada pieza y qué conclusión cabe en todas: ya lees una página completa.' },
+    nota: 'Las noticias y gráficas de la lección son inventadas para practicar; los datos no son reales.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-estructura-1.js
+// Clase con tutor de icf-lc-estructura-1 (función de párrafos y oraciones: qué hace cada parte, comienzos que anuncian,
+// sostener o adornar, idea y prueba, respuesta a otro). Antes de cada explicación, el estudiante predice qué hace un fragmento.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-estructura-1'] = {
+    saludo: 'Hoy vas a leer un texto como se mira un equipo en la cancha: no solo de qué habla, sino qué trabajo hace cada parte. Yo pregunto y tú pruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('«Cayó un árbol. El viento sopló toda la noche». Las dos hablan de lo mismo. ¿Hacen el mismo trabajo?', [
+        no('Sí: si hablan de lo mismo, hacen lo mismo', 'Un martillo y un serrucho trabajan en la misma mesa, pero no hacen lo mismo. ¿Qué aporta la segunda que la primera no?'),
+        si('No: una cuenta el hecho y la otra dice por qué pasó'),
+        no('No: la segunda cambia de tema', 'Las dos tratan del árbol y del viento de esa noche. El tema sigue; lo que cambia es otra cosa.'),
+      ], 'Eso que cambia tiene nombre: la función. Mira.'),
+      2: q('Un texto tiene tres párrafos sobre un barrio sin agua. ¿Qué crees que hace cada uno?', [
+        no('Los tres dicen lo mismo con otras palabras', 'Si repitieran lo mismo, sobrarían dos. Piensa en un equipo: ¿todos juegan de arqueros?'),
+        si('Cada uno cumple un papel distinto, como en un equipo'),
+        no('Solo el primero importa; los demás rellenan', 'Si quitas el último y era el que traía la salida, ¿el texto queda completo?'),
+      ], 'Mira qué papel juega cada uno.'),
+      1: { antes: [{ solo: 'cero', di: 'Un truco: para cada oración pregúntate si **cuenta** algo que pasó, **explica por qué** pasó o **pide** que algo pase.' }] },
+      4: {
+        antes: [{ elige: 'Un párrafo dice que el 40 % de los estudiantes llega tarde. El siguiente empieza «Eso significa que pierden la primera clase». ¿Qué hace ese segundo párrafo?', opciones: [
+          no('Da otro dato distinto', 'No trae un número nuevo: mira la palabra «eso». ¿A qué apunta y qué hace con ella?'),
+          si('Muestra por qué el dato es un problema'),
+          no('Propone una solución', 'Proponer sería decir qué hacer. ¿Esa oración dice qué hacer o qué pasa por el dato?'),
+        ], bien: 'Un párrafo se entiende frente al anterior. Mira la cadena completa.' }],
+        despues: [{ vamos: 4, otra: 'Piensa en una conversación en familia: uno cuenta, otro se preocupa, otro propone, alguien no está de acuerdo y el primero le contesta. Cada turno responde al anterior.' }],
+      },
+      5: { pistas: ['Las primeras palabras de cada párrafo delatan su trabajo.', '«Conviene» dice qué hacer; «algunos creen» trae una voz que no está de acuerdo.'] },
+      6: q('«Hay que poner semáforo en la esquina». ¿Qué oficio cumple esa oración?', [
+        no('Da la causa de algo', 'Una causa explica por qué pasó algo. ¿Esa oración explica algo o dice qué hacer?'),
+        no('Compara dos situaciones', 'Para comparar se necesitan dos cosas lado a lado. ¿Cuántas situaciones ves ahí?'),
+        si('Propone qué hacer'),
+      ], 'Ese es uno de los oficios más usados. Mira los demás.'),
+      8: q('Un texto sobre las cartas abre con: «¿Por qué ya casi nadie escribe cartas?». ¿Qué hace ese primer párrafo?', [
+        no('Responde la pregunta de una vez', 'Una pregunta abre algo, no lo cierra. ¿Ya sabes la respuesta con solo leerla?'),
+        si('Pone el asunto sobre la mesa'),
+        no('Da un ejemplo de alguien que escribe', 'Un ejemplo cuenta un caso concreto. ¿Aparece alguna persona o caso en esa pregunta?'),
+      ], 'Sigue párrafo por párrafo.'),
+      9: { antes: [{ solo: 'cero', di: 'Lee solo las tres o cuatro primeras palabras de cada párrafo. Casi siempre ahí está su oficio: «conviene» aconseja, «porque» explica, «así» muestra lo que resulta.' }] },
+      10: q('Un párrafo empieza «La primera causa es…». ¿Qué esperas encontrar más adelante?', [
+        no('Un ejemplo de esa causa, y nada más', 'Fíjate en la palabra «primera». Si hay primera, ¿qué número esperas después?'),
+        si('Otra causa más'),
+        no('La conclusión de inmediato', 'Se puede concluir al final, sí, pero «primera» promete algo antes de cerrar.'),
+      ], 'Los comienzos son el mapa del texto.'),
+      12: {
+        antes: [{ elige: '¿Cuál de estos comienzos NO puede abrir un texto?', opciones: [
+          no('«Muchas casas botan el aceite por el lavaplatos»', 'Esa oración presenta algo nuevo sin apoyarse en nada. ¿Necesita que algo venga antes?'),
+          si('«Ese hábito tapa las tuberías»'),
+          no('«El aceite usado se puede reciclar»', 'Esa se entiende sola: cuenta algo sin señalar hacia atrás.'),
+        ], bien: 'Las palabras que apuntan hacia atrás ordenan el texto.' }],
+        despues: [{ vamos: 12, otra: 'Es como un chiste que empieza «Y entonces él le dijo…»: si nadie sabe quién es «él», falta algo antes. Una palabra como «ese» funciona igual.' }],
+      },
+      14: q('«Todavía recuerdo el olor del pan en casa de mi abuela». ¿Qué hace esa oración?', [
+        no('Define qué es el pan', 'Definir sería decir qué es algo: «el pan es…». ¿Dice eso la oración?'),
+        si('Evoca: trae un recuerdo'),
+        no('Recomienda comer pan', 'Recomendar sería «hay que…» o «es mejor…». ¿Aparece alguna de esas?'),
+      ], 'Mira los cuatro oficios con sus palabras pista.'),
+      16: q('Idea: «Las ferias del barrio ayudan a la economía». ¿Cuál oración NO la sostiene?', [
+        no('«Dan trabajo a muchos vecinos»', 'Si quitas esa, ¿la idea pierde una razón? Dar trabajo tiene mucho que ver con la economía.'),
+        si('«Las carpas son de colores»'),
+        no('«Los vendedores pagan sus arriendos con lo que ganan»', 'Pagar arriendos con lo ganado habla de dinero. ¿Quitarla deja la idea igual de firme?'),
+      ], 'Hay una prueba fácil para saberlo.'),
+      18: q('Idea: «Leer en voz alta ayuda a los niños». «El libro tenía tapa azul». ¿Qué hace esa oración frente a la idea?', [
+        no('La prueba con un caso', 'Una prueba muestra que la idea se cumple. ¿El color de la tapa demuestra que leer ayude?'),
+        no('Explica por qué leer ayuda', 'Explicar sería decir cómo o por qué ayuda. ¿Qué dice el color sobre eso?'),
+        si('Solo adorna'),
+      ], 'Mira las cuatro oraciones y cuáles sostienen.'),
+      20: {
+        antes: [{ elige: '«El agua quita la sed rápido. En la obra, los obreros tomaban agua y seguían trabajando». ¿Cuál resumen es justo?', opciones: [
+          no('Los obreros de la obra tomaban agua', 'Eso es cierto, pero solo cuenta la escena. ¿Para qué se contó lo de la obra?'),
+          no('Sin agua es imposible hacer cualquier cosa', 'Fíjate en «imposible» y «cualquier». ¿El texto promete tanto?'),
+          si('El agua quita la sed rápido, como se vio en la obra'),
+        ], bien: 'La prueba apoya; la idea es lo que demuestra.' }],
+        despues: [{ vamos: 20, otra: 'Como un abogado: la foto del choque es la prueba, pero lo que defiende es quién tuvo la culpa. Resumir solo la foto se queda corto.' }],
+      },
+      21: { pistas: ['Pon cada resumen al lado de las dos oraciones y mira si se pasa, cubre o se queda corto.', 'Uno de ellos promete más que «necesitan luz»; otro solo habla del clóset.'] },
+      22: q('Te preguntan qué función cumple: «Por ejemplo, mi primo ahorró así para su bicicleta». ¿Cómo empiezas a responder?', [
+        no('Diciendo que habla de una bicicleta', 'Eso dice de qué habla. Te preguntan otra cosa: ¿para qué está ahí esa oración?'),
+        si('Con un verbo: qué hace frente a lo anterior'),
+        no('Mirando si es la última oración', 'El puesto no basta. Una oración del final puede dar un dato y no cerrar nada.'),
+      ], 'Función se responde con un verbo.'),
+      23: { antes: [{ solo: 'cero', di: 'Pregúntale a la segunda oración: ¿para qué estás aquí? Si contesta «por qué» de la primera, ya tienes su función.' }] },
+      24: q('«Hay quien pide cerrar la biblioteca. No obstante, es el único lugar con internet gratis». ¿De quién es la idea de cerrarla?', [
+        no('Del autor', 'Fíjate en «hay quien pide». ¿Habla el autor por sí mismo o cuenta lo que dicen otros?'),
+        si('De otras personas, y el autor le contesta'),
+        no('De nadie: es un dato', 'Un dato no se «pide». Alguien quiere algo: ¿quién?'),
+      ], 'Hay que distinguir la idea ajena, la respuesta y la salida.'),
+      26: q('«Solo los socios pueden sacar libros. A Ana le prestaron uno». ¿Qué puedes asegurar de Ana?', [
+        no('Que le gusta leer', 'Ninguna oración cuenta qué siente Ana. ¿Lo dicho obliga a aceptarlo?'),
+        si('Que es socia'),
+        no('Nada: no se dice nada de ella', 'Sí se dice algo: le prestaron un libro. Júntalo con la palabra «solo».'),
+      ], 'Ese es el escalón de lo deducido.'),
+      28: q('En «Como llovió, se suspendió el partido», ¿qué hace «como»?', [
+        no('Compara la lluvia con el partido', 'Prueba cambiar «como» por «porque». ¿La oración sigue teniendo sentido?'),
+        si('Da la causa'),
+        no('Da un ejemplo', 'Un ejemplo muestra un caso de algo dicho. ¿De qué sería caso la lluvia?'),
+      ], 'Una misma palabra puede hacer trabajos distintos. Mira los errores.'),
+      30: {
+        antes: [{ elige: 'Alguien dice que los libros de papel van a desaparecer. El autor responde: «Claro, se venden menos que antes». ¿Qué hace esa oración?', opciones: [
+          no('Muestra que el autor está de acuerdo con todo', 'El autor discute la idea del comienzo. Aceptar un pedacito no es aceptarlo todo.'),
+          si('Concede una parte del otro lado'),
+          no('Da un ejemplo de un libro', 'No aparece ningún libro concreto. Mira la palabra que abre la oración.'),
+        ], bien: 'Así se resuelve en el examen.' }],
+        despues: [{ vamos: 30, otra: 'Como en una discusión de amigos: «Bueno, sí, el bus es más barato… pero el metro llega primero». El «sí» da algo para luego ganar el punto.' }],
+      },
+      32: { pistas: ['Fíjate qué hace la última con la idea del veneno.', '¿El agua limpia apoya lo del veneno o lo pone en duda?'] },
+    },
+    final: { elige: 'Para cerrar: «Hay que sembrar árboles en el colegio. En el patio no hay sombra y a mediodía nadie aguanta». ¿Qué función cumple la segunda oración?', opciones: [
+      no('Habla del patio del colegio', 'Eso es el tema. La pregunta es para qué está esa oración frente a la primera.'),
+      no('Concluye el texto', 'Va al final, pero no recoge nada. Mira qué hace con lo de sembrar.'),
+      si('Da una razón para sembrar los árboles'),
+      no('Solo adorna la escena', 'Quítala: ¿la propuesta queda igual de firme o pierde su porqué?'),
+    ], bien: 'Pregúntale a cada parte qué hace y ya lees la estructura de cualquier texto.' },
+    nota: 'Los nombres de las funciones (proponer, objetar, conceder…) son una guía: un fragmento real puede cumplir dos a la vez.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-estructura-2.js
+// Clase con tutor de icf-lc-estructura-2 (conectores y relaciones: sumar, oponer, limitar, causa y resultado, pronombres,
+// signos y alcance). Antes de cada explicación, el estudiante predice qué relación arma una palabra.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-estructura-2'] = {
+    saludo: 'Hoy vas a ver cómo unas palabras pequeñas, los conectores, deciden qué tienen que ver dos ideas. Yo pregunto y tú pruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('«No compré pan ___ había arepas». ¿Qué palabra deja la segunda idea como la razón de la primera?', [
+        no('«y»', '«Y» pone una idea al lado de la otra, como en una lista. ¿Dice por qué no compraste pan?'),
+        si('«porque»'),
+        no('«pero»', '«Pero» anuncia un choque. ¿Chocan no comprar pan y tener arepas, o una explica la otra?'),
+      ], 'La palabra que junta dos ideas se llama conector. Mira.'),
+      2: q('«Hizo sol ___ fuimos a la playa». Si cambias el conector, ¿qué cambia?', [
+        no('Nada: los hechos son los mismos', 'Los hechos sí, pero compara «y fuimos» con «pero no fuimos». ¿Te cuentan lo mismo?'),
+        si('La relación entre las dos ideas'),
+        no('El tema de la oración', 'El sol y la playa siguen ahí con cualquier conector. Lo que se mueve es otra cosa.'),
+      ], 'El conector es como una bisagra. Mira tres.'),
+      1: { antes: [{ solo: 'cero', di: 'Tapa el conector con el dedo y pregúntate: ¿la segunda idea se **suma**, **choca**, **explica** la primera o **resulta** de ella?' }] },
+      4: q('«La película es larga. Ahora bien, no aburre». ¿Qué hace «ahora bien»?', [
+        no('Niega que sea larga', 'Fíjate: el texto no retira lo de «larga». ¿Sigue siendo larga al final?'),
+        si('Lo acepta y le pone un tope'),
+        no('Da la causa de que sea larga', 'Una causa diría por qué es larga. ¿Explica eso «no aburre»?'),
+      ], 'Unos conectores chocan; otros solo ponen un tope.'),
+      6: {
+        antes: [{ elige: '«La ruta nueva es rápida. Ahora bien, pasa poco». Después de eso, ¿la ruta sigue siendo rápida?', opciones: [
+          no('No: «ahora bien» borra lo anterior', 'Piensa en «la sopa está rica; ahora bien, un poco salada». ¿Dejó de estar rica?'),
+          si('Sí, pero con un límite'),
+          no('Ya no se sabe', 'El texto no se contradice: dijo dos cosas que pueden ser ciertas juntas.'),
+        ], bien: 'Chocar no siempre es borrar. Mira.' }],
+        despues: [{ vamos: 6, otra: 'Es como un semáforo en amarillo: no dice «para», dice «sigue, pero con cuidado». «Ahora bien» deja pasar la idea con una advertencia.' }],
+      },
+      8: q('«Llegó tarde, ya que perdió el bus». ¿Qué viene después de «ya que»?', [
+        no('El resultado de llegar tarde', 'Pregúntate qué pasó primero: ¿perder el bus o llegar tarde?'),
+        si('La causa'),
+        no('Una idea que se opone', 'Perder el bus y llegar tarde no chocan: van en la misma dirección.'),
+      ], 'Hay conectores de causa y conectores de resultado.'),
+      10: {
+        antes: [{ elige: '«Llevé paraguas; ___, llegué empapado». Antes de elegir el conector, ¿qué conviene decir?', opciones: [
+          no('Cuál conector suena más elegante', 'Sonar bonito no dice si encaja. ¿Qué pasa entre llevar paraguas y mojarse?'),
+          si('Qué relación hay: aquí las ideas chocan'),
+          no('Cuál conector es más corto', 'El largo no importa. Un conector corto puede decir lo contrario de lo que necesitas.'),
+        ], bien: 'Primero la relación y luego la ficha.' }],
+        despues: [{ vamos: 10, otra: 'Como en la ferretería: primero dices «necesito algo para apretar un tornillo» y después escoges el destornillador. No al revés.' }],
+      },
+      11: { pistas: ['Tapa el hueco y di qué pasa entre las dos partes.', 'Una parte resulta de la otra, otra da una razón y otra choca con el sueño.'] },
+      12: q('«El parque es bonito. ___, es seguro». ¿Qué conector agrega otra idea del mismo lado?', [
+        no('«Por ejemplo»', '«Por ejemplo» trae un caso concreto de lo dicho. ¿Ser seguro es un caso de ser bonito?'),
+        no('«Es decir»', '«Es decir» repite con otras palabras. ¿Seguro significa lo mismo que bonito?'),
+        si('«Además»'),
+      ], 'Hay conectores que suman, muestran o resumen.'),
+      14: q('«Asimismo» y «además», ¿son de la misma familia?', [
+        no('No: «asimismo» opone', 'Prueba: «El barrio es limpio; asimismo, es tranquilo». ¿Chocan las dos cosas?'),
+        si('Sí: los dos suman'),
+        no('No: «asimismo» trae una causa', 'Pregunta si la segunda idea explica la primera. ¿Ser tranquilo explica ser limpio?'),
+      ], 'Mira las tres familias con más palabras.'),
+      16: q('Se fue la luz, la nevera no enfrió, la leche se dañó. ¿Cuál va primero en la cadena?', [
+        no('La leche se dañó', 'Pregúntale a la leche: ¿por qué te dañaste? Si hay un porqué, algo pasó antes.'),
+        no('La nevera no enfrió', 'Pregúntale a la nevera por qué no enfrió. ¿Hay algo en la lista que lo explique?'),
+        si('Se fue la luz'),
+      ], 'Cada hecho empuja al siguiente. Mira.'),
+      18: {
+        antes: [{ elige: '«El pescador arregla las redes y las cuelga». ¿Qué cuelga?', opciones: [
+          no('Al pescador', '«Las» es femenino y plural. ¿«El pescador» es así?'),
+          si('Las redes'),
+          no('No se puede saber', 'Sí se puede: busca un nombre femenino y plural antes de «las».'),
+        ], bien: 'Las palabras cortas apuntan a algo dicho antes.' }],
+        despues: [{ vamos: 18, otra: 'Es como cuando alguien dice «pásamela» en la mesa: miras qué cosa femenina está cerca y tiene sentido pasar. Con «lo», «la», «les» haces lo mismo.' }],
+      },
+      19: { antes: [{ solo: 'cero', di: 'Primero mira si «lo» es masculino o femenino, y si es uno o varios. Después prueba poner el nombre en su lugar.' }] },
+      20: q('Texto: «El pueblo creció porque llegó la carretera». ¿Cuál opción cambia la relación?', [
+        no('«La carretera hizo crecer el pueblo»', 'Ahí la carretera sigue siendo la que provoca. Mira quién causa a quién.'),
+        si('«Llegó la carretera porque el pueblo creció»'),
+        no('«Llegó la carretera; por eso, el pueblo creció»', '«Por eso» trae el resultado, y el resultado sigue siendo que creció. ¿Se volteó algo?'),
+      ], 'Las mismas palabras pueden esconder otra flecha.'),
+      21: { pistas: ['Busca en cada opción qué pone como causa.', 'Solo una deja el precio como lo que provocó la caída.'] },
+      22: q('«Necesito tres cosas: arroz, huevos y sal». ¿Qué hacen los dos puntos?', [
+        no('Cierran la oración', 'Después de los dos puntos todavía viene algo. ¿Quién cierra de verdad?'),
+        si('Anuncian lo que viene'),
+        no('Separan dos ideas opuestas', '¿Chocan «tres cosas» y la lista? La lista cumple lo que se prometió.'),
+      ], 'Los signos también relacionan ideas.'),
+      24: q('«El salón hoy sirve para danza y reuniones. Antes prestaba bicicletas, pero se suspendió». Hoy sirve para todo, EXCEPTO…', [
+        no('Danza', 'Esa aparece y el texto la da como algo de hoy.'),
+        no('Reuniones', 'Esa también sigue activa. Busca la que el texto da por terminada.'),
+        si('Prestar bicicletas'),
+      ], 'Que la palabra aparezca no basta.'),
+      26: q('El texto dice «la feria cambia de lugar cada año». ¿Cuál frase dice lo mismo?', [
+        no('La feria nunca cambia de lugar', 'Eso dice lo contrario. Compara «cada año» con «nunca».'),
+        si('Cada año la feria se hace en otro sitio'),
+        no('La feria cambia de lugar cada día', 'Ahí el tiempo se encoge mucho. ¿Cada año o cada día?'),
+      ], 'El alcance es hasta dónde llega lo dicho.'),
+      28: {
+        antes: [{ elige: '«Perdió el bus; ___, llegó tarde». ¿Cuál completa bien?', opciones: [
+          no('«por el contrario»', 'Se parece a la buena, pero mira: ¿llegar tarde es lo contrario de perder el bus?'),
+          si('«por lo tanto»'),
+          no('«es decir»', '«Es decir» repetiría lo mismo con otras palabras. ¿Perder el bus es lo mismo que llegar tarde?'),
+        ], bien: 'Mira los tres tropiezos más comunes.' }],
+        despues: [{ vamos: 28, otra: 'Es como confundir dos llaves que se parecen: entran, pero no abren. Un conector parecido no sirve si arma otra relación.' }],
+      },
+      29: { pistas: ['En cada oración, di qué provocó qué.', 'Una dice que abrir ventanas calienta; otra usa un conector que solo repite.'] },
+      30: q('«Bajó los precios. ___, vendió menos». ¿Qué relación hay entre las dos ideas?', [
+        no('Resultado: bajar precios hizo vender menos', 'Lo esperado al bajar precios es vender más. ¿Pasó lo esperado?'),
+        si('Choque: pasó lo contrario de lo esperado'),
+        no('Ejemplo: vender menos es un caso de bajar precios', 'Un caso muestra lo dicho. Aquí la segunda idea sorprende, no ilustra.'),
+      ], 'Así se resuelve en el examen.'),
+      32: { antes: [{ solo: 'cero', di: 'Antes de mirar las fichas, piensa qué se esperaba de una buena cosecha y compáralo con lo que pasó.' }] },
+    },
+    final: { elige: 'Para cerrar: «Estudió toda la semana. ___, el examen le salió mal». ¿Qué conector va?', opciones: [
+      no('«Por eso»', 'Eso diría que estudiar hizo que le fuera mal. ¿Tiene lógica?'),
+      si('«Sin embargo»'),
+      no('«Además»', '«Además» suma algo del mismo lado. ¿Estudiar y que salga mal van para el mismo lado?'),
+      no('«Es decir»', 'Aquí no se repite nada con otras palabras: son dos hechos distintos.'),
+    ], bien: 'Primero la relación, luego el conector: así se leen los textos por dentro.' },
+    nota: 'Las familias de conectores son una guía: algunos, como «como» o «mientras», cambian de familia según la oración.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-estructura-3.js
+// Clase con tutor de icf-lc-estructura-3 (voces en una crónica: quién cuenta, quién habla, citas directas e indirectas,
+// para qué se cita, pronombres, tiempo y actitudes). Antes de cada explicación, el estudiante predice de quién es cada idea.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-estructura-3'] = {
+    saludo: 'Hoy vas a escuchar un texto como una conversación: quién cuenta, quién habla y de quién es cada idea. Yo pregunto y tú buscas las marcas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('«Llegué al taller temprano. “Este cuero viene de lejos”, me dijo el artesano». ¿Quién cuenta la historia?', [
+        no('El artesano', 'El artesano habla, sí, pero solo dentro de las comillas. ¿Quién dice «llegué»?'),
+        si('Alguien que estuvo ahí y habla de sí mismo'),
+        no('Nadie en especial: es un texto informativo', 'Fíjate en «llegué» y en «me dijo». Esas palabras tienen dueño.'),
+      ], 'Ese que cuenta se llama narrador o, en una crónica, cronista.'),
+      2: q('«Mi papá dice: “Mañana llueve”». ¿De quién es la idea de que mañana llueve?', [
+        no('De quien escribe', 'Quien escribe solo la cuenta. ¿Quién la dijo con sus propias palabras?'),
+        si('Del papá'),
+        no('De la radio', 'En la oración no aparece ninguna radio. Mira quién va antes de las comillas.'),
+      ], 'Quien escribe no siempre es quien dice cada idea.'),
+      1: { antes: [{ solo: 'cero', di: 'Busca un verbo hecho por «yo»: caminé, llegué, vi. Esa es la primera persona.' }] },
+      4: q('«Según la capitanía, el puerto cierra a las seis». ¿Quién sostiene que cierra a las seis?', [
+        no('El narrador', 'El narrador lo trae, pero «según» le pasa la palabra a alguien. ¿A quién?'),
+        si('La capitanía'),
+        no('Todo el mundo lo sabe', 'Nada en la oración dice que lo sepan todos. Hay una marca que tiene dueño.'),
+      ], 'En un texto suenan varias voces. Mira sus marcas.'),
+      6: {
+        antes: [{ elige: '«Algunos visitantes la llaman la mejor playa del país». ¿Es una opinión del autor?', opciones: [
+          no('Sí, porque está en su texto', 'Estar escrito en el texto no lo vuelve suyo. ¿Quiénes la llaman así?'),
+          si('No, es de algunos visitantes'),
+          no('Sí, porque no lleva comillas', 'No todas las voces van entre comillas. «La llaman» también le da la idea a otros.'),
+        ], bien: 'Cada idea tiene una marca que dice de quién es.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en un chat de grupo: cada mensaje lleva el nombre de quien lo envió. En un texto, ese nombre lo ponen las comillas, «según» o «creo».' }],
+      },
+      7: { pistas: ['Mira el verbo de cada idea: «consideran», «dice» o una primera persona.', 'Hay una idea con comillas, otra con «consideran» y otra con «salí».'] },
+      8: q('«Juan dijo: “Tengo hambre”» y «Juan dijo que tenía hambre». ¿Qué cambia?', [
+        no('El significado: en una tiene hambre y en la otra no', 'Las dos dicen que Juan tiene hambre. Lo que cambia es cómo llegan sus palabras.'),
+        si('Una copia sus palabras y la otra las cuenta'),
+        no('Nada: son idénticas', 'Mira las comillas y el verbo: «tengo» frente a «tenía». Algo sí cambió.'),
+      ], 'Citar tal cual o contar con otras palabras.'),
+      10: q('«Según la dueña, cerraban a las nueve». ¿Es cita directa o indirecta?', [
+        no('Directa, porque nombra a la dueña', 'Nombrar a alguien no basta. ¿Ves sus palabras exactas entre comillas?'),
+        si('Indirecta'),
+        no('No es cita: es un dato', 'La idea viene de alguien: «según» lo indica. Sí se está citando.'),
+      ], 'Mira cuatro citas y decide.'),
+      11: { antes: [{ solo: 'cero', di: 'Para saber si es directa, busca dos cosas a la vez: **comillas** y las palabras **tal cual** las dijo esa persona.' }] },
+      12: q('El alcalde dice «reubicación» y los vendedores dicen «desalojo» del mismo hecho. ¿Por qué?', [
+        no('Porque no saben lo que pasó', 'Los dos estuvieron ahí. Lo que cambia no es lo que saben, sino lo que quieren mostrar.'),
+        si('Cada uno escoge la palabra que le sirve a su interés'),
+        no('Porque son palabras sinónimas', 'Compara cómo suena cada una. ¿Te da la misma impresión «reubicar» que «desalojar»?'),
+      ], 'La palabra escogida delata a quien habla.'),
+      14: {
+        antes: [{ elige: 'Un tendero dice: «El parque nuevo será un imán». ¿Qué quiere decir?', opciones: [
+          no('Que tiene piezas de metal', 'Es una imagen, no un dato. ¿Qué hace un imán con lo que está cerca?'),
+          si('Que va a atraer gente'),
+          no('Que es peligroso', 'Un imán no hace daño: atrae. Piensa qué le conviene a un tendero.'),
+        ], bien: 'Las imágenes se traducen a una frase sencilla.' }],
+        despues: [{ vamos: 14, otra: 'Es como cuando dices «estoy muerto» después del partido: nadie piensa que moriste. Traduces: «estoy muy cansado». Con las imágenes de un texto haces lo mismo.' }],
+      },
+      15: { pistas: ['Pregúntale a cada imagen qué hace en la vida real: una puerta, el pan, un atajo.', 'Una puerta deja pasar a algo mejor; quedarse sin pan es quedarse sin con qué vivir.'] },
+      16: q('Preguntan: «¿Qué piensa el artesano de la competencia?». ¿Qué comienzo de párrafo buscarías?', [
+        no('El que usa la palabra «competencia» exacta', 'Puede que el texto diga lo mismo con otras palabras. ¿Quiénes compiten con un artesano?'),
+        si('El que habla de quienes venden lo mismo, como las fábricas'),
+        no('El primero, porque ahí está todo', 'El primero presenta al personaje. Cada párrafo promete algo distinto.'),
+      ], 'Une la palabra clave con un comienzo que signifique lo mismo.'),
+      18: q('«El concejal dice que sobran bibliotecas. Pero cada tarde hay fila para entrar». ¿El autor está de acuerdo con el concejal?', [
+        no('Sí, porque lo cita', 'Citar no es firmar. ¿Qué hace el «pero» con lo que dijo el concejal?'),
+        si('No: lo cita para discutirle'),
+        no('No se puede saber', 'Sí hay señal: la palabra que viene después de la cita y el dato que trae.'),
+      ], 'Un autor cita para algo. Mira dos casos.'),
+      20: {
+        antes: [{ elige: '«El periodista miró el fogón de leña. Él lo fotografió». ¿Quién tomó la foto?', opciones: [
+          no('El fogón', '«Él» puede apuntar a los dos nombres masculinos. ¿Cuál de ellos puede tomar fotos?'),
+          si('El periodista'),
+          no('No se puede saber', 'Género y número no deciden aquí, pero el sentido sí. Pregunta quién puede hacer eso.'),
+        ], bien: 'Cuando dos nombres coinciden, manda el sentido.' }],
+        despues: [{ vamos: 20, otra: 'Como en una foto con dos personas de camiseta roja: si dicen «el que está tocando guitarra», ya no importa el color, importa qué está haciendo.' }],
+      },
+      22: q('«Don Luis devolvió la billetera que encontró. Nunca cobra de más». ¿Qué puedes decir de él?', [
+        no('Que es rico', 'Ninguna acción habla de su dinero. ¿Qué muestran devolver y no cobrar de más?'),
+        si('Que es honrado'),
+        no('Nada: el texto no lo califica', 'No lo dice con un adjetivo, pero lo muestra con lo que hace. Eso también cuenta.'),
+      ], 'Una actitud se deduce de las acciones.'),
+      23: { antes: [{ solo: 'cero', di: 'Hay tres escalones: lo que **está escrito**, lo que **muestran** sus gestos y lo que **nada apoya**. Ubica cada frase en uno.' }] },
+      24: q('Una crónica dice: «A las diez sonó el timbre del recreo». ¿Esa marca para qué sirve?', [
+        no('Para decir quién habla', 'Una hora no tiene dueño de voz. ¿Qué te ubica?'),
+        si('Para ubicar cuándo pasó'),
+        no('Para dar la opinión del cronista', 'Una hora no opina. Es un dato que pone el hecho en algún lugar.'),
+      ], 'Las marcas de tiempo arman la línea de la crónica.'),
+      26: q('«Según una encuesta, la mitad del barrio no lee». ¿Eso es una verdad probada?', [
+        no('Sí: si hay encuesta, es cierto', 'Una encuesta es una voz más. ¿El autor dice que la revisó o solo la trae?'),
+        si('No: es lo que dice esa encuesta'),
+        no('Sí, porque el autor lo escribió', 'Escribirlo no es afirmarlo como suyo. Mira la palabra que abre la oración.'),
+      ], 'Mira los tres errores más comunes con las voces.'),
+      28: {
+        antes: [{ elige: '«Algunos padres quieren más tareas. La rectora dice que basta con leer. Yo creo que lo importante es jugar». Según el autor, ¿qué es lo importante?', opciones: [
+          no('Más tareas', 'Esa idea tiene dueño: «algunos padres». ¿Es la voz de quien escribe?'),
+          no('Leer', '«Dice que» le da esa idea a otra persona. Busca la marca de primera persona.'),
+          si('Jugar'),
+        ], bien: 'Así se resuelve en el examen.' }],
+        despues: [{ vamos: 28, otra: 'Es como un presentador de noticias que pasa el micrófono: primero habla un padre, luego la rectora, y solo al final él dice lo que piensa. «Según el autor» pregunta por ese último turno.' }],
+      },
+      30: { pistas: ['Mira qué palabra abre la primera oración.', 'La otra persona dice «a mí me sonó igual»: ella no cree que mejoró.'] },
+    },
+    final: { elige: 'Para cerrar: «El vendedor jura que su mango es el más dulce. Lo probé: estaba ácido». ¿Qué piensa el autor del mango?', opciones: [
+      no('Que es el más dulce', 'Esa es la voz del vendedor: «jura que». ¿Qué dice quien lo probó?'),
+      no('No da su opinión', 'Sí la da, en primera persona. Busca «probé».'),
+      si('Que estaba ácido'),
+    ], bien: 'Cada idea tiene dueño: ya sabes buscar sus marcas.' },
+    nota: 'Las marcas de voz (comillas, «según», «creo») son las más comunes; un texto también puede dar una idea ajena sin marcarla.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-evalua-1.js
+// Clase con tutor de icf-lc-evalua-1 (supuestos, intención del autor, recursos y límites, supuesto frente a premisa).
+// Antes de cada explicación, una predicción sobre lo que el texto da por hecho o busca en el lector.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-evalua-1'] = {
+    saludo: 'Hoy vas a leer lo que un texto no escribe pero necesita, y para qué fue escrito. Yo pregunto antes y tú lo compruebas en el texto.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Tu mamá te dice: «Lleva sombrilla». Nadie habló del clima. ¿Qué está dando por hecho?', [
+        no('Que la sombrilla es bonita', 'Si fuera por bonita, no te diría que la lleves justo hoy. ¿Para qué sirve una sombrilla?'),
+        si('Que va a llover'),
+        no('Nada: es solo un consejo', 'Todo consejo tiene una razón. Si hiciera un sol seco, ¿tendría sentido decirlo?'),
+      ], 'Eso que no se dice tiene nombre. Mira.'),
+      2: {
+        antes: [{ elige: '«Hay que poner más buses para que la gente deje el carro». ¿Qué necesita ser cierto para que esa idea funcione?', opciones: [
+          no('Que los buses son grandes', 'Es cierto, pero si los buses fueran pequeños, ¿la idea se caería?'),
+          si('Que si hay más buses, la gente los usará'),
+          no('Que la gente deja el carro por gusto', 'Si la gente lo dejara por puro gusto, no harían falta más buses. ¿Ayuda eso a la idea?'),
+        ], bien: 'Mira cómo se prueba un supuesto.' }],
+        despues: [{ vamos: 2, otra: 'Un supuesto es como la pata escondida de una mesa: no la ves desde arriba, pero si la quitas, todo se viene al piso.' }],
+      },
+      3: { pistas: ['Niega cada opción en voz alta: «los niños NO…». ¿Con cuál la propuesta ya no sirve?', 'Regalar libros solo sirve si, al tenerlos, los niños hacen algo con ellos.'] },
+      4: q('Un texto dice: «Vuelva a mirar su plato antes de botarlo», da un dato de toneladas botadas y habla del abuelo que sembró. ¿Qué busca el autor en ti?', [
+        no('Solo informarte cuánta comida se bota', 'El dato está, pero mira la primera frase: le habla a usted y le pide algo.'),
+        no('Que sientas lástima por los campesinos', 'La emoción está en una frase. Pero ¿qué quiere que hagas después de sentirla?'),
+        si('Que no desperdicies comida'),
+      ], 'La intención es del texto completo. Mira.'),
+      6: q('Alguien dice: «Mi vecina tomó esa agua y se curó». ¿Qué tanto prueba eso?', [
+        no('Que el agua cura a todos', 'Es un solo caso. ¿Basta una vecina para hablar de todo el mundo?'),
+        si('Muestra un caso, pero no prueba que funcione siempre'),
+        no('Nada: las anécdotas siempre mienten', 'Una anécdota puede ser verdad. El problema no es si es cierta, sino cuánto alcanza.'),
+      ], 'Cada recurso tiene su efecto. Mira.'),
+      7: { pistas: ['Busca palabras de duda como «quizá», «puede que» o «no sé».', 'La frase que reconoce un límite deja abierta otra explicación.'] },
+      8: {
+        antes: [{ elige: '«El colegio debe tener psicóloga, porque muchos estudiantes están tristes». ¿Cuál es el supuesto, lo que no está escrito?', opciones: [
+          no('Que muchos estudiantes están tristes', 'Vuelve a leer el texto: eso ya está escrito, después de «porque».'),
+          si('Que una psicóloga puede ayudar a quien está triste'),
+          no('Que las psicólogas ganan poco', 'Eso no hace falta para pedir una psicóloga. Si fuera falso, ¿la idea se caería?'),
+        ], bien: 'Mira la diferencia entre lo escrito y lo supuesto.' }],
+        despues: [{ vamos: 8, otra: 'Piensa en una receta: los ingredientes de la lista son las premisas. Que la estufa prenda nadie lo escribe, pero sin eso no hay comida: ese es el supuesto.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: 'Dos filtros: primero tacha lo que ya está escrito en la frase. Luego niega lo que queda: el supuesto es el que tumba la propuesta.' }] },
+      10: q('«Para que los jóvenes lean más, la biblioteca debe prestar libros por celular». ¿Qué da por sentado el autor?', [
+        no('Que los jóvenes deben leer más', 'Esa es la meta y ya está escrita. Busca lo que no se dice.'),
+        si('Que los jóvenes usan el celular y leerían en él'),
+        no('Que todos los jóvenes odian los libros de papel', 'Fíjate en «todos» y «odian». ¿La propuesta necesita algo tan fuerte?'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['Tacha la opción que ya está en la frase y la que exagera.', 'Vender fruta solo cambia algo si alguien hace una cosa con ella. ¿Cuál?'] },
+    },
+    final: { elige: 'Para cerrar: «Pongamos música en el comedor y los estudiantes estarán más tranquilos». ¿Qué da por hecho quien lo dice?', opciones: [
+      no('Que en el comedor hay estudiantes', 'Es cierto, pero casi está escrito y no es lo que sostiene la idea. ¿Qué tiene que hacer la música?'),
+      si('Que la música calma a los estudiantes'),
+      no('Que a todos les gusta la misma canción', 'Eso exagera. Niega la opción: ¿la idea necesita que a todos les guste igual?'),
+    ], bien: 'Supuesto, intención y recursos: ya lees lo que el texto no dice.' },
+    nota: 'Los textos son frases cortas inventadas; en un artículo real los supuestos están más escondidos y puede haber varios.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-evalua-2.js
+// Clase con tutor de icf-lc-evalua-2 (validez de un enunciado: respaldo que alcanza, trampas con nombre, quién habla y
+// muestras que no representan). Antes de cada explicación, una predicción sobre si el respaldo alcanza.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-evalua-2'] = {
+    saludo: 'Hoy vas a medir si lo que sostiene una frase alcanza para lo que afirma. Yo pregunto primero y tú lo pruebas en el texto.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Alguien afirma: «Esta panadería hace el mejor pan del barrio». ¿Qué respaldo alcanza mejor para decir eso?', [
+        no('«Me gusta»', 'Es un gusto válido, pero «el mejor del barrio» compara con otras. ¿Con «me gusta» se comparó con alguna?'),
+        si('Vecinos que probaron el pan de todas las panaderías del barrio'),
+        no('«Siempre está llena»', 'Puede estar llena por estar cerca o ser barata. ¿Eso compara el sabor?'),
+      ], 'Mira cuál se acerca de verdad.'),
+      2: {
+        antes: [{ elige: '12 personas tomaron té y 9 durmieron mejor. ¿Qué se puede decir con eso?', opciones: [
+          no('El té hace dormir a todo el mundo', 'Fueron doce personas. ¿Alcanzan doce para hablar de todo el mundo?'),
+          si('En ese grupo, la mayoría durmió mejor'),
+          no('Nada: el experimento no sirve', 'Algo sí se vio. La pregunta es cuánto se puede decir, no si se puede decir algo.'),
+        ], bien: 'Mira qué más le falta a ese dato.' }],
+        despues: [{ vamos: 2, otra: 'Probar una cucharada de sopa te dice cómo está esa olla. No te dice cómo cocinan en todos los restaurantes de la ciudad.' }],
+      },
+      3: { pistas: ['Fíjate en cuántas son y quiénes son las que probaron el champú.', 'Busca la frase que habla solo de esas ocho, sin agrandar.'] },
+      4: q('«Siempre se ha hecho así, entonces está bien». ¿Por qué esa razón es una trampa?', [
+        no('Porque ataca a una persona', 'Aquí nadie habla de una persona. Mira a qué tiempo apunta la frase.'),
+        si('Porque la costumbre no prueba que algo sea bueno'),
+        no('Porque solo deja dos opciones', 'La frase no ofrece opciones. Fíjate en la palabra «siempre».'),
+      ], 'Hay varias trampas así. Mira sus nombres.'),
+      5: { antes: [{ solo: 'cero', di: 'Tres preguntas para cada frase: ¿mira al pasado?, ¿deja solo dos salidas?, ¿habla de la persona y no de la idea?' }] },
+      6: q('Un vendedor dice: «Nuestro colchón cura la espalda». ¿Por qué conviene revisarlo con más cuidado?', [
+        no('Porque los vendedores siempre mienten', 'Tener interés no es lo mismo que mentir. ¿Qué gana él si le crees?'),
+        si('Porque gana si le crees'),
+        no('Porque los colchones no importan', 'El colchón sí puede importar. La duda está en quién lo dice.'),
+      ], 'Mira qué confiesa la letra gris.'),
+      8: {
+        antes: [{ elige: 'Preguntaron a 200 personas a la salida de un gimnasio y el 90 % dijo hacer ejercicio. Titular: «Casi todo el país hace ejercicio». ¿Qué falla?', opciones: [
+          no('Que 200 personas son muy pocas', 'El tamaño importa, pero aunque fueran 2 000 en el mismo sitio el problema seguiría. ¿Dónde preguntaron?'),
+          si('Que a la salida de un gimnasio casi todos hacen ejercicio'),
+          no('Que la gente mintió', 'Nada dice que mintieran. Piensa en quiénes salen de un gimnasio.'),
+        ], bien: 'Mira por qué esa muestra no representa.' }],
+        despues: [{ vamos: 8, otra: 'Es como preguntar en una heladería si a la gente le gusta el helado: claro que sí. No es mentira, es que ahí solo hay amantes del helado.' }],
+      },
+      9: { pistas: ['¿Quién va a un concierto de rock?', 'Compara a ese público con toda la ciudad: ¿se parecen?'] },
+      10: q('Un estudiante usó una aplicación de inglés un mes y subió su nota. Concluye que mejora el inglés de cualquiera. ¿Por qué no es válido?', [
+        no('Porque las aplicaciones son caras', 'El precio no toca el respaldo. ¿Cuántos casos sostienen la conclusión?'),
+        no('Porque el estudiante mintió', 'Nada en el texto dice que mintiera. Mira el tamaño de la prueba.'),
+        si('Porque un solo caso no alcanza para hablar de cualquiera'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['Cuenta los casos y mira de dónde son.', 'Compara a quiénes se observó con a quiénes se aplica «toda familia».'] },
+    },
+    final: { elige: 'Para cerrar: una marca de cereal dice: «Probamos con 15 empleados y todos sacaron mejores notas. El cereal hace inteligente a cualquiera». ¿Qué falla?', opciones: [
+      no('Que el cereal tiene azúcar', 'Puede ser cierto, pero no toca el respaldo. Mira cuántos, quiénes y con qué se comparó.'),
+      si('Pocos casos, elegidos por quien vende y sin comparar con nadie'),
+      no('Nada: si todos mejoraron, funciona', 'Pregunta: ¿qué pasó con quienes no comieron cereal? ¿Y a quién le conviene el resultado?'),
+    ], bien: 'Cuántos, quiénes, con qué se comparó y quién habla: ya mides el respaldo.' },
+    nota: 'Las trampas de razonamiento tienen nombres técnicos (falacias) que aquí se cambiaron por palabras sencillas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-evalua-3.js
+// Clase con tutor de icf-lc-evalua-3 (valores, imágenes que delatan una mirada, acuerdos y choques, palabras que revelan
+// una visión del mundo). Antes de cada explicación, una predicción sobre qué pone primero quien habla.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-evalua-3'] = {
+    saludo: 'Hoy vas a descubrir qué valora un autor aunque nunca lo diga. Yo pregunto primero y tú lo encuentras en lo que elige y en sus palabras.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Ana rechazó un trabajo mejor pagado para cuidar a su mamá. ¿Qué pone Ana primero?', [
+        no('El dinero', 'Si el dinero fuera lo primero, ¿habría rechazado el trabajo mejor pagado?'),
+        si('Su familia'),
+        no('Su comodidad', 'Cuidar a alguien suele ser cansado. ¿Por quién hizo ese esfuerzo?'),
+      ], 'Lo que alguien pone primero tiene nombre. Mira.'),
+      2: q('En una fila alguien dice: «Primero los que más lo necesitan». ¿Qué valora?', [
+        no('El orden de llegada', 'Si valorara el orden, diría «primero el que llegó primero». ¿En qué se fija esta persona?'),
+        si('La necesidad de cada uno'),
+        no('La libertad de cada quien', 'No deja que cada uno decida: propone un criterio. ¿Cuál?'),
+      ], 'Mira las tres posturas juntas.'),
+      3: { pistas: ['¿Quiere que todos paguen lo mismo o que se reparta distinto?', 'Piensa en qué quiere que quede más parejo entre los que ganan mucho y los que ganan poco.'] },
+      4: {
+        antes: [{ elige: 'Alguien dice: «La escuela es una fábrica». ¿Qué ve en la escuela?', opciones: [
+          no('Un lugar donde cada uno crece a su paso', 'Eso se parece más a un jardín. ¿Qué hace una fábrica con lo que produce?'),
+          si('Un lugar que produce estudiantes iguales'),
+          no('Un lugar donde alguien gana y alguien pierde', 'Esa sería otra imagen, la de una cancha. Piensa en una línea de producción.'),
+        ], bien: 'Mira cómo cambia la escuela con cada imagen.' }],
+        despues: [{ vamos: 4, otra: 'Una imagen es como el lente de una cámara: un gran angular muestra el paisaje y un zoom muestra un detalle. Lo que elige mostrar dice cómo mira el fotógrafo.' }],
+      },
+      5: { antes: [{ solo: 'cero', di: 'Pregúntate para qué sirve lo que nombra la imagen. Un banco guarda plata para gastarla: ¿qué del bosque no cabe en esa idea?' }] },
+      6: q('Uno: «Hubo injusticia. Pongan una placa». Otro: «Hubo injusticia. Quiten el busto». ¿En qué están de acuerdo?', [
+        no('En nada: piensan lo contrario', 'Lee la primera frase de cada uno. ¿Dicen algo distinto ahí?'),
+        si('En que hubo injusticia'),
+        no('En qué hay que hacer', 'Uno quiere poner algo y el otro quitar algo. ¿Eso es estar de acuerdo?'),
+      ], 'Mira dónde coinciden y dónde chocan.'),
+      8: {
+        antes: [{ elige: 'Uno escribe «El gasto en bibliotecas es muy alto» y otro «La inversión en bibliotecas es muy alta». ¿Cuál ve las bibliotecas como algo que deja beneficios?', opciones: [
+          no('El que dice «gasto»', 'Piensa en el gasto de tu casa: ¿esa plata vuelve o se va?'),
+          si('El que dice «inversión»'),
+          no('Los dos piensan igual: hablan de la misma plata', 'La plata es la misma, sí. Pero escogieron palabras distintas. ¿Qué hace pensar cada una?'),
+        ], bien: 'Una palabra delata toda una mirada. Mira.' }],
+        despues: [{ vamos: 8, otra: 'Decir «ese señor es terco» o «ese señor es firme» describe al mismo señor. Pero el primero lo critica y el segundo lo admira.' }],
+      },
+      9: { pistas: ['Fíjate en el nombre que cada uno les da a los vendedores.', '¿«Invasores» suena a problema o a personas que trabajan?'] },
+      10: q('«Construir el estadio en el humedal sería un error. Las aves y el agua de ese lugar no se reponen con ninguna obra». ¿Qué valor defiende el autor?', [
+        no('La diversión de los hinchas', 'El texto habla del estadio, pero ¿lo defiende o se opone?'),
+        no('El progreso económico de la ciudad', 'Eso es justo lo que el autor deja de lado. ¿Qué dice que no se repone?'),
+        si('La protección de la naturaleza'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['Ser el mejor del salón es lo que el autor deja en segundo lugar.', 'Busca lo que el autor quiere en lugar de ganar.'] },
+    },
+    final: { elige: 'Para cerrar: «No tumben el árbol del parque para ampliar la vía. Ese árbol vio crecer a tres generaciones». ¿Qué valora el autor?', opciones: [
+      no('La rapidez del tráfico', 'Eso es lo que propone dejar de lado. ¿Qué prefiere cuando hay que escoger?'),
+      si('La memoria del barrio, más que una vía amplia'),
+      no('El precio de la madera', 'Nada en el texto habla de vender el árbol. Mira qué dice que vio el árbol.'),
+    ], bien: 'Lo que pone primero, las imágenes y las palabras que escoge: ya lees los valores de un texto.' },
+    nota: 'Un mismo texto puede mezclar varios valores; aquí se tomó el que el autor pone primero cuando debe escoger.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-filosofico-1.js
+// Clase con tutor de icf-lc-filosofico-1 (textos filosóficos: la pregunta que no se cierra con datos, probar y objetar,
+// experimento mental, contraejemplo y estrategias). Antes de cada explicación, el estudiante predice cómo se argumenta.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-filosofico-1'] = {
+    saludo: 'Hoy vas a leer filosofía: preguntas que no se responden buscando en internet, como qué es un amigo o qué es justo. Yo pregunto y tú piensas en voz alta.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('«¿Cuánto cuesta el pasaje del bus?» y «¿Es justo que el pasaje sea igual para todos?». ¿Cuál se responde averiguando un dato?', [
+        no('Las dos', 'Para la segunda, ¿qué dato miras? Aunque sepas el precio, la discusión sigue.'),
+        si('Solo la del precio'),
+        no('Solo la de lo justo', 'Lo justo no está escrito en ninguna tarifa. ¿Cuál sí se cierra mirando un letrero?'),
+      ], 'Esa otra pregunta es la que hace la filosofía.'),
+      1: { antes: [{ solo: 'cero', di: 'La prueba: si alguien te da un dato, ¿la pregunta se acaba? Si se acaba, es de dato. Si sigue la discusión, es de pensar.' }] },
+      2: q('¿Cuál de estas es una pregunta filosófica?', [
+        no('«¿Quién ganó el partido?»', 'Mira el marcador y se acabó. ¿Queda algo por discutir?'),
+        si('«¿Qué es ganar justamente?»'),
+        no('«¿Cuánto mide la cancha?»', 'Un metro la resuelve. ¿Hace falta pensar qué significa algo?'),
+      ], 'Hay una prueba para reconocerla.'),
+      4: {
+        antes: [{ elige: '«¿Qué es un amigo? Alguien que siempre está de acuerdo conmigo». ¿Qué problema tiene esa respuesta?', opciones: [
+          no('Ninguno: así son los amigos', 'Piensa en alguien que te da la razón en todo solo para caerte bien. ¿Es tu mejor amigo?'),
+          si('Un adulador sería el mejor amigo'),
+          no('Que es muy corta', 'El largo no es el problema. Busca un caso que cumpla la respuesta y aun así no sea amistad.'),
+        ], bien: 'Así trabaja el filósofo: prueba y busca problemas.' }],
+        despues: [{ vamos: 4, otra: 'Es como probar unos zapatos: te los pones, caminas y si aprietan, buscas otros. La primera respuesta se prueba, el caso que aprieta es la objeción y la nueva talla es lo que se defiende.' }],
+      },
+      5: { pistas: ['Busca «sería»: así se presenta una respuesta que se va a probar.', '«Pero» trae el caso que la tumba; la última es lo que queda en pie.'] },
+      6: q('«Supongamos una máquina que te da placer para siempre, pero sin amigos ni proyectos». ¿Para qué sirve imaginar eso?', [
+        no('Para contar un invento real', 'No importa si la máquina existe. ¿Qué idea se pone a prueba con ella?'),
+        si('Para probar si ser feliz es solo sentir placer'),
+        no('Para decir que el placer es malo', 'Nadie dice que sea malo. La pregunta es si alcanza para ser feliz.'),
+      ], 'Eso se llama experimento mental.'),
+      7: { antes: [{ solo: 'cero', di: 'Después de «supongamos», pregúntate: ¿qué idea quedaría en duda si respondo que sí o que no?' }] },
+      8: {
+        antes: [{ elige: '«Se dice que lo que hace la mayoría es correcto. Pero una vez la mayoría del salón se burló de un compañero». ¿Qué hace ese caso?', opciones: [
+          no('Confirma que la mayoría tiene razón', 'Burlarse de alguien, ¿es correcto? Si no, el caso no confirma: hace otra cosa.'),
+          si('Muestra que la idea general falla'),
+          no('Cuenta lo que defiende el autor', 'El autor expone esa idea para revisarla. ¿Él cree que burlarse está bien?'),
+        ], bien: 'Ese caso se llama contraejemplo.' }],
+        despues: [{ vamos: 8, otra: 'Si alguien dice «todas las aves vuelan» y tú le muestras un pingüino, ya no puede decir «todos». Un solo caso basta para tumbar un «siempre».' }],
+      },
+      9: { pistas: ['Busca la palabra «siempre» y el caso que no la cumple.', 'Quien estudió mucho y perdió: ¿cumple o no la idea general?'] },
+      10: q('«Imagina que pudieras saber todo lo que piensan los demás. ¿Seguirías teniendo amigos?». ¿Qué estrategia usa el autor?', [
+        no('Cita a un experto', 'No aparece ningún nombre ni cita. ¿Qué palabra abre el texto?'),
+        si('Plantea un caso imaginado para probar una idea'),
+        no('Da datos de una encuesta', 'No hay ningún número. Mira qué pide el autor que hagas.'),
+        no('Cuenta una historia real', '«Imagina» no cuenta algo que pasó. ¿Qué te invita a hacer?'),
+      ], 'Así se resuelve en el examen.'),
+      11: { pistas: ['Mira qué hace el caso del amigo con el «siempre».', 'Ese caso no se imagina como una máquina: tumba una idea general.'] },
+      12: { pistas: ['Busca lo que el autor afirma en primera persona.', 'La primera se descarta y la segunda es el caso que la tumba.'] },
+    },
+    final: { elige: 'Para cerrar: «Dicen que ser libre es hacer lo que uno quiera. Pero quien no puede dejar el celular hace lo que quiere y no es libre. Sostengo que ser libre es poder elegir». ¿Qué defiende el autor?', opciones: [
+      no('Que ser libre es hacer lo que uno quiera', 'Esa idea se expone para tumbarla. ¿Qué viene después del «pero»?'),
+      no('Que el celular es malo', 'El celular es solo el caso que tumba la primera idea. ¿Qué dice después de «sostengo»?'),
+      si('Que ser libre es poder elegir'),
+    ], bien: 'Pregunta, prueba, objeción y estrategia: ya lees un texto filosófico.' },
+    nota: 'Las estrategias de la lección (experimento mental, contraejemplo) son algunas de muchas; un texto real las suele mezclar.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-filosofico-2.js
+// Clase con tutor de icf-lc-filosofico-2 (conceptos en un texto filosófico: definir, distinguir, ejemplo, analogía,
+// objeción y la palabra que el autor redefine). Antes de cada explicación, una predicción sobre cómo se lee el texto.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-filosofico-2'] = {
+    saludo: 'Hoy vas a leer como lee un filósofo: fijándote en cómo el autor usa cada palabra. Yo pregunto primero y tú miras el texto.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Una silla de madera, una de plástico y una de ruedas se ven muy distintas. ¿Por qué a las tres las llamamos «silla»?', [
+        no('Porque están hechas del mismo material', 'Una es de madera y otra de plástico. ¿Qué tienen en común si no es el material?'),
+        si('Porque las tres sirven para que alguien se siente'),
+        no('Porque tienen la misma forma', 'Una lleva ruedas y las otras no. Mira mejor para qué sirven, no cómo se ven.'),
+      ], 'Eso que comparten tiene nombre. Mira.'),
+      2: q('Un autor escribe «Llamaré "saber" a un dato que sé usar». ¿Qué está haciendo con esa frase?', [
+        no('Está contando una anécdota', 'No cuenta algo que le pasó. ¿Qué anuncia la palabra «llamaré»?'),
+        si('Está definiendo cómo usará esa palabra'),
+        no('Está dando un ejemplo de saber', 'Un ejemplo sería un caso concreto, como arreglar algo. Aquí no hay ningún caso: hay otra cosa.'),
+      ], 'Y con dos definiciones separa dos ideas. Mira.'),
+      4: q('«La costumbre nos vuelve ciegos. Es como unas gafas: terminas por no verlas». ¿Qué papel cumplen las gafas ahí?', [
+        no('Son un caso de costumbre', 'Usar gafas no es una costumbre que nos ciegue. ¿El autor habla de gafas o las trae para parecerse a otra cosa?'),
+        si('Son una comparación para imaginar la idea'),
+        no('Son la idea principal del texto', 'La idea principal está en la primera frase. Las gafas aparecen después, para ayudar a algo.'),
+      ], 'El ejemplo y la comparación no son lo mismo. Mira la diferencia.'),
+      6: {
+        antes: [{ elige: '«Mentir siempre está mal». Alguien objeta: «¿y una fiesta sorpresa?». Si el autor es honesto, ¿qué hace?', opciones: [
+          no('Ignora la objeción y repite su idea', 'Repetir no responde el caso de la fiesta. ¿Un buen pensador puede hacerse el que no oyó?'),
+          no('Abandona su idea por completo', 'Un solo caso no tumba todo. ¿Engañar para sacar provecho dejó de estar mal?'),
+          si('La acepta y ajusta su idea'),
+        ], bien: 'Mira cómo queda la idea después.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en un sastre: si el pantalón queda largo, no bota la tela; lo recorta para que quede justo. Precisar es eso.' }],
+      },
+      7: { pistas: ['Lee la idea antes de «preciso» y después: ¿a cuántos trabajos se aplica en cada caso?', 'El autor sigue creyendo en el pago. Lo que cambió es el tamaño del grupo del que habla.'] },
+      8: {
+        antes: [{ elige: '«Llamo pobreza a no poder elegir cómo vivir». Según ese autor, ¿puede alguien con mucha plata ser pobre?', opciones: [
+          no('No: pobre es quien no tiene dinero', 'Ese es el sentido de siempre. Pero el autor acaba de decir cómo usará la palabra. ¿Qué dice él?'),
+          si('Sí, si no puede elegir cómo vivir'),
+          no('Depende de cuánta plata tenga', 'Para este autor la plata no decide. Vuelve a leer qué llama pobreza.'),
+        ], bien: 'Suena raro, pero así funciona. Mira.' }],
+        despues: [{ vamos: 8, otra: 'Es como un juego de mesa con reglas de la casa: si en tu casa el 6 hace retroceder, juegas con esa regla, no con la del manual.' }],
+      },
+      9: { antes: [{ solo: 'cero', di: 'Olvida por un momento lo que «pobreza» significa en la calle. Usa solo la frase del autor y pruébala en cada caso.' }] },
+      10: q('Un texto dice: «Entiendo por generosidad no dar lo que sobra, sino dar tiempo a quien lo necesita». Para el autor, generosidad es…', [
+        no('Dar las cosas que sobran', 'Mira la palabra «no» en la frase: el autor descarta justo esa idea.'),
+        no('Regalar mucho dinero', 'Ese es el sentido de diccionario. ¿Aparece el dinero en la definición del autor?'),
+        si('Dedicar tiempo a quien lo necesita'),
+      ], 'Mira cómo se descartan las trampas.'),
+      11: { pistas: ['Fíjate en el «no a obedecer»: esa opción queda por fuera.', 'Busca un caso en el que la persona misma decidió la meta y la cumplió.'] },
+    },
+    final: { elige: 'Para cerrar: un ensayo dice «Llamo valentía a decir lo que piensas aunque te cueste». Según el autor, ¿qué caso es valentía?', opciones: [
+      no('Saltar de un puente por apostar', 'Eso es valentía en el sentido de siempre. ¿Hay ahí algo dicho, una idea propia?'),
+      si('Contarle al grupo que no estás de acuerdo, aunque se burlen'),
+      no('No tenerle miedo a nada', 'El autor no habla de no tener miedo. Usa su definición: qué hace la persona y qué le cuesta.'),
+    ], bien: 'Definición del autor, ejemplo, analogía y objeción: ya lees un texto filosófico por dentro.' },
+    nota: 'Los textos de la lección son cortos y escritos para practicar: un ensayo filosófico real define y precisa a lo largo de varias páginas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-inferir-1.js
+// Clase con tutor de icf-lc-inferir-1 (deducir: leer entre líneas con pistas, sumar pistas, sentimientos por los gestos,
+// no pasarse de lo que las pistas permiten e ironía).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-inferir-1'] = {
+    saludo: 'Hoy vas a leer lo que el texto **no dice**, pero deja ver con pistas. Como un detective: nada de inventar, solo juntar lo que está. Yo pregunto y tú buscas las pistas.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: {
+        antes: [{ elige: '«Juan entró empapado, con barro en los zapatos y un paraguas goteando.» El texto no lo dice, pero ¿qué pasaba afuera?', opciones: [
+          no('Hacía un sol fuerte', 'Con sol nadie entra empapado ni con el paraguas goteando. ¿Qué explica las tres cosas?'),
+          si('Estaba lloviendo'),
+          no('No se puede saber: no está escrito', 'No está escrito, cierto. Pero las pistas sí lo están: ¿qué deja a alguien empapado y con barro?'),
+        ], bien: 'Lo supiste sin que nadie lo escribiera. Mira cómo.' }],
+        despues: [{ vamos: 0, otra: 'Es como llegar a casa y ver platos sucios y la estufa tibia: nadie te dijo que cocinaron, pero lo sabes. Las pistas están; la conclusión la armas tú.' }],
+      },
+      2: { antes: [{ solo: 'cero', di: 'Para cada escena pregúntate: ¿en qué momento o situación pasa algo así? Esa respuesta es lo que se deduce.' }] },
+      3: q('Un perro ladra. ¿Ya puedes saber qué quiere?', [
+        no('Sí: tiene hambre', 'Puede ser hambre, pero también susto o un extraño. ¿Una sola pista cierra todas esas puertas?'),
+        si('Todavía no: una pista sola deja muchas posibilidades'),
+        no('Sí: quiere salir', 'Podría, pero también podría tener sed o miedo. ¿Qué más necesitarías ver?'),
+      ], 'Mira qué pasa cuando se suman pistas.'),
+      4: { pistas: ['Pregúntate de cada pista: ¿cambia si alguien cocinó o no?', 'Las baldosas y el reloj están igual siempre. Busca lo que queda justo después de cocinar.'] },
+      5: q('Camila mira el reloj una y otra vez y mueve el pie sin parar. El texto no dice cómo se siente. ¿Cómo está?', [
+        no('Aburrida y sin nada que hacer', 'El aburrido no suele mirar el reloj como quien espera algo importante. ¿Y el pie que no para?'),
+        si('Nerviosa, esperando algo'),
+        no('Feliz y tranquila', 'Alguien tranquilo no mueve el pie sin parar. ¿Qué muestran esos gestos?'),
+      ], 'Los gestos hablan. Mira.'),
+      7: {
+        antes: [{ elige: 'De una mujer solo sabes que carga una caja de herramientas. ¿Qué puedes deducir?', opciones: [
+          no('Que es la mejor mecánica del país', '¿Dónde está la pista de que es la mejor? Una caja no dice nada de premios.'),
+          si('Que quizás usa herramientas en su trabajo'),
+          no('Que va a arreglar un carro rojo', 'Nadie habla de un carro ni de su color. ¿Qué pista lo apoya?'),
+        ], bien: 'Una deducción no se pasa de las pistas. Mira.' }],
+        despues: [{ vamos: 7, otra: 'Piensa en una cuerda: la deducción puede llegar hasta donde alcanza la cuerda de las pistas. Si quieres llegar más lejos, se rompe y ya es una suposición.' }],
+      },
+      8: { antes: [{ solo: 'cero', di: 'Para tachar, señala la pista de cada idea. Si nadie en el texto la apoya, se tacha.' }] },
+      9: q('«—Qué puntual eres —le dijo a Andrés, que llegó una hora tarde, mientras ella miraba el reloj con la frente arrugada.» ¿Qué quiso decir?', [
+        no('Que Andrés llega a tiempo', 'Llegó una hora tarde. ¿Ella de verdad cree que es puntual?'),
+        si('Lo contrario: le está reclamando'),
+        no('Que el reloj está dañado', 'Nadie habla de un reloj dañado. Mira su cara: ¿está contenta?'),
+      ], 'Cuando las pistas chocan con las palabras, pasa algo especial. Mira.'),
+      11: q('«El parqueadero de bicicletas del colegio ya no alcanza.» Opción: «**todos** los estudiantes llegan en bicicleta». ¿Se deduce?', [
+        no('Sí: si no alcanza es porque van todos', 'Que no alcance dice que son muchas. ¿Dice que son todos los estudiantes?'),
+        si('No: la pista no llega tan lejos'),
+        no('Sí: es lo más lógico', 'Lógico no es lo mismo que obligado. ¿Cuántos estudiantes caminan o van en bus? El texto no lo dice.'),
+      ], 'Así se descarta en el examen. Mira.'),
+    },
+    final: { elige: 'Para cerrar: «La tienda tiene la reja a medio bajar, las luces apagadas y un letrero de "Volvemos ya"». ¿Qué se puede deducir?', opciones: [
+      no('Que la tienda cerró para siempre', '«Volvemos ya» choca con eso. ¿Para siempre o por un rato?'),
+      si('Que el dueño salió un momento'),
+      no('Que al dueño lo robaron', '¿Qué pista habla de un robo? Una reja a medio bajar no basta.'),
+    ], bien: 'Juntar pistas, no pasarse y mirar si las palabras chocan con los hechos: eso es deducir.' },
+    nota: 'Una deducción es la conclusión más segura con las pistas que hay. Siempre puede haber un caso raro; en el examen se elige la que mejor apoyan las pistas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-inferir-2.js
+// Clase con tutor de icf-lc-inferir-2 (el propósito de un texto: informar, contar, instruir o convencer; la forma que lo delata,
+// la parte y el todo, y el propósito disfrazado).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-inferir-2'] = {
+    saludo: 'Hoy vas a descubrir **para qué** se escribió un texto, aunque no lo diga. Detrás de cada texto alguien quiere algo de ti. Yo pregunto y tú buscas las pistas.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Una receta, una noticia y un aviso de «¡Salga ya del edificio!». ¿Qué tienen en común?', [
+        no('Que los tres cuentan una historia', 'Una receta no cuenta que a alguien le pasó algo. ¿Qué busca cada uno de ti?'),
+        si('Que cada uno se escribió para algo'),
+        no('Nada: son textos muy distintos', 'Son distintos en forma, sí. Pero ¿alguno se escribió porque sí, sin buscar nada?'),
+      ], 'Cada uno quiere algo distinto. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'Informar es solo dar un dato, sin pedirte nada. Si el texto te anima a ir o te cuenta una historia, ya busca otra cosa.' }] },
+      3: q('Antes de leer, ves que el texto viene de un **manual** de una licuadora. ¿Para qué crees que se escribió?', [
+        no('Para convencerte de comprarla', 'Si ya tienes el manual, ya la compraste. ¿Qué necesitas saber ahora?'),
+        si('Para enseñarte a usarla'),
+        no('Para contar la historia de la marca', 'Un manual no cuenta historias. ¿Qué tienen los manuales numerados y con órdenes?'),
+      ], 'La fuente, los verbos y la forma avisan. Mira.'),
+      5: q('«El parque abre de 6 a 6.» Ese texto, ¿qué busca?', [
+        no('Convencerte de ir al parque', '¿Te pide algo o te anima a ir? Solo dice el horario.'),
+        si('Informar: solo da un dato'),
+        no('Instruirte paso a paso', 'Instruir es decir cómo se hace algo. ¿Hay pasos aquí?'),
+      ], 'Cuatro propósitos para casi todo. Mira.'),
+      6: { pistas: ['Para cada texto pregunta: ¿da un dato, narra algo que pasó o dice qué hacer?', 'Si alguien perdió su sombrero, eso le pasó a alguien. ¿Eso es un dato suelto o una historia?'] },
+      7: {
+        antes: [{ elige: '«Ayer un niño se cayó en el hueco. Hay tres huecos en la cuadra. ¡Pidamos que los tapen!» ¿Qué busca todo el texto?', opciones: [
+          no('Contar lo del niño', 'Lo del niño es solo la primera parte. ¿Para qué crees que la pusieron ahí?'),
+          no('Informar cuántos huecos hay', 'El dato está, pero no es el final. ¿Qué te pide la última oración?'),
+          si('Convencer de pedir que los tapen'),
+        ], bien: 'Las partes sirven al todo. Mira.' }],
+        despues: [{ vamos: 7, otra: 'Piensa en un abogado: cuenta lo que pasó y muestra pruebas, pero todo eso es para que el juez le dé la razón. Las partes sirven a lo que busca al final.' }],
+      },
+      8: { antes: [{ solo: 'cero', di: 'Lee primero la última oración: casi siempre ahí se ve lo que el texto quiere. Lo demás suele estar para apoyarla.' }] },
+      9: {
+        antes: [{ elige: 'Un texto empieza como cuento: «Pedro siempre llegaba tarde…» y termina: «Con el reloj Tic, eso cambió. ¡Pide el tuyo!». ¿Qué es?', opciones: [
+          no('Un cuento sobre Pedro', 'Un cuento no te habla a ti al final para que hagas algo. ¿Qué te pide la última frase?'),
+          si('Publicidad que usa una historia'),
+          no('Una noticia sobre relojes', 'Una noticia informa lo que pasó, sin pedirte comprar. ¿Qué te dice «pide el tuyo»?'),
+        ], bien: 'El disfraz se cae en el final. Mira.' }],
+        despues: [{ vamos: 9, otra: 'Es como un vendedor que te saluda como amigo y te pregunta por la familia: la conversación es amable, pero al final saca el catálogo. Mira hacia dónde va.' }],
+      },
+      11: q('Un texto da un dato sobre el dengue, dice cómo lavar los tanques y termina pidiendo que lo hagas. ¿Cuál es su propósito principal?', [
+        no('Informar qué es el dengue', 'El dato está, pero es una parte. ¿Explica eso los pasos y la petición del final?'),
+        si('Que la gente actúe para prevenir el dengue'),
+        no('Contar la historia de un enfermo', '¿Hay algún enfermo con nombre en el texto? Nadie cuenta una historia.'),
+      ], 'El propósito principal explica todas las partes. Mira.'),
+    },
+    final: { elige: 'Para cerrar: «Este año se perdieron 200 perros en la ciudad. Lucas encontró a Toby gracias a su placa. Ponle placa al tuyo». ¿Para qué se escribió?', opciones: [
+      no('Para informar cuántos perros se pierden', 'El dato está, pero no es lo último. ¿Qué te pide el final?'),
+      no('Para contar la historia de Lucas y Toby', 'La historia es una parte. ¿Para qué la usan?'),
+      si('Para convencerte de ponerle placa a tu perro'),
+    ], bien: 'La fuente, los verbos y sobre todo el final delatan el propósito.' },
+    nota: 'Los cuatro propósitos son una guía. Hay textos que mezclan, como el humor que también critica; en el examen se busca el que explique todas las partes.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-inferir-3.js
+// Clase con tutor de icf-lc-inferir-3 (hechos y opiniones: lo que se comprueba y lo que se juzga, palabras que avisan, opiniones
+// citadas, opiniones con apoyo y opiniones disfrazadas de hecho).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-inferir-3'] = {
+    saludo: 'Hoy vas a separar lo que **se puede comprobar** de lo que alguien **juzga**. Parece fácil, pero hay opiniones muy bien disfrazadas. Yo pregunto y tú decides.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('«La cancha mide 40 metros» y «la cancha es la más bonita del barrio». ¿Cuál se puede comprobar?', [
+        no('La segunda: todos lo dicen', 'Que muchos lo digan no la vuelve medible. ¿Con qué instrumento comprobarías que es bonita?'),
+        si('La primera: se revisa con un metro'),
+        no('Las dos por igual', 'Para una tienes un metro. ¿Qué tienes para la otra, además del gusto de cada quien?'),
+      ], 'Mira la diferencia.'),
+      2: { antes: [{ solo: 'cero', di: 'Pregúntate de cada oración: ¿se podría revisar con un reloj, un recibo o contando? Si no, es un juicio y se tacha.' }] },
+      3: q('«**Para mí**, esta es la mejor arepa.» ¿Qué te avisa «para mí»?', [
+        no('Que viene un dato medido', 'Un dato no depende de quién lo diga. ¿«Para mí» habla de una medida o de una persona?'),
+        si('Que viene un juicio personal'),
+        no('Que viene una orden', 'Una orden te pide hacer algo, como «compra». ¿Aquí te piden algo?'),
+      ], 'Hay palabras que avisan. Mira.'),
+      5: {
+        antes: [{ elige: '«El lunes, la alcaldesa dijo: "Nuestras calles son las mejores del país".» ¿Qué parte es hecho?', opciones: [
+          no('Que las calles son las mejores', 'Eso lo juzga ella. ¿Se puede medir que unas calles sean «las mejores»?'),
+          si('Que la alcaldesa habló el lunes'),
+          no('Todo: lo dijo una autoridad', 'Que lo diga una autoridad no cambia lo que es. ¿Qué se puede revisar en una grabación?'),
+        ], bien: 'Que alguien opine es un hecho; lo que opina, no. Mira.' }],
+        despues: [{ vamos: 5, otra: 'Es como una foto de alguien diciendo «hace calor»: la foto prueba que lo dijo, pero no mide la temperatura. Para eso hace falta un termómetro.' }],
+      },
+      7: q('«Conviene un semáforo en la esquina. Este año hubo seis choques ahí.» ¿Qué hace la segunda oración?', [
+        no('Es otra opinión igual de suelta', '¿Los seis choques se pueden contar en un registro? Entonces, ¿es un juicio?'),
+        si('Es un hecho que apoya la opinión'),
+        no('Convierte la primera en un hecho', 'Con apoyo la opinión pesa más, pero ¿«conviene» se puede medir?'),
+      ], 'Los hechos dan peso a una opinión. Mira.'),
+      8: { pistas: ['Busca algo que se pueda contar y que muestre el daño de la gotera.', 'Una oración con un número de cosas mojadas se revisa yendo al salón.'] },
+      9: {
+        antes: [{ elige: '«**Es un hecho** que el reguetón es la peor música.» ¿Qué es?', opciones: [
+          no('Un hecho: lo dice la frase', 'Escribir «es un hecho» no mide nada. ¿Qué cuenta o registro probaría que es la peor?'),
+          si('Una opinión disfrazada de hecho'),
+          no('Un dato científico', '¿Qué experimento mediría «peor»? Mira si hay algo que se pueda contar.'),
+        ], bien: 'Hay opiniones con disfraz. Mira cómo se descubren.' }],
+        despues: [{ vamos: 9, otra: 'Es como un billete falso: tiene el dibujo, los colores y hasta el número, pero al ponerlo a la luz no tiene marca de agua. La prueba es si algo lo puede revisar.' }],
+      },
+      10: { antes: [{ solo: 'cero', di: 'No te fíes de lo seguro que suene. «Sin duda» o «cualquiera sabe» no son pruebas: busca lo que se mide con un reloj o se cuenta.' }] },
+      11: q('En el examen: «¿Cuál enunciado es una opinión?». Tres hablan de fechas, cantidades y horarios; uno dice «más agradable». ¿Cómo eliges?', [
+        no('El que suene más seguro', 'Sonar seguro no lo hace hecho ni opinión. ¿Qué pregunta le haces a cada uno?'),
+        si('Descarto lo que se puede contar o revisar'),
+        no('El que tenga un número', 'Un número suele ir con lo que se mide. ¿Eso lo hace opinión?'),
+      ], 'Lo que queda juzgando es la opinión. Mira.'),
+    },
+    final: { elige: 'Para cerrar: «El concierto duró tres horas y vendió 2 000 boletas; sin duda fue el mejor del año». ¿Qué es lo correcto?', opciones: [
+      no('Todo es hecho: tiene números', 'Los números van con una parte. ¿«El mejor del año» se puede contar?'),
+      si('Duración y boletas son hechos; «el mejor del año» es opinión'),
+      no('Todo es opinión: lo dice un fan', 'Las horas y las boletas se revisan aunque las diga un fan. ¿Cuál parte juzga?'),
+    ], bien: 'Hecho es lo que se comprueba; opinión, lo que se juzga, aunque venga citada o disfrazada.' },
+    nota: 'Un hecho se puede comprobar, pero eso no lo hace verdadero: una cifra puede estar mal y por eso se revisa. Aquí «hecho» quiere decir comprobable.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-literal-1.js
+// Clase con tutor de icf-lc-literal-1 (leer lo que el texto dice: propósito, dato, párrafo, apuesta, volver al texto,
+// dice / se deduce / no está, talla de un resumen, EXCEPTO y dueño de cada frase).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-literal-1'] = {
+    saludo: 'Hoy vas a aprender a encontrar lo que un texto **sí dice**, sin inventar ni recordar de memoria. Yo pregunto primero y tú compruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5] },
+    pasos: {
+      0: q('Lees: «Corte la cebolla en cuadritos y sofríala dos minutos». ¿Para qué crees que se escribió esa frase?', [
+        no('Para contar una historia', 'En una historia alguien vive algo. Aquí nadie vive nada: ¿qué te está pidiendo que hagas?'),
+        si('Para enseñar a hacer algo'),
+        no('Para dar una opinión', 'Una opinión dice lo que alguien piensa. ¿Esta frase dice qué piensa alguien o qué hacer?'),
+      ], 'Eso, para qué se escribe algo, tiene nombre. Mira.'),
+      2: q('«La tienda vende pan. Abre a las seis. Fía solo a los vecinos.» ¿Cuántos datos hay ahí?', [
+        no('Uno solo: la tienda', 'La tienda es de lo que se habla. Pero cada oración dice algo distinto de ella. ¿Cuántas cosas te cuentan?'),
+        si('Tres: uno por oración'),
+        no('Ninguno: no hay números', 'Un dato no tiene que ser un número. «Vende pan» también te informa algo, ¿verdad?'),
+      ], 'Cada cosa que el texto afirma es un dato. Míralo.'),
+      4: q('¿Cómo sabes dónde termina una oración y empieza otra?', [
+        no('Cuando cambia de renglón', 'Una oración larga puede ocupar dos renglones. ¿Qué marca de puntuación la cierra?'),
+        si('Por el punto'),
+        no('Cuando aparece una coma', 'La coma es una pausa corta dentro de la misma idea. ¿Qué signo cierra la idea del todo?'),
+      ], 'Y varias oraciones juntas forman algo más grande.'),
+      6: q('Ves solo el título «Cómo sembrar cilantro en tu balcón» y la fuente: un vivero. ¿Qué clase de texto esperas?', [
+        no('Un cuento sobre una planta', 'Un vivero vende y cuida plantas. ¿Para qué escribiría algo con «cómo» en el título?'),
+        no('Una noticia de última hora', 'Las noticias cuentan algo que pasó. «Cómo sembrar» no cuenta un hecho: ¿qué promete?'),
+        si('Unas instrucciones con pasos'),
+      ], 'Bien apostado. Mira de dónde sale cada pista.'),
+      8: {
+        antes: [{ elige: 'Te preguntan qué días abre la feria. Leíste el texto hace un rato y recuerdas «los jueves». ¿Qué haces?', opciones: [
+          no('Respondo «los jueves»: ya lo leí', 'La memoria suelta pedazos. ¿Y si el texto decía algo más justo después?'),
+          si('Vuelvo al texto y busco la oración'),
+          no('Elijo el día más lógico para una feria', 'Lo lógico para ti no es lo que dice el texto. ¿Dónde está la prueba?'),
+        ], bien: 'Mira qué se pierde si respondes de memoria.' }],
+        despues: [{ vamos: 8, otra: 'Es como pagar con lo que crees que tienes en el bolsillo: mejor sacar la billetera y contar. En lectura, la billetera es el texto.' }],
+      },
+      10: q('Un texto tiene cuatro párrafos sobre un problema del barrio. ¿Qué crees que suele hacer el último?', [
+        no('Presentar el problema por primera vez', 'Lo primero que se lee suele ser lo que abre el asunto. ¿Qué queda para el final?'),
+        si('Recoger todo en una idea'),
+        no('Dar un dato suelto que sobra', 'Un buen texto no guarda el final para lo que sobra. ¿Qué haría falta después de contar todo?'),
+      ], 'Cada párrafo tiene su oficio. Mira el mapa.'),
+      12: q('«Sembraron árboles en la ladera.» Si eso arregla un problema, ¿cómo llamarías a esa acción?', [
+        no('Causa', 'La causa explica por qué pasa el problema. Sembrar no explica el derrumbe: ¿qué hace con él?'),
+        si('Medida'),
+        no('Resultado', 'El resultado es lo que pasó después. Aquí todavía es la acción que alguien hizo.'),
+      ], 'Mira las palabras del margen, cada una con su ejemplo.'),
+      13: { antes: [{ solo: 'cero', di: 'Un truco para el margen: si alguien **hace** algo, es medida; si algo **explica por qué**, causa; si algo **cambió**, resultado; si **toca a la gente**, lado social.' }] },
+      14: q('Un párrafo empieza: «Un trapiche es un molino que exprime la caña». ¿Qué hace ese párrafo?', [
+        no('Cuenta un recuerdo', 'Contar es narrar algo que pasó. ¿Aquí pasa algo o te explican qué es una cosa?'),
+        no('Compara dos cosas', 'Para comparar hacen falta dos cosas lado a lado. ¿Ves dos aquí?'),
+        si('Define qué es algo'),
+      ], 'Al margen va un verbo. Mira los seis párrafos.'),
+      16: q('Solo ves los comienzos de cada párrafo. Preguntan «¿cuánto vale mantener el banco de semillas?». ¿Cuál comienzo buscas?', [
+        no('El que dice «vale», palabra por palabra', 'El texto puede usar otra palabra que dice casi lo mismo. ¿Qué palabra habla de lo que algo vale?'),
+        si('El que habla del costo'),
+        no('El primero, porque ahí está todo', 'El primero presenta el tema. Cada dato tiene su propio párrafo: ¿cuál promete dinero?'),
+      ], 'La pista viene a veces disfrazada. Mira.'),
+      18: q('Un bus salió a las ocho y llegó a las once. Alguien dice «el viaje duró tres horas». ¿Eso está escrito?', [
+        no('Sí, está escrito', 'Busca «tres horas» en el texto. ¿Aparece así o lo sacaste tú?'),
+        si('No, pero sale de juntar las dos horas'),
+        no('No, es inventado', 'Inventado es lo que no tiene de dónde salir. ¿De verdad no tienes con qué calcularlo?'),
+      ], 'Hay tres casos distintos. Míralos.'),
+      20: {
+        antes: [{ elige: 'Si algo **podría ser falso** aunque todo lo escrito sea cierto, ¿se deduce del texto?', opciones: [
+          no('Sí, si es probable', 'Probable no es obligatorio. ¿Basta que algo sea posible para decir que el texto lo asegura?'),
+          si('No: deducir es que salga a la fuerza'),
+          no('Sí, si suena lógico', 'Muchas cosas suenan lógicas y son falsas. ¿Qué le pide la deducción a lo escrito?'),
+        ], bien: 'Esa es la diferencia entre deducir e inventar. Mira los tres escalones.' }],
+        despues: [{ vamos: 20, otra: 'Piensa en un detective: «la puerta estaba cerrada por dentro y no hay otra salida» obliga una conclusión. «El vecino es raro» no obliga nada.' }],
+      },
+      21: { pistas: ['Para cada frase pregúntate: ¿la puedo señalar tal cual?', 'Si Rita es hermana de Lucho, ¿es parte de su familia? Mira qué dice la otra oración de esa familia.'] },
+      22: q('Texto: «Las frutas se conservan mejor en la nevera». Opción: «Las frutas tienen vitaminas». ¿El texto lo dice?', [
+        no('Sí, porque es verdad', 'Que sea cierto en el mundo no lo pone en el texto. ¿Puedes señalar la palabra «vitaminas»?'),
+        si('No, aunque sea cierto'),
+        no('Sí, se deduce de la nevera', 'Guardar algo en frío no obliga a pensar en vitaminas. ¿Sale a la fuerza o lo agregas tú?'),
+      ], 'Esa es la trampa más peligrosa. Mira.'),
+      24: q('Un párrafo dice que el domingo cierran la vía y familias y niños salen a montar. Un resumen dice «garantiza que nadie se caiga». ¿Qué tal?', [
+        no('Bien: resume todo', 'Busca en el párrafo algo sobre caídas. ¿Aparece?'),
+        no('Corto: se queda en un detalle', 'Un detalle es una parte cierta del párrafo. ¿Esto es una parte o algo que nadie escribió?'),
+        si('Promete de más'),
+      ], 'Un resumen se mide por su talla. Mira.'),
+      26: {
+        antes: [{ elige: 'Preguntan: «La biblioteca hace todo esto, EXCEPTO…». ¿Qué opción buscas?', opciones: [
+          no('La que más se repite en el texto', 'Repetirse no dice nada de quién lo hace. ¿Qué pide la palabra «excepto»?'),
+          si('La que el texto no prueba'),
+          no('La que suena más importante', 'La importancia no cuenta aquí. Excepto significa «menos»: ¿menos cuál?'),
+        ], bien: 'Y ojo con la palabra trampa. Mira.' }],
+        despues: [{ vamos: 26, otra: 'Es como pasar lista: cada opción levanta la mano y muestra su párrafo. La que no tiene párrafo que la respalde se queda sin puesto.' }],
+      },
+      28: q('«El agua del pozo está limpia», explica la enfermera. ¿De quién es esa afirmación?', [
+        no('Del autor: él la escribió', 'Escribirla no es lo mismo que afirmarla. ¿Qué dicen las comillas y «explica»?'),
+        si('De la enfermera'),
+        no('De nadie: es un dato', 'Todo dato tiene alguien que lo sostiene. Mira quién «explica».'),
+      ], 'Cada frase tiene dueño. Mira cómo se reconoce.'),
+      30: q('Texto: «La piscina abre de martes a domingo». Opción: «abre todos los días». ¿Qué trampa es?', [
+        no('Ninguna: es lo mismo', 'Cuenta los días de martes a domingo. ¿Cuál falta?'),
+        si('Leer rápido y no ver que falta un día'),
+        no('Que es cierto en la vida, pero no está', 'Aquí no se trata de algo del mundo: la opción habla del mismo horario. ¿Qué cambió?'),
+      ], 'Hay más trampas así. Míralas.'),
+      31: { antes: [{ solo: 'cero', di: 'Antes de tachar, toma cada frase y busca con el dedo la oración que la respalda. Si no la encuentras, se tacha.' }] },
+      32: q('En el examen, ¿cómo crees que suelen ser las opciones falsas de una pregunta «Según el texto…»?', [
+        no('Absurdas, fáciles de ver', 'Si fueran absurdas nadie caería. ¿Qué tienen que tener para engañar?'),
+        si('Suenan bien, pero no se pueden señalar'),
+        no('Las más largas', 'El largo no dice si algo está escrito. ¿Qué prueba usas tú?'),
+      ], 'Mira cómo cae cada una.'),
+    },
+    final: { elige: 'Para cerrar: «El gimnasio abre a las seis y presta toallas». Opción: «el gimnasio cuida la salud de todos». ¿Qué haces con ella?', opciones: [
+      no('La elijo: es verdad', 'Que sea cierto en la vida no lo pone en el texto. ¿Dónde está escrito?'),
+      no('La elijo: se deduce de las toallas', 'Prestar toallas no obliga a pensar en la salud de todos. ¿Sale a la fuerza?'),
+      si('La descarto: no la puedo señalar ni deducir'),
+    ], bien: 'Apostar, hacer el mapa y buscar la prueba: así se lee lo que el texto dice.' },
+    nota: 'Los textos de la lección son cortos para ver la idea. En un texto largo el método es el mismo: volver, señalar y no agregar.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-literal-2.js
+// Clase con tutor de icf-lc-literal-2 (palabras en contexto, referentes, conectores y signos, sinónimos que no encajan,
+// oficio de cada oración y opciones falsas que cambian un dato, un dueño o la fuerza).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-literal-2'] = {
+    saludo: 'Hoy vas a mirar el texto de cerca: qué quiere decir una palabra **en su oración**, a quién apunta un «ella» y qué hace un «pero». Yo pregunto y tú pruebas en la hoja.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('«El panadero madruga. Él abre a las cinco, pero cierra temprano.» ¿Qué hace la palabra «él»?', [
+        no('Nombra a una persona nueva', 'Si fuera alguien nuevo, ¿quién sería? Fíjate si ya se habló de alguien antes.'),
+        si('Apunta a alguien ya nombrado'),
+        no('Une dos ideas', 'Las palabras que unen van entre dos ideas, como «pero». ¿«Él» está entre dos ideas o señala a alguien?'),
+      ], 'Cada palabra tiene su trabajo. Mira los tres.'),
+      2: q('«Tomó el bus» y «tomó una decisión». ¿La palabra «tomó» significa lo mismo en las dos?', [
+        no('Sí: una palabra tiene un solo sentido', 'Piensa en «banco»: el de sentarse y el del dinero. ¿Una palabra siempre dice lo mismo?'),
+        si('No: lo deciden las palabras vecinas'),
+        no('No se puede saber sin diccionario', 'No hace falta diccionario. ¿Qué palabras tiene al lado cada «tomó»?'),
+      ], 'Eso que deciden las vecinas tiene nombre. Mira.'),
+      4: q('«El rumor corre por el barrio.» ¿Qué significa «corre» aquí?', [
+        no('Va rápido con las piernas', 'Un rumor no tiene piernas. Pon esa idea en la oración: ¿tiene sentido?'),
+        si('Se extiende'),
+        no('Paga los gastos', 'Ese sentido existe, como en «corre con los gastos». ¿Un rumor paga algo?'),
+      ], 'Una palabra vale lo que vale en su oración. Mira tres casos.'),
+      6: q('Piden otra forma de decir «Colombia **encabeza** la tabla». ¿Cuál dirías?', [
+        no('Colombia dibuja la tabla', 'Cambia «encabeza» por «dibuja» y lee: ¿cuenta lo mismo del partido?'),
+        si('Colombia va de primera en la tabla'),
+        no('Colombia tapa la tabla', 'Tapar algo es cubrirlo. ¿Eso es lo que hace un equipo en una tabla de posiciones?'),
+      ], 'La buena puede ser una frase entera. Mira la prueba.'),
+      8: q('«La jardinera habló con el dueño del rosal. Ella sabía que este no aguanta el sol.» ¿A quién apunta «ella»?', [
+        no('Al dueño', '«Ella» es femenino. ¿«El dueño» es femenino?'),
+        si('A la jardinera'),
+        no('Al rosal', 'Mira el género: ¿«el rosal» va con «ella»? Y además, ¿un rosal sabe cosas?'),
+      ], 'Hay tres pruebas para seguir un hilo hacia atrás. Mira.'),
+      10: {
+        antes: [{ elige: 'Candidatos: los pescadores, las redes y el bote. «**Estas** estaban rotas.» ¿Qué descartas primero?', opciones: [
+          no('Lo que está más lejos en el texto', 'La distancia no decide. ¿Qué te dice «estas» sobre el género y el número?'),
+          si('Lo que no es femenino y plural'),
+          no('Lo que no se puede romper', 'El sentido sirve, pero va después. Hay una prueba más rápida que mira la forma de la palabra.'),
+        ], bien: 'Primero la forma, luego el sentido. Mira.' }],
+        despues: [{ vamos: 10, otra: 'Es como buscar a alguien en una fiesta: primero descartas por lo que salta a la vista (mujer, grupo) y, si quedan dos, preguntas quién hizo lo que se cuenta.' }],
+      },
+      11: { antes: [{ solo: 'cero', di: 'Pon cada candidato en lugar de «Este» y lee la oración completa. El que no tiene sentido se cae solo.' }] },
+      12: q('«Entrenó todo el año; **sin embargo**, no lo eligieron.» ¿Qué hace «sin embargo»?', [
+        no('Trae una consecuencia', 'Una consecuencia es lo que se espera que pase. ¿Era de esperar que no lo eligieran tras entrenar tanto?'),
+        si('Opone: pasó lo contrario de lo esperado'),
+        no('Suma otra idea del mismo lado', 'Sumar sería «además». ¿Las dos ideas van en la misma dirección o chocan?'),
+      ], 'Los conectores y los signos dicen cómo se unen las ideas. Mira.'),
+      14: q('«Entrené mucho ___ llegué de último.» ¿Qué conector va?', [
+        no('así que', '«Así que» trae lo que resulta. ¿Llegar de último resulta de entrenar mucho?'),
+        si('pero'),
+        no('además', '«Además» suma ideas del mismo lado. ¿Entrenar y llegar de último van del mismo lado?'),
+      ], 'Primero di qué hace la segunda idea. Mira.'),
+      15: { pistas: ['Para cada renglón, dilo en voz baja: ¿la segunda idea choca, resulta o se suma?', 'El trancón vino primero y hace que llegues tarde. ¿Qué conector trae lo que resulta?'] },
+      16: q('«La junta (elegida en marzo) pidió el parque.» Si quitas el paréntesis, ¿qué pasa?', [
+        no('La oración queda incompleta', 'Léela sin lo de adentro: «La junta pidió el parque». ¿Le falta algo para entenderse?'),
+        si('La oración sigue completa'),
+        no('Cambia quién pidió el parque', 'Sin el paréntesis la junta sigue siendo la que pide. ¿Qué agregaba entonces lo de adentro?'),
+      ], 'El paréntesis aclara. Mira qué hacen los demás signos.'),
+      18: q('«Fue una derrota **dura**.» ¿Qué palabra la reemplaza sin cambiar el sentido?', [
+        no('Rígida', 'Rígida sirve para una piedra o una tabla. ¿Una derrota es sólida?'),
+        no('Lenta', 'Cabe en la oración, pero dice otra cosa: que tardó. ¿Eso quería decir «dura»?'),
+        si('Dolorosa'),
+      ], 'Un sinónimo de diccionario puede romper la oración. Mira.'),
+      20: {
+        antes: [{ elige: '«Doña Rosa, de Pasto, vende arepas desde 1990.» ¿Qué oficio tiene esa oración dentro de un texto?', opciones: [
+          no('Da un consejo', 'Un consejo dice qué hacer, con «es mejor» o «debes». ¿Esta oración te recomienda algo?'),
+          si('Presenta un caso concreto'),
+          no('Dice para qué sirve algo', 'La utilidad suele venir con «sirve para». ¿Habla de para qué sirve una cosa?'),
+        ], bien: 'Nombre, lugar y fecha delatan el caso. Mira los otros oficios.' }],
+        despues: [{ vamos: 20, otra: 'Piensa en un partido: unas jugadas muestran a un jugador (caso), otras explican la táctica (utilidad), el marcador cambia (resultado) y el técnico grita qué hacer (consejo).' }],
+      },
+      22: q('Apuesta: «Con el semáforo las filas serán más largas». ¿Qué oración la desmiente?', [
+        no('«Los choferes se quejan del semáforo»', 'Una queja no mide nada. ¿Esa oración dice si la fila creció o bajó?'),
+        si('La que dice que la fila es más corta ahora'),
+        no('«Los peatones cruzan más tranquilos»', 'Los peatones son otro asunto. La apuesta habla de algo preciso: ¿de qué?'),
+      ], 'Desmiente la que habla de lo mismo y dice lo contrario. Mira.'),
+      24: q('Texto: «La junta compró libros que se prestan a veces». Opción: «la rectora compró libros». ¿Qué cambió la opción?', [
+        no('Un número', '¿Hay algún número en esa opción que no coincida? Mira mejor quién hace la acción.'),
+        si('Quién lo hizo'),
+        no('La fuerza: agrandó lo dicho', 'Agrandar es cambiar «a veces» por «siempre». Aquí la acción es la misma: ¿qué otra cosa cambió?'),
+      ], 'Hay tres trampas típicas. Míralas caer.'),
+      25: { pistas: ['Pon cada opción junto a las dos oraciones y busca qué palabra no coincide.', 'Una dice «todas» cuando el texto habla de una; otra cambia el número de canchas; otra cambia a quien prometió.'] },
+      26: q('«Le pusimos velas al pastel y lo partimos.» Alguien dice que «lo» son las velas. ¿Por qué falla?', [
+        no('Porque las velas no se parten', 'El sentido ayuda, pero hay una razón antes: mira la forma de «lo» y de «velas».'),
+        si('«Lo» es masculino singular y «velas» no'),
+        no('Porque «lo» siempre apunta a lo primero que se nombró', 'No hay una regla de primero o último. Lo que manda es si concuerdan. ¿Concuerdan?'),
+      ], 'Elegir lo más cercano es uno de tres errores. Mira los otros.'),
+      28: q('Pregunta: ¿qué palabra puede reemplazar a «frenó» en «la lluvia frenó la obra»?', [
+        no('Calmó', 'Calmar sirve para una persona brava. ¿Una obra se pone brava?'),
+        no('Aceleró', 'Ponla en la oración: dice justo lo contrario. ¿Era eso?'),
+        si('Detuvo'),
+      ], 'El método del examen es el mismo. Mira.'),
+    },
+    final: { elige: 'Para cerrar: «Los vecinos pintaron las bancas del parque; sin embargo, al otro día las rayaron». ¿Qué es lo correcto?', opciones: [
+      no('«Las» apunta al parque', '«Las» es femenino y plural. ¿«El parque» lo es?'),
+      no('«Sin embargo» trae una consecuencia de pintarlas', 'Rayarlas no resulta de pintarlas: pasó lo que nadie quería. ¿Eso es resultado o choque?'),
+      si('«Las» son las bancas y «sin embargo» opone'),
+    ], bien: 'Palabra en su oración, hilo por género, número y sentido, y el conector que dice cómo se unen: ya lees de cerca.' },
+    nota: 'Los ejemplos son oraciones sueltas para ver la idea. En un texto largo el referente puede estar varias oraciones atrás; la prueba es la misma.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-literario-1.js
+// Clase con tutor de icf-lc-literario-1 (texto literario: narrador y autor, personajes por sus actos, el cambio del cuento,
+// el narrador que sabe poco). Antes de cada explicación, el estudiante predice qué muestra el cuento.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-literario-1'] = {
+    saludo: 'Hoy vas a leer un cuento por dentro: quién lo cuenta, cómo son sus personajes y qué cambia de principio a fin. Yo pregunto y tú buscas las pistas.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('«Ayer llovió en Medellín» y «La lluvia recorrió el barrio buscando a Rosa». ¿En qué se diferencian?', [
+        no('En nada: las dos hablan de lluvia', 'El tema se parece, pero ¿la lluvia de verdad puede buscar a alguien?'),
+        si('Una informa algo real y la otra inventa un mundo'),
+        no('La segunda es una noticia más larga', 'Una noticia cuenta hechos que pasaron. ¿Pasó de verdad que la lluvia buscara a Rosa?'),
+      ], 'Eso que inventa un mundo con palabras es la literatura.'),
+      2: {
+        antes: [{ elige: 'Un señor de 80 años escribe un cuento que empieza: «Tengo siete años y hoy perdí un diente». ¿Quién cuenta?', opciones: [
+          no('El señor de 80 años', 'Él escribió el libro, sí. Pero ¿quién dice «tengo siete años»?'),
+          si('Un niño inventado por el autor'),
+          no('Nadie: es una descripción', '«Tengo» y «perdí» están en primera persona. Alguien habla de sí mismo.'),
+        ], bien: 'Autor y narrador no son lo mismo. Mira.' }],
+        despues: [{ vamos: 2, otra: 'Es como un actor que hace de villano: el actor puede ser amable, pero el villano no. El autor es el actor; el narrador es el papel que interpreta.' }],
+      },
+      3: { antes: [{ solo: 'cero', di: 'Si quien cuenta dice «yo», «mi» o «me», está dentro de la historia. Si dice «él» o «ella», cuenta desde afuera.' }] },
+      4: q('En el pueblo dicen que don Ramiro es tacaño. Pero cada noche deja pan en la puerta de un vecino sin que lo vean. ¿Cómo es él?', [
+        no('Tacaño, porque lo dice el pueblo', 'Eso es lo que dicen otros. ¿Qué muestra lo que hace él cada noche?'),
+        si('Generoso, y no busca que lo sepan'),
+        no('No se puede saber', 'El texto no usa un adjetivo, pero sí cuenta acciones. Las acciones hablan.'),
+      ], 'A un personaje se le conoce por sus actos.'),
+      5: { pistas: ['¿Por qué alguien revisaría tres veces la misma cerradura?', 'Acostarse y volver a levantarse: ¿está tranquilo o algo no lo deja en paz?'] },
+      6: q('Una niña le tiene miedo al perro del vecino. Un día lo oye llorar, enredado en una cerca, y lo suelta. ¿Dónde buscas el tema del cuento?', [
+        no('Solo en la primera oración', 'El comienzo es solo una parte. ¿Qué cambia entre la niña del principio y la del final?'),
+        si('En lo que cambia entre el comienzo y el final'),
+        no('En el nombre del perro', 'Un nombre no dice de qué trata el cuento. Mira qué cambió en la niña.'),
+      ], 'Un cuento vive de un cambio.'),
+      7: { antes: [{ solo: 'cero', di: 'Tres marcas: «nunca» o «siempre» suelen abrir la situación; «un día» la rompe; «ahora» o «desde entonces» la cierran.' }] },
+      8: {
+        antes: [{ elige: 'Narra un niño: «Mi papá viaja por gusto. Vuelve con las manos rotas y la ropa llena de cemento». ¿Por qué viaja el papá?', opciones: [
+          no('Por gusto, como dice el niño', 'El niño cree eso, pero mira las pistas: manos rotas y cemento. ¿Suena a paseo?'),
+          si('Para trabajar duro'),
+          no('No se sabe nada', 'Sí hay pistas: el cemento y las manos. ¿Qué tipo de viaje deja eso?'),
+        ], bien: 'El lector puede entender más que el narrador.' }],
+        despues: [{ vamos: 8, otra: 'Como cuando un amigo te cuenta que «el profe lo tiene montado»: le crees a medias y miras los hechos. Las notas y las faltas pueden contar otra historia.' }],
+      },
+      9: { pistas: ['Junta lo que dice la hermana con lo que se oye.', 'Si dijo que no le gusta bailar, ¿por qué cruje el piso con música cada noche?'] },
+      10: q('Te preguntan: «Del personaje se puede afirmar que…». ¿Dónde buscas la respuesta?', [
+        no('En lo que dicen de él los vecinos', 'Las opiniones de otros pueden ser la trampa. ¿Qué es más confiable?'),
+        si('En lo que el personaje hace'),
+        no('En su oficio, aunque el texto no lo diga', 'Inventar un dato es salirse del texto. Quédate con lo que está.'),
+      ], 'Así se resuelve en el examen.'),
+      11: { pistas: ['No abrirla y limpiarla cada día: junta las dos acciones.', '¿Alguien cuida cada día algo que no le importa?'] },
+    },
+    final: { elige: 'Para cerrar: narra una niña: «Mi abuelo dice que ya no extraña el campo. Cada mañana riega sus matas del balcón y les habla». ¿Qué se deduce?', opciones: [
+      no('Que no extraña el campo', 'Eso dice él. ¿Qué muestra lo que hace cada mañana?'),
+      si('Que sí extraña el campo, aunque diga otra cosa'),
+      no('Que la niña es la autora del cuento', 'Ella cuenta, pero el autor puede ser otra persona. Además, la pregunta es por el abuelo.'),
+    ], bien: 'Narrador, actos y cambio: ya lees un cuento por dentro.' },
+    nota: 'Los cuentos de las figuras son cortos y escritos para la lección; en un cuento largo el cambio puede ser más sutil.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-literario-2.js
+// Clase con tutor de icf-lc-literario-2 (lenguaje figurado: literal y figurado, símil y metáfora, personificación,
+// hipérbole, ironía, símbolo y contexto). Antes de cada explicación, el estudiante traduce una figura.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-literario-2'] = {
+    saludo: 'Hoy vas a traducir frases que no dicen lo que parecen: «me muero de hambre», «un corazón de oro». Las usas todos los días. Yo pregunto y tú las descifras.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Tu amigo dice: «Ese examen fue un hueso». ¿Qué quiere decir?', [
+        no('Que el examen tenía un dibujo de un hueso', 'Eso sería leerlo tal cual. ¿Alguna vez un examen ha sido de verdad un hueso?'),
+        si('Que el examen fue difícil'),
+        no('Que el examen estuvo fácil', 'Piensa en morder un hueso: ¿es algo que se hace sin esfuerzo?'),
+      ], 'Hay dos maneras de leer una frase. Mira.'),
+      1: { antes: [{ solo: 'cero', di: 'Para cada frase pregúntate: si esto pasara tal cual, ¿sería posible? Si no, tradúcelo a lo que de verdad le pasa a la persona.' }] },
+      2: q('«Sus manos eran como la corteza de un árbol» y «Sus manos eran corteza». ¿Qué tienen en común?', [
+        no('Nada: una es real y la otra inventada', 'Las dos hablan de las mismas manos. ¿Qué se parece entre una mano y una corteza?'),
+        si('Las dos dicen que las manos están ásperas y gastadas'),
+        no('Las dos dicen que la persona es un árbol', 'Solo se habla de las manos, y no se vuelven árbol de verdad. ¿Qué rasgo comparten?'),
+      ], 'Cambia una sola palabra entre las dos. Mira cuál.'),
+      3: { pistas: ['Busca la frase que no usa «como».', 'De las otras, una compara con «como» y otra describe tal cual.'] },
+      4: q('«La puerta se quejó al abrirla». ¿Qué pasó de verdad?', [
+        no('La puerta habló', 'Una puerta no tiene voz. ¿Qué ruido hace una puerta vieja al abrirse?'),
+        si('La puerta chirrió, como si se quejara'),
+        no('Alguien se quejó de la puerta', 'La frase dice que la puerta hizo algo. Piensa qué sonido le dieron como si fuera de persona.'),
+      ], 'Se puede dar vida a las cosas o exagerar. Mira.'),
+      5: { pistas: ['Pregúntale a cada frase: ¿le da vida a algo, exagera o dice lo contrario?', 'Decir «¡qué silencio!» en medio del ruido es decir lo contrario.'] },
+      6: {
+        antes: [{ elige: 'En una casa siempre ponían un plato de más en la mesa. Nadie lo usaba. ¿Qué crees que representa?', opciones: [
+          no('Que la familia tenía platos de sobra', 'Si fuera por sobrar, cualquier día lo quitarían. ¿Por qué nadie lo quita?'),
+          si('Que esperan a alguien que falta'),
+          no('Que les gusta la mesa bien puesta', 'Eso no explica por qué siempre es uno solo y nadie lo toca. ¿Para quién sería?'),
+        ], bien: 'Un objeto puede cargar con algo más.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en la camiseta de un hermano que se fue a estudiar lejos: nadie la usa, nadie la bota. Cuando por fin la guardan, algo cambió en la familia.' }],
+      },
+      7: { antes: [{ solo: 'cero', di: 'Un símbolo cambia junto con el personaje. Mira cómo está la ventana al comienzo y al final, y cómo está ella.' }] },
+      8: {
+        antes: [{ elige: '«Cuando el hijo se fue, la casa quedó en invierno». ¿De qué habla «invierno»?', opciones: [
+          no('Del clima: empezaron las lluvias', 'Fíjate qué pasó justo antes: el hijo se fue. ¿Tiene que ver con el clima?'),
+          si('De la tristeza que dejó su partida'),
+          no('De que la casa quedó fría porque se dañó algo', 'Nada en la oración habla de daños. ¿Qué cambió en la casa cuando él salió?'),
+        ], bien: 'Una figura no tiene un sentido fijo. Mira tres usos de la misma palabra.' }],
+        despues: [{ vamos: 8, otra: 'Es como la palabra «brutal»: si un amigo dice que el concierto estuvo brutal, es buenísimo; si es un noticiero hablando de un choque, es terrible. Decide lo que está pasando.' }],
+      },
+      9: { pistas: ['Pregúntate qué pasa entre dos personas después de pelear.', 'Un muro separa. ¿Hay ladrillos de verdad entre los hermanos?'] },
+      10: q('«Desde que cerró la fábrica, el pueblo es un reloj parado». ¿Qué quiere decir?', [
+        no('Que el reloj del pueblo se dañó', 'Esa lectura se queda en las palabras. ¿Qué pasó con la fábrica y qué hace un reloj parado?'),
+        si('Que en el pueblo la vida se detuvo'),
+        no('Que el pueblo llega tarde a todo', 'Usa la idea de tiempo, pero le cambia el sentido. ¿Un reloj parado atrasa o no se mueve?'),
+        no('Que el pueblo desapareció', 'Un reloj parado sigue ahí, solo quieto. ¿El pueblo dejó de existir?'),
+      ], 'Así se resuelve en el examen.'),
+      11: { pistas: ['¿El mundo se le cayó encima de verdad?', 'Piensa cómo se siente alguien que recibe una noticia muy dura.'] },
+      12: { pistas: ['Un reloj no muere: ¿a quién se parece aquí?', 'Darle cuerda sería seguir adelante. ¿Por qué nadie quiere?'] },
+    },
+    final: { elige: 'Para cerrar: «Desde que llegó la nieta, la abuela es una planta recién regada». ¿Qué quiere decir?', opciones: [
+      no('Que la abuela cuida plantas', 'Eso sería leerlo tal cual. ¿Qué le pasa a una planta seca cuando la riegan?'),
+      si('Que la abuela revivió y está contenta'),
+      no('Que la abuela está mojada', 'Nadie le echó agua a la abuela. Traduce lo que le pasa a la planta.'),
+      no('Que la abuela está cansada', 'Una planta recién regada se levanta. ¿Eso suena a cansancio?'),
+    ], bien: 'Traducir y mirar el contexto: ya lees las figuras.' },
+    nota: 'Los nombres de las figuras (metáfora, hipérbole, ironía) ayudan a hablar de ellas, pero lo que se pregunta casi siempre es qué quieren decir.',
+  };
+})();
+;
+//#archivo js/tutor-icf-lc-literario-3.js
+// Clase con tutor de icf-lc-literario-3 (poesía: verso, estrofa, voz poética, repetición, tema y tono, el tono que choca).
+// Antes de cada explicación, el estudiante predice quién habla y con qué sentimiento.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-lc-literario-3'] = {
+    saludo: 'Hoy vas a leer poemas sin miedo: quién habla, qué se repite y con qué sentimiento. Un poema es corto, pero cada palabra pesa. Yo pregunto y tú escuchas.',
+    salta: { repaso: [0, 1] },
+    pasos: {
+      0: q('Un poema dice: «Soy el árbol de la esquina, / me cuelgan cometas y nidos». ¿Quién habla?', [
+        no('El poeta, que se llama Árbol', 'El poeta escribe, pero aquí le presta la voz a alguien. ¿Quién dice «soy»?'),
+        si('Un árbol al que el poeta le dio voz'),
+        no('Nadie: es una descripción', '«Soy» y «me cuelgan» están en primera persona. Alguien habla de sí mismo.'),
+      ], 'Ese que habla tiene nombre. Mira.'),
+      1: { antes: [{ solo: 'cero', di: 'Busca la palabra «soy» o «yo»: quien la dice es la voz poética, aunque sea un objeto.' }] },
+      2: q('«Soy la silla del patio, / guardo el peso de los que se fueron». ¿Es la voz del poeta?', [
+        no('Sí: el poeta siempre habla de sí', 'Fíjate en «soy la silla». ¿El poeta es una silla?'),
+        si('No: es una silla que el poeta inventó para decir algo'),
+        no('Sí, porque el poeta la firma', 'Firmar es escribir, no hablar dentro del poema. Pregunta quién dice «soy».'),
+      ], 'La voz y el poeta no son la misma persona.'),
+      4: {
+        antes: [{ elige: '«Vuelvo a la casa, / vuelvo a la puerta, / vuelvo a tu nombre. / Y no estás». ¿Dónde crees que está el golpe del poema?', opciones: [
+          no('En el primer verso', 'El primero abre la serie. ¿Pasa algo distinto ahí o se repite?'),
+          no('En la palabra «puerta»', 'Una palabra suelta no basta. Mira cuál verso no sigue el «vuelvo».'),
+          si('En el verso que rompe la repetición'),
+        ], bien: 'Repetir hace que algo pese. Mira.' }],
+        despues: [{ vamos: 4, otra: 'Como un tambor que golpea igual tres veces y a la cuarta se calla: ese silencio se oye más que los golpes. El verso que rompe el patrón es ese silencio.' }],
+      },
+      5: { pistas: ['Tres versos empiezan con la misma palabra. Cuéntalos.', 'Busca el verso que ya no empieza con «nadie».'] },
+      6: q('«Cosía mi abuela botones, / cosía la tarde al mantel, / y una noche, sin hilo, / se nos descosió». ¿De qué habla en el fondo?', [
+        no('De costura y botones', 'Eso está en la superficie. ¿Qué querrá decir que la abuela «se descosió» sin hilo?'),
+        si('De perder a quien une a la familia'),
+        no('De que la abuela se cansó de coser', 'Mira el último verso: no habla de la tela, habla de «nos». ¿Qué se rompió?'),
+      ], 'Ahí se ven tema y tono.'),
+      7: { antes: [{ solo: 'cero', di: 'El **tono** es el sentimiento con que habla la voz. Fíjate si cambia después de una palabra como «aun así».' }] },
+      8: {
+        antes: [{ elige: '«Qué bonita la fiesta, / todos bailan en la sala; / yo cuido tu silla vacía / por si vuelves a la casa». ¿Cuál es el tono?', opciones: [
+          no('Alegre, porque hay fiesta', 'La fiesta es de los demás. ¿Qué hace la voz mientras todos bailan?'),
+          si('Triste: la voz espera a alguien que no está'),
+          no('Enojado con los que bailan', 'La voz no les reclama nada. Mira qué cuida y para qué.'),
+        ], bien: 'Mira cómo choca lo de afuera con lo que siente la voz.' }],
+        despues: [{ vamos: 8, otra: 'Es como estar en un cumpleaños con música a todo volumen mientras esperas un mensaje que no llega. La fiesta suena, pero tú no estás en ella.' }],
+      },
+      9: { pistas: ['Un regalo bonito no garantiza un tono alegre.', 'Mira la última palabra: ¿cómo mira la voz el mar?'] },
+      10: q('«Soy la quebrada del pueblo: / me tiraron llantas y botellas, / y aun así les doy agua cada mañana». ¿Qué expresa la voz?', [
+        no('Que el poeta vive junto a una quebrada', 'Ojo: aquí no habla el poeta. ¿Quién dice «soy»?'),
+        si('Que reprocha el daño, pero sigue dando'),
+        no('Que está feliz con la basura', 'Nadie está feliz con llantas encima. ¿Qué cambia con el «aun así»?'),
+        no('Que enseña a reciclar', 'El poema no da instrucciones. Escucha la queja y lo que hace después.'),
+      ], 'Así se resuelve en el examen.'),
+      11: { pistas: ['Mira con qué sueña cada noche.', 'Tiene luz, ruido y prisa. ¿Y qué no tiene?'] },
+      12: { pistas: ['Compara por qué canta el mar.', 'La voz sí tiene memoria. ¿Qué hace en vez de cantar?'] },
+    },
+    final: { elige: 'Para cerrar: «Soy la cancha del barrio, / me llenaron de huecos, / y aun así cada tarde / me llueven goles». ¿Qué expresa la voz?', opciones: [
+      no('El poeta cuenta que juega fútbol', 'Aquí habla otro. ¿Quién dice «soy»?'),
+      no('Solo una queja por los huecos', 'La queja está, pero después llega un «aun así». ¿Qué agrega?'),
+      si('Una cancha maltratada que igual sigue dando alegría'),
+    ], bien: 'Quién habla, qué se repite y con qué tono: ya lees un poema.' },
+    nota: 'En los poemas de la lección la voz casi siempre se presenta con «soy»; en otros poemas hay que deducirla de pistas más sutiles.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-argumenta-1.js
+// Clase con tutor de icf-ma-argumenta-1 (validar afirmaciones: razón, «si… entonces», basta o hace falta, pasos justificados
+// y razones que suenan bien pero fallan). Las preguntas se responden antes de ver cada explicación.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-argumenta-1'] = {
+    saludo: 'Hoy vas a aprender a no creerle a una frase solo porque suena bien: a revisarla con una razón o con un caso. Yo pregunto y tú decides.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Alguien dice: «todo número que termina en 4 es múltiplo de 4». ¿Cómo lo revisas?', [
+        no('Le creo: suena razonable', 'Sonar bien no es una razón. ¿Qué número que termina en 4 podrías probar?'),
+        si('Pruebo con un caso, como el 14'),
+        no('Pregunto a cuántas personas les parece cierto', 'En matemáticas no se vota. ¿Qué puedes hacer tú con un número concreto?'),
+      ], 'Mira cómo se revisa.'),
+      1: q('Un precio de 100 baja el 20 % y después sube el 20 %. ¿En cuánto queda?', [
+        no('En 100: bajó y subió lo mismo', 'El segundo 20 % no se saca de 100. ¿De cuánto se saca si el precio ya bajó?'),
+        si('En 96'),
+        no('En 104', 'Después de bajar, el precio es más pequeño. ¿El 20 % de algo más pequeño es más o es menos?'),
+      ], 'Ese error suena muy lógico. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'Darle la vuelta a una frase es otra frase. Busca un número par cualquiera y mira en qué termina.' }] },
+      3: q('«Si un número es múltiplo de 6, es par.» ¿Vale también al revés: «si es par, es múltiplo de 6»?', [
+        no('Sí, es la misma frase', 'Cambiar el orden cambia lo que se afirma. ¿El 8 es par? ¿Es múltiplo de 6?'),
+        si('No: hay pares que no son de 6'),
+        no('Sí, porque 6 es par', 'Que el 6 sea par no hace que todo par sea de 6. Busca un par pequeño que no esté en la tabla del 6.'),
+      ], 'Mira los conjuntos.'),
+      4: {
+        antes: [{ solo: 'cero', di: 'Piensa en círculos: «llueve» está dentro de «piso mojado». Si estás fuera del grande, ¿puedes estar en el chico?' }],
+        pistas: ['El piso seco está fuera del círculo grande.', 'Si estás fuera del grande, ¿puedes estar dentro del pequeño?'],
+      },
+      5: {
+        antes: [{ elige: 'Para que un número sea múltiplo de 10, ¿ser par basta o solo hace falta?', opciones: [
+          no('Basta: todo par es de 10', 'Prueba con el 6. ¿Es par? ¿Es múltiplo de 10?'),
+          si('Solo hace falta'),
+          no('Ni basta ni hace falta', 'Busca un múltiplo de 10 que sea impar. ¿Lo encuentras?'),
+        ], bien: 'Mira la diferencia.' }],
+        despues: [{ vamos: 5, otra: 'Tener cédula hace falta para votar, pero no basta: además hay que estar inscrito. Hacer falta es una puerta; bastar es entrar.' }],
+      },
+      6: { pistas: ['Un equilátero tiene sus tres lados iguales.', 'Deja dos lados iguales y haz el tercero distinto.'] },
+      7: q('Para hallar el 12 % de 500, alguien saca el 10 % y el 2 % y los suma. ¿Vale ese camino?', [
+        no('No, solo vale multiplicar por 0.12', 'Pregúntate si 10 % más 2 % es 12 %. Si cada paso es cierto, ¿por qué no valdría?'),
+        si('Sí, si cada paso es cierto'),
+        no('No, porque los porcentajes no se suman', 'Porcentajes de la misma cantidad sí se suman: la mitad más la mitad es el todo.'),
+      ], 'Mira los pasos.'),
+      8: { pistas: ['Cada casilla es el 5 %.', '¿Cuántas veces cabe 5 % en 15 %?'] },
+      9: {
+        antes: [{ elige: 'Camila: «subió el 20 % y luego bajó el 20 %, así que quedó igual». ¿Qué harías antes de creerle?', opciones: [
+          no('Nada: más veinte y menos veinte se anulan', 'Eso pasa si se suman y restan cantidades fijas. ¿Aquí los 20 % salen de la misma base?'),
+          si('Probar con un precio, como 100'),
+          no('Pedirle otra razón que suene mejor', 'Otra frase bonita tampoco prueba nada. ¿Qué cuenta harías tú?'),
+        ], bien: 'Mira qué pasa con 100.' }],
+        despues: [{ vamos: 9, otra: 'Si un caminante avanza el 20 % del camino que le falta y luego retrocede el 20 % de lo que lleva, no vuelve al punto de partida: las bases son distintas.' }],
+      },
+      10: {
+        antes: [{ solo: 'cero', di: 'El área de un cuadrado es lado por lado. Si los dos lados crecen, el área crece por los dos lados.' }],
+        pistas: ['Calcula el área con lado 3 y con lado 6.', 'Compara las dos áreas: ¿una es el doble de la otra?'],
+      },
+      11: q('3 camisetas de 20 mil por 50 mil: «ahorras más del 15 %». ¿Sobre qué base se saca el ahorro?', [
+        no('Sobre 50 mil, lo que pagas', 'El ahorro se compara con lo que habrías pagado sin oferta. ¿Cuánto era eso?'),
+        si('Sobre 60 mil, el precio sin oferta'),
+        no('Sobre 20 mil, una camiseta', 'Ahorraste en las tres, no en una. ¿Cuánto costaban las tres juntas?'),
+      ], 'Mira cómo se descartan las opciones.'),
+      12: { pistas: ['Saca 2 entre 5 como decimal.', 'Compara ese decimal con 0.5.'] },
+      13: { pistas: ['La frase va de «ser de 9» a «ser de 3».', '¿Luis la usó en esa misma dirección?'] },
+      14: q('«Todos los primos son impares.» Tres, cinco, siete y once la cumplen. ¿Qué la tumba?', [
+        no('Nada: ya hay muchos casos a favor', 'Mil casos a favor no cierran el asunto. ¿Hay algún primo que no sea impar?'),
+        si('Un solo primo que sea par'),
+        no('Muchos primos pares', 'Para tumbar un «todos» no hace falta una lista. ¿Cuántos casos en contra bastan?'),
+      ], 'Ese caso tiene nombre. Mira.'),
+    },
+    final: { elige: 'Para cerrar: un aviso dice «si compras 2, el segundo va a mitad de precio: ahorras el 50 %». ¿Es cierto?', opciones: [
+      no('Sí: la mitad es el 50 %', 'La mitad es solo del segundo. ¿Sobre qué total se saca el ahorro?'),
+      si('No: ahorras el 25 % del total'),
+      no('No: no ahorras nada', 'Pagas menos que dos precios completos. ¿Cuánto menos?'),
+    ], bien: 'Tu propia cuenta, la base correcta y una razón que lo demuestre: así se valida.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-argumenta-2.js
+// Clase con tutor de icf-ma-argumenta-2 (contraejemplos: todos, algunos y ninguno; uno basta; cumplir la condición y fallar
+// la conclusión; siempre o a veces; negativos, ceros y decimales). Antes de cada explicación, una predicción.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-argumenta-2'] = {
+    saludo: 'Hoy vas a ser abogado de los números: para tumbar una frase con «todos» basta un solo caso. Yo pregunto y tú buscas el que la tumba.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('En un salón de ocho, siete usan gafas y uno no. ¿«Todos usan gafas» es verdad?', [
+        no('Sí, casi todos usan', 'Casi todos no es todos. ¿Qué pasa con esa persona sin gafas?'),
+        si('No: basta uno sin gafas'),
+        no('Depende de cuántos haya en total', 'Aquí ya sabes cuántos hay. ¿Todos cumplen o alguien falla?'),
+      ], 'Mira las tres palabras.'),
+      1: q('Del 1 al 24, casi todos los primos son impares. ¿Qué basta para que «todos los primos son impares» sea falsa?', [
+        no('Que la mayoría sean pares', 'No hace falta tanto. ¿Cuántos casos en contra bastan para tumbar un «todos»?'),
+        si('Un solo primo par'),
+        no('Que haya un impar que no sea primo', 'Eso habla de los impares, no de los primos. La frase dice algo sobre los primos.'),
+      ], 'Mira la criba.'),
+      2: { antes: [{ solo: 'cero', di: 'Repasa los meses: la mayoría tiene 30 o 31 días. Busca el que se queda corto.' }] },
+      3: q('«Todos los impares son primos.» El 3 y el 5 la cumplen. ¿Qué número la tumba?', [
+        no('El 4', 'El 4 no es impar: la frase no habla de él. Busca un impar que no sea primo.'),
+        si('El 9'),
+        no('El 7', 'El 7 es impar y también primo: la cumple. Busca uno que se pueda partir en factores.'),
+      ], 'Con uno basta. Mira.'),
+      4: { pistas: ['Tiene que estar en la tabla del 3.', 'Y además tiene que ser par.'] },
+      5: {
+        antes: [{ elige: '«Si un número es mayor que 2, su cuadrado es mayor que 5.» ¿Cuál de estos sirve como contraejemplo?', opciones: [
+          no('El 1', 'El 1 no es mayor que 2. Si no cumple la condición, la frase no habla de él.'),
+          no('El 3', '3 al cuadrado es 9, que sí es mayor que 5. ¿Cumple o falla la conclusión?'),
+          si('El 2.1'),
+        ], bien: 'Cumple lo primero y falla lo segundo. Mira.' }],
+        despues: [{ vamos: 5, otra: 'Un contraejemplo es como un cliente que cumple todos los requisitos de una promoción y aun así no recibe el regalo: ahí falla la promesa.' }],
+      },
+      6: {
+        antes: [{ solo: 'cero', di: 'Sumar no siempre hace crecer. Piensa qué pasa si al 3 le sumas algo que no es positivo.' }],
+        pistas: ['Prueba con números cerca del cero.', '¿Y si el segundo número es negativo?'],
+      },
+      7: {
+        antes: [{ elige: '$6n + 5$ da primo con n de 0 a 4. ¿Qué n podría dar un número que no sea primo?', opciones: [
+          no('Ninguno: si dio cinco veces, da siempre', 'Cinco casos a favor no prueban un «todos». Busca un n que comparta factor con el 5.'),
+          si('n = 5'),
+          no('n = 6', 'Con 6, los sumandos son 36 y 5: no comparten factor. Busca un n que se parezca al número que se suma.'),
+        ], bien: 'Mira el factor común.' }],
+        despues: [{ vamos: 7, otra: 'Si cada fila de sillas tiene 5 y agregas otra fila de 5, siempre puedes armar un rectángulo de ancho 5: el total no puede ser primo.' }],
+      },
+      8: { pistas: ['Busca un n que comparta factor con el 3.', 'Prueba con n igual al número que se suma.'] },
+      9: q('Pruebas con 2 + 4 y con 6 + 8, y las dos sumas dan par. ¿Ya puedes decir que la suma de dos pares es siempre par?', [
+        no('Sí, ya probé dos casos', 'Dos casos no son todos los pares. ¿Qué podrías escribir que valga para cualquiera?'),
+        si('No: hace falta una razón general'),
+        no('No: hay que probar con cien casos', 'Cien casos tampoco son todos. ¿Hay forma de hablar de todos los pares a la vez?'),
+      ], 'Las letras valen por todos. Mira.'),
+      10: { pistas: ['Prueba con un n impar y con uno par.', 'Si n es par, ¿n² es par o impar? ¿Y al sumarle 1?'] },
+      11: {
+        antes: [{ elige: '«Si a es mayor que b, a² es mayor que b².» Con positivos funciona. ¿Dónde buscarías un contraejemplo?', opciones: [
+          no('En números muy grandes', 'Con positivos grandes la frase sigue cumpliéndose. ¿Qué otra clase de números no has probado?'),
+          si('En los negativos'),
+          no('No hay: es una regla de álgebra', 'No es una regla general. Prueba con 1 y con un número por debajo de cero.'),
+        ], bien: 'Mira con uno y menos tres.' }],
+        despues: [{ vamos: 11, otra: 'Al cuadrado le importa la distancia al cero, no el lado. Quien debe 3 está más abajo que quien tiene 1, pero más lejos del cero.' }],
+      },
+      12: { pistas: ['Con positivos, la mitad queda a la izquierda.', 'Prueba con el cero y con un negativo.'] },
+      13: q('«La suma de dos primos siempre es par.» ¿Qué debe tener la pareja que la tumba?', [
+        no('Que sume impar, sean primos o no', 'Si no son primos, la frase no habla de ellos. ¿Qué tienen que cumplir primero?'),
+        no('Que sean primos y sumen par', 'Esa pareja apoya la frase. Para tumbarla, ¿qué tiene que fallar?'),
+        si('Que sean primos y sumen impar'),
+      ], 'Mira cómo se descartan las opciones.'),
+      14: { pistas: ['Busca números que terminen en 4.', 'Divídelos entre 4: ¿alguno no da exacto?'] },
+      15: { pistas: ['¿Cada cuántos minutos coinciden un 4 y un 6?', 'Busca el primer número que esté en las dos tablas.'] },
+      16: q('Solo sabes que $x + y = 8$, con enteros desde 0. ¿Cuántas parejas cumplen?', [
+        no('Una sola', 'Prueba: 0 y 8, 1 y 7, 2 y 6… ¿se acaba en una?'),
+        si('Nueve parejas'),
+        no('Infinitas', 'Con enteros desde 0 no puedes pasarte de 8. Cuenta desde x = 0 hasta x = 8.'),
+      ], 'Ahí hace falta otro dato.'),
+    },
+    final: { elige: 'Para cerrar: «todo número multiplicado por sí mismo da más que él». ¿Cuál la tumba?', opciones: [
+      no('El 3', '3 por 3 da 9, que es más que 3. La cumple.'),
+      si('El 0.5'),
+      no('El −3', 'Un negativo por sí mismo da positivo, más grande que él. La cumple.'),
+    ], bien: 'Cumple la condición, falla la conclusión: ya cazas contraejemplos.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-argumenta-3.js
+// Clase con tutor de icf-ma-argumenta-3 (suficiencia de datos: una sola respuesta, lo que sobra, datos solos o juntos y el
+// dato escondido). Antes de cada explicación, el estudiante decide si la información alcanza.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-argumenta-3'] = {
+    saludo: 'Hoy no vas a resolver todo: vas a decidir si con los datos alcanza. Es como saber qué falta en la lista del mercado. Yo pregunto y tú juzgas.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Compraste 4 cuadernos iguales. ¿Puedes saber cuánto pagaste?', [
+        no('Sí: 4 cuadernos', 'Cuatro cuadernos de qué precio. ¿Pagarías lo mismo si cada uno costara mil o diez mil?'),
+        si('No: falta el precio de cada uno'),
+        no('Sí: siempre son 12 mil', 'Los cuadernos no tienen un precio fijo. ¿Qué dato te dice cuánto vale uno?'),
+      ], 'Mira cuándo alcanza.'),
+      1: q('Solo sabes que el promedio de tres compras es 12 mil. ¿Puedes saber cuánto se gastó en total?', [
+        no('No: faltan las tres compras', 'El promedio reparte el total en partes iguales. ¿Puedes deshacer ese reparto?'),
+        si('Sí: 36 mil'),
+        no('Sí: 12 mil', 'Ese es lo de una compra en promedio. ¿Cuántas compras hubo?'),
+      ], 'El dato estaba escondido. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'El volumen de una caja es largo por ancho por alto. Si sabes tres de esos cuatro números, el otro sale.' }] },
+      3: {
+        antes: [{ elige: 'Un rectángulo tiene perímetro 20. ¿Alcanza para saber su área?', opciones: [
+          no('Sí: el área es 20', 'El perímetro es el borde y el área lo de adentro: son cosas distintas. Prueba con dos rectángulos de borde 20.'),
+          si('No: hay varios rectángulos posibles'),
+          no('Sí: el área es 25', 'Eso sería si fuera un cuadrado. ¿Te dijeron que es cuadrado?'),
+        ], bien: 'Mira dos casos.' }],
+        despues: [{ vamos: 3, otra: 'Con el mismo cordón de 20 m puedes cercar un corral cuadrado o uno largo y angosto. El cordón es igual; lo que cabe adentro, no.' }],
+      },
+      4: { pistas: ['Cada dato solo permite muchos precios.', 'Busca el punto que está en las dos rectas.'] },
+      5: q('Se pregunta cuántos litros le caben a un tanque. Dan sus medidas, su color y su precio. ¿Qué datos sobran?', [
+        no('Las medidas', 'Sin medidas, ¿cómo sabrías cuánto cabe? Cambia el largo y mira si cambia la respuesta.'),
+        si('El color y el precio'),
+        no('Ninguno: todo dato sirve', 'Si el tanque fuera azul en vez de rojo, ¿le cabría distinto?'),
+      ], 'Mira cómo se prueba.'),
+      6: { pistas: ['Si el promedio de tres es 15, ¿cuánto suman los tres?', 'Quita lo que ya suman los otros dos.'] },
+      7: q('Tienes dos datos sobre un número. ¿Cómo sabes si alcanzan?', [
+        no('Los uso juntos desde el principio', 'Si los juntas de una vez, no sabrás si uno solo ya bastaba.'),
+        si('Pruebo cada uno solo y después los dos'),
+        no('Me quedo con el que parezca más útil', 'Parecer útil no es probar. ¿Qué respuestas deja cada dato por su cuenta?'),
+      ], 'En ese orden. Mira.'),
+      8: {
+        antes: [{ solo: 'cero', di: 'Para mostrar que un dato no decide, basta encontrar dos casos que lo cumplan con respuestas distintas.' }],
+        pistas: ['Pon y en un número fijo, como 5.', 'Busca un x par que quede por encima de y.'],
+      },
+      9: {
+        antes: [{ elige: 'Ana tiene tres notas (3, 4 y 3) y su promedio de cuatro notas es 3.5. ¿Se puede saber la cuarta?', opciones: [
+          no('No: falta la cuarta nota', 'El promedio por la cantidad de notas da el total. ¿Puedes sacar ese total?'),
+          si('Sí: sale del promedio'),
+          no('Sí: es 3.5, como el promedio', 'Una nota puede ser distinta del promedio. ¿Cuánto deben sumar las cuatro?'),
+        ], bien: 'Mira cómo sale.' }],
+        despues: [{ vamos: 9, otra: 'Si cuatro amigos pagan una cuenta a partes iguales y cada uno puso 3.5, la cuenta fue 14. Lo que falta sale restando lo que ya pusieron.' }],
+      },
+      10: { pistas: ['¿Cuánto tiempo pasó entre 8:20 y 10:50?', 'Distancia es velocidad por tiempo.'] },
+      11: q('El 30 % de todo el colegio usa bus. ¿Sirve para saber cuántos de once lo usan?', [
+        no('Sí: el 30 % de 120', 'Eso supone que en once el porcentaje es igual al del colegio. ¿Te lo dijeron?'),
+        si('No: once puede tener otro porcentaje'),
+        no('Sí, con el total del colegio', 'Con el total sabrías cuántos usan bus en todo el colegio, pero no cuántos de esos están en once.'),
+      ], 'Mira cómo se descartan las opciones.'),
+      12: { pistas: ['Recuerda la fórmula del área de un triángulo.', 'Ya tienes la base: ¿qué otra medida usa la fórmula?'] },
+      13: { pistas: ['Lo que no pongan los dos primeros lo pone el tercero.', '¿Cuánto es lo más que pueden poner los dos primeros juntos?'] },
+    },
+    final: { elige: 'Para cerrar: se quiere la edad de Marta. Dato 1: tiene 5 años más que su hermano. Dato 2: su hermano tiene 9. ¿Qué alcanza?', opciones: [
+      no('El dato 1 solo', 'Con el dato 1, Marta puede tener cualquier edad mayor que 5. ¿Cuántas respuestas deja?'),
+      no('El dato 2 solo', 'Saber la edad del hermano no dice nada de Marta sin la relación entre ellos.'),
+      si('Los dos datos juntos'),
+    ], bien: 'Una sola respuesta: la información alcanza. Ya juzgas datos.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-azar-1.js
+// Clase con tutor de icf-ma-azar-1 (contar casos: principio de multiplicación, de suma, casillas con reglas, repetidos y «al menos uno»).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-azar-1'] = {
+    saludo: 'Hoy vas a contar de cuántas maneras puede pasar algo sin escribirlas todas: cuándo se multiplica, cuándo se suma y cuándo hay que restar. Yo pregunto y tú pruebas.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Puedes escoger una fruta entre 3. ¿De cuántas maneras puede pasar?', [
+        no('1, porque escoges una sola', 'Escoges una, sí, pero ¿cuántas frutas distintas podrías haber escogido?'),
+        si('3'),
+        no('6', 'Para 6 tendrías que escoger dos cosas. Aquí es una sola fruta.'),
+      ], 'Cada manera es un caso. Y hay signos para contarlos.'),
+      1: q('Hay 3 sabores y 4 toppings, y cada copa lleva uno de cada uno. ¿Cuántas copas distintas hay?', [
+        no('7', 'Sumar sería pedir una sola cosa suelta. Aquí cada copa lleva sabor y además topping.'),
+        si('12'),
+        no('4', 'Cada sabor puede ir con cada topping. ¿Cuántas veces sale cada sabor en la vitrina?'),
+      ], 'Mira cómo crece la vitrina.'),
+      3: q('3 camisas y 2 gorras. Si pones las camisas en filas y las gorras en columnas, ¿qué es cada casilla?', [
+        no('Una camisa', 'Una camisa es toda una fila. Cada casilla cruza una fila con una columna.'),
+        si('Una pinta: una camisa con una gorra'),
+        no('Una gorra', 'Una gorra es toda una columna. ¿Qué junta la casilla?'),
+      ], 'Contar parejas es contar casillas.'),
+      5: q('2 camisas y 3 pantalones. ¿Cuántas pintas distintas hay?', [
+        no('5', 'Sumar sería ponerte o una camisa o un pantalón. Te pones los dos a la vez.'),
+        si('6'),
+        no('3', 'Con cada camisa salen 3 pintas. ¿Y con la otra camisa?'),
+      ], 'Cada rama se abre en tres.'),
+      6: { antes: [{ solo: 'cero', di: 'Cada sopa va con cada jugo. Busca cuántos jugos hacen que 3 sopas den 15 parejas.' }] },
+      7: {
+        antes: [{ elige: '4 sabores, 2 tamaños y algunas salsas dan 40 helados. ¿Cuántas salsas hay?', opciones: [
+          no('34', 'Restar no deshace un «por». Los helados salen de multiplicar las tres decisiones.'),
+          no('10', 'Dividiste solo entre los sabores. ¿Y los tamaños?'),
+          si('5'),
+        ], bien: 'Mira cómo se halla la decisión que falta.' }],
+        despues: [{ vamos: 7, otra: 'Piensa en cajas: cada salsa es una caja con las 8 parejas de sabor y tamaño. Si en total hay 40 helados, cuentas cuántas cajas de 8 caben.' }],
+      },
+      8: { pistas: ['Multiplica colores por sillas.', 'Divide 45 entre ese resultado.'] },
+      9: q('4 buses y 6 trenes. Si vas en bus o en tren, ¿cuántas formas de ir hay?', [
+        no('24', 'Multiplicar sería ir en bus y además volver en tren. Aquí escoges uno solo para ir.'),
+        si('10'),
+        no('6', 'Esos son solo los trenes. Los buses también te llevan.'),
+      ], 'Una sola cosa suma; dos decisiones multiplican.'),
+      11: q('Pides un solo producto: un buñuelo o un café. Hay 4 buñuelos y 3 cafés. ¿Cuántas opciones?', [
+        no('12', 'Doce sería si te llevaras un buñuelo y además un café. ¿Con cuántas cosas te quedas?'),
+        si('7'),
+        no('4', 'Esos son solo los buñuelos. También podrías pedir un café.'),
+      ], 'La clave no está en los números.'),
+      12: { pistas: ['Pregúntate con cuántas cosas te quedas al final en cada situación.', 'Si al final tienes dos cosas o haces dos planes, se multiplica.'] },
+      13: {
+        antes: [{ elige: 'De la casa al parque hay 3 calles y del parque al estadio 5. ¿Cuántos caminos pasan por el parque?', opciones: [
+          no('8', 'Sumar sería escoger una sola calle de todas. Pero haces los dos tramos.'),
+          si('15'),
+          no('5', 'Esos son los del segundo tramo. Cada una de las 3 primeras calles se combina con ellos.'),
+        ], bien: 'Y si hay caminos directos, se suman aparte.' }],
+        despues: [{ vamos: 13, otra: 'Piensa en un viaje con escala: cada vuelo de ida a la escala se junta con cada vuelo de la escala al destino. Los vuelos directos son otra lista aparte.' }],
+      },
+      14: { pistas: ['Los 2 directos se suman aparte: quítalos de 14.', 'Lo que queda debe ser 4 por las calles del segundo tramo.'] },
+      15: q('Dos letras distintas entre R, S, T, U y V. Si en la primera casilla ya pusiste R, ¿cuántas opciones quedan en la segunda?', [
+        no('5', '«Distintas» prohíbe repetir. ¿Puedes volver a usar la R?'),
+        si('4'),
+        no('3', 'Solo usaste una letra. Quita una, no dos.'),
+      ], 'Mira toda la clave.'),
+      16: { antes: [{ solo: 'cero', di: 'Prueba un número de letras, por ejemplo 6: la primera casilla tiene 6, la segunda una menos y el número tiene 4.' }], pistas: ['Divide 120 entre los 4 números.', 'Busca dos números seguidos que multiplicados den lo que quedó.'] },
+      17: {
+        antes: [{ elige: 'Cada luz está prendida o apagada. Con 3 luces, ¿de cuántas maneras puede quedar el grupo?', opciones: [
+          no('6', 'Eso es 2 más 2 más 2, o 2 por 3. Pero cada luz nueva combina con todo lo de antes.'),
+          si('8'),
+          no('3', 'Tres son las luces, no las maneras. Con una sola luz ya hay 2 maneras.'),
+        ], bien: 'Cada luz nueva duplica.' }],
+        despues: [{ vamos: 17, otra: 'Es como un chisme: cada persona que lo sabe se lo cuenta a otra y los que saben se duplican. Con cada luz pasa lo mismo con las maneras.' }],
+      },
+      18: { pistas: ['Pon una luz más: ¿las maneras suben en 2 o se duplican?', 'Multiplica doses hasta llegar a 128 y cuenta cuántos usaste.'] },
+      19: q('Un candado de 3 ruedas del 1 al 8, y la última solo acepta pares. ¿Qué cambia?', [
+        no('Todas las ruedas pierden opciones', 'La regla es solo para la última. ¿Las otras dos ruedas saben de esa regla?'),
+        si('Solo la última rueda pierde opciones'),
+        no('Nada, la regla no importa', 'Si la última solo acepta pares, no puede tener los 8 números. Algo sí cambia.'),
+      ], 'Primero la casilla con regla, después se multiplica.'),
+      20: { pistas: ['Si llegan hasta n, la primera rueda tiene n opciones.', 'La segunda solo tiene los impares: prueba números hasta que dé 45.'] },
+      21: {
+        antes: [{ elige: '16 van a nadar, 12 a correr y 4 hacen las dos cosas. ¿Cuántas personas hacen alguna?', opciones: [
+          no('28', 'Sumar cuenta a los 4 del centro dos veces: una en cada grupo.'),
+          si('24'),
+          no('32', 'Sumar los 4 otra vez los cuenta tres veces. Ellos ya estaban en los dos grupos.'),
+        ], bien: 'Lo que está en los dos se cuenta una vez.' }],
+        despues: [{ vamos: 21, otra: 'Si 16 compañeros te siguen en una red y 12 en otra, y 4 te siguen en las dos, esas 4 personas no son 8: son las mismas 4.' }],
+      },
+      22: { pistas: ['Suma los que cantan y los que bailan.', 'Lo que sobra sobre 14 es el cruce, contado dos veces.'] },
+      23: q('Dos preguntas de sí o no. ¿Qué es lo contrario de «al menos un sí»?', [
+        no('Exactamente un sí', 'Con un sí ya se cumple «al menos uno». Lo contrario no puede tener ninguno.'),
+        si('Ningún sí'),
+        no('Dos síes', 'Dos síes también cumplen «al menos uno». Busca lo que no lo cumple.'),
+      ], 'Juntos completan todos los casos.'),
+      24: { pistas: ['Escribe las 8 formas: SSS, SSN…', 'Solo una forma no tiene ninguna S.'] },
+      25: {
+        antes: [{ elige: 'Claves de 3 dígitos del 0 al 9. Para contar las que tienen al menos un 7, ¿qué es más fácil?', opciones: [
+          no('Contar las de un 7, dos 7 y tres 7', 'Se puede, pero hay muchos puestos posibles y es fácil enredarse. ¿Hay un camino más corto?'),
+          si('Contar todas y quitar las que no tienen ningún 7'),
+          no('Multiplicar 1 por 10 por 10', 'Así fijas el 7 en el primer puesto y olvidas las claves con el 7 en otro lugar.'),
+        ], bien: 'Mira la cuenta.' }],
+        despues: [{ vamos: 25, otra: 'Es como contar cuántos de tu curso tienen al menos un hermano: es más fácil contar a los hijos únicos y restarlos de todo el curso.' }],
+      },
+      26: { pistas: ['Con n letras hay n por n placas, y sin ninguna A hay una letra menos en cada puesto.', 'Prueba números hasta que la resta dé 11.'] },
+      27: q('Con las cifras 1, 2, 3 y 4, ¿cuántos números de dos cifras distintas hay?', [
+        no('16', 'Así contaste el 11, el 22, el 33 y el 44. Las cifras deben ser distintas.'),
+        si('12'),
+        no('8', 'Sumar 4 y 4 no arma parejas. Cada cifra de adelante va con varias de atrás.'),
+      ], 'Ese es uno de cuatro errores. Mira los demás.'),
+      28: { antes: [{ solo: 'cero', di: 'Dibuja dos círculos que se cruzan. Pon primero los 9 del cruce y después reparte el resto de cada grupo.' }] },
+      29: q('3 sopas, 5 platos y 2 postres. Un almuerzo lleva uno de cada uno. ¿Cuántos almuerzos hay?', [
+        no('10', 'Sumar contaría escoger una sola cosa del menú. El almuerzo lleva tres.'),
+        no('15', 'Te faltó el postre: cada sopa con plato puede ir con cualquiera de los 2 postres.'),
+        si('30'),
+      ], 'Mira cómo cae cada opción.'),
+      30: { pistas: ['¿Ana camina y además toma el bus, o escoge uno de los dos?', 'Si es una sola elección, los caminos se juntan.'] },
+      32: q('Con 7 letras distintas llenas dos puestos sin repetir. ¿Cuántas opciones tiene el segundo?', [
+        no('7', 'La letra del primer puesto ya se usó. ¿Puede repetirse?'),
+        si('6'),
+        no('5', 'Solo llenaste un puesto antes. Se gasta una opción, no dos.'),
+      ], 'Esa idea es la puerta a lo que sigue.'),
+    },
+    final: { elige: 'Para cerrar: un menú tiene 4 jugos y 3 postres. Pides un jugo y un postre, pero uno de los postres no se vende con el jugo de mora. ¿Cuántos pedidos hay?', opciones: [
+      no('12', 'Ese es el total sin la regla. Una pareja está prohibida.'),
+      no('7', 'Sumar sería pedir una sola cosa. Aquí pides dos.'),
+      si('11'),
+    ], bien: 'Multiplicar elecciones, sumar caminos aparte y restar lo que no sirve: ya cuentas sin escribir la lista.' },
+    nota: 'Todas las cuentas suponen que cada opción es distinta y se puede escoger. En problemas con reglas raras, a veces toca hacer la lista.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-azar-2.js
+// Clase con tutor de icf-ma-azar-2 (permutaciones y combinaciones: llenar puestos, factorial, si importa el orden y grupos sin orden).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-azar-2'] = {
+    saludo: 'Hoy vas a contar podios, filas y grupos. La pregunta que lo decide todo es una sola: si cambio a dos de lugar, ¿sale otra cosa? Yo pregunto y tú pruebas.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Entre 5 voluntarios, uno barre y otro trapea, y nadie hace los dos. ¿Cuántos pueden trapear después de escoger quién barre?', [
+        no('5', 'Quien barre ya tiene oficio. ¿Puede hacer los dos a la vez?'),
+        si('4'),
+        no('1', 'Solo se ocupó una persona. Las demás siguen libres.'),
+      ], 'Cada puesto gasta una opción.'),
+      1: q('Seis finalistas y tres premios distintos. ¿Cuántos pueden ganar la plata después del oro?', [
+        no('6', 'Quien ganó el oro no puede ganar también la plata.'),
+        si('5'),
+        no('3', 'Tres son los premios, no las personas que quedan.'),
+      ], 'Mira cómo se llena el podio.'),
+      3: q('Tres libros en un estante. ¿De cuántas maneras se pueden ordenar?', [
+        no('3', 'Con 3 maneras cada libro solo podría ir en un orden. Prueba: el primero puede ser cualquiera de los tres, ¿y el segundo?'),
+        si('6'),
+        no('9', 'Eso es 3 por 3, como si un libro pudiera ir en dos puestos. ¿Cuántos quedan para el segundo?'),
+      ], 'Esa cadena tiene nombre.'),
+      4: { antes: [{ solo: 'cero', di: 'Multiplica bajando: 1, luego por 2, por 3, por 4… y para cuando llegues a 720. Ahí cuentas cuántos números usaste.' }] },
+      5: q('7 cuadernos en 7 puestos. ¿Cuántas opciones tiene el último puesto?', [
+        no('7', 'A esa altura ya acomodaste 6 cuadernos. ¿Cuántos te quedan en la mano?'),
+        no('0', 'Si quedaran cero, el último puesto quedaría vacío. Hay tantos cuadernos como puestos.'),
+        si('1'),
+      ], 'Se multiplica hasta llegar a 1.'),
+      7: q('Mango y mora en un vaso, o mora y mango. ¿Es otro jugo?', [
+        no('Sí: el orden cambió', 'Cambió cómo lo nombras, pero ¿el vaso sabe distinto?'),
+        si('No: es el mismo vaso'),
+        no('Depende de cuál se echó primero', 'Al revolver da igual cuál cayó primero. ¿Cambia lo que tomas?'),
+      ], 'A veces el orden importa y a veces no.'),
+      8: { pistas: ['Cambia dos de lugar en cada caso.', 'Si el resultado queda igual, el orden no importa.'] },
+      9: {
+        antes: [{ elige: 'Ana preside y Luis es vocero. Si los cambias, ¿qué pasa?', opciones: [
+          no('Nada: son las mismas personas', 'Son las mismas personas, pero ¿hacen lo mismo? Ahora Luis preside.'),
+          si('Es otro resultado'),
+          no('Se anula la elección', 'No se anula: solo queda otra asignación. ¿Es la misma o distinta?'),
+        ], bien: 'Esa es la prueba del cambio.' }],
+        despues: [{ vamos: 9, otra: 'Piensa en las placas de un carro: ABC y CBA son placas distintas. Pero si invitas a Ana y a Luis a una fiesta, la lista es la misma escrita al revés.' }],
+      },
+      10: { pistas: ['Cambia dos de lugar en cada situación.', 'Si alguien notaría la diferencia, el orden importa.'] },
+      11: q('Siete corredoras y tres medallas. ¿Cuántos podios distintos hay?', [
+        no('21', 'Eso sería 7 por 3. Pero cada medalla no tiene 7 opciones: cada una gasta a una corredora.'),
+        si('210'),
+        no('18', 'Sumar 7, 6 y 5 no combina las decisiones. Son decisiones seguidas.'),
+      ], 'Con orden, cada puesto gasta una opción.'),
+      12: { pistas: ['Multiplica bajando desde 8.', 'Para cuando el producto llegue a 336 y cuenta los factores.'] },
+      13: {
+        antes: [{ elige: 'Nueve poemas, tres premios distintos. ¿Hasta qué número se multiplica bajando?', opciones: [
+          no('Hasta 1', 'Bajar hasta 1 llenaría nueve puestos. ¿Cuántos premios hay?'),
+          si('Hasta 7: tres números'),
+          no('Hasta 3', 'El 3 es la cantidad de premios, no el último factor. Cuenta tres números desde 9.'),
+        ], bien: 'Mira la cuenta.' }],
+        despues: [{ vamos: 13, otra: 'Es como repartir tres sillas de un bus entre nueve pasajeros: cuando se llenan las tres sillas se acaba la cuenta, aunque haya más gente de pie.' }],
+      },
+      14: { antes: [{ solo: 'cero', di: 'Hay 4 premios: cuenta cuatro números bajando desde 6. Si el renglón sigue después del cuarto, ahí hay algo de más.' }], pistas: ['¿Cuántos puestos hay que llenar?', 'Compara cuántos factores usó la cuenta con la cantidad de premios.'] },
+      15: q('Monitor y secretario se pueden elegir de 132 maneras. ¿Cuántas personas son?', [
+        no('66', 'Dividir entre 2 serviría si no hubiera cargos. Aquí son dos cargos distintos.'),
+        no('11', 'Con 11 personas: 11 por 10. ¿Da 132?'),
+        si('12'),
+      ], 'Se prueba con números seguidos.'),
+      16: { pistas: ['Busca dos números seguidos que multiplicados den 182.', 'Prueba con números cerca de 13 y 14.'] },
+      17: q('Sol, Luz y Mar forman un grupo. ¿De cuántas maneras se puede nombrar ese mismo grupo?', [
+        no('3', 'Hay tres formas de escoger quién va primero, pero después aún se ordenan los otros dos.'),
+        si('6'),
+        no('1', 'El grupo es uno, sí. Pero la pregunta es de cuántas formas se puede nombrar en orden.'),
+      ], 'Eso es lo que se repite al contar con orden.'),
+      18: { pistas: ['La primera baja de uno en uno: 5 por 4 por 3…', 'Las otras dos son divisiones: reparte en montones iguales.'] },
+      19: {
+        antes: [{ elige: 'Con 7 personas hay 210 maneras de escoger 3 con orden. Sin orden, ¿cuántos grupos hay?', opciones: [
+          no('70', 'Dividiste entre 3. Pero un grupo de 3 se puede ordenar de más de 3 maneras.'),
+          si('35'),
+          no('210', 'Así cuentas el mismo grupo varias veces. Ana, Beto y Caro es el mismo grupo que Caro, Ana y Beto.'),
+        ], bien: 'Sin orden se divide.' }],
+        despues: [{ vamos: 19, otra: 'Es como contar parejas de baile en una lista que anotó «Ana con Beto» y también «Beto con Ana»: cada pareja salió dos veces, así que divides entre 2.' }],
+      },
+      20: { pistas: ['Cada saludo es una pareja sin orden.', 'Prueba con n personas: n por n − 1, entre 2.'] },
+      21: q('De 9 poemas se escogen 3 para publicar, sin premios. Con orden salen 504. ¿Entre cuánto se divide?', [
+        no('Entre 3', 'Tres son los poemas, pero un grupo de 3 se puede ordenar de más maneras.'),
+        si('Entre 6'),
+        no('No se divide', 'Sin premios, P, Q y R publicados en otro orden son el mismo grupo.'),
+      ], 'Tres pasos. Mira.'),
+      22: { pistas: ['¿De cuántas maneras se ordenan A, B y C?', 'Esas son las veces que aparece el mismo grupo.'] },
+      23: q('De 8 cuadros se escogen 4 y se cuelgan en orden en una pared. ¿Se divide al final?', [
+        no('Sí, entre 24', 'Dividir sirve cuando el orden no importa. Aquí decides qué va en cada lugar.'),
+        si('No, el orden importa'),
+        no('Sí, entre 4', 'Si dividieras, juntarías paredes distintas. ¿Cambiar dos cuadros de lugar da otra pared?'),
+      ], 'Renglón por renglón.'),
+      24: { pistas: ['Portada y contraportada son lugares distintos.', 'La foto de la portada ya no puede ir atrás.'] },
+      25: {
+        antes: [{ elige: 'Cinco amigos en fila, y Ana debe ir primera. ¿Cuántas fotos hay?', opciones: [
+          no('120', 'Eso es si cualquiera puede ir primero. El puesto de Ana ya está decidido.'),
+          si('24'),
+          no('5', 'Ana fija un puesto, pero los otros cuatro todavía se ordenan entre sí.'),
+        ], bien: 'Y si dos deben ir juntos, se amarran.' }],
+        despues: [{ vamos: 25, otra: 'Amarrar es como poner a dos amigos dentro de un mismo abrigo grande: el abrigo se mueve como una sola pieza, pero adentro pueden cambiar de lado.' }],
+      },
+      26: { pistas: ['El libro de arte ya tiene puesto: no cuenta.', 'Los demás se ordenan libres: busca qué factorial da 120.'] },
+      27: q('De 18 personas se escogen jefe y ayudante. ¿Cuántas maneras hay?', [
+        no('35', 'Sumar las opciones no combina las decisiones: cada jefe va con cada posible ayudante.'),
+        si('306'),
+        no('153', 'Dividiste entre 2, pero jefe y ayudante son cargos distintos. ¿Cambiarlos da lo mismo?'),
+      ], 'Ese es uno de los cuatro errores.'),
+      28: { pistas: ['Con capitán y suplente, cambiar los nombres da otro resultado.', 'Si cargan juntos, cada pareja salió dos veces.'] },
+      29: q('De 8 estudiantes se escogen 2 con los mismos deberes. Camilo dice 56. ¿Tiene razón?', [
+        no('Sí: son 8 por 7', 'Esa cuenta cuenta a Ana y Beto aparte de Beto y Ana. ¿Son distintos si tienen los mismos deberes?'),
+        si('No: son 28'),
+        no('No: son 15', 'Sumar 8 y 7 no cuenta parejas. Dos decisiones seguidas no se suman.'),
+      ], 'Mira cómo caen las razones.'),
+      30: { pistas: ['Un grupo de 3 se puede ordenar de varias maneras: ¿cuántas?', 'Divide 120 entre ese número.'] },
+      32: q('En una mesa de 6 hay 15 saludos. Si se sortea uno para la foto, ¿cuántos casos hay?', [
+        no('6, uno por persona', 'Un saludo es entre dos personas. ¿Cuántas parejas distintas hay?'),
+        si('15'),
+        no('30', 'Así cuentas cada saludo dos veces: Ana saluda a Beto y Beto saluda a Ana es el mismo saludo.'),
+      ], 'Contar todos los casos abre la puerta a la probabilidad.'),
+    },
+    final: { elige: 'Para cerrar: de 10 estudiantes se arma un comité de 3 con presidente, tesorero y secretario. ¿Se divide al final?', opciones: [
+      no('Sí, entre 6', 'Dividir junta los órdenes de un mismo grupo. Aquí cada cargo es distinto: cambiar a dos da otro comité.'),
+      no('Sí, entre 3', 'Hay tres personas, pero los cargos hacen que cada orden cuente. Prueba cambiando al presidente con el tesorero.'),
+      si('No: son 10 por 9 por 8'),
+    ], bien: 'Llenar puestos, la prueba del cambio y dividir lo repetido: ya sabes contar con y sin orden.' },
+    nota: 'En la lección se cuentan personas y cosas todas distintas. Cuando hay objetos repetidos, como letras iguales, la cuenta cambia un poco.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-azar-3.js
+// Clase con tutor de icf-ma-azar-3 (probabilidad: favorables entre posibles, escala de 0 a 1, lo contrario, dos dados y
+// comparar urnas). Antes de cada explicación va una predicción con ruletas, bolsas y dados; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-azar-3'] = {
+    saludo: 'Hoy vas a aprender a medir qué tan fácil es que algo pase cuando no sabes qué va a salir. Yo pregunto, tú predices y la figura te dice si tenías razón.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Una barra se corta en 4 partes iguales y pintas 3. ¿Qué parte del total pintaste?', [
+        no('3 partes, y ya', '¿Tres de cuántas? Tres de cuatro no es lo mismo que tres de cien. Falta decir el total.'),
+        si('Tres de cuatro, o sea $\\tfrac34$'),
+        no('$\\tfrac43$', 'Arriba van las partes que pintaste y abajo todas. ¿Pintaste más de lo que había?'),
+      ], 'Esa misma parte se puede escribir de tres formas. Mira.'),
+      1: q('Una ruleta tiene 8 casillas iguales y 3 son de oro. De cada 8 giros, ¿cuántas veces esperas oro, más o menos?', [
+        no('Una de cada 3', 'Las casillas que no son de oro también cuentan: la aguja puede caer en cualquiera de las 8.'),
+        no('La mitad de las veces', 'Para ser la mitad, el oro tendría que ocupar 4 de las 8. ¿Cuántas ocupa?'),
+        si('Unas 3 de cada 8'),
+      ], 'Eso se puede decir antes de girar. Mira.'),
+      3: q('Una bolsa tiene 10 bolas y 3 son rojas. Sacas una sin mirar. ¿Qué número mide qué tan fácil es roja?', [
+        no('$\\tfrac37$, rojas entre las que no son rojas', 'Las bolas rojas también pueden salir. ¿Entre cuántas bolas en total estás escogiendo?'),
+        si('$\\tfrac{3}{10}$'),
+        no('3, porque hay tres rojas', 'Tres rojas en una bolsa de 10 no es lo mismo que tres en una bolsa de 1000. Algo falta.'),
+      ], 'Contar es todo el secreto. Mira.'),
+      4: { antes: [{ solo: 'cero', di: 'Un dado tiene 6 caras. Si te piden «mayor que» un número, cuenta solo las caras que quedan por encima de él, sin incluirlo.' }] },
+      5: {
+        antes: [{ elige: 'Bolsa A: 2 doradas de 8 bolas. Bolsa B: 4 doradas de 16. ¿En cuál es más fácil sacar dorada?', opciones: [
+          no('En B, porque tiene más doradas', 'B también tiene muchas más bolas. ¿Qué parte de cada bolsa es dorada?'),
+          si('Igual en las dos'),
+          no('En A, porque es más pequeña', 'Ser pequeña no ayuda por sí solo. Mira qué fracción de cada bolsa es dorada.'),
+        ], bien: 'Mira cómo se compara la parte y no la cantidad.' }],
+        despues: [{ vamos: 5, otra: 'Piensa en dos pizzas: 2 porciones de una pizza de 8 son tanta pizza como 4 de una de 16 partes más delgadas.' }],
+      },
+      6: { pistas: ['Piensa cuántas casillas hay en cada quinta parte de la ruleta.', 'Una quinta parte de 15 son 3 casillas. ¿Cuántas quintas partes te piden?'] },
+      7: q('Una caja tiene 20 fichas y 7 son doradas. En una recta de 0 a 1, ¿dónde queda la probabilidad de dorada?', [
+        no('Pasando la mitad', 'Para pasar la mitad, tendrían que ser doradas más de 10 de las 20. ¿Cuántas son?'),
+        si('Entre 0.3 y 0.4'),
+        no('En el 7', 'La recta solo llega hasta 1. Hay que convertir «7 de 20» en un decimal.'),
+      ], 'Mira cómo se ubica.'),
+      9: {
+        antes: [{ elige: 'La urna A tiene 4 naranjas de 16 bolas. La B tiene 6 naranjas. ¿Cuántas bolas en total debe tener B para ser igual de probable?', opciones: [
+          no('18 bolas', 'Ese número son solo las que no son naranjas. ¿Las naranjas no cuentan en el total?'),
+          no('16 bolas, como A', 'Con 6 naranjas de 16 ya no sería un cuarto. B tiene más naranjas, así que necesita más bolas.'),
+          si('24 bolas'),
+        ], bien: 'Ahora mira el paso a paso.' }],
+        despues: [{ vamos: 9, otra: 'Es como una receta: si A usa 1 taza de naranja por cada 4, B con 6 tazas de naranja debe llegar a 4 veces eso en total.' }],
+      },
+      10: { pistas: ['Compara las naranjas de B con las de A: ¿cuántas veces más tiene?', 'Si B tiene el doble de naranjas, su total debe ser el doble del total de A.'] },
+      11: q('Con un dado de seis caras, ¿qué probabilidad tiene que salga un 7?', [
+        no('$\\tfrac17$', 'El 7 no está en ninguna cara. ¿Cuántas caras sirven?'),
+        si('0, es imposible'),
+        no('$\\tfrac16$, como cualquier número', 'Cada cara tiene $\\tfrac16$, sí, pero el 7 no es una cara. ¿Cuántos casos favorables hay?'),
+      ], 'Hay un piso y un techo. Mira.'),
+      12: { antes: [{ solo: 'cero', di: '**Seguro** quiere decir que sirven todas las tarjetas. Prueba cada frase con el 1, el 2, el 3… hasta el 6.' }] },
+      13: q('Tarjetas del 1 al 12. ¿Cuántas son múltiplos de 4?', [
+        no('4 tarjetas', 'Cuenta de 4 en 4 sin pasarte de 12. ¿Cuántos saltos das?'),
+        si('3: el 4, el 8 y el 12'),
+        no('2 tarjetas', 'No olvides la última tarjeta del mazo. ¿Es múltiplo de 4?'),
+      ], 'Mira cómo se cuentan y qué pasa con «mayor que».'),
+      15: q('Si la probabilidad de lluvia es 30 %, ¿cuál es la de que no llueva?', [
+        no('30 % también', 'Si fueran iguales, entre las dos no completarían todo. ¿Cuánto falta para llegar a 100 %?'),
+        si('70 %'),
+        no('No se puede saber', 'O llueve o no llueve: no hay otra opción. Entre las dos suman todo.'),
+      ], 'Y con dos dados la historia tiene su truco. Mira.'),
+      16: { pistas: ['Primero cuenta en cuántas parejas sale la suma; lo contrario es lo que falta para 36.', 'Para no salir con $\\tfrac{31}{36}$, la suma debe salir en 5 parejas.'] },
+      17: {
+        antes: [{ elige: 'Lanzas dos dados. ¿En cuántas parejas suman 6?', opciones: [
+          no('3: (1, 5), (2, 4) y (3, 3)', 'El primer dado y el segundo son distintos. Sacar 1 y 5 no es lo mismo que sacar 5 y 1.'),
+          si('5 parejas'),
+          no('6 parejas', 'La pareja (3, 3) volteada es ella misma. ¿Cuenta dos veces?'),
+        ], bien: 'Mira la tabla.' }],
+        despues: [{ vamos: 17, otra: 'Imagina un dado rojo y uno azul: rojo 2 y azul 4 es otra jugada que rojo 4 y azul 2, aunque sumen lo mismo.' }],
+      },
+      18: { antes: [{ solo: 'cero', di: 'Ve fila por fila: si el primer dado es 2, al segundo le falta 6; si es 3, le falta 5… Si lo que falta pasa de 6, esa fila no tiene casilla.' }] },
+      19: q('Lo contrario de «todos los buses llegan a tiempo» es…', [
+        no('«Ningún bus llega a tiempo»', 'Si uno solo se retrasa, ya no llegaron todos. ¿Hace falta que fallen todos?'),
+        si('«Al menos un bus no llega a tiempo»'),
+        no('«Todos llegan tarde»', 'Con que falle uno basta para romper el «todos». Piensa en la lista del salón: falta uno y ya no vino «todo el curso».'),
+      ], 'Lo que pasa y lo que no completan el todo. Mira.'),
+      21: q('Una caja tiene 9 canicas azules, 4 naranjas y 2 doradas. ¿Probabilidad de naranja o dorada?', [
+        no('$\\tfrac{6}{9}$', 'Abajo va el total de canicas, no solo las azules. ¿Cuántas hay en la caja?'),
+        no('$\\tfrac{4}{15}$', 'Así solo cuentas las naranjas. Con «o» también te sirven las doradas.'),
+        si('$\\tfrac{6}{15}$, que es $\\tfrac25$'),
+      ], 'Tres renglones. Mira.'),
+      22: { pistas: ['Las de coco y las de limón sirven las dos; arriba va su suma.', 'Si la probabilidad es $\\tfrac23$, por cada 3 galletas 2 sirven: las de avena son la tercera parte del total.'] },
+      23: {
+        antes: [{ elige: 'Lanzas dos monedas. ¿Qué probabilidad tiene salir una cara y un sello?', opciones: [
+          no('$\\tfrac13$: hay tres resultados', 'Esos tres resultados no son igual de fáciles. ¿De cuántas maneras sale «una de cada una»?'),
+          si('$\\tfrac12$'),
+          no('$\\tfrac14$', 'Hay cuatro casos, sí, pero el mixto aparece en más de uno de ellos.'),
+        ], bien: 'Mira la trampa.' }],
+        despues: [{ vamos: 23, otra: 'Piensa en una moneda de 100 y una de 500: cara en la de 100 y sello en la de 500 es otra jugada que al revés.' }],
+      },
+      24: { antes: [{ solo: 'cero', di: 'Con 1 moneda hay 2 casos; cada moneda nueva duplica los casos. Y «exactamente una cara» sale tantas veces como monedas haya: la cara puede estar en cualquiera.' }] },
+      25: q('Urna A: 3 doradas de 5. Urna B: 13 doradas de 20. ¿En cuál es más fácil sacar dorada?', [
+        no('En A: es más fácil con pocas bolas', 'El tamaño solo no decide. Pon las dos sobre el mismo total y compara.'),
+        si('En B, por poco'),
+        no('En B, porque tiene 13 doradas', 'Esa urna sí gana, pero no por tener más doradas: también tiene más bolas. ¿Qué parte es dorada en cada una?'),
+      ], 'Mira cómo se comparan.'),
+      27: q('Una bolsa tiene 3 fichas doradas y 7 azules. ¿Probabilidad de dorada?', [
+        no('$\\tfrac37$', 'El 7 son solo las azules. Las doradas también pueden salir: ¿cuántas fichas hay en total?'),
+        si('$\\tfrac{3}{10}$'),
+        no('$\\tfrac{10}{3}$', 'Una probabilidad nunca pasa de 1. ¿Cuál número va arriba y cuál abajo?'),
+      ], 'Ese es uno de los cuatro errores que quitan puntos. Mira los demás.'),
+      29: q('Ruleta de 8 casillas iguales: 3 azules, 4 rojas y 1 verde. ¿Cuál es más probable?', [
+        no('Todos los colores igual: son tres colores', 'Los colores ocupan distinto número de casillas. ¿Cae la aguja en colores o en casillas?'),
+        si('Rojo'),
+        no('Verde, porque «ya le toca»', 'La ruleta no recuerda los giros anteriores. Cada giro empieza igual.'),
+      ], 'Mira cómo se descarta cada opción.'),
+      30: { pistas: ['Suma todos los lápices antes de dividir.', 'Revisa cada frase: ¿divide entre todos los lápices o solo entre algunos?'] },
+      32: q('De 21 galletas sacas una de limón y no la devuelves. ¿Cuántas quedan para el segundo saque?', [
+        no('21, la bolsa es la misma', 'Esa galleta te la comiste: ya no está en la bolsa. ¿Cambia el total?'),
+        si('20'),
+        no('14', 'Ese era el número de las que servían. Aquí te preguntan por todas las que quedan.'),
+      ], 'Eso cambia la segunda probabilidad. Mira.'),
+    },
+    final: { elige: 'Para cerrar: en una rifa hay 50 boletas y compras 5. Tu amigo, en otra rifa de 20 boletas, compra 3. ¿Quién tiene más probabilidad de ganar?', opciones: [
+      no('Tú, porque compraste más boletas', 'Tu rifa también es más grande. ¿Qué parte de cada rifa tiene cada uno?'),
+      si('Tu amigo'),
+      no('Los dos igual', 'Pásalas a decimal: 5 entre 50 y 3 entre 20. ¿Dan lo mismo?'),
+    ], bien: 'Favorables entre posibles, y se compara la parte: ya sabes medir el azar.' },
+    nota: 'Todo supone casos igual de probables: dados y monedas justos y ruletas con casillas iguales. En la vida real eso casi nunca es perfecto.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-azar-4.js
+// Clase con tutor de icf-ma-azar-4 (probabilidad en tablas de doble entrada, «entre quiénes», sin devolver, árboles,
+// independencia y «al menos uno»). Antes de cada explicación va una predicción; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-azar-4'] = {
+    saludo: 'Hoy vas a leer probabilidades en tablas y a sacar dos cosas seguidas sin enredarte. La pregunta clave será siempre: ¿entre quiénes se escoge?',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('¿Cuánto es la mitad de $\\tfrac34$?', [
+        no('$\\tfrac32$', 'La mitad tiene que ser más pequeña que lo que tenías. ¿$\\tfrac32$ es menos que $\\tfrac34$?'),
+        si('$\\tfrac38$'),
+        no('$\\tfrac14$', 'Partir en dos no es quitar una parte de cuatro. Imagina pintar solo la fila de arriba de lo pintado.'),
+      ], 'Mira cómo se multiplica una parte de una parte.'),
+      1: q('De 40 estudiantes, 15 son de la tarde y 10 de ellos usan bus. Si escoges entre los de la tarde, ¿probabilidad de bus?', [
+        no('$\\tfrac{10}{40}$', 'Ya no escoges entre los 40: los de la mañana quedaron fuera. ¿Cuántos hay en tu grupo?'),
+        si('$\\tfrac{10}{15}$'),
+        no('$\\tfrac{15}{40}$', 'Esa es la probabilidad de ser de la tarde. Te preguntan otra cosa: usar bus.'),
+      ], 'El total de abajo cambia según la pregunta. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'Para multiplicar: arriba con arriba y abajo con abajo. Para restar de 1, piensa el 1 como tantas partes como diga el número de abajo.' }] },
+      3: q('En una tabla con totales, ¿dónde está el número de todos los estudiantes?', [
+        no('En la primera casilla de arriba', 'Esa casilla cruza dos cosas a la vez: una fila y una columna. Busca la que junta todo.'),
+        no('Hay que sumar todas las casillas a mano', 'Se puede, pero la tabla ya te lo regala. ¿Qué suman las filas y columnas de los bordes?'),
+        si('En la esquina de abajo a la derecha'),
+      ], 'Mira cómo se lee.'),
+      5: {
+        antes: [{ elige: 'Grupo de 20: 10 mujeres y 6 con gafas; 4 mujeres usan gafas. Entre las mujeres, ¿probabilidad de gafas?', opciones: [
+          no('$\\tfrac{4}{20}$', 'Escoges solo entre mujeres. ¿Los hombres siguen en el total de abajo?'),
+          no('$\\tfrac46$', 'Ese 6 son los de gafas. Aquí el grupo del que escoges son las mujeres.'),
+          si('$\\tfrac{4}{10}$'),
+        ], bien: 'El mismo 4 cambia de valor según el total. Mira.' }],
+        despues: [{ vamos: 5, otra: 'Es como un concurso: no es lo mismo ganar entre 10 que entre 20. El grupo con el que compites va abajo.' }],
+      },
+      6: { pistas: ['Los 18 del día no cuentan: abajo van solo los de la noche.', 'Un cuarto de los 12 de la noche, ¿cuántos son?'] },
+      7: q('Hay 28 niñas y 20 niños; 12 niñas usan gorra. Se escoge **entre todos**. ¿Probabilidad de niña sin gorra?', [
+        no('$\\tfrac{16}{28}$', 'Así escoges solo entre niñas. La frase dice «entre todos»: ¿cuántas personas hay?'),
+        si('$\\tfrac{16}{48}$, o sea $\\tfrac13$'),
+        no('$\\tfrac{12}{48}$', 'Esas 12 son las niñas que sí usan gorra. ¿Cuántas quedan sin ella?'),
+      ], 'Mira cómo se arma cada cuenta.'),
+      8: { pistas: ['Abajo van las 40 personas. ¿Cuántos ciclistas hacen falta para $\\tfrac{3}{10}$?', 'Si en total deben ir 12 en bici y 5 son mujeres, ¿cuántos hombres faltan?'] },
+      9: q('Bolsa con 3 naranjas de 5. Sacas una naranja y **no** la devuelves. ¿Probabilidad de naranja la segunda vez?', [
+        no('$\\tfrac35$, igual que antes', 'La que sacaste ya no está en la bolsa. ¿Cambió algo adentro?'),
+        no('$\\tfrac25$', 'Ya quitaste una naranja de arriba, bien. ¿Y el total de bolas sigue siendo 5?'),
+        si('$\\tfrac24$'),
+      ], 'Cambian los dos números. Mira.'),
+      10: { antes: [{ solo: 'cero', di: 'Tras sacar una roja quedan 3 rojas. Busca cuántas bolas debe haber en total para que 3 sea un tercio; las blancas son el resto.' }] },
+      11: {
+        antes: [{ elige: 'Bolsa con 6 azules y 3 doradas. Sale azul y no se devuelve. ¿Probabilidad de dorada en la segunda?', opciones: [
+          no('$\\tfrac39$', 'La azul que salió ya no está. ¿Cuántas bolas quedan?'),
+          si('$\\tfrac38$'),
+          no('$\\tfrac28$', 'Salió una azul, no una dorada. ¿Cuántas doradas siguen adentro?'),
+        ], bien: 'Mira el árbol completo.' }],
+        despues: [{ vamos: 11, otra: 'Piensa en una fila de concierto: cada persona que entra deja la fila con una menos, y lo que pasa después depende de quién ya entró.' }],
+      },
+      12: { pistas: ['Multiplica a lo largo de la rama: la primera dorada y luego la segunda, con una bola menos.', 'Prueba con 7 azules: ¿cuántas bolas hay y qué da la rama?'] },
+      13: q('Bolsa con 3 doradas de 8. Sacas dos **devolviendo** la primera. ¿Probabilidad de dos doradas?', [
+        no('$\\tfrac68$', 'Sumar haría que dos doradas fuera más fácil que una. ¿Es más fácil lograr dos cosas que una?'),
+        si('$\\tfrac{9}{64}$'),
+        no('$\\tfrac{3}{28}$', 'Esa cuenta sería sin devolver. Aquí la dorada regresa a la bolsa.'),
+      ], 'Y mira qué cambia si no se devuelve.'),
+      14: { pistas: ['Con devolución la caja está igual en el segundo turno; sin devolución falta una roja.', 'Sin devolver, la blanca de la segunda vez es 4 de 6: multiplícala por la primera.'] },
+      15: q('Eliges dos monitores de un curso de 30, uno tras otro. ¿El primero cambia las opciones del segundo?', [
+        no('No, cada elección es nueva', 'El primero ya fue escogido: ¿puede volver a salir de monitor?'),
+        si('Sí: para el segundo queda uno menos'),
+        no('Solo si son amigos', 'No es cuestión de amistad. Fíjate en cuántos quedan para escoger.'),
+      ], 'Eso es depender. Mira otros casos.'),
+      16: { pistas: ['Pregúntate en cada caso: lo que salió, ¿vuelve a estar disponible?'] },
+      17: q('Uno acierta con $\\tfrac12$ y otro, por su lado, con $\\tfrac14$. ¿Probabilidad de que acierte alguno?', [
+        no('$\\tfrac34$: se suman', 'Al sumar, las veces que aciertan los dos se cuentan doble. ¿Cuándo no acierta ninguno?'),
+        si('$\\tfrac58$'),
+        no('$\\tfrac18$: se multiplican', 'Multiplicar los aciertos da que acierten los dos. Te preguntan por «alguno», que es más fácil.'),
+      ], 'El truco es mirar lo contrario. Mira.'),
+      18: { pistas: ['Primero piensa: ¿con qué probabilidad deben fallar los dos?', 'Fallan los dos con $\\tfrac16$. ¿Por cuánto hay que multiplicar $\\tfrac12$ para llegar ahí?'] },
+      19: {
+        antes: [{ elige: 'Ana encesta con $\\tfrac14$ y Beto con $\\tfrac25$. ¿Qué conviene calcular primero para saber si alguno encesta?', opciones: [
+          no('Sumar $\\tfrac14$ y $\\tfrac25$', 'Esa suma cuenta doble las veces que encestan ambos. ¿Qué es lo único que no es «alguno encesta»?'),
+          si('Que fallen los dos'),
+          no('Que encesten los dos', 'Eso es solo un caso de «alguno». Faltarían los casos en que encesta uno solo.'),
+        ], bien: 'Mira la rejilla.' }],
+        despues: [{ vamos: 19, otra: 'Es como preguntar si alguien del salón trajo paraguas: más fácil contar cuándo nadie trajo y restar eso del todo.' }],
+      },
+      20: { antes: [{ solo: 'cero', di: 'Cosas que no se afectan entre sí se multiplican. Busca qué fracción, por $\\tfrac25$, da $\\tfrac{6}{25}$.' }] },
+      21: q('Club de 30: juegan ajedrez 6 mujeres y 4 hombres. Escoges **entre quienes no juegan**. ¿Cuál es el total de abajo?', [
+        no('30, todo el club', 'La frase deja por fuera a los que juegan. ¿Cuántos quedan?'),
+        no('10', 'Ese número son los que sí juegan. Te piden el grupo contrario.'),
+        si('20'),
+      ], 'Mira los tres renglones.'),
+      22: { pistas: ['Escoges solo entre varones: las niñas no entran ni arriba ni abajo.'] },
+      23: q('Tabla de 40: con gafas hay 15 y de ellos 9 son niñas. ¿Cuántos niños usan gafas?', [
+        no('9', 'Ese número ya son las niñas. ¿Qué falta para completar a los 15?'),
+        si('6'),
+        no('24', 'Sumar te aleja: los niños con gafas son parte de los 15, no más que ellos.'),
+      ], 'Así se llenan los huecos. Mira.'),
+      24: { pistas: ['Las 18 son de ropa y tarjeta; abajo va el total de la fila de ropa.', '¿18 son tres cuartos de qué número?'] },
+      25: q('Lanzas una moneda y un dado. ¿Probabilidad de cara y un 6?', [
+        no('$\\tfrac46$', 'Esa suma da más que solo la cara. ¿Puede ser más fácil lograr dos cosas que una de ellas?'),
+        si('$\\tfrac{1}{12}$'),
+        no('$\\tfrac18$', 'El dado tiene 6 caras, no 4. Multiplica los totales con cuidado.'),
+      ], 'Ese es uno de los cuatro errores. Mira los otros.'),
+      26: { pistas: ['La primera es azul sobre el total; la segunda, dorada sobre una bola menos.', 'Prueba con 4 azules: ¿cuánto vale cada rama?'] },
+      27: q('De 80 personas, 30 viven en el campo y 12 de ellas tienen moto. Escoges a alguien **del campo**. ¿Probabilidad de moto?', [
+        no('$\\tfrac{12}{80}$', 'La frase «del campo» saca a los de la ciudad. ¿Siguen siendo 80?'),
+        si('$\\tfrac{12}{30}$'),
+        no('$\\tfrac{30}{80}$', 'Esa es la probabilidad de vivir en el campo. Te preguntan por la moto.'),
+      ], 'Mira cómo se descartan las demás.'),
+      28: { pistas: ['Multiplica la primera de mora por la segunda, con un jugo menos y una mora menos.'] },
+      30: q('Alguien dice: «usar bus en la tarde es $\\tfrac{10}{40}$». ¿Qué opinas?', [
+        no('Está bien: son 40 estudiantes', 'Se escogía entre los de la tarde. ¿Los de la mañana deberían estar abajo?'),
+        si('Está mal: dividió entre todos y no entre los de la tarde'),
+        no('Está mal: debía ser $\\tfrac{40}{10}$', 'Una probabilidad nunca pasa de 1. El problema está en el total que usó.'),
+      ], 'Saber por qué está mal es lo que sigue.'),
+    },
+    final: { elige: 'Para cerrar: en un colegio, 50 de 200 estudiantes juegan fútbol; de ellos, 20 son de once. Escoges a uno de los futbolistas. ¿Probabilidad de que sea de once?', opciones: [
+      no('$\\tfrac{20}{200}$', 'Escoges entre los futbolistas, no entre todos. ¿Quiénes van abajo?'),
+      si('$\\tfrac{20}{50}$, o sea $\\tfrac25$'),
+      no('$\\tfrac{50}{200}$', 'Esa es la parte del colegio que juega fútbol. Te preguntan otra cosa.'),
+    ], bien: 'Entre quiénes, qué queda y qué se multiplica: ya lees cualquier tabla.' },
+    nota: 'Se supone que cada persona o bola tiene la misma oportunidad de salir y que «por su lado» quiere decir que una cosa no afecta a la otra.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-base-1.js
+// Clase con tutor de icf-ma-base-1 (enteros: recta, sumar y restar con signo, dos signos juntos, multiplicar).
+// Antes de cada explicación va una predicción con termómetros, deudas y ascensores; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-base-1'] = {
+    saludo: 'Hoy vas a entender los números con signo: deber, tener, bajo cero y sobre cero. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5] },
+    pasos: {
+      0: q('No tienes plata y además le debes 2 mil a un amigo. ¿Cómo describirías lo que tienes?', [
+        no('Cero: no tengo nada', 'Con cero estarías a mano con todos. Pero todavía debes: ¿estás en la nada o por debajo?'),
+        si('Menos que nada'),
+        no('2 mil, porque es la cantidad', 'Tener 2 mil y deber 2 mil son situaciones opuestas. ¿Qué las diferencia?'),
+      ], 'Para eso la fila sigue a la izquierda.'),
+      2: { antes: [{ solo: 'cero', di: 'La calle es el piso 0. Arriba van los pisos 1, 2, 3; abajo, los sótanos, que llevan signo menos.' }] },
+      3: q('¿Qué temperatura es más fría: −6 °C o −2 °C?', [
+        no('−2 °C, porque 2 es menor que 6', 'Bajo cero, entre más grande el número, más lejos del cero. ¿Deber 6 es mejor o peor que deber 2?'),
+        si('−6 °C'),
+        no('Son igual de frías: las dos son negativas', 'Las dos están bajo cero, pero no a la misma distancia. ¿Cuál está más abajo en el termómetro?'),
+      ], 'Mira dónde quedan en la recta.'),
+      6: {
+        antes: [{ elige: '¿Qué número es −(−7)?', opciones: [
+          no('−7', 'El menos de afuera no se ignora: pide el opuesto. ¿El opuesto queda del mismo lado del cero?'),
+          si('7'),
+          no('−14', 'No se están juntando dos sietes. El menos de afuera es una instrucción: «al otro lado».'),
+        ], bien: 'Mira el espejo en el cero.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en «no es cierto que no vino»: dos negaciones dicen que sí vino. El menos de afuera voltea al de adentro.' }],
+      },
+      8: q('Un termómetro marca 2 grados y la temperatura baja 7. ¿Qué marca ahora?', [
+        no('5 grados', 'Ese es el tamaño del cambio sin el lado. Al bajar 7 desde 2, ¿pasas por el cero?'),
+        no('−9 grados', 'Eso sería bajar 7 desde −2. Pero partes de 2 sobre cero.'),
+        si('−5 grados'),
+      ], 'Sumar es moverse. Mira.'),
+      10: { pistas: ['Primero cuenta los pasos que hay entre 1 y −5.', 'Caminaste hacia la izquierda: el número que sumaste lleva ese signo.'] },
+      11: q('El termómetro marca 1 grado, baja 6 y luego sube 3. ¿Desde dónde se cuenta la subida?', [
+        no('Desde 1, el punto de partida', 'Cuando sube, el termómetro ya no está en 1. ¿Dónde lo dejó la bajada?'),
+        si('Desde donde quedó tras bajar'),
+        no('Desde 0, siempre', 'El cero no es siempre el punto de partida. ¿Qué marcaba el termómetro justo antes de subir?'),
+      ], 'Un cambio a la vez.'),
+      12: { antes: [{ solo: 'cero', di: 'Haz un cambio a la vez y anota dónde queda. El segundo cambio sale de ahí, no del principio.' }] },
+      13: {
+        antes: [{ elige: 'Tienes 4 mil y te perdonan una deuda de 3 mil, es decir 4 − (−3). ¿Cómo quedas?', opciones: [
+          no('Con 1 mil', 'Eso sería pagar 3 mil. Si te perdonan una deuda, ¿quedas mejor o peor?'),
+          si('Con 7 mil'),
+          no('Con −7 mil', 'Quitarte una deuda no te hunde. ¿Hacia qué lado se mueve tu saldo?'),
+        ], bien: 'Restar es caminar al revés. Mira.' }],
+        despues: [{ vamos: 13, otra: 'Piensa en un globo con sacos de arena: los sacos son negativos. Quitarle un saco no lo hunde: lo hace subir.' }],
+      },
+      15: { pistas: ['Sumar −4 te movería a la izquierda. Restarlo es lo contrario.'] },
+      16: q('¿Cómo queda − (−3) con un solo signo?', [
+        no('− 3', 'Te quitan una deuda: ¿eso te baja o te sube?'),
+        si('+ 3'),
+        no('Queda igual, con dos signos', 'Dos signos seguidos siempre se pueden resumir en uno. Mira si son iguales o distintos.'),
+      ], 'Hay cuatro casos.'),
+      18: {
+        antes: [{ elige: 'Quieres ir de un saldo de 6 a uno de −2. ¿Cuánto tienes que moverte en total?', opciones: [
+          no('Bajar 4', 'De 6 a 2 son 4, pero la meta está bajo el cero. ¿Cuántos pasos faltan después del cero?'),
+          no('Subir 8', 'La meta es un número menor. ¿Hacia dónde queda en la recta?'),
+          si('Bajar 8'),
+        ], bien: 'Con eso se eligen tarjetas.' }],
+        despues: [{ vamos: 18, otra: 'Es como un ascensor: del piso 6 al sótano 2 bajas 6 hasta la calle y 2 más. Las tarjetas son los botones que te llevan.' }],
+      },
+      19: { pistas: ['Primero escribe cada tarjeta como un solo movimiento: cuánto sube o baja.'] },
+      20: q('Cuatro grupos de 5 monedas. ¿Cómo se escribe corto 5 + 5 + 5 + 5?', [
+        no('5 + 4', 'Sumar 4 una vez no repite el 5. ¿Cuántas veces aparece el 5?'),
+        si('5 · 4'),
+        no('5 · 5 · 5 · 5', 'Eso multiplica cinco por sí mismo. Aquí el 5 se suma, no se multiplica.'),
+      ], 'Eso es multiplicar.'),
+      21: { antes: [{ solo: 'cero', di: 'Cada semana es un salto de −3. Cuenta cuántos saltos necesitas para llegar a −12.' }] },
+      22: q('Si le debes 2 mil a cada uno de 3 amigos, ¿cuánto debes en total?', [
+        no('5 mil', 'Sumar 2 y 3 mezcla la deuda con la cantidad de amigos. ¿Cuántas veces se repite la deuda?'),
+        no('6 mil a favor', 'Una deuda repetida sigue siendo deuda. ¿Tienes plata o la debes?'),
+        si('6 mil de deuda: −6'),
+      ], 'Y si las veces son negativas, pasa algo curioso.'),
+      24: q('Multiplicas cuatro números y dos de ellos son negativos. ¿Qué signo tiene el producto?', [
+        no('Negativo: hay negativos', 'Cada menos le da media vuelta al resultado. Dos medias vueltas, ¿adónde te dejan?'),
+        si('Positivo'),
+        no('Depende de cuáles sean los negativos', 'Prueba con distintos: lo único que importa es cuántos signos menos hay.'),
+      ], 'Se cuentan los menos.'),
+      26: q('Con las veces negativas quieres caer en −15. ¿Qué signo debe tener cada salto?', [
+        no('Negativo, para llegar a un negativo', 'Las veces negativas ya voltean la cadena. Si el salto también es negativo, ¿cuántas vueltas da?'),
+        si('Positivo'),
+        no('Da igual el signo', 'Con salto −5 y veces −3, la cadena da dos vueltas. ¿Dónde caería?'),
+      ], 'Mira la cadena volteada.'),
+      28: q('Con 2, 3 y 6 quieres producto positivo y suma negativa. ¿Cuántos signos menos pones?', [
+        no('Uno', 'Con un solo menos, el producto queda negativo. ¿Eso es lo que pides?'),
+        si('Dos'),
+        no('Tres', 'Con tres menos el producto da negativo. Cuenta las vueltas.'),
+      ], 'Y además importa dónde van.'),
+      29: { pistas: ['Para que la suma quede negativa, las deudas deben pesar más que lo positivo.'] },
+      30: {
+        antes: [{ elige: 'De madrugada hacía −5 grados y al mediodía 2. ¿Cuánto subió la temperatura?', opciones: [
+          no('3 grados', 'Restar 5 menos 2 olvida el tramo bajo el cero. ¿Cuántos pasos hay hasta el cero y cuántos después?'),
+          si('7 grados'),
+          no('−3 grados', 'Si la temperatura subió, el cambio no puede ser negativo.'),
+        ], bien: 'Mira los dos tramos.' }],
+        despues: [{ vamos: 30, otra: 'Es como subir de un sótano: del piso −5 al piso 2 subes 5 hasta la calle y otros 2 encima. Los dos tramos cuentan.' }],
+      },
+      32: q('Tienes 20 mil y pagas un recibo de 32 mil. ¿Cómo queda tu cuenta?', [
+        no('En 12 mil a favor', 'Pagaste más de lo que tenías. ¿Te queda plata o quedas debiendo?'),
+        si('En −12 mil: en rojo'),
+        no('En cero: el banco no deja pagar más', 'En la figura el banco sí lo permite. ¿Qué le pasa al saldo si sale más de lo que hay?'),
+      ], 'Un movimiento a la vez.'),
+      33: { antes: [{ solo: 'cero', di: 'Pagar es restar y recibir es sumar. Pon la primera barra tras el pago y la segunda tras lo que llega.' }] },
+      34: q('Estás en −9 y subes 4. ¿Dónde quedas?', [
+        no('En −13', 'Subir acerca al cero desde abajo. ¿−13 está más arriba o más abajo que −9?'),
+        si('En −5'),
+        no('En 5', 'Cuatro pasos desde −9 no alcanzan a cruzar el cero. Cuenta hasta dónde llegas.'),
+      ], 'Ese es el primer error. Hay más.'),
+      36: q('Un minero está a 50 m bajo tierra. Sube 20 y luego baja dos veces 15. ¿Dónde queda?', [
+        no('A −80 m', 'Olvidaste la subida. ¿Qué hizo el minero antes de bajar?'),
+        no('A −45 m', 'Bajó dos veces, no una. ¿Cuánto bajó en total?'),
+        si('A −60 m'),
+      ], 'Así lo pregunta el examen.'),
+      37: { pistas: ['Escribe cada movimiento con su signo y haz uno a la vez.'] },
+    },
+    final: { elige: 'Para cerrar: un congelador está a −4 °C. Lo desconectan y sube 10 grados; luego lo prenden y baja 8. ¿Qué marca?', opciones: [
+      no('−22 °C', 'La subida no se resta. ¿Qué hace la temperatura al desconectarlo?'),
+      si('−2 °C'),
+      no('2 °C', 'Después de subir quedó en 6. ¿Al bajar 8 cruzas el cero?'),
+    ], bien: 'Recta, signos y un cambio a la vez: ya lees cualquier cuenta con signo.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-base-2.js
+// Clase con tutor de icf-ma-base-2 (fracciones: repartir, equivalentes, pedazo común, sumar y restar, parte de una parte).
+// Antes de cada explicación va una predicción con arepas, cintas, tanques y sueldos; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-base-2'] = {
+    saludo: 'Hoy vas a entender las fracciones partiendo cosas de verdad: arepas, cintas, terrenos. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('Repartes 12 arepas entre 3 personas, todas con lo mismo. ¿Cuántas le tocan a cada una?', [
+        no('9', 'Restar 3 es darle 3 a una sola persona. ¿Y las otras dos?'),
+        si('4'),
+        no('36', 'Multiplicar haría aparecer más arepas de las que hay. Al repartir, ¿cada una recibe más o menos que el total?'),
+      ], 'Mira el reparto.'),
+      2: q('Partes una barra en 5 pedazos y tomas 3. Para que eso sea la fracción tres quintos, ¿qué deben cumplir los pedazos?', [
+        no('Nada: basta con que sean 5', 'Si un pedazo es enorme y otros diminutos, ¿«tres de cinco» diría cuánto tomaste?'),
+        si('Ser del mismo tamaño'),
+        no('Ser pequeños', 'El tamaño depende de la barra. Lo que importa es compararlos entre sí.'),
+      ], 'Mira los nombres de cada número.'),
+      4: q('Una cinta de 20 cm se parte en 5 partes iguales. ¿Cuántos cortes haces?', [
+        no('5', 'Prueba con algo más simple: para partir una cinta en 2, ¿cuántos cortes haces?'),
+        si('4'),
+        no('6', 'Cada corte separa dos partes vecinas. ¿Puede haber más cortes que partes?'),
+      ], 'Mira dónde van.'),
+      5: { antes: [{ solo: 'cero', di: 'Primero reparte los 18 cm entre las 3 partes. El primer corte va a esa distancia de la punta.' }] },
+      6: {
+        antes: [{ elige: 'Tienes dos tercios de una barra. Partes cada tercio en dos pedazos. ¿Qué fracción tienes ahora?', opciones: [
+          no('Dos sextos', 'Partiste los pedazos, pero también los que tenías se partieron. ¿Cuántos pedazos tomados hay ahora?'),
+          si('Cuatro sextos'),
+          no('Cuatro tercios', 'Los pedazos ahora son más pequeños: ya no son tercios. ¿En cuántos quedó la barra?'),
+        ], bien: 'Lo pintado no cambia. Mira.' }],
+        despues: [{ vamos: 6, otra: 'Es como una pizza: media pizza es lo mismo que dos cuartos o cuatro octavos. Cortar más fino no te da más pizza.' }],
+      },
+      8: q('Quieres simplificar 6/14. ¿Qué haces?', [
+        no('Restar 2 arriba y abajo: 4/12', 'Restar cambia el tamaño de lo pintado. Prueba con 2/3 menos 1: ¿1/2 es lo mismo?'),
+        si('Dividir arriba y abajo entre 2'),
+        no('Dividir solo el de abajo', 'Si solo cambia el de abajo, los pedazos cambian de tamaño pero no los que tomas.'),
+      ], 'Mira los dos sentidos.'),
+      9: { pistas: ['Cada quinto se parte en dos décimos. ¿Cuántos décimos son tres quintos?'] },
+      10: q('¿Qué es más: 3/4 o 2/3?', [
+        no('2/3, porque es más cercano a 1', 'Para saber qué tan cerca están de 1, mira cuánto le falta a cada uno: ¿un cuarto o un tercio?'),
+        si('3/4'),
+        no('Valen igual: a los dos les falta un pedazo', 'Les falta un pedazo, pero no del mismo tamaño. ¿Un tercio y un cuarto miden igual?'),
+      ], 'Con pedazos iguales se compara contando.'),
+      11: { antes: [{ solo: 'cero', di: 'Medios y tercios no caben juntos. Busca un corte donde los dos queden exactos: cuenta de a 2 y de a 3.' }] },
+      12: q('Para comparar 2/5 y 1/3 buscas pedazos comunes. ¿En cuántas partes conviene cortar?', [
+        no('En 8, que es 5 + 3', 'Prueba si los quintos caben exactos en 8 partes. ¿Sale un número entero de pedazos?'),
+        si('En 15'),
+        no('En 2, el que divide a los dos', 'Partir en 2 no sirve para quintos ni para tercios. Buscas un número que esté en las dos tablas.'),
+      ], 'Mira las dos listas.'),
+      13: { pistas: ['Cuenta de 4 en 4 y de 6 en 6: el primer número que aparece en las dos listas es donde terminan juntas.'] },
+      14: {
+        antes: [{ elige: 'En sextos, 1/2 son 3/6 y 2/3 son 4/6. ¿Qué haces para encontrar una fracción en medio?', opciones: [
+          no('Decir que no hay ninguna', 'Entre dos números siempre se puede meter otro si cortas más fino. ¿Qué pasa si partes cada sexto?'),
+          si('Cortar cada sexto en dos y volver a mirar'),
+          no('Sumar arriba y abajo: 7/12', 'Esa cuenta da un número, pero no sabes por qué cae en medio. Busca un camino que se vea en la barra.'),
+        ], bien: 'Mira en la recta.' }],
+        despues: [{ vamos: 14, otra: 'Piensa en una regla: entre 3 cm y 4 cm parece que no hay nada, pero si miras los milímetros aparecen 3.5 cm y muchos más.' }],
+      },
+      16: q('Un tanque estaba en 5/6 y quedó en 1/4. ¿Cuánto se usó?', [
+        no('4/2', 'Restar arriba y abajo por separado no respeta el tamaño de los pedazos. ¿Sextos y cuartos miden igual?'),
+        si('7/12'),
+        no('1/6', 'Eso pasaría si quedara en 4/6. ¿Un cuarto es lo mismo que cuatro sextos?'),
+      ], 'Primero pedazos iguales.'),
+      17: { pistas: ['Pasa las dos fracciones a sextos antes de restar.'] },
+      18: q('Hay 30 láminas y quieres dos quintos. ¿Cuántas son?', [
+        no('15', 'Eso es la mitad. Dos de cinco partes, ¿es lo mismo que la mitad?'),
+        si('12'),
+        no('6', 'Ese es un solo quinto. ¿Cuántos quintos pides?'),
+      ], 'Mira el reparto en grupos.'),
+      19: { antes: [{ solo: 'cero', di: 'Un cuarto es repartir en 4 partes iguales. Después tomas cuantas partes diga el número de arriba.' }] },
+      20: {
+        antes: [{ elige: 'Las flores ocupan 3/5 de un terreno y un tercio de las flores son rosas. ¿Qué parte del terreno son rosas?', opciones: [
+          no('Un tercio del terreno', 'El tercio no se saca del terreno sino de las flores. ¿Las flores ocupan todo el terreno?'),
+          si('Un quinto del terreno'),
+          no('Tres octavos', 'Sumar arriba y abajo no saca una parte de otra. ¿Cuántas casillas de flores son rosas?'),
+        ], bien: 'Mira las casillas.' }],
+        despues: [{ vamos: 20, otra: 'Piensa en un salón: 3 de cada 5 estudiantes son mujeres y un tercio de ellas juega fútbol. Las futbolistas son una parte de una parte.' }],
+      },
+      22: q('Tienes 40 mil, gastas un cuarto y luego un tercio de lo que queda. ¿De cuánto se saca ese tercio?', [
+        no('De los 40 mil', 'Después del almuerzo ya no tienes 40 mil. ¿Qué dice «de lo que queda»?'),
+        si('De los 30 mil que quedaron'),
+        no('De los 10 mil del almuerzo', 'Esos 10 mil ya se gastaron. ¿De qué plata estás sacando el segundo gasto?'),
+      ], 'Mira la barra que cambia.'),
+      24: q('De un sueldo de 900 mil, un tercio va a transporte y un quinto del sueldo a mercado. ¿De cuánto se saca el quinto?', [
+        no('De los 600 mil que quedaron', 'Lee bien: dice «del sueldo», no «de lo que queda». ¿Cuál es el sueldo?'),
+        si('De los 900 mil'),
+        no('De los 300 mil del transporte', 'Ese es otro gasto. El quinto se refiere a una cantidad que se nombra en la frase.'),
+      ], 'Leer bien cambia la cuenta.'),
+      25: { pistas: ['Las dos fracciones se sacan de los 800 mil.'] },
+      26: q('¿Cuánto es 1/5 + 2/5?', [
+        no('3/10', 'Sumar los de abajo cambiaría el tamaño del pedazo. ¿Juntar pedazos los vuelve más pequeños?'),
+        si('3/5'),
+        no('2/25', 'Multiplicar no es juntar. Cuenta los pedazos: uno y dos.'),
+      ], 'Ese es el primer error. Hay más.'),
+      28: q('Pedro tiene 36 000. Gasta un cuarto en un libro y un tercio de lo que le queda en comida. ¿Cuánto le queda?', [
+        no('12 000', 'El tercio no sale de los 36 000. ¿Cuánto le quedaba después del libro?'),
+        no('27 000', 'Esa es la plata después del libro. Falta la comida.'),
+        si('18 000'),
+      ], 'Así lo pregunta el examen.'),
+      29: { pistas: ['El tercio se saca de lo que quedó sin maíz.'] },
+    },
+    final: { elige: 'Para cerrar: una botella de 2 litros está llena hasta 3/4. Te tomas la mitad de lo que hay. ¿Cuánto tomaste?', opciones: [
+      no('1 litro', 'Esa es la mitad de la botella entera. Pero no estaba llena: ¿de qué cantidad sacas la mitad?'),
+      si('0.75 litros: tres octavos de la botella'),
+      no('1.5 litros', 'Eso es lo que había. Falta tomar solo la mitad.'),
+    ], bien: 'Pedazos iguales, equivalentes y leer de qué se saca: ya manejas fracciones.' },
+    nota: 'En el cierre se usan los litros con punto (0.75) aunque las fracciones con punto son el tema de la próxima lección.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-base-3.js
+// Clase con tutor de icf-ma-base-3 (decimales, correr el punto, porcentajes por piezas, factores y volver atrás).
+// Antes de cada explicación va una predicción con chocolate, cuadrículas y precios; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-base-3'] = {
+    saludo: 'Hoy vas a entender el punto decimal y los porcentajes, los de las etiquetas y los recibos. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('Partes una barra de chocolate en 10 trozos iguales y tomas 7. ¿Cómo se escribe con punto?', [
+        no('7.10', 'Ese número tiene 7 enteros: siete barras completas. ¿Tomaste barras enteras o trozos?'),
+        si('0.7'),
+        no('0.07', 'Eso serían 7 trozos de cien. ¿En cuántos trozos partiste la barra?'),
+      ], 'Mira el punto.'),
+      2: q('¿Qué es más: 0.5 o 0.25?', [
+        no('0.25, porque tiene más cifras', 'Más cifras no es más cantidad. Pinta cada uno en una cuadrícula de 100: ¿cuántas casillas son?'),
+        si('0.5'),
+        no('Valen igual', 'Uno es la mitad y el otro un cuarto. ¿Media arepa es lo mismo que un cuarto?'),
+      ], 'Mira la cuadrícula.'),
+      4: q('¿Dónde queda 0.02 en una recta de 0 a 1?', [
+        no('En el mismo lugar que 0.2', 'El cero después del punto empuja el 2 a las centésimas. ¿Dos centésimas o veinte?'),
+        si('Casi pegado al 0'),
+        no('Cerca del 1', 'Para estar cerca de 1 necesitaría muchas centésimas. ¿Cuántas tiene?'),
+      ], 'Mira las rayitas.'),
+      5: { antes: [{ solo: 'cero', di: 'Pasa 0.65 a centésimas y mira cuántas veces cabe 5 en ese número: esas son las rayitas desde el 0.' }] },
+      6: {
+        antes: [{ elige: '¿Cuánto es 2.45 · 100?', opciones: [
+          no('2.4500', 'Agregar ceros al final de un decimal no lo cambia. ¿Cien veces algo es lo mismo que ese algo?'),
+          si('245'),
+          no('0.0245', 'Ese número es más pequeño, y multiplicar por 100 agranda. ¿Hacia dónde va el punto?'),
+        ], bien: 'Mira cómo corre el punto.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en el cambio de unidades: 2.45 metros son 245 centímetros. Las cifras son las mismas; solo cambia dónde va el punto.' }],
+      },
+      8: q('¿Cuánto es 7 · 0.01?', [
+        no('700', 'Por 0.01 el número se achica: es una centésima de 7. ¿Puede dar algo más grande?'),
+        no('0.7', 'Eso es correr un solo lugar. ¿Cuántos ceros tiene 0.01 antes del 1?'),
+        si('0.07'),
+      ], 'Dos preguntas: lado y lugares.'),
+      9: { pistas: ['Si el número crece, el punto va a la derecha; si se achica, a la izquierda.'] },
+      10: q('¿Cómo se escribe el 8 % como decimal?', [
+        no('0.8', 'Eso son 80 de cada 100. ¿Cuántas casillas de la cuadrícula son el 8 %?'),
+        si('0.08'),
+        no('8.0', 'Eso son ocho enteros, ochocientos por ciento. ¿El 8 % es más o menos que el total?'),
+      ], 'Mira la cuadrícula.'),
+      12: {
+        antes: [{ elige: 'En un salón de 80 sillas, ¿cuántas son el 5 %?', opciones: [
+          no('5', 'El 5 % no son 5 sillas: es 5 de cada 100. ¿Cuántas sillas hay?'),
+          si('4'),
+          no('16', 'Eso es dividir 80 entre 5, que sería el 20 %. ¿Cuánto es el 10 % primero?'),
+        ], bien: 'Tres piezas sirven para casi todo.' }],
+        despues: [{ vamos: 12, otra: 'Es como pagar con monedas: el 10 % es tu moneda grande, el 5 % media moneda y el 1 % la moneda chiquita. Juntas armas cualquier precio.' }],
+      },
+      13: { antes: [{ solo: 'cero', di: 'El 25 % se arma con dos veces el 10 % y una vez el 5 %. Saca primero el 10 % de 40.' }] },
+      14: q('Para el 36 % de 400 juntas 25 %, 10 % y 1 %. ¿Cuánto es el 25 %?', [
+        no('25', 'El 25 % no son 25 unidades: es una cuarta parte. ¿Cuánto es la cuarta parte de 400?'),
+        si('100'),
+        no('40', 'Ese es el 10 %. El 25 % es una porción más grande.'),
+      ], 'Mira cómo se arma.'),
+      15: { pistas: ['Saca el 10 % de 600 y de ahí la mitad y la décima.'] },
+      16: q('Un arriendo de 600 mil sube 15 %. ¿Por cuánto se multiplica para el precio nuevo en un solo paso?', [
+        no('Por 0.15', 'Eso da solo el aumento, no el precio nuevo. ¿Dónde quedó el precio de antes?'),
+        si('Por 1.15'),
+        no('Por 15', 'Eso haría el precio quince veces más caro. Un aumento del 15 % es pequeño.'),
+      ], 'Ese número tiene nombre: el factor.'),
+      17: { antes: [{ solo: 'cero', di: 'Multiplicar por 0.65 es quedarse con 65 de cada 100. Lo que falta para 100 es lo que bajó.' }] },
+      18: {
+        antes: [{ elige: 'Un precio de 100 sube 30 % y luego baja 20 %. ¿Cuánto queda?', opciones: [
+          no('110', 'Restar los porcentajes supone que los dos se sacan de 100. ¿De qué precio se saca la bajada?'),
+          si('104'),
+          no('100', 'Para volver a 100, la bajada tendría que ser igual a lo que subió. ¿El 20 % de 130 es 30?'),
+        ], bien: 'Mira los factores.' }],
+        despues: [{ vamos: 18, otra: 'Piensa en una escalera eléctrica: subes 30 escalones y luego bajas el 20 % de donde estás, no de donde empezaste.' }],
+      },
+      19: { pistas: ['El segundo cambio se saca de lo que quedó tras subir, no de 100.'] },
+      20: {
+        antes: [{ elige: 'Con 20 % de descuento, un abrigo quedó en 160 mil. ¿Cuánto costaba antes?', opciones: [
+          no('192 mil', 'Sumarle el 20 % a 160 lo calcula sobre el precio rebajado. ¿El descuento se sacó de 160?'),
+          si('200 mil'),
+          no('180 mil', 'Sumar 20 mil es tratar el porcentaje como pesos. ¿De qué precio era el 20 %?'),
+        ], bien: 'Para volver se divide.' }],
+        despues: [{ vamos: 20, otra: 'Es como deshacer una receta: si duplicaste una receta, para volver no restas, divides entre 2. El factor se deshace dividiendo.' }],
+      },
+      21: { pistas: ['5 000 es el 125 % del precio de antes. ¿Qué operación deshace multiplicar por 1.25?'] },
+      22: q('Una bicicleta de 900 000 sube 8 %. ¿De cuánto es el aumento?', [
+        no('8 pesos', 'Un porcentaje no son pesos sueltos: es una parte del precio.'),
+        no('720 000', 'Eso sería el 80 %. ¿Cómo se escribe el 8 % como decimal?'),
+        si('72 000'),
+      ], 'Hay dos caminos.'),
+      24: q('Un precio de 100 sube 10 % y después baja 10 %. ¿Cómo queda?', [
+        no('Igual, 100', 'La bajada se saca de 110, no de 100. ¿Cuánto es el 10 % de 110?'),
+        si('En 99'),
+        no('En 101', 'Si la bajada se saca de un número mayor, quita más de lo que subió. ¿El resultado sube o baja?'),
+      ], 'Es uno de los errores. Hay más.'),
+      26: q('Un televisor de 1 200 000 baja 25 %. ¿Por cuánto multiplicas?', [
+        no('Por 0.25', 'Eso da lo que te descuentan, no lo que pagas.'),
+        no('Por 1.25', 'Eso sube el precio. ¿El televisor subió o bajó?'),
+        si('Por 0.75'),
+      ], 'Así lo pregunta el examen.'),
+      27: { pistas: ['Subir 6 % es quedarse con el precio más una parte pequeña.'] },
+    },
+    final: { elige: 'Para cerrar: un celular cuesta 800 000 y tiene 15 % de descuento. ¿Cuánto pagas?', opciones: [
+      no('920 000', 'Eso le sumó el 15 %. ¿Un descuento hace pagar más?'),
+      si('680 000'),
+      no('785 000', 'Restar 15 mil es tratar el porcentaje como pesos. ¿Cuánto es el 10 % de 800 000?'),
+    ], bien: 'Punto que corre, piezas de 10 %, 5 % y 1 %, y factores: ya lees cualquier etiqueta.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-base-4.js
+// Clase con tutor de icf-ma-base-4 (signos, letras, orden por capas, expresiones, máquinas al revés y ecuaciones).
+// Antes de cada explicación va una predicción con parqueaderos, láminas y balanzas; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-base-4'] = {
+    saludo: 'Hoy vas a ver que una letra es solo un número escondido y que una ecuación es una balanza. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('¿Qué significa el numerito de arriba en $5^2$?', [
+        no('5 por 2', 'Si fuera 5 · 2 se escribiría con el punto. El numerito dice cuántas veces aparece el 5.'),
+        si('5 por 5'),
+        no('5 más 2', 'Sumar se escribe con +. El numerito de arriba pide repetir algo: ¿qué se repite?'),
+      ], 'Mira cada signo.'),
+      2: q('Un parqueadero cobra $C = 3 + 2h$ mil. Si te quedas 4 horas, ¿cuánto pagas?', [
+        no('20 mil', 'Sumar 3 + 2 primero y luego multiplicar cambia la cuenta. ¿Qué operación va primero?'),
+        si('11 mil'),
+        no('9 mil', 'La h no se suma, se multiplica por 2. ¿Qué quiere decir 2h?'),
+      ], 'Reemplazar es poner el número. Mira.'),
+      4: {
+        antes: [{ elige: '¿Cuánto da $4 + 2 \\cdot (7 - 3)^2$?', opciones: [
+          no('96', 'Sumar 4 + 2 primero se salta el orden. ¿Qué capa va al final?'),
+          si('36'),
+          no('20', 'Elevar al cuadrado no es duplicar. ¿Cuánto es 4 por 4?'),
+        ], bien: 'Por capas. Mira.' }],
+        despues: [{ vamos: 4, otra: 'Piensa en vestirte: medias antes de zapatos. La cuenta también tiene un orden: paréntesis, potencias, por y entre, y al final más y menos.' }],
+      },
+      5: { antes: [{ solo: 'cero', di: 'Antes de tocar, busca: ¿hay paréntesis? ¿potencias? Si no, la multiplicación va antes que la resta.' }] },
+      7: q('Con $3 + 5 \\cdot 4 - 2$ quieres que dé 30. ¿Dónde pones el paréntesis?', [
+        no('Encerrando $4 - 2$', 'Haz la cuenta completa con ese paréntesis: ¿cuánto da al final?'),
+        si('Encerrando $3 + 5$'),
+        no('No hace falta: ya da 30', 'Sin paréntesis va primero 5 · 4. Termina la cuenta y mira si llega a 30.'),
+      ], 'Se prueba cada lugar.'),
+      8: { pistas: ['Sin paréntesis la cuenta da menos. ¿Qué suma conviene hacer antes de multiplicar?'] },
+      9: {
+        antes: [{ elige: 'Rosa tiene $x + 7$. Tomás tiene el doble de Rosa. ¿Cómo se escribe?', opciones: [
+          no('$2x + 7$', 'Ahí solo se dobló la x. ¿Tomás tiene el doble de todo lo de Rosa o solo de una parte?'),
+          si('$2(x + 7)$'),
+          no('$x + 14$', 'Ahí se dobló solo el 7. Prueba con x = 1: Rosa tiene 8, ¿cuánto es el doble?'),
+        ], bien: 'El paréntesis importa. Mira.' }],
+        despues: [{ vamos: 9, otra: 'Es como duplicar un pedido de pan con gaseosa: llegan dos panes y dos gaseosas, no dos panes y una gaseosa.' }],
+      },
+      10: { pistas: ['Para Iris, todo lo de Hugo va entre paréntesis.'] },
+      11: q('El parqueadero ($C = 3 + 2h$) cobró 17 mil. ¿Qué deshaces primero para hallar las horas?', [
+        no('Dividir entre 2', 'Lo último que hizo la máquina fue sumar 3. Al revés, ¿qué se deshace primero?'),
+        si('Quitar los 3 mil'),
+        no('Restar 2', 'El 2 multiplica a la h, no se suma. ¿Cuál es lo contrario de multiplicar?'),
+      ], 'Al revés, lo último primero.'),
+      12: { antes: [{ solo: 'cero', di: 'Prueba con varias horas: 5, 7, 9… y mira cuál da 21 mil. Luego busca el camino al revés.' }] },
+      13: q('Una máquina multiplica por 4 y suma 6. Salió 38. ¿Qué entró?', [
+        no('11', 'Dividir 38 entre 4 deshace primero lo que se hizo primero. ¿Qué se hizo de último?'),
+        si('8'),
+        no('9.5', 'No salió un número entero: señal de que el orden falló. Deshaz la suma antes.'),
+      ], 'Cada operación tiene su contraria.'),
+      14: { pistas: ['Primero deshaz el + 1, después el × 6.'] },
+      15: {
+        antes: [{ elige: 'Una balanza está derecha: $5x + 2$ pesa lo mismo que $2x + 17$. Quitas 2x solo del plato izquierdo. ¿Qué pasa?', opciones: [
+          no('Sigue derecha', 'El plato izquierdo quedó más liviano y el derecho no cambió. ¿Pueden seguir pesando igual?'),
+          si('Se inclina'),
+          no('Sigue derecha si x vale 0', 'Eso sería un caso especial. Piensa en un número cualquiera para la x.'),
+        ], bien: 'Lo mismo a los dos lados. Mira.' }],
+        despues: [{ vamos: 15, otra: 'Piensa en dos amigos con la misma plata: si cada uno gasta 2 mil, siguen igual. Si solo uno gasta, ya no.' }],
+      },
+      16: { antes: [{ solo: 'cero', di: 'Primero quita una x de cada plato. Luego quita 3 de cada plato. Lo que quede se reparte.' }] },
+      17: q('La balanza $2x + 7 = 13$ está nivelada. Duplicas todo lo de cada plato. ¿Cómo queda?', [
+        no('Se inclina: un lado creció más', 'Duplicar lo pesado da más que duplicar lo liviano, pero aquí los dos pesan igual. ¿Siguen iguales?'),
+        si('Sigue nivelada'),
+        no('Se nivela solo si duplicas también la x', 'Duplicar todo el plato incluye la x. Lo importante es si hiciste lo mismo en los dos lados.'),
+      ], 'La pregunta clave.'),
+      19: q('En $7x - 4 = 3x + 20$, ¿qué haces primero para juntar las x?', [
+        no('Sumar 3x a los dos lados', 'Sumar 3x deja 6x a la derecha. ¿Así se van las x de ese lado?'),
+        si('Quitar 3x de los dos lados'),
+        no('Quitar 3x solo a la derecha', 'Si cambias un solo lado, la balanza se inclina.'),
+      ], 'Renglón por renglón.'),
+      20: { pistas: ['Primero junta las x de un lado; luego deshaz el −2.'] },
+      21: q('«El doble de un número, más 6, da 30». ¿Cuál ecuación lo dice?', [
+        no('$2(x + 6) = 30$', 'Eso sería «el doble de la suma». ¿Qué se dobla aquí: el número solo o el número con el 6?'),
+        si('$2x + 6 = 30$'),
+        no('$x + 6 = 30 \\cdot 2$', 'El doble es del número, no del resultado. ¿A quién le toca el 2?'),
+      ], 'Primero traducir.'),
+      22: { pistas: ['Primero el triple del número, luego se quitan 4.'] },
+      23: {
+        antes: [{ elige: 'Un plan cobra 15 000 fijos y 500 por cada giga. Pagaste 22 000. ¿Cuántas gigas?', opciones: [
+          no('44', 'Repartir 22 000 entre 500 olvida que los 15 000 no son gigas. ¿Qué parte pagó las gigas?'),
+          no('7 000', 'Esa es la plata que pagó las gigas, no cuántas son. ¿Cuánto vale cada una?'),
+          si('14'),
+        ], bien: 'Lo fijo se quita primero.' }],
+        despues: [{ vamos: 23, otra: 'Es como un taxi: el banderazo se paga una vez, y lo demás es cada cuadra. Para saber las cuadras, primero quitas el banderazo.' }],
+      },
+      24: { antes: [{ solo: 'cero', di: 'Quita primero lo fijo del total. Lo que queda son solo piezas: mira cuántas de 6 000 caben.' }] },
+      25: q('¿Cuánto da $12 - 2 \\cdot 4$?', [
+        no('40', 'Restar 12 − 2 primero se salta el orden. ¿Qué capa va antes?'),
+        si('4'),
+        no('8', 'El 2 · 4 sí va primero, pero luego hay que terminar con la resta.'),
+      ], 'Es el primer error. Hay más.'),
+      27: q('Domicilio de 4 000 y 2 500 por libra de arroz. El pedido costó 19 000. ¿Cuántas libras?', [
+        no('7.6', 'Repartir 19 000 sin quitar el domicilio cuenta el domicilio como arroz.'),
+        si('6'),
+        no('15 000', 'Esa es la plata del arroz, no las libras. Falta repartir.'),
+      ], 'Así lo pregunta el examen.'),
+      28: { pistas: ['La inscripción se paga una sola vez.'] },
+    },
+    final: { elige: 'Para cerrar: un bus cobra 2 500 fijos y 300 por cada kilómetro. Un viaje costó 5 800. ¿Cuántos kilómetros fueron?', opciones: [
+      no('19.3', 'Repartir todo entre 300 cuenta lo fijo como kilómetros. ¿Qué se quita primero?'),
+      si('11'),
+      no('3 300', 'Esa es la plata de los kilómetros. Falta saber cuántos son.'),
+    ], bien: 'Escribir con letras, deshacer al revés y cuidar la balanza: ya resuelves ecuaciones.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-cuentas-1.js
+// Clase con tutor de icf-ma-cuentas-1 (valor posicional, el cero, la recta, comparar y redondear). Antes de cada explicación
+// va una predicción con huevos, bloques y billetes; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-cuentas-1'] = {
+    saludo: 'Hoy vas a entender por qué un mismo 5 a veces vale cinco y a veces quinientos. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3, 12, 13] },
+    pasos: {
+      0: q('¿Cuántos signos distintos crees que se necesitan para escribir todos los números que existen?', [
+        no('Infinitos: uno para cada número', 'Si fuera así, nadie podría aprenderlos todos. ¿Cuántas teclas de números tiene una calculadora?'),
+        si('Diez, del 0 al 9'),
+        no('Nueve, del 1 al 9', 'Piensa cómo escribirías «no hay ninguno». ¿Qué signo usarías?'),
+      ], 'Mira qué pasa cuando se acaban.'),
+      2: q('Doña Rosa amarra sus piedritas en grupos. Para escribir números como lo hacemos, ¿de cuántas piedritas crees que es cada grupo?', [
+        no('De cinco, como los dedos de una mano', 'Con grupos de cinco, ¿qué cifra pondrías cuando tienes seis sueltas? Mira cuántas cifras tenemos.'),
+        si('De diez'),
+        no('De cien', 'Antes de llegar a cien hay muchos números de dos cifras. ¿Qué grupo pequeño los arma?'),
+      ], 'Y los grupos también se agrupan. Mira.'),
+      3: { antes: [{ solo: 'cero', di: 'Cuenta primero lo grande: una caja son 10 cubetas de 10 huevos. Luego suma lo que traen las cubetas sueltas.' }] },
+      4: {
+        antes: [{ elige: 'En el número 352, ¿cuánto vale el 5?', opciones: [
+          no('5', 'Si valiera cinco, 352 y 325 valdrían casi lo mismo. ¿En qué columna está el 5?'),
+          si('50'),
+          no('500', 'El que vale cientos es el que está más a la izquierda. Cuenta en qué lugar está el 5 desde la derecha.'),
+        ], bien: 'El lugar manda. Míralo.' }],
+        despues: [{ vamos: 4, otra: 'Piensa en billetes: un 5 en la columna de las decenas son cinco billetes de diez. El mismo papel con otro número de lugar vale distinto.' }],
+      },
+      6: q('En una mesa hay 1 placa de cien, ninguna barra de diez y 5 cubitos. ¿Qué número es?', [
+        no('15', 'Así parecería que la placa es una barra de diez. ¿Cuánto vale la placa sola?'),
+        si('105'),
+        no('150', 'Los 5 cubitos son sueltos. ¿Deben ir en la columna de las decenas?'),
+      ], 'Mira cómo se cuenta por tamaños.'),
+      7: { pistas: ['Diez cuentas sueltas se cambian por una cuenta en la varilla de las decenas.', 'Las 15 unidades son una decena y algunas sueltas. ¿Cuántas sueltas quedan?'] },
+      8: q('Quieres escribir 4 centenas y 8 unidades, sin decenas. Si no escribes nada en las decenas, ¿qué número queda?', [
+        no('408, igual', 'Sin nada en medio, el 4 queda pegado al 8. ¿Cuántas cifras tiene el número entonces?'),
+        si('48, otro número muy distinto'),
+        no('480', 'Para eso el 8 tendría que irse a las decenas. ¿Se movió el 8 o desapareció una columna?'),
+      ], 'Por eso existe el cero en medio.'),
+      10: q('Te dictan «dos mil trescientos nueve». ¿Cuál es el número?', [
+        no('2 39', 'Nadie nombró las decenas, pero la columna existe. ¿Qué se escribe en una columna vacía?'),
+        no('20 309', 'Ese tiene cinco cifras: serían veinte mil. ¿Cuántas cifras necesita «dos mil»?'),
+        si('2 309'),
+      ], 'Columna por columna. Mira.'),
+      11: { antes: [{ solo: 'cero', di: 'Escribe las cuatro columnas: millares, centenas, decenas, unidades. Llena las que se nombran y mira cuál quedó vacía.' }] },
+      12: q('En una recta numérica, ¿hacia dónde crecen los números?', [
+        no('Hacia la izquierda', 'Piensa en una regla: el 0 está a un lado y el 30 al otro. ¿Hacia qué lado lees los números grandes?'),
+        si('Hacia la derecha'),
+        no('Da igual: depende de quien la dibuje', 'La recta tiene un acuerdo fijo, como leer de izquierda a derecha. Si cambiara, nadie se entendería.'),
+      ]),
+      14: {
+        antes: [{ elige: 'Entre 0 y 400 hay 10 espacios iguales. ¿Cuánto vale cada espacio?', opciones: [
+          no('10', 'Diez espacios de 10 llegarían solo a 100. ¿Alcanzan para 400?'),
+          no('400', 'Ese es el total del camino, no un pedazo. ¿Entre cuántos espacios se reparte?'),
+          si('40'),
+        ], bien: 'Con eso se salta. Mira.' }],
+        despues: [{ vamos: 14, otra: 'Es como una escalera de 10 peldaños que sube 400 cm: cada peldaño sube lo mismo, y para llegar a 280 cuentas peldaños.' }],
+      },
+      15: { pistas: ['Primero averigua cuánto vale un espacio: reparte 600 entre los 12.', 'Ahora cuenta cuántos de esos saltos necesitas para llegar a 450.'] },
+      16: q('¿Cuál es mayor: 2 847 o 2 874?', [
+        no('2 847: tiene el 8 antes', 'Los dos tienen un 8 en las centenas. Busca la primera columna donde son distintos.'),
+        si('2 874'),
+        no('Son iguales: tienen las mismas cifras', 'Mismas cifras en otro orden no es lo mismo. ¿352 y 253 valen igual?'),
+      ], 'Se compara de izquierda a derecha.'),
+      17: { pistas: ['Cuenta cuántas cifras tiene cada número: el de menos cifras es el menor.'] },
+      18: q('Un producto cuesta 368 pesos y quieres decir «más o menos» con una centena. ¿Cuál escoges?', [
+        no('300: la que tiene el mismo 3', 'Copiar la primera cifra no mira la distancia. ¿Cuánto le falta para cada centena?'),
+        si('400'),
+        no('350', 'Redondear a la centena es caer en una centena exacta. ¿350 es una centena?'),
+      ], 'Mira dónde queda la mitad.'),
+      20: {
+        antes: [{ elige: 'Redondea 2 683 a la centena. ¿Qué queda?', opciones: [
+          no('2 600', 'Cortar las últimas cifras no es redondear. ¿Ya pasó 2 683 la mitad entre las dos centenas?'),
+          si('2 700'),
+          no('3 000', 'Eso sería redondear a los miles. ¿Cuáles son las dos centenas que lo encierran?'),
+        ], bien: 'Mira las dos vecinas.' }],
+        despues: [{ vamos: 20, otra: 'Piensa en dos paradas de bus: si ya pasaste la mitad del trayecto, te bajas en la siguiente.' }],
+      },
+      21: { antes: [{ solo: 'cero', di: 'Primero di cuáles dos centenas encierran 5 218. Luego busca la mitad entre ellas y mira de qué lado queda.' }] },
+      22: q('Tienes 5 fichas de diez y 34 sueltas. Si cambias cada diez sueltas por una ficha de diez, ¿la cantidad total…', [
+        no('aumenta, porque hay más fichas de diez', 'Entregas diez sueltas y recibes una de diez. ¿Ganaste algo en el cambio?'),
+        no('disminuye, porque hay menos fichas', 'Menos fichas no es menos valor: un billete de diez mil vale lo mismo que diez de mil.'),
+        si('queda igual, solo se escribe distinto'),
+      ], 'Mira los cambios.'),
+      24: q('Para leer 4 206 053 sin perderte, ¿cómo conviene partirlo?', [
+        no('De a dos cifras desde la izquierda', 'Los nombres «mil» y «millón» aparecen cada tres lugares. ¿Por qué lado se empieza a contar?'),
+        si('De a tres cifras desde la derecha'),
+        no('De a tres cifras desde la izquierda', 'Desde la izquierda, el primer grupo depende de cuántas cifras haya. El final del número siempre son las unidades.'),
+      ], 'Mira los grupos.'),
+      26: q('Hay 3 cajas de mil tornillos, 21 bolsas de cien y 4 sueltos. ¿Cuántos tornillos son?', [
+        no('3 214', 'Las 21 bolsas no son 21 centenas en una sola columna. ¿Cuánto son veinte bolsas de cien?'),
+        si('5 104'),
+        no('5 140', 'Los 4 sueltos son unidades. ¿En qué columna van?'),
+      ], 'Por partes. Míralo.'),
+      27: { pistas: ['Diez bolsas de cien forman un millar: ¿cuántos millares hay en total?'] },
+      28: q('¿A cuánto redondearías 4 249 a los miles?', [
+        no('5 000: el 2 está cerca del 5', 'Para los miles no importa el 2 solo: importa si el número ya pasó la mitad entre sus dos miles vecinos. ¿Dónde queda esa mitad?'),
+        si('4 000'),
+        no('4 200', 'Eso es redondear a la centena. A los miles solo quedan dos vecinas.'),
+      ], 'Hay más trampas. Míralas.'),
+      30: q('Una bodega tiene 7 millares, 5 decenas y 2 unidades. ¿Cuántos tornillos?', [
+        no('752', 'Ese número no tiene millares. ¿Cuántas cifras necesita uno que tenga miles?'),
+        no('7 520', 'Corriste las cifras: el 5 quedó en las centenas. ¿Qué columna no se nombró?'),
+        si('7 052'),
+      ], 'Así lo pregunta el examen.'),
+    },
+    final: { elige: 'Para cerrar: en una alcancía hay 6 billetes de mil, ninguna moneda de cien, 3 de diez y 8 de un peso. ¿Cuánta plata hay?', opciones: [
+      no('638', 'Así desaparecieron los miles. ¿Cuántas columnas tiene un número con millares?'),
+      si('6 038'),
+      no('6 380', 'Las monedas de diez quedaron en las centenas. ¿Qué columna está vacía?'),
+    ], bien: 'Lugar, cero que guarda puesto y diez por diez: ya escribes cualquier cantidad.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-cuentas-2.js
+// Clase con tutor de icf-ma-cuentas-2 (sumar llevando, restar prestando, multiplicar por partes, dividir con residuo).
+// Antes de cada explicación va una predicción con tornillos, billetes y baldosas; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-cuentas-2'] = {
+    saludo: 'Hoy vas a entender por qué funcionan las cuatro cuentas, no solo cómo se hacen. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3, 11, 12] },
+    pasos: {
+      0: q('Tienes 8 fichas y llegan 5. Un truco para sumar sin contar con los dedos es…', [
+        no('Contar las 13 desde el uno', 'Eso funciona, pero es lento. ¿Hay un número redondo cerca de 8 que ayude?'),
+        si('Completar 10 primero y luego sumar lo que queda'),
+        no('Restar 8 menos 5', 'Restar es quitar, y aquí llegan fichas nuevas. ¿Hay más o menos que antes?'),
+      ], 'Míralo.'),
+      2: q('Vas a sumar 305 y 42. ¿Cómo se escriben uno debajo del otro?', [
+        no('Pegados por la izquierda', 'Así el 4 de 42 caería bajo las centenas de 305. ¿El 4 de 42 son centenas?'),
+        si('Alineados por la derecha'),
+        no('Da igual cómo, la suma es la misma', 'Si se corren, se suman cosas de distinto tamaño: billetes de cien con billetes de diez.'),
+      ], 'Unidades con unidades. Mira.'),
+      4: {
+        antes: [{ elige: 'En 357 + 285, las unidades dan 7 + 5 = 12. ¿Qué se hace con ese 12?', opciones: [
+          no('Se escribe 12 completo abajo', 'Una columna guarda una sola cifra. Si escribes dos, ¿dónde queda la decena?'),
+          si('Se escribe 2 y se lleva 1 a las decenas'),
+          no('Se escribe 1 y se lleva 2', 'Lo que se lleva es lo que formó un grupo de diez. ¿Cuántos grupos de diez hay en 12?'),
+        ], bien: 'Mira toda la suma.' }],
+        despues: [{ vamos: 4, otra: 'Es como pagar con monedas: si juntas doce de mil, cambias diez por un billete de diez mil y te quedan dos monedas sueltas.' }],
+      },
+      6: { pistas: ['Revisa cada columna: si sus cifras suman 10 o más, se lleva algo a la de la izquierda.', 'No olvides que lo que llega de la derecha también entra en la suma de la columna.'] },
+      7: {
+        antes: [{ elige: 'En 524 − 268, las unidades piden 4 − 8. ¿Qué se hace?', opciones: [
+          no('Se resta al revés: 8 − 4', 'Darle la vuelta cambia la cuenta. ¿Quién tenía 4 y a quién le quitan 8?'),
+          no('Se pone 0, porque no alcanza', 'Si pones 0, las 8 unidades nunca se quitaron. ¿De dónde podrías sacar más unidades?'),
+          si('Se pide una decena prestada: quedan 14 unidades'),
+        ], bien: 'Mira cómo se presta.' }],
+        despues: [{ vamos: 7, otra: 'Piensa en una tienda sin monedas: para darte 8 de vuelto, el tendero cambia un billete de diez por diez monedas.' }],
+      },
+      8: { antes: [{ solo: 'cero', di: 'Una resta se puede pensar al revés: ¿cuánto le falta a 17 para llegar a 52? Prueba números y suma.' }] },
+      9: q('41 son 4 barras de diez y 1 cubito. Rompes una barra en diez cubitos. ¿Cuánto hay ahora?', [
+        no('Menos: rompiste una barra', 'La barra no se botó, se volvió cubitos. ¿Se perdió alguno?'),
+        no('51: aparecieron diez cubitos más', 'Los diez cubitos salieron de la barra. ¿La barra sigue estando?'),
+        si('Siguen siendo 41'),
+      ], 'Prestar no cambia la cantidad. Mira.'),
+      10: { pistas: ['Solo hace falta romper lo justo para poder quitar 9 cubitos.'] },
+      11: q('Hay 3 filas de 6 puntos. Si giras el dibujo quedan 6 filas de 3. ¿Cuántos puntos hay ahora?', [
+        no('Más, porque hay más filas', 'Girar el papel no agrega puntos. ¿Alguien dibujó alguno nuevo?'),
+        si('Los mismos'),
+        no('Menos, porque cada fila es más corta', 'Las filas son más cortas, pero hay más. Cuenta: ¿se borró algún punto al girar?'),
+      ], 'Así se ve multiplicar.'),
+      12: { antes: [{ solo: 'cero', di: 'Multiplicar es contar grupos iguales: arma una fila de 6 y sigue poniendo filas iguales hasta llegar a 24.' }] },
+      13: q('No te sabes 9 · 6 de memoria. ¿Cuál truco te da el resultado?', [
+        no('9 · 6 es 9 + 6', 'Sumar una vez no es repetir. ¿Cuántas veces se suma el 6?'),
+        si('Sacar 10 · 6 y quitarle un 6'),
+        no('Sacar 10 · 6 y quitarle un 9', 'Diez seises menos uno son nueve seises. ¿Qué se repite en la cuenta?'),
+      ], 'Las tablas se arman. Mira.'),
+      15: {
+        antes: [{ elige: 'Hay 6 filas de 24 cuadritos. Para contar sin tabla del 24, ¿qué conviene?', opciones: [
+          no('6 · 2 y 6 · 4, y pegar los resultados', 'El 2 de 24 son dos decenas, no dos unidades. ¿Cuánto vale ese 2?'),
+          si('Partir el 24 en 20 y 4, multiplicar cada parte y sumar'),
+          no('Sumar 6 + 24', 'Sumar una vez no cuenta las 6 filas. ¿Cuántas veces aparece el 24?'),
+        ], bien: 'Mira el rectángulo partido.' }],
+        despues: [{ vamos: 15, otra: 'Es como pagar 6 almuerzos de 24 mil: pagas 6 veces 20 mil y aparte 6 veces 4 mil. Al final juntas las dos cuentas.' }],
+      },
+      17: q('9 estantes con 35 cajas cada uno. Partes 35 en 30 y 5. ¿Cuánto da 9 · 30?', [
+        no('27', 'Eso es 9 · 3. El 30 son tres decenas: ¿qué le pasa al resultado?'),
+        si('270'),
+        no('39', 'Sumar 9 y 30 no repite el 30 nueve veces.'),
+      ]),
+      18: { pistas: ['Busca un corte donde un pedazo tenga un número redondo de columnas.'] },
+      19: q('Repartes 23 dulces en 4 bolsas iguales, lo más que se pueda. ¿Qué sobra?', [
+        no('Nada: 23 se divide justo entre 4', 'Prueba la tabla del 4: ¿alguna da justo 23?'),
+        si('Sobran 3'),
+        no('Sobran 7', 'Con 7 dulces todavía alcanza otra ronda para las 4 bolsas.'),
+      ], 'Lo que sobra tiene nombre.'),
+      20: { antes: [{ solo: 'cero', di: 'Reparte por rondas: un color a cada niño cuesta 3. ¿Cuántas rondas completas caben en 26?' }] },
+      21: q('Tres amigos reparten 7 billetes de 10 mil y 5 de mil. Cada uno toma 2 de diez y sobra 1. ¿Qué se hace con él?', [
+        no('Se lo queda el primero', 'El reparto debe ser igual para todos. ¿Cómo se podría partir ese billete?'),
+        si('Se cambia por 10 billetes de mil'),
+        no('Se bota del reparto', 'Esos 10 mil también son de los tres. ¿Por qué billetes se pueden cambiar?'),
+      ], 'Mira cómo termina.'),
+      23: q('Empacas 33 jugos de a 4. ¿Cuántos paquetes llenos salen?', [
+        no('9', 'Nueve paquetes de 4 necesitan 36 jugos. ¿Tienes tantos?'),
+        si('8'),
+        no('7', 'Siete paquetes usan 28 y sobran 5. ¿Alcanza para otro?'),
+      ], 'Sin pasarse. Míralo.'),
+      25: q('Un piso de 5 filas tiene 40 baldosas. ¿Cuántas columnas tiene?', [
+        no('35', 'Restar 5 no reparte las baldosas en filas. ¿Cuántas van en cada fila?'),
+        no('200', 'Multiplicar daría un piso enorme. Aquí ya sabes el total y buscas un pedazo.'),
+        si('8'),
+      ], 'Dividir es buscar el factor que falta.'),
+      27: q('Compras 3 bolsas de 12 mil y un balón de 25 mil, y pagas con 100 mil. ¿Qué haces primero?', [
+        no('100 − 25', 'El balón no es lo único que pagas. ¿Qué otra cosa cuesta?'),
+        si('3 · 12, lo que se repite'),
+        no('12 + 25', 'Así pagarías una sola bolsa. ¿Cuántas compraste?'),
+      ], 'Una cuenta a la vez. Mira.'),
+      28: { pistas: ['Primero el costo de los cuadernos, luego el total, luego la devuelta.'] },
+      29: {
+        antes: [{ elige: '14 gorras de 23 mil. Partes 23 en 20 y 3. ¿Cuánto cuestan las 14?', opciones: [
+          no('280', 'Esas son solo las 14 veces 20 mil. ¿Y los 3 mil de cada gorra?'),
+          si('322'),
+          no('37', 'Sumar 14 y 23 no repite el precio para cada gorra.'),
+        ], bien: 'Y después, la devuelta.' }],
+        despues: [{ vamos: 29, otra: 'Piensa en una fila de 14 personas pagando: primero todos dan un billete de 20 mil y después todos dan 3 mil más.' }],
+      },
+      30: { antes: [{ solo: 'cero', di: 'Doce son diez y dos: multiplica 35 por cada parte, suma, y luego resta ese costo de los 500.' }] },
+      31: q('Alguien hizo 52 − 38 y le dio 26. ¿Qué haces para saber si está bien?', [
+        no('Volver a restar igual', 'Si repites el mismo método, repites el mismo error. ¿Qué operación deshace una resta?'),
+        si('Sumar 26 + 38 y ver si da 52'),
+        no('Restar 52 − 26', 'Puede servir, pero es otra resta con el mismo riesgo. ¿Cuál operación es la contraria?'),
+      ], 'Comprobar destapa los errores.'),
+      32: { pistas: ['Comprueba cada opción con la operación contraria: la que vuelva al número de partida es la buena.'] },
+      33: q('7 salones de 32 niños y hoy faltaron 15. ¿Cuántos asistieron?', [
+        no('224', 'Esos son todos los niños. ¿Ya quitaste los que no fueron?'),
+        si('209'),
+        no('239', 'Los que faltaron no se suman. ¿Vinieron o no?'),
+      ], 'Así lo pregunta el examen.'),
+      34: { pistas: ['Primero cuenta todos los puestos de los 6 viajes.'] },
+    },
+    final: { elige: 'Para cerrar: 5 cajas de 48 lápices se reparten entre 6 salones. ¿Cuántos lápices recibe cada salón?', opciones: [
+      no('59', 'Sumar 5, 48 y 6 no cuenta grupos ni reparte. ¿Cuántos lápices hay en total?'),
+      si('40'),
+      no('240', 'Ese es el total de lápices. Falta repartirlos entre los salones.'),
+    ], bien: 'Multiplicar junta grupos, dividir reparte y comprobar te cuida.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-cuentas-3.js
+// Clase con tutor de icf-ma-cuentas-3 (múltiplos, divisores, primos, mcm y mcd). Antes de cada explicación va una
+// predicción con tapas, conejos, campanas y varillas; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-cuentas-3'] = {
+    saludo: 'Hoy vas a descubrir qué números se reparten sin que sobre nada y cuándo dos cosas que se repiten vuelven a coincidir. Yo pregunto y tú pruebas.',
+    salta: { repaso: [0, 1, 2, 3] },
+    pasos: {
+      0: q('Tienes 10 tapas. ¿En filas de cuántas quedan todas las filas completas?', [
+        no('De a 3', 'Prueba: 3, 6, 9… ¿qué pasa con la tapa que queda?'),
+        si('De a 5'),
+        no('De a 4', 'Dos filas de 4 son 8. ¿Alcanzan las 2 que quedan para otra fila?'),
+      ], 'Mira qué pasa con cada ancho.'),
+      2: q('Repartes 22 entre 5 grupos. ¿Es una división exacta?', [
+        no('Sí, a cada uno le tocan 4', 'A cada grupo le tocan 4, sí. Pero 5 por 4 son 20: ¿qué pasó con los otros dos?'),
+        si('No, sobran 2'),
+        no('Sí, porque 22 es par', 'Ser par sirve para repartir entre 2, no entre 5. Mira la tabla del 5.'),
+      ]),
+      3: { antes: [{ solo: 'cero', di: 'Prueba anchos de fila mayores que 5, uno a uno: 6, 7, 8… y mira con cuál no sobra ningún tornillo.' }] },
+      4: q('Saltas de 5 en 5 desde el 0. ¿Hasta dónde llegan esos saltos?', [
+        no('Hasta el 50, donde acaba la tabla', 'La tabla del colegio para en 10 veces, pero tú puedes seguir saltando. ¿Hay un último salto?'),
+        si('No se acaban nunca'),
+        no('Hasta el 25, cinco veces cinco', 'Nada te obliga a parar en cinco saltos. ¿Qué pasa si das uno más?'),
+      ], 'Esos lugares tienen nombre.'),
+      6: {
+        antes: [{ elige: 'Con 12 puntos, ¿cuál de estos anchos de fila **no** sirve para acomodarlos sin sobrante?', opciones: [
+          no('4', 'Cuenta: 4, 8, 12. ¿Sobró alguno?'),
+          no('6', 'Dos filas de 6, ¿cuántos puntos usan?'),
+          si('5'),
+        ], bien: 'Míralo con los puntos.' }],
+        despues: [{ vamos: 6, otra: 'Piensa en una bandeja de 12 huevos: se puede empacar en cajitas de 2, 3, 4 o 6 sin que quede ninguno suelto, pero no de a 5.' }],
+      },
+      8: q('Buscas los divisores de 28 probando en orden: 1, 2, 3… ¿Cuándo puedes parar?', [
+        no('Hasta llegar al 28', 'Funciona, pero hay atajo: cada ancho que sirve trae su pareja. ¿Cuándo empiezan a repetirse?'),
+        si('Cuando las parejas empiezan a repetirse al revés'),
+        no('En el 10, porque nadie pasa de ahí', 'El 14 también divide a 28. ¿Qué número lo trajo como pareja?'),
+      ], 'Mira las parejas.'),
+      9: { pistas: ['Cada pareja multiplica 32. Si un lado es 2, ¿cuánto falta para el otro?'] },
+      10: q('Un conejo salta de 4 en 4 y otro de 10 en 10, desde el 0. ¿Dónde caen juntos por primera vez?', [
+        no('En el 40, que es 4 · 10', 'Ahí coinciden, sí. Pero antes de eso, ¿hay algún número en las dos listas?'),
+        no('En el 14, que es 4 + 10', 'Sumar no es saltar. ¿Algún conejo cae en el 14?'),
+        si('En el 20'),
+      ], 'Mira las dos listas.'),
+      11: { antes: [{ solo: 'cero', di: 'Escribe la tabla del 6 y la del 9 una al lado de la otra. El primer número que aparece en las dos es la respuesta.' }] },
+      12: {
+        antes: [{ elige: '¿Cómo sabes, sin dividir, si 372 se divide exacto entre 3?', opciones: [
+          no('Mirando si termina en 3', 'El 13 termina en 3 y no está en la tabla del 3. La última cifra no decide aquí.'),
+          si('Sumando sus cifras'),
+          no('Mirando si es impar', 'El 372 es par y aun así puede ir en la tabla del 3. Ser impar no tiene que ver.'),
+        ], bien: 'Hay una regla para cada uno.' }],
+        despues: [{ vamos: 12, otra: 'Es como revisar una placa de carro: para el 2, el 5 y el 10 basta mirar el último número; para el 3 y el 9 hay que sumar todos.' }],
+      },
+      13: { pistas: ['Para el 2 y el 5 mira la última cifra; para el 3 suma todas.'] },
+      14: q('Con 7 puntos, ¿cuántos rectángulos distintos puedes armar?', [
+        no('Muchos, como con el 12', 'Prueba filas de 2, de 3, de 4… ¿alguna queda completa?'),
+        si('Solo una fila larga, de 7'),
+        no('Ninguno', 'Una sola fila de 7 también cuenta como rectángulo delgado.'),
+      ], 'Esos números son especiales.'),
+      15: { antes: [{ solo: 'cero', di: 'Para cada número, prueba si está en la tabla del 2, del 3 o del 5. Si está en alguna, se parte.' }] },
+      16: q('Para hallar los primos hasta 30 se tachan múltiplos. ¿Se tacha también el 2?', [
+        no('Sí, es múltiplo de 2', 'El 2 tiene solo dos divisores: el 1 y él mismo. ¿Qué tipo de número es?'),
+        si('No: se tachan sus múltiplos, no él'),
+        no('Sí, porque es par', 'Ser par significa estar en la tabla del 2. ¿Qué otros divisores tiene el 2?'),
+      ], 'Mira la criba.'),
+      17: { pistas: ['Los pares y los terminados en 5 ya caen. Revisa los otros con la tabla del 3 y del 7.'] },
+      18: {
+        antes: [{ elige: 'Partes el 90 en primos: 90 = 2 · 45. ¿Ya terminaste?', opciones: [
+          no('Sí, ya tiene dos factores', 'Dos factores no bastan: todos deben ser primos. ¿Lo es el 45?'),
+          si('No, el 45 todavía se parte'),
+          no('No, falta partir el 2', 'El 2 solo se divide entre 1 y 2. ¿Se puede partir más?'),
+        ], bien: 'Mira el árbol.' }],
+        despues: [{ vamos: 18, otra: 'Es como desarmar un juguete de bloques: sigues hasta que cada pieza ya no se puede separar. Esas piezas son los primos.' }],
+      },
+      20: q('Múltiplos de 4: 4, 8, 12… Múltiplos de 6: 6, 12, 18… ¿Cuál es el primero que comparten?', [
+        no('24', 'Lo comparten, pero hay uno antes. Mira bien las dos listas.'),
+        si('12'),
+        no('2', 'Ese divide a los dos, pero no está en sus tablas. ¿Es múltiplo o divisor?'),
+      ], 'Y los divisores también se comparten.'),
+      22: q('Varillas de 18 y 24 cm se cortan en trozos iguales, sin sobrante y lo más largos posible. ¿De cuánto es cada trozo?', [
+        no('8 cm', 'En la de 24 sirve. Prueba en la de 18: ¿cuánto sobra?'),
+        si('6 cm'),
+        no('72 cm', 'Un trozo no puede ser más largo que la varilla. ¿Buscas algo que cabe o algo que contiene?'),
+      ], 'Mira cada largo.'),
+      23: { antes: [{ solo: 'cero', di: 'El trozo tiene que caber exacto en 20 y en 30. Escribe los divisores de cada uno y busca el mayor que se repite.' }] },
+      24: q('De 28 = 4 · 7, ¿cuál frase es cierta?', [
+        no('4 es múltiplo de 28', 'Los múltiplos de 28 son 28, 56, 84… ¿Aparece el 4 ahí?'),
+        si('28 es múltiplo de 4'),
+        no('28 es divisor de 7', 'Un divisor parte al número sin sobrar. ¿Puedes repartir 7 en grupos de 28?'),
+      ], 'Son las dos caras de una cuenta.'),
+      26: {
+        antes: [{ elige: 'Una campana suena cada 4 minutos y otra cada 14. Sonaron juntas. ¿Cuándo vuelven a sonar juntas?', opciones: [
+          no('A los 56 minutos', 'A los 56 coinciden, pero antes ya lo hicieron. Revisa las dos listas.'),
+          si('A los 28 minutos'),
+          no('A los 2 minutos', 'El 2 divide a los dos, pero ninguna campana suena a los 2 minutos.'),
+        ], bien: 'Mira las listas.' }],
+        despues: [{ vamos: 26, otra: 'Piensa en dos amigos que trotan en una pista: uno da la vuelta en 4 minutos y otro en 14. Se vuelven a cruzar en la salida cuando los dos completan vueltas justas.' }],
+      },
+      27: { pistas: ['Escribe la lista de 15 en 15 y revisa cuál está también en la tabla del 9.'] },
+      28: q('¿Es primo el 9?', [
+        no('Sí, porque es impar', 'Ser impar solo dice que no está en la tabla del 2. Prueba otras tablas.'),
+        no('Sí, porque no se parte por 2', 'Ese es solo el primer divisor a probar. Sigue con el siguiente primo.'),
+        si('No: se parte en 3 filas de 3'),
+      ], 'Hay más trampas.'),
+      30: q('Un bus pasa cada 8 minutos y otro cada 12. Pasan juntos a las 6:00. ¿Cuándo coinciden otra vez?', [
+        no('A las 6:20', 'Sumar 8 y 12 no busca coincidencias. ¿Algún bus pasa a los 20 minutos?'),
+        no('A las 6:04', 'El 4 divide a los dos, pero a los 4 minutos no ha pasado ningún bus.'),
+        si('A las 6:24'),
+      ], 'Así lo pregunta el examen.'),
+      31: { pistas: ['El número de estuches debe partir exacto a los dos totales. Busca el mayor.'] },
+    },
+    final: { elige: 'Para cerrar: tienes 30 galletas y 45 chocolatinas para armar bolsas iguales sin que sobre nada. ¿Cuántas bolsas, como máximo?', opciones: [
+      no('90', 'Eso es un múltiplo: las bolsas no pueden ser más que las galletas. ¿Coincidir o repartir?'),
+      si('15'),
+      no('5', 'Con 5 bolsas sí se reparte, pero se pueden hacer más. Busca el mayor que parte a los dos.'),
+    ], bien: 'Coincidir pide múltiplos; repartir sin sobras, divisores.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-curvas-1.js
+// Clase con tutor de icf-ma-curvas-1 (la parábola: x², simetría, ceros como producto, máximo o mínimo, tiempo o altura y
+// lectura de gráficas). Las preguntas usan chorros de agua, balones y piedras que se lanzan.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-curvas-1'] = {
+    saludo: 'Hoy vas a entender la curva que hace un balón en el aire: dónde sale, dónde cae y qué tan alto llega. Yo pregunto y tú lo pruebas en la figura.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('En $y = x^2$, ¿cuánto vale y cuando $x = -2$?', [
+        no('$-4$', 'Menos por menos, ¿qué signo da? Multiplica $-2$ por $-2$ con cuidado.'),
+        si('4'),
+        no('$-2$', 'Elevar al cuadrado es multiplicar el número por sí mismo, no dejarlo igual.'),
+      ], 'Mira los saltos de la curva.'),
+      1: q('En la recta $y = 2x$ cada paso sube 2. En $y = x^2$, de 0 a 1 sube 1 y de 1 a 2 sube 3. ¿Y de 2 a 3?', [
+        no('Sube 3 otra vez', 'Si subiera siempre lo mismo, sería una recta. ¿Cuánto es 3 al cuadrado menos 2 al cuadrado?'),
+        si('Sube 5'),
+        no('Sube 9', 'El 9 es la altura en x = 3, no el salto. ¿Cuánto subió desde la altura anterior?'),
+      ], 'Por eso se curva. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'Multiplica el número por sí mismo. Con un negativo, menos por menos da más.' }] },
+      3: {
+        antes: [{ elige: 'Un chorro de agua sale en x = 2 y cae en x = 10. ¿Dónde está el punto más alto?', opciones: [
+          no('En x = 10, donde termina', 'En x = 10 el agua ya está en el suelo. ¿Está ahí lo más alto?'),
+          si('En x = 6'),
+          no('En x = 5, la mitad de 10', 'El chorro no sale del 0, sale del 2. ¿Cuál es la mitad entre la salida y la caída?'),
+        ], bien: 'La curva es un espejo. Mira.' }],
+        despues: [{ vamos: 3, otra: 'Si dos amigos viven en las calles 2 y 10 y se encuentran a mitad de camino, se ven en la calle que está justo entre los dos: así se halla el eje.' }],
+      },
+      4: { pistas: ['El punto más alto queda justo entre la salida y la caída.', 'Suma 1 y 7 y parte entre dos.'] },
+      5: q('Una curva vale $(x - 3)(x - 4)$. ¿Cuándo vale cero?', [
+        no('Cuando x vale 12', 'Doce es lo que dan 3 por 4, pero reemplaza 12 en los paréntesis: ¿alguno da cero?'),
+        no('Cuando x vale −3 o −4', 'Reemplaza −3 en $x - 3$: ¿da cero? Cuida el signo.'),
+        si('Cuando x vale 3 o 4'),
+      ], 'Un producto es cero si un factor es cero. Mira.'),
+      6: {
+        antes: [{ solo: 'cero', di: 'Iguala cada paréntesis a cero por separado. Cuidado: $x + 5$ se anula con un número negativo.' }],
+        pistas: ['¿Qué número hace cero a $x - 2$?', '¿Y qué número hace cero a $x + 5$?'],
+      },
+      7: q('¿Cómo sabes si una parábola tiene máximo o mínimo?', [
+        no('Por el número suelto del final', 'El número suelto dice dónde corta el eje y. ¿Qué término decide hacia dónde abre?'),
+        si('Por el signo del término con x²'),
+        no('Por cuántos ceros tiene', 'Una parábola con dos ceros puede abrir hacia arriba o hacia abajo. Busca otro detalle.'),
+      ], 'Mira cómo abre.'),
+      8: { pistas: ['Busca el término con x².', '¿Cuál tiene un menos delante de x²?'] },
+      9: {
+        antes: [{ elige: 'Un balón sigue $h = -t^2 + 8t$ y cae a los 8 s. Te piden la **altura máxima**. ¿Qué haces?', opciones: [
+          no('Respondo 4', 'El 4 sale de la mitad del tiempo: está en segundos. ¿Te piden un tiempo o una altura?'),
+          no('Respondo 8', 'Ese es cuándo cae. La altura máxima pasa antes. ¿En qué momento está arriba?'),
+          si('Reemplazo la mitad del tiempo en la fórmula'),
+        ], bien: 'Mira las tres preguntas de la misma curva.' }],
+        despues: [{ vamos: 9, otra: 'Es como un viaje de ida y vuelta: el «cuándo» del punto más lejano lo da el reloj; el «qué tan lejos» lo dice el mapa. Son dos datos distintos.' }],
+      },
+      10: { pistas: ['Saca primero los ceros: $t$ por algo igual a cero.', 'En la mitad de los ceros, reemplaza para hallar la altura.'] },
+      11: q('Una piedra se lanza hacia arriba desde un puente de 15 m. ¿Dónde empieza su gráfica de altura?', [
+        no('En cero', 'Al lanzarla, ¿la piedra está en el suelo o arriba del puente?'),
+        si('En 15'),
+        no('En el punto más alto', 'Al principio todavía no ha subido. ¿Dónde está en el instante cero?'),
+      ], 'Mira cómo se descartan las gráficas.'),
+      12: { pistas: ['¿Desde qué altura despega?', '¿Sube o baja primero? ¿Dónde termina?'] },
+      13: {
+        antes: [{ solo: 'cero', di: 'Saca $-5t$ como factor común para hallar los ceros. El punto más alto está en la mitad de los ceros.' }],
+        pistas: ['Factoriza: $-5t(t - 6)$.', 'La mitad entre 0 y 6 es el instante del punto más alto.'],
+      },
+      14: q('Una parábola abre hacia arriba y su vértice está a altura 1. ¿Qué alturas alcanza?', [
+        no('Todas, también por debajo de 1', 'Si abre hacia arriba, el vértice es el punto más bajo. ¿Puede bajar de ahí?'),
+        si('De 1 hacia arriba'),
+        no('Solo la altura 1', 'Desde el vértice la curva sube por los dos lados. ¿Se queda en una sola altura?'),
+      ], 'Eso es el rango.'),
+    },
+    final: { elige: 'Para cerrar: un clavadista sigue $h = -t^2 + 6t$. Te preguntan **cuándo** está más alto. ¿Qué respondes?', opciones: [
+      no('A los 9 m', 'Esa es la altura, no el momento. Te preguntan cuándo, en segundos.'),
+      si('A los 3 segundos'),
+      no('A los 6 segundos', 'A los 6 vuelve a la altura cero. Lo más alto está en el medio.'),
+    ], bien: 'Ceros, mitad y reemplazo, y mirar qué piden: ya lees parábolas.' },
+    nota: 'Las curvas de los lanzamientos ignoran el aire; con viento o resistencia, el camino real deja de ser una parábola perfecta.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-curvas-2.js
+// Clase con tutor de icf-ma-curvas-2 (exponenciales y logaritmos: potencias, multiplicar por lo mismo, decaimiento, el
+// logaritmo como exponente y distinguir lineal de exponencial). Las preguntas usan bacterias, medicamentos y videos virales.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-curvas-2'] = {
+    saludo: 'Hoy vas a entender lo que crece multiplicando: bacterias, videos virales, deudas. Al principio parece poco y luego se dispara. Yo pregunto y la figura muestra.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Una bacteria se parte en dos cada hora. ¿Cuántas hay a la hora 3?', [
+        no('6', 'Eso sería sumar 2 cada hora. Pero cada bacteria se parte: ¿se suma o se multiplica?'),
+        si('8'),
+        no('3', 'A la hora 1 ya hay 2. ¿Cuántas habrá cuando cada una se vuelva a partir?'),
+      ], 'Eso es una potencia. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'Multiplica 3 por 3, y otra vez por 3, contando cuántas veces lo haces hasta llegar a 243.' }] },
+      3: {
+        antes: [{ elige: 'Empiezas con 4 y cada paso duplica. Al principio va 4, 8, 16… ¿Cómo sigue la gráfica?', opciones: [
+          no('Como una recta que sube parejo', 'Una recta suma lo mismo cada paso. Aquí, ¿cuánto suma en cada paso?'),
+          si('Cada vez sube más rápido'),
+          no('Sube y luego se aplana', 'Duplicar algo grande da un salto aún más grande. ¿Por qué se frenaría?'),
+        ], bien: 'Mira cómo se dispara.' }],
+        despues: [{ vamos: 3, otra: 'Un rumor: tú se lo cuentas a dos, cada uno a otros dos, y así. Al principio lo saben pocos; en pocas rondas lo sabe todo el colegio.' }],
+      },
+      4: { pistas: ['Cualquier número elevado a 0 da 1.', 'Para x = 2, multiplica 5 por 3 dos veces.'] },
+      5: q('Hay 128 gramos y cada hora queda la mitad. ¿Llega a cero algún día?', [
+        no('Sí, a las 128 horas', 'Eso sería quitar un gramo por hora. Aquí, ¿se quita lo mismo o la mitad de lo que hay?'),
+        si('No: se acerca a cero sin llegar'),
+        no('Sí, a las 2 horas', 'A las 2 horas queda la mitad de la mitad. ¿Eso es cero?'),
+      ], 'Mira cómo baja.'),
+      6: {
+        antes: [{ solo: 'cero', di: 'Cada hora queda el 75 % de lo que había: siempre se pierde una cuarta parte de lo que hay ahora, no de los 60 mg.' }],
+        pistas: ['Fíjate cuánto baja en la primera hora y cuánto en la última.', 'Cada hora se pierde un cuarto de lo que queda: ¿llega a cero?'],
+      },
+      7: {
+        antes: [{ elige: '¿A qué exponente hay que elevar 2 para que dé 8?', opciones: [
+          no('4', 'Ocho entre dos es cuatro, pero aquí no se divide. Multiplica 2 por sí mismo y cuenta las veces.'),
+          si('3'),
+          no('6', 'Dos por tres es seis, pero el exponente no multiplica a la base: cuenta cuántas veces se repite.'),
+        ], bien: 'Esa pregunta es el logaritmo. Mira.' }],
+        despues: [{ vamos: 7, otra: 'El logaritmo es como preguntar «¿cuántas veces doblé esta hoja?» mirando cuántas capas tiene. Cuenta los dobleces, no las capas.' }],
+      },
+      8: { pistas: ['Cada salto multiplica por 10: 10, 100, 1 000…', 'Cuenta los ceros de 100 000.'] },
+      9: q('Dos tablas empiezan en 3 y siguen en 6. ¿Cómo sabes cuál es exponencial?', [
+        no('Miro cuál tiene números más grandes', 'Al principio son iguales. Necesitas una prueba que funcione desde el comienzo.'),
+        si('Divido cada dato entre el anterior'),
+        no('Resto los datos seguidos', 'Restar sirve para reconocer la lineal. Para la que multiplica, ¿qué operación usarías?'),
+      ], 'Mira las dos pruebas.'),
+      10: { pistas: ['Divide cada número entre el anterior.', 'La exponencial da siempre el mismo cociente.'] },
+      11: q('Un lago tiene 400 peces y pierde el 25 % cada año. ¿Qué número va en la base?', [
+        no('0.25', 'El 0.25 es lo que se pierde. La base multiplica lo que hay: ¿qué parte queda?'),
+        si('0.75'),
+        no('1.25', 'Más de 1 haría crecer la población. ¿Los peces aumentan o disminuyen?'),
+      ], 'Mira cómo se descartan las opciones.'),
+      12: { pistas: ['Pierde el 15 %: ¿qué porcentaje queda?', 'Ese porcentaje, como decimal, va en la base.'] },
+      13: { pistas: ['Multiplica por 3 cada día: 300, …', 'Detente en el primer día que pase de 2 500.'] },
+      14: q('Un cultivo se duplica cada día y otro suma lo mismo cada día. Empiezan parecido. ¿Qué pasa con el tiempo?', [
+        no('El que suma siempre va adelante', 'Al principio puede ir adelante, pero duplicar algo grande da saltos enormes. ¿Qué pasa después?'),
+        si('El que se duplica termina pasándolo'),
+        no('Van iguales para siempre', 'Uno sube en escalones iguales y el otro en escalones que crecen. ¿Pueden ir siempre juntos?'),
+      ], 'Así se reconoce en los datos.'),
+    },
+    final: { elige: 'Para cerrar: un celular de 2 millones pierde el 30 % de su valor cada año. ¿Qué expresión da su valor tras t años?', opciones: [
+      no('$2 \\cdot 0.3^t$', 'El 0.3 es lo que pierde. Multiplica por lo que conserva cada año.'),
+      si('$2 \\cdot 0.7^t$'),
+      no('$2 - 0.3t$', 'Restar lo mismo cada año sería una recta. Aquí pierde un porcentaje de lo que vale ahora.'),
+    ], bien: 'Multiplicar por lo mismo, poner en la base lo que queda: ya reconoces una exponencial.' },
+    nota: 'Las bacterias no se duplican para siempre: se les acaba el espacio o la comida. El modelo exponencial sirve solo por un tiempo.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-curvas-3.js
+// Clase con tutor de icf-ma-curvas-3 (funciones periódicas: periodo, línea media, amplitud y seno).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-curvas-3'] = {
+    saludo: 'Hoy vas a entender las cosas que se repiten: una noria, una marea, una luz que titila. Con tres números las describes todas. Yo pregunto y tú pruebas.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Una cabina gira en una noria de 10 m de radio. Cuando el radio forma 30° con la horizontal, ¿a qué altura está sobre el centro?', [
+        no('A 10 m', 'Esa sería la altura en lo más alto, con el radio de pie. A 30° el radio va bastante inclinado.'),
+        si('A 5 m: el radio por el seno de 30°'),
+        no('A 30 m', 'Los grados no son metros. Y la cabina nunca se aleja del centro más que el radio, ¿cierto?'),
+      ], 'Mira cómo la altura sale del seno.'),
+      2: { antes: [{ solo: 'cero', di: 'Primero ubica el centro a 7 m. Estar a 1 m del suelo es estar 6 m **por debajo** del centro: justo un radio.' }],
+        pistas: ['¿Cuánto hay que bajar desde 7 m para llegar a 1 m?', 'Si bajas un radio entero desde el centro, la cabina queda en el punto más bajo.'] },
+      3: q('Una luz sube y baja de brillo una y otra vez. ¿Cómo medirías cuánto tarda en repetirse?', [
+        no('De una cresta al valle siguiente', 'Del alto al bajo la luz todavía no ha vuelto a empezar. ¿Ya hizo el ciclo completo?'),
+        si('De una cresta a la cresta siguiente'),
+        no('Desde el cero hasta la primera cresta', 'Ese tramo es apenas un pedazo del ciclo. Falta que baje y vuelva a subir.'),
+      ], 'Eso es el periodo. Mira.'),
+      5: {
+        antes: [{ elige: 'Un nivel de agua va de 2 a 10. ¿Cuánto mide su amplitud?', opciones: [
+          no('8: de 2 a 10', 'Esa es la distancia del mínimo al máximo. La amplitud se mide desde el centro, no desde el fondo.'),
+          si('4: de la línea media al máximo'),
+          no('6: donde está el centro', 'Ese número dice dónde queda la línea media, no cuánto se aleja de ella. Mide desde ahí hasta arriba.'),
+        ], bien: 'Mira de dónde sale.' }],
+        despues: [{ vamos: 5, otra: 'Piensa en un columpio: la amplitud es cuánto se aleja del punto donde cuelga quieto, no todo el arco de un lado al otro.' }],
+      },
+      6: { antes: [{ solo: 'cero', di: 'Primero la línea media: la mitad entre el mínimo y el máximo. Luego cuenta cuánto falta desde ahí hasta la cresta.' }],
+        pistas: ['Suma 4 y 20 y parte entre dos para el centro.', 'Del centro a 20, ¿cuánto hay? Esa distancia cabe dos veces en el recorrido total.'] },
+      7: q('Un punto gira en un círculo de radio 1. Su altura es el seno. ¿Hasta dónde puede llegar esa altura?', [
+        no('Hasta 360', 'Eso son los grados de la vuelta, no la altura. ¿Puede subir más alto que el borde del círculo?'),
+        si('Entre −1 y 1'),
+        no('De 0 a 1, nunca negativa', 'Cuando el punto pasa por debajo del centro, ¿su altura sigue siendo positiva?'),
+      ], 'Mira cómo sube y baja.'),
+      9: {
+        antes: [{ elige: 'La marea marca 3, 5, 3, 1 y 3 m, cada tres horas. ¿Cuál es su periodo?', opciones: [
+          no('6 horas', 'En 6 horas va de lo alto a lo bajo, pero aún no ha vuelto a lo alto. ¿Ya se repitió?'),
+          si('12 horas'),
+          no('3 horas', 'Ese es el tiempo entre dos lecturas de la tabla, no lo que tarda el agua en repetirse.'),
+        ], bien: 'Mira cómo salen las tres cosas.' }],
+        despues: [{ vamos: 9, otra: 'Es como un reloj de péndulo: ir de un lado al otro es media oscilación; ida y vuelta es el periodo.' }],
+      },
+      10: { pistas: ['La cresta queda una amplitud arriba del centro: halla el centro entre 3 y 9.', 'Sale del centro subiendo: llega arriba a un cuarto del periodo. ¿Cuánto es un cuarto de 12 s?'] },
+      11: q('Un cuarto frío va de −4 °C a 6 °C. ¿Dónde queda su línea media?', [
+        no('En 5 °C', 'Esa es la mitad del recorrido, no el punto del medio. Ubica la mitad entre las dos temperaturas.'),
+        no('En 10 °C', 'Ese es el recorrido total, y queda por encima del máximo. La línea media va entre el mínimo y el máximo.'),
+        si('En 1 °C'),
+      ], 'Ahora revisa cada opción con eso.'),
+      12: { pistas: ['La mitad entre 20 y 80 es el centro.', 'Busca la expresión con ese centro, la distancia al 80 como amplitud y que se repita cada 2 s.'] },
+      14: q('Una onda va de 4 a 14 una y otra vez. ¿Qué alturas toma?', [
+        no('Solo 4 y 14', 'Para ir de abajo a arriba pasa por todas las alturas del camino, ¿o salta?'),
+        si('Todas las alturas de 4 a 14'),
+        no('Todas desde 0 hasta 14', 'Nunca baja de 4. ¿Por qué incluirías alturas donde no llega?'),
+      ], 'Eso se llama rango. Mira.'),
+    },
+    final: { elige: 'Para cerrar: una rueda de chicago lleva tu cabina entre 2 m y 42 m del suelo y da una vuelta cada 10 minutos. ¿Qué describe mejor su altura?', opciones: [
+      no('Centro 22, amplitud 40, periodo 10', 'El 40 es todo el recorrido de abajo a arriba. ¿Desde dónde se mide la amplitud?'),
+      no('Centro 20, amplitud 20, periodo 5', 'Revisa el centro: la mitad entre 2 y 42. Y en 5 minutos va solo media vuelta.'),
+      si('Centro 22, amplitud 20, periodo 10'),
+    ], bien: 'Centro a la mitad, amplitud desde el centro y periodo de cresta a cresta: ya lees cualquier vaivén.' },
+    nota: 'Las mareas reales no son ondas perfectas: el modelo con seno es una aproximación útil.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-curvas-4.js
+// Clase con tutor de icf-ma-curvas-4 (funciones: una salida por entrada, dominio, rango y cortes con los ejes).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-curvas-4'] = {
+    saludo: 'Hoy vas a ver una función como una máquina: entra un número y sale otro. Vas a saber qué puede entrar, qué puede salir y dónde corta los ejes.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Una máquina tiene la regla «sumar tres». Si le entra un 2, ¿qué sale?', [
+        no('Sale 6', 'Eso sería multiplicar por tres. La regla dice sumar: ¿qué es 2 más 3?'),
+        si('Sale 5'),
+        no('Sale 3', 'El 3 es lo que la regla añade, no el resultado. Falta juntarlo con lo que entró.'),
+      ], 'Mira cómo esa pareja se vuelve un punto.'),
+      2: { antes: [{ solo: 'cero', di: '«El triple más dos» quiere decir: multiplica la entrada por 3 y luego súmale 2. Hazlo con cada entrada por separado.' }] },
+      3: q('A una máquina le entra el 3 y a veces sale 7, a veces sale 9. ¿Es una función?', [
+        no('Sí, mientras salga algo', 'Si le pides a una calculadora 3 × 2, ¿aceptarías que a veces diga 6 y a veces 8?'),
+        si('No: una entrada no puede dar dos salidas'),
+        no('Sí, si las dos salidas son impares', 'Que sean impares no importa. Lo que importa es cuántas salidas tiene la misma entrada.'),
+      ], 'Mira la regla con calma.'),
+      5: {
+        antes: [{ elige: '¿Cuál de estas entradas **no** puede entrar en y = 1 ÷ x?', opciones: [
+          no('Un número negativo', 'Prueba con −2: ¿puedes partir 1 entre −2? Da un número, aunque sea negativo.'),
+          no('Un decimal como 0.5', 'Partir 1 entre 0.5 da un número normal. Busca una división que no se pueda hacer.'),
+          si('El cero'),
+        ], bien: 'Mira qué más pone límites.' }],
+        despues: [{ vamos: 5, otra: 'Piensa en una taquilla de cine: el dominio son los pedidos que acepta (no media boleta ni menos dos) y el rango, lo que puede cobrar.' }],
+      },
+      6: { pistas: ['¿Qué valor de x hace que lo de abajo, x − 3, valga cero?', 'Prueba entradas cerca de ella: ¿cuál deja la división sin poderse hacer?'] },
+      7: q('La recta y = 2x − 10 corta el eje y. ¿Cuánto vale x en ese punto?', [
+        no('Vale lo mismo que y', 'Sobre el eje vertical no te has movido nada a los lados. ¿Qué número dice «nada a los lados»?'),
+        si('x vale 0'),
+        no('Vale 10', 'El 10 está en la fórmula, pero no dice dónde estás. ¿Cuánto te corres a la derecha para estar sobre el eje y?'),
+      ], 'Mira las dos cuentas, una por eje.'),
+      8: { antes: [{ solo: 'cero', di: 'Dos cuentas: para el eje y pon x = 0; para el eje x pon y = 0 y despeja.' }],
+        pistas: ['Con x = 0, ¿cuánto da 2 · 0 − 6?', 'Para el otro corte: 2x − 6 = 0. ¿Qué número por 2 da 6?'] },
+      9: {
+        antes: [{ elige: 'Un tanque de 500 L pierde 25 L por minuto. ¿Cuánto tarda en vaciarse?', opciones: [
+          no('475 minutos', 'Restar te dice cuánto queda tras un minuto, no cuántos minutos caben. ¿Cuántas veces cabe 25 en 500?'),
+          si('20 minutos'),
+          no('Nunca se vacía', 'Si sale agua cada minuto y no entra, en algún momento se acaba. ¿Cuándo?'),
+        ], bien: 'Mira qué dominio y qué rango deja eso.' }],
+        despues: [{ vamos: 9, otra: 'Como la batería del celular: el dominio es cuánto tiempo dura prendido y el rango, los porcentajes que va mostrando.' }],
+      },
+      10: { pistas: ['¿Cuántas horas de 6 % caben en el 90 %?', 'Cuando la batería llega a 0 % ya no hay más horas: ahí acaba el dominio.'] },
+      11: q('Para f(x) = (x − 1)(x − 5), ¿dónde corta el eje y?', [
+        no('En 1 y en 5', 'Esos salen poniendo y = 0: son los cortes con el eje x. Para el eje y, ¿qué letra vale cero?'),
+        no('En −4, el punto más bajo', 'El punto más bajo está en x = 3, no sobre el eje y. Pon la entrada que te deja sobre ese eje.'),
+        si('En 5, al poner x = 0'),
+      ], 'Ahora revisa las opciones con eso.'),
+      12: { pistas: ['Calcula g(0) y g(10): son los bordes de lo que sale.', 'Busca también qué x da g igual a cero: 2x − 8 = 0.'] },
+      13: { pistas: ['El menor cobro es con 0 km y el mayor con 30 km.', 'El rango va en miles de pesos, no en kilómetros.'] },
+      14: q('Una gráfica de barras muestra visitas a una biblioteca de lunes a viernes. ¿Qué es el dominio?', [
+        no('Las alturas de las barras', 'Las alturas son lo que salió en cada día. ¿Qué es lo que «entra» en esta gráfica?'),
+        si('Los días de lunes a viernes'),
+        no('El número total de visitas', 'Eso es una suma de salidas. El dominio es lo que se midió, abajo en el eje.'),
+      ], 'Mira cómo se lee.'),
+    },
+    final: { elige: 'Para cerrar: un ascensor sube 3 m por segundo desde el piso de 0 m, durante 10 s. ¿Cuál es el rango de su altura?', opciones: [
+      no('De 0 a 10', 'Eso son los segundos: el dominio. El rango va en metros, lo que sale.'),
+      si('De 0 a 30 metros'),
+      no('Solo 30 metros', 'Antes de llegar arriba pasa por todas las alturas del camino. ¿Desde dónde arranca?'),
+    ], bien: 'Una salida por entrada, dominio lo que entra y rango lo que sale: ya lees cualquier función.' },
+    nota: 'Las funciones de los problemas son modelos: valen solo dentro del dominio que tiene sentido en el contexto.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-datos-1.js
+// Clase con tutor de icf-ma-datos-1 (tablas, gráficas de barras y de línea, cambio porcentual y torta).
+// Antes de cada explicación va una predicción con huevos, lluvias, visitas y cafeterías; quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-datos-1'] = {
+    saludo: 'Hoy vas a leer tablas y gráficas sin dejarte engañar: escala, cambios y tortas. Yo pregunto, tú predices y la figura lo muestra.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
+    pasos: {
+      0: q('Hay 12 mangos y se reparten entre 4 personas por igual. ¿Qué signo describe eso?', [
+        no('El −, porque se quitan', 'Quitar sería que algunos se van y el resto queda. Aquí todos se entregan en partes iguales.'),
+        si('El ÷, porque se reparten'),
+        no('El ·, porque son 4 personas', 'El punto repite grupos para juntar más. Aquí se parte un total, no se agranda.'),
+      ], 'Mira cada signo.'),
+      3: q('En una gráfica de barras, ¿cómo sabes cuánto vale una barra?', [
+        no('Por lo ancha que es', 'Todas las barras suelen tener el mismo ancho. ¿Qué cambia de una a otra?'),
+        si('Siguiendo su punta hasta el eje'),
+        no('Contando las rayas sin mirar los números', 'Si las rayas van de 10 en 10, contar rayas no da el valor. ¿Dónde se ven los números?'),
+      ], 'Mira las partes.'),
+      4: { antes: [{ solo: 'cero', di: 'Busca en el eje el número de cada dato y lleva la punta de su barra hasta esa altura.' }] },
+      5: q('¿Dónde está la piña vendida el martes en una tabla de días y frutas?', [
+        no('Al final de la columna de la piña', 'Al final suele ir el total. Busca el día también.'),
+        si('Donde se cruzan la fila del martes y la columna de la piña'),
+        no('En la primera casilla de la fila del martes', 'Esa casilla es de otra fruta. ¿Qué columna es la de la piña?'),
+      ], 'Como un casillero.'),
+      7: q('Pintas 10 de 20 casillas. ¿Qué porcentaje es?', [
+        no('10 %', 'El porcentaje no es cuántas pintaste: es cuántas de cada 100. ¿Qué parte del total pintaste?'),
+        si('50 %'),
+        no('20 %', 'Ese es el total, no lo pintado. ¿Pintaste todo, la mitad o poco?'),
+      ], 'De cada cien.'),
+      8: { antes: [{ solo: 'cero', di: '6 de 20 es lo mismo que cuántas de 100: piensa por cuánto multiplicas 20 para llegar a 100.' }] },
+      9: q('Las rayas van de 50 en 50 y una barra llega a la mitad entre 50 y 100. ¿Cuánto vale?', [
+        no('55', 'Eso sería si cada raya valiera 10. ¿Cuánto hay entre 50 y 100?'),
+        si('75'),
+        no('1.5', 'Una raya y media no es el valor: falta multiplicar por lo que vale cada raya.'),
+      ], 'Primero, la escala.'),
+      11: {
+        antes: [{ elige: 'Rayas de 200 en 200. Una barra pasa la raya del 400 y sube tres de cuatro pedazos del hueco. ¿Cuánto vale?', opciones: [
+          no('403', 'Cada pedazo no vale 1: hay que repartir el hueco entre 4. ¿Cuánto vale un pedazo?'),
+          si('550'),
+          no('600', 'Esa sería la raya siguiente. La barra no llega hasta allá.'),
+        ], bien: 'Mira los pedazos.' }],
+        despues: [{ vamos: 11, otra: 'Piensa en un reloj: entre las 12 y la 1 hay cuatro cuartos de hora. Si la aguja pasó tres, no son las 12:03, son las 12:45.' }],
+      },
+      12: { pistas: ['Primero cuánto vale un pedazo: divide la escala entre 4.'] },
+      13: q('Un eje empieza en 200 y cada raya vale 10. Una barra llega a raya y media. ¿Cuánto vale?', [
+        no('15', 'Contaste desde cero, pero el eje no empieza ahí. ¿Cuál es el número de abajo?'),
+        si('215'),
+        no('201.5', 'Cada raya vale 10, no 1. Raya y media, ¿cuánto suma?'),
+      ], 'Mira el piso.'),
+      14: { pistas: ['Calcula cuántas rayas hay sobre el piso: lo que falta desde 40 entre 5.'] },
+      15: q('La escala va de 100 en 100. ¿Hasta dónde sube la barra de 175?', [
+        no('Un cuarto entre 100 y 200', 'Un cuarto del hueco son 25. ¿Cuánto le falta a 100 para llegar a 175?'),
+        no('La mitad entre 100 y 200', 'La mitad sería 150. ¿Es eso lo que dice la tabla?'),
+        si('Tres cuartos entre 100 y 200'),
+      ], 'Al revés: de la tabla a la barra.'),
+      16: { pistas: ['Con rayas de 20, un cuarto del hueco son 5. Compara cada punta con la tabla.'] },
+      17: q('Una cuerda costaba 30 mil y ahora 21 mil. ¿Cómo se escribe el cambio?', [
+        no('+9', 'El precio bajó. ¿Qué signo dice que algo bajó?'),
+        si('−9'),
+        no('21', 'Ese es el precio nuevo, no el cambio. ¿Cuánto se movió?'),
+      ], 'El signo dice hacia dónde.'),
+      19: {
+        antes: [{ elige: 'Un coro pasa de 8 a 12 estudiantes. ¿Cuánto creció en porcentaje?', opciones: [
+          no('4 %', 'Entraron 4 personas, pero el porcentaje compara con lo que había. ¿Qué parte de 8 son 4?'),
+          no('33 %', 'Dividiste entre 12, lo de después. ¿Contra qué se mide un cambio?'),
+          si('50 %'),
+        ], bien: 'Siempre sobre lo de antes.' }],
+        despues: [{ vamos: 19, otra: 'Piensa en un sueldo: si te suben 100 mil y ganabas 200 mil, es mucho; si ganabas 2 millones, es poco. Importa de dónde partes.' }],
+      },
+      20: { antes: [{ solo: 'cero', di: 'Saca el 25 % de 40: es la cuarta parte. Súmalo a lo que había y sube la barra hasta ahí.' }] },
+      21: q('Había 80 libros prestados y la cifra baja 35 %. ¿Hasta dónde llega la barra nueva?', [
+        no('Hasta 28', 'Ese es lo que se fue. La barra muestra lo que queda.'),
+        si('Hasta 52'),
+        no('Hasta 45', 'Restar 35 trata el porcentaje como libros. ¿Cuánto es el 35 % de 80?'),
+      ], 'Mira la barra que baja.'),
+      22: { pistas: ['Saca el 10 % de 150 y dóblalo; luego réstalo.'] },
+      23: {
+        antes: [{ elige: 'Un curso pasa de 300 a 600 y luego vuelve a 300. ¿Los dos porcentajes son iguales?', opciones: [
+          no('Sí, 100 % en los dos', 'La diferencia es la misma, pero el «antes» cambia. ¿300 es qué parte de 600?'),
+          si('No: sube 100 % y baja 50 %'),
+          no('Sí, 50 % en los dos', 'Para el primer cambio, compara 300 con los 300 de antes. ¿Qué parte es?'),
+        ], bien: 'Mira cada paso.' }],
+        despues: [{ vamos: 23, otra: 'Es como subir y bajar una montaña por la misma escalera: los escalones son los mismos, pero la altura desde donde mides cambia.' }],
+      },
+      24: { pistas: ['El 60 % se saca de 50, no de 20.'] },
+      25: q('Una línea sube de 60 a 90 y luego de 90 a 130. ¿Cuál tramo creció más en porcentaje?', [
+        no('El segundo, porque sube 40', 'Subir más unidades no es crecer más en porcentaje. Divide cada subida entre donde empieza.'),
+        si('El primero'),
+        no('Iguales, porque los dos suben', 'Suben distinto y parten de distinto lugar. Haz las dos divisiones.'),
+      ], 'Mira cada tramo.'),
+      26: { pistas: ['Solo los tramos que suben: divide cada subida entre su número de partida.'] },
+      27: q('¿Cuántos grados mide un cuarto de vuelta?', [
+        no('25°', 'El 25 es el porcentaje. La vuelta entera no mide 100 grados. ¿Cuánto mide?'),
+        si('90°'),
+        no('45°', 'Eso es un octavo. Reparte la vuelta completa en 4.'),
+      ], 'La vuelta completa.'),
+      28: { antes: [{ solo: 'cero', di: 'Primero mira qué fracción del curso es el grupo del cine. El sector es esa misma fracción de 360°.' }] },
+      29: q('En una torta, el 30 % de los datos ocupa un sector de…', [
+        no('30°', 'Los grados no son porcentajes. La vuelta mide 360, no 100.'),
+        si('108°'),
+        no('120°', 'Eso es un tercio de la vuelta. ¿30 % es un tercio?'),
+      ], 'Mira cómo se reparte la vuelta.'),
+      30: { pistas: ['10 de 50 es el 20 %: ¿cuántos grados son el 10 %?'] },
+      31: {
+        antes: [{ elige: 'Arroz 100, pasta 70 y sopa 30 personas. ¿Qué sector le toca a la sopa?', opciones: [
+          no('30°', 'Ese número son personas, no grados. ¿Qué parte del total son?'),
+          si('54°'),
+          no('108°', 'Dividiste entre 100 en vez del total. ¿Cuántas personas hay en total?'),
+        ], bien: 'Del total a la torta.' }],
+        despues: [{ vamos: 31, otra: 'Piensa en repartir una torta de cumpleaños entre todos los invitados: primero cuentas cuántos son, y la tajada de cada grupo es su parte de la torta entera.' }],
+      },
+      32: { pistas: ['Suma los tres votos; el baile es una parte de ese total.'] },
+      33: q('La tabla dice 20, 35 y 30. Una gráfica sube y luego baja, pero empieza en 30. ¿Sirve?', [
+        no('Sí: tiene la forma correcta', 'La forma no basta. Compara el primer punto con la tabla.'),
+        si('No: empieza en otro valor'),
+        no('Sí, si termina en 30', 'Que el final coincida no arregla el comienzo. Revisa cada punto.'),
+      ], 'Forma y punto de partida.'),
+      35: q('De 50 a 65, ¿cuál es el cambio porcentual?', [
+        no('15 %', 'Subieron 15 unidades, pero el porcentaje mira qué parte de 50 son.'),
+        si('30 %'),
+        no('23 %', 'Dividiste entre 65, lo de después. ¿Cuál es el punto de partida?'),
+      ], 'Hay cuatro errores.'),
+      37: q('Helados: 30 en abril, 45 en mayo y 36 en junio. ¿Cuál es correcta?', [
+        no('Subieron 15 % de abril a mayo', 'Subieron 15 helados. ¿Qué parte de 30 son?'),
+        si('Subieron 50 % de abril a mayo'),
+        no('De mayo a junio bajaron 25 %', 'Dividiste entre 36. ¿Cuántos había antes de ese cambio?'),
+      ], 'Así lo pregunta el examen.'),
+      38: { pistas: ['Compara lo que bajó con lo que había el sábado.'] },
+    },
+    final: { elige: 'Para cerrar: una tienda vendió 40 balones en mayo y 30 en junio. En una torta de las ventas de los dos meses, ¿cuánto mide el sector de junio?', opciones: [
+      no('30°', 'Los balones no son grados. ¿Qué parte del total son los de junio?'),
+      no('90°, porque bajó 25 %', 'El 25 % es el cambio, no la parte del total. La torta reparte el total de los dos meses.'),
+      si('Unos 154°'),
+    ], bien: 'Escala, cambios sobre lo de antes y partes de 360°: ya lees cualquier gráfica.' },
+    nota: 'En el cierre el sector de junio es 30 de 70 de la vuelta, unos 154.3°: se redondea.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-datos-2.js
+// Clase con tutor de icf-ma-datos-2 (promedio, mediana, moda, dato que falta, notas con peso y grupos de distinto tamaño).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-datos-2'] = {
+    saludo: 'Hoy vas a entender qué dice de verdad un promedio, cuándo conviene más el dato del centro y cómo se saca una nota con porcentajes. Yo pregunto y tú pruebas.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Una niña leyó 8, 6 y 10 páginas en tres noches. ¿Cuántos datos hay en esa lista?', [
+        no('24', 'Eso sale al juntar las páginas. La pregunta es cuántos números anotó, no cuánto suman.'),
+        si('3'),
+        no('10', 'Ese es el dato más grande. Cuenta cuántos números hay, uno por noche.'),
+      ], 'Contar y sumar son cosas distintas. Mira.'),
+      3: q('Tres amigos tienen 5, 1 y 3 panes. Si juntan todo y lo reparten parejo, ¿cuántos le tocan a cada uno?', [
+        no('9', 'Eso es lo que hay entre todos. Ahora repártelo: ¿cuántos amigos son?'),
+        no('1', 'Ese es el que menos tiene. Si el que tiene 5 le pasa algo, ¿sube o baja?'),
+        si('3'),
+      ], 'Juntar y repartir: eso es todo el promedio.'),
+      4: { antes: [{ solo: 'cero', di: 'Primero junta todos los dulces en una sola pila. Después parte esa pila en tantos montones iguales como hermanos haya.' }] },
+      5: q('Ana tiene 2 láminas, Bea 11 y Ciro 5. Si quedan todos iguales, ¿quién tiene que dar láminas?', [
+        no('Ana', 'Ana es la que menos tiene. ¿Puede dar algo quien está por debajo de lo justo?'),
+        si('Bea'),
+        no('Nadie: ya están parejos', 'Mira las tres cantidades: ¿se parecen? Una está muy por encima de las otras.'),
+      ], 'Lo que sobra arriba llena lo que falta abajo.'),
+      7: {
+        antes: [{ elige: 'Cestas con 12, 4, 10 y 6 naranjas. Si pones la línea en 6, ¿qué pasa?', opciones: [
+          no('Sobra lo mismo que falta', 'Mira cuánto queda por encima de 6 en las cestas de 12 y 10, y cuánto falta en la de 4.'),
+          si('Sobra mucho más de lo que falta'),
+          no('Falta más de lo que sobra', 'Solo la cesta de 4 queda por debajo de 6, y por poco. ¿Y las de arriba?'),
+        ], bien: 'Entonces la línea está muy baja. Mira cómo se busca.' }],
+        despues: [{ vamos: 7, otra: 'Piensa en llenar con agua varios vasos conectados por abajo: el agua pasa de los altos a los bajos hasta quedar a la misma altura. Esa altura es el promedio.' }],
+      },
+      8: { pistas: ['Vuelve a sumar los cuatro datos tú mismo.', 'Si la suma escrita no es la tuya, todo lo que sigue sale corrido.'] },
+      9: {
+        antes: [{ elige: 'Cuatro datos deben tener promedio 12. ¿Cuánto deben sumar entre todos?', opciones: [
+          no('12', 'Ese es lo que le toca a cada uno. Si a cada uno de los cuatro le tocan 12, ¿cuánto había en la pila?'),
+          no('16', 'Sumar 12 y 4 no reparte nada. Piensa al revés: ¿qué número, partido en 4, da 12?'),
+          si('48'),
+        ], bien: 'Con ese total se encuentra el dato que falta.' }],
+        despues: [{ vamos: 9, otra: 'Es como una vaca entre amigos: si cada uno de cuatro debe poner 12, la vaca es de 48. Lo que no han puesto los tres primeros lo pone el cuarto.' }],
+      },
+      10: { antes: [{ solo: 'cero', di: 'Dos pasos: primero cuánto deben sumar las cinco partidas; después réstale lo que ya hay.' }], pistas: ['Cinco partidas con promedio 18: ¿cuánto suman?', 'Suma las cuatro que ya jugó y mira cuánto le falta a ese total.'] },
+      11: q('Datos que llegaron así: 14, 9, 21 y 9. Al ordenarlos, ¿qué haces con el 9 repetido?', [
+        no('Lo escribo una sola vez', 'Si borras uno, la lista queda con 3 datos. ¿Cuántos había al principio?'),
+        si('Lo escribo dos veces, juntos al principio'),
+        no('Pongo uno al principio y otro al final', 'Ordenar es de menor a mayor. ¿El segundo 9 es más grande que el 21?'),
+      ]),
+      13: q('Cinco datos revueltos. Para hallar el del centro, ¿qué haces primero?', [
+        no('Tomo el que está en el medio tal como vienen', 'Revueltos, el del medio es cualquiera. ¿Qué tendría que pasar para que «el centro» signifique algo?'),
+        si('Los ordeno de menor a mayor'),
+        no('Los sumo y divido', 'Eso da otro resumen, el promedio. Aquí se busca un dato de la lista, no una cuenta.'),
+      ], 'Ese dato del centro tiene nombre.'),
+      15: q('Bolsas: 38, 25, 41, 25 y 33. ¿Cuál crees que es la mediana?', [
+        no('41', 'Ese está en el medio de la lista revuelta. ¿Qué paso te saltaste?'),
+        no('25', 'Esa es la que más se repite. La mediana deja la misma cantidad de datos a cada lado.'),
+        si('33'),
+      ], 'Mira cómo se tachan las puntas.'),
+      17: {
+        antes: [{ elige: 'Seis datos ordenados: 4, 4, 6, 9, 12, 13. ¿Dónde queda la mediana?', opciones: [
+          no('En 6', 'Con seis datos, el 6 deja dos a la izquierda y tres a la derecha. ¿Está en el centro?'),
+          si('A mitad de camino entre 6 y 9'),
+          no('En 4, que se repite', 'El que más se repite es otro resumen. La mediana mira el centro de la fila.'),
+        ], bien: 'Con cantidad par hay dos en el centro. Mira qué se hace.' }],
+        despues: [{ vamos: 17, otra: 'Si dos amigos viven en las casas 6 y 9 de una calle y quieren verse a mitad de camino, se encuentran en el punto que queda a la misma distancia de los dos.' }],
+      },
+      18: { pistas: ['Primero el promedio: suma los seis y reparte.', 'Para la mediana ordena: con seis datos hay dos en el centro.'] },
+      19: q('El 30 % de algo, escrito como decimal, es…', [
+        no('30', 'Treinta de cada cien no es treinta enteros. ¿Qué parte de uno es?'),
+        no('3.0', 'Eso sería tres veces el entero completo. El 30 % es menos de la mitad.'),
+        si('0.3'),
+      ], 'Con ese decimal se calcula cuánto aporta una nota.'),
+      21: {
+        antes: [{ elige: 'Cinco sueldos de 2 millones. Uno sube a 22. ¿Qué le pasa a la mediana?', opciones: [
+          no('Sube mucho, como el promedio', 'La mediana mira el dato del centro. Después de ordenar, ¿cuál queda en el medio?'),
+          si('Se queda en 2'),
+          no('Baja', 'Ningún sueldo bajó. ¿Cómo podría bajar el del centro?'),
+        ], bien: 'El promedio, en cambio, sí se mueve. Mira cuánto.' }],
+        despues: [{ vamos: 21, otra: 'Si un jugador de baloncesto entra a un salón de primaria, la estatura promedio sube bastante. Pero el niño del medio de la fila sigue siendo el mismo.' }],
+      },
+      22: { antes: [{ solo: 'cero', di: 'Cada nota aporta su peso por la nota. Aquí el 70 % es mucho más que el 30 %, así que la definitiva queda más cerca de una de las dos.' }] },
+      24: q('En 4, 4, 4, 9, 14 un 4 se copió como 44. ¿Cuál resumen NO cambia?', [
+        no('El promedio', 'El promedio usa la suma de todos. Si un dato sube 40, ¿la suma queda igual?'),
+        no('La mediana', 'Ordena la lista nueva y mira quién queda en el centro. ¿Sigue siendo el mismo?'),
+        si('La moda'),
+      ], 'Revisemos uno por uno.'),
+      26: q('Un curso de 10 promedia 4.0 y otro de 30 promedia 3.0. Juntos, el promedio queda…', [
+        no('En 3.5, justo en la mitad', 'Eso trata igual a 10 estudiantes que a 30. ¿Qué grupo tiene más votos?'),
+        si('Más cerca de 3.0'),
+        no('Más cerca de 4.0', 'El 4.0 lo sacan solo 10. ¿Cuántos sacaron alrededor de 3.0?'),
+      ], 'Mira la cuenta completa.'),
+      28: q('Seis viajes: 25, 40, 25, 30, 25 y 35 minutos. ¿Qué renglón va primero en la solución?', [
+        no('La media', 'La media no necesita orden, pero la mediana sí. ¿Qué te ahorra trabajo si va de primero?'),
+        si('La lista ordenada'),
+        no('La moda', 'La moda se ve mejor con los repetidos juntos. ¿Qué tienes que hacer para juntarlos?'),
+      ]),
+      29: { pistas: ['Suma los ocho y divide entre 8.', 'Ocho datos: el centro está entre el cuarto y el quinto. Cuenta con el dedo.'] },
+      30: q('Notas 3.0, 4.0 y 4.4 con pesos 20 %, 30 % y 50 %. Ya tienes los aportes. ¿Qué haces con ellos?', [
+        no('Los sumo y divido entre 3', 'Los pesos ya repartieron. Si divides otra vez, ¿la nota quedaría entre las notas o muy abajo?'),
+        si('Solo los sumo'),
+        no('Los multiplico entre sí', 'Multiplicar 0.6, 1.2 y 2.2 da un número muy pequeño. ¿Tendría sentido como nota?'),
+      ], 'Mira los cuatro errores más comunes.'),
+      31: { pistas: ['Escribe 60 % y 40 % como decimales y multiplica cada uno por su nota.', 'Junta los dos aportes. La nota debe quedar entre 2.5 y 4.5.'] },
+      32: q('Goles: 2, 0, 3, 0 y 5. Luis dice que el promedio es más de 3. Antes de mirar las opciones, ¿cuánto da el promedio?', [
+        no('Más de 3, si no cuento los ceros', 'Un partido en cero también se jugó. ¿Entre cuántos partidos se reparten los goles?'),
+        si('2'),
+        no('0, que es la moda', 'La moda es el que más se repite. El promedio es juntar y repartir.'),
+      ], 'Con tu cuenta en la mano, las opciones se caen solas.'),
+    },
+    final: { elige: 'Para cerrar: en un barrio casi todos ganan poco y una familia gana muchísimo. ¿Qué resumen describe mejor a la mayoría?', opciones: [
+      no('El promedio', 'Recuerda el sueldo de 22: un dato enorme jala una de las dos medidas. ¿Cuál?'),
+      si('La mediana'),
+      no('La suma de todos', 'La suma dice cuánto hay en total, no cómo le va a una familia típica.'),
+    ], bien: 'Juntar y repartir, el centro de la fila y los pesos: ya lees un resumen de datos.' },
+    nota: 'Los datos son pequeños para que las cuentas salgan exactas. En la vida real se usan más datos y calculadora, pero las ideas son las mismas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-datos-3.js
+// Clase con tutor de icf-ma-datos-3 (gráficas que engañan, porcentajes entre grupos de distinto tamaño, muestras y conclusiones).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-datos-3'] = {
+    saludo: 'Hoy vas a aprender a no dejarte engañar: por una gráfica mal dibujada, por grupos de distinto tamaño o por una encuesta cargada. Yo pregunto y tú pruebas.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6] },
+    pasos: {
+      0: q('El puesto A vendió 30 panes y el B, 36. ¿Cuántos panes más vendió B?', [
+        no('66', 'Eso es lo que vendieron entre los dos. «Cuántos más» pregunta por la diferencia.'),
+        si('6'),
+        no('1.2', 'Ese número dice cuántas veces cabe 30 en 36, no cuántos panes de más hay.'),
+      ], 'Cada pregunta de comparar tiene su signo. Mira.'),
+      2: { antes: [{ solo: 'cero', di: 'Recuerda: «menos» da la diferencia, «entre» dice cuántas veces cabe uno en otro y «el doble» es multiplicar por 2.' }] },
+      3: q('En una gráfica con el eje desde 0, la barra A vale 20 y la B vale 40. ¿Cómo se ve B?', [
+        no('Un poquito más alta', 'Con el eje desde cero, cada barra mide justo su número. ¿Cuántas veces cabe 20 en 40?'),
+        si('El doble de alta'),
+        no('Cuatro veces más alta', 'Mira los números, no adivines: 40 comparado con 20.'),
+      ], 'Con piso en cero, el dibujo dice la verdad.'),
+      5: q('Quieres saber si una sopa está bien de sal. ¿Qué haces?', [
+        no('Me la tomo toda', 'Así sí sabrías, pero no quedaría sopa. ¿Hace falta tanto?'),
+        si('La revuelvo y pruebo una cucharada'),
+        no('Pruebo del fondo sin revolver', 'Si la sal se fue al fondo, ¿esa cucharada sabría como el resto de la olla?'),
+      ], 'Esa cucharada tiene nombre en estadística.'),
+      7: q('Dos barras: la segunda se ve el doble de alta, pero el eje empieza en 50. ¿Qué puede estar pasando?', [
+        no('La segunda de verdad es el doble', 'Si el eje no arranca en cero, falta un pedazo de cada barra. ¿Se compara igual?'),
+        si('Puede que casi sean iguales'),
+        no('La primera es en realidad la mayor', 'La más alta sigue siendo la mayor. Lo que puede engañar es cuánto mayor.'),
+      ], 'Mira qué pasa al bajar el eje a cero.'),
+      9: {
+        antes: [{ elige: 'Dos canchas con 90 y 96 horas. Si subes el piso del eje a 88, ¿cómo se verá B frente a A?', opciones: [
+          no('Casi iguales', 'Al subir el piso, de cada barra solo se ve lo que pasa de 88. ¿Cuánto sobresale cada una?'),
+          no('Un poco más alta', 'Calcula: 90 menos 88 y 96 menos 88. Compara esos dos pedacitos.'),
+          si('Cuatro veces más alta'),
+        ], bien: 'Y los datos no cambiaron. Mira.' }],
+        despues: [{ vamos: 9, otra: 'Es como medir a dos personas desde la cintura: una de 1.70 y otra de 1.76 parecen muy distintas si solo miras lo que sobresale de la mesa.' }],
+      },
+      10: { pistas: ['Lo que se ve de cada barra es su dato menos el piso.', 'Busca un piso donde lo que sobresale de B sea cinco veces lo que sobresale de A.'] },
+      11: q('A vendió 80 y B vendió 92. ¿Qué porcentaje más vendió B que A?', [
+        no('12 %', 'El 12 son camisetas, no porcentaje. ¿Sobre cuánto hay que comparar esas 12?'),
+        si('15 %'),
+        no('Unas 7 veces más', 'Esa es la impresión del dibujo cortado. Con los números reales, ¿B vende siete veces lo de A?'),
+      ], 'Y hay que dividir entre el correcto. Mira.'),
+      13: q('9 de 25 estudiantes llevan almuerzo. ¿Qué porcentaje es?', [
+        no('9 %', 'Nueve sería de cada 100. Aquí son de cada 25: ¿cuántas veces cabe 25 en 100?'),
+        no('25 %', 'Ese es el total del grupo. La pregunta es qué parte son los 9.'),
+        si('36 %'),
+      ], 'Hay dos caminos para llegar ahí.'),
+      15: {
+        antes: [{ elige: 'En el curso A aprobaron 30 de 50 y en el B, 40 de 80. ¿Cuál tiene mejor resultado?', opciones: [
+          no('El B, porque aprobaron más', 'El B también tiene más estudiantes. ¿Qué parte de cada curso aprobó?'),
+          si('El A'),
+          no('Están iguales', 'Calcula qué parte es 30 de 50 y qué parte es 40 de 80. ¿Dan lo mismo?'),
+        ], bien: 'Contar no basta. Mira los porcentajes.' }],
+        despues: [{ vamos: 15, otra: 'Piensa en dos pizzas: una de 8 porciones y otra de 12. Comerte 6 de la grande no es lo mismo que 6 de la pequeña. Importa la parte, no solo el número.' }],
+      },
+      16: { antes: [{ solo: 'cero', di: 'Para cada equipo: partidos ganados entre partidos jugados, y por 100. Cada uno con su propio total.' }] },
+      17: q('La meta es «70 % o más». Un equipo tiene exactamente 70 %. ¿Llega?', [
+        no('No, tiene que pasarlo', '«O más» quiere decir que también vale lo justo. ¿El 70 está incluido?'),
+        si('Sí, entra'),
+        no('Depende de cuántos intentos haya', 'El porcentaje ya tiene en cuenta los intentos. Solo hay que compararlo con la meta.'),
+      ], 'Ahora cada equipo con su cuenta.'),
+      18: { pistas: ['Para 9 de 20 y 10 de 25, lleva cada uno a un total de 100.', 'El 40 justo también entra.'] },
+      19: q('En A, 14 de 35 van en bici. B tiene 60 personas. Para la misma proporción, ¿cuántos van en bici en B?', [
+        no('39, porque B tiene 25 más', 'Sumar lo mismo cambia la parte. ¿Qué parte de B serían 39?'),
+        si('24'),
+        no('14, los mismos', 'Catorce de 60 es una parte mucho más pequeña que 14 de 35. ¿Se mantiene la proporción?'),
+      ], 'Mira cómo se pasa el porcentaje.'),
+      20: { pistas: ['Primero saca qué porcentaje es 21 de 28.', 'Aplica ese mismo porcentaje a los 40 de B.'] },
+      21: q('Quieres saber si la gente del pueblo hace deporte. ¿Dónde preguntas?', [
+        no('En el gimnasio', 'Allí casi todos hacen deporte. ¿Se parece esa gente a todo el pueblo?'),
+        si('A personas sorteadas en todos los barrios'),
+        no('Por una línea a la que llama quien quiera', 'Llamarían sobre todo los que tienen algo que decir del tema. ¿Eso es todo el pueblo?'),
+      ], 'Una muestra sirve si cualquiera podía salir.'),
+      23: {
+        antes: [{ elige: 'Un municipio tiene 50 % en el centro, 35 % en la ladera y 15 % en la vereda. Para una muestra de 60, ¿cuántos del centro?', opciones: [
+          no('20, un tercio de cada zona', 'Repartir igual daría a la vereda tanto peso como al centro. ¿Viven igual de personas en cada zona?'),
+          si('30'),
+          no('50', 'El 50 es un porcentaje, no personas. ¿Cuánto es la mitad de 60?'),
+        ], bien: 'La muestra copia la mezcla del municipio.' }],
+        despues: [{ vamos: 23, otra: 'Como una ensalada de frutas en vaso pequeño: si la olla tiene mitad mango, el vaso también debe llevar mitad mango, no una cucharada de cada fruta.' }],
+      },
+      24: { pistas: ['Saca el 10 % de 80 y úsalo para armar los demás.', 'Revisa al final que las tres barras sumen 80.'] },
+      25: q('De 50 hogares sorteados, 15 tienen perro. El pueblo tiene 2 000 hogares. ¿Qué se puede decir?', [
+        no('Exactamente 15 hogares del pueblo tienen perro', 'Esos 15 son solo los visitados. ¿Y los 1 950 hogares que nadie visitó?'),
+        si('Que unos 600 hogares tienen perro'),
+        no('Nada: la muestra es muy pequeña', 'Si fue por sorteo, una muestra pequeña sí sirve para estimar. ¿Qué parte de la muestra tiene perro?'),
+      ], 'Es una estimación. Mira por qué.'),
+      26: { antes: [{ solo: 'cero', di: 'Dos pasos: qué porcentaje de los 200 monta en bici, y ese mismo porcentaje de los 30 000.' }] },
+      27: q('En un club de lectura, 36 de 40 dicen que les gusta leer. ¿Qué se concluye del municipio?', [
+        no('Que al 90 % del municipio le gusta leer', 'La cuenta está bien, pero ¿quién va a un club de lectura? ¿Se parece a todo el municipio?'),
+        no('Que a muy poca gente le gusta leer', 'Los datos no dicen eso tampoco. Lo que falla es a quién se preguntó.'),
+        si('Casi nada: la muestra está cargada'),
+      ], 'La cuenta y la conclusión se revisan por separado.'),
+      29: q('Taller A: 28 aprobados de 35. Taller B: 33 de 60. ¿Cuál tiene mejor resultado?', [
+        no('El B, porque 33 es más que 28', 'El B tiene casi el doble de estudiantes. ¿Qué parte de cada uno aprobó?'),
+        si('El A'),
+        no('No se puede saber', 'Sí se puede: divide cada uno entre su propio total.'),
+      ], 'Ese es uno de los cuatro errores. Mira los demás.'),
+      31: {
+        antes: [{ elige: 'Se preguntó por una ciclovía a 120 personas en una tienda de bicicletas. ¿Por qué no sirve para el municipio?', opciones: [
+          no('Porque 120 personas son muy pocas', 'Pocas bien sorteadas sí sirven. ¿Qué tienen en común las que estaban en esa tienda?'),
+          si('Porque solo entró gente que ya usa bicicleta'),
+          no('Porque las ciclovías son caras', 'Puede ser, pero eso no habla de la muestra. La pregunta es por qué falla la encuesta.'),
+        ], bien: 'Mira cómo se descartan las otras opciones.' }],
+        despues: [{ vamos: 31, otra: 'Es como preguntar en una heladería si a la gente le gusta el helado: casi todos dirán que sí, porque solo entran los que ya lo comen.' }],
+      },
+      32: { pistas: ['Piensa quién nunca podría salir en esa muestra.', 'Un banco no tiene obreros, vendedores ni estudiantes que trabajan.'] },
+    },
+    final: { elige: 'Para cerrar: un anuncio dice «nuestros clientes ahorran el doble», con un eje que empieza en 90 y una encuesta a 15 clientes contentos. ¿Qué revisas?', opciones: [
+      no('Solo que la cuenta esté bien', 'La cuenta puede estar bien y el dibujo o la muestra engañar. ¿Qué más viste hoy?'),
+      si('El piso del eje y a quién se preguntó'),
+      no('Que la gráfica sea bonita', 'Bonita no es lo mismo que honesta. ¿Dónde empieza el eje y quiénes respondieron?'),
+    ], bien: 'Piso del eje, porcentajes y muestras: ya lees datos sin dejarte engañar.' },
+    nota: 'Una buena muestra da una estimación, no un número exacto. Aquí no se calcula el margen de error, que se ve en cursos más avanzados.',
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-dispersion-1.js
+// Clase con tutor de icf-ma-dispersion-1 (dispersión: desviación, rango, varianza y desviación estándar).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-dispersion-1'] = {
+    saludo: 'Hoy vas a medir qué tan regados están unos datos. Dos grupos pueden tener el mismo promedio y ser muy distintos. Yo pregunto y tú pruebas con las flechas.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Cuatro amigos ahorraron 2, 4, 6 y 8 mil. Si juntan todo y lo reparten igual, ¿cuánto le toca a cada uno?', [
+        no('6 mil', 'Ese es uno de los datos, no el reparto. Suma todo y parte entre cuatro.'),
+        si('5 mil'),
+        no('20 mil', 'Eso es lo que juntan entre todos. Falta repartirlo entre los cuatro.'),
+      ], 'Ahora mira qué tan lejos queda cada uno.'),
+      2: { antes: [{ solo: 'cero', di: 'El rango es el dato mayor menos el menor. Para que sea 8, las flechas de los extremos tienen que quedar a 8 de distancia, sin mover el promedio.' }] },
+      3: q('Los grupos 4, 5, 6 y 1, 5, 9 tienen el mismo promedio. ¿Son iguales?', [
+        no('Sí: si el promedio es igual, son iguales', 'Dos cursos con promedio 3.5 pueden tener uno todos en 3.5 y otro mitad en 1 y mitad en 6. ¿Se parecen?'),
+        si('No: el segundo está más regado'),
+        no('No: el segundo tiene mayor promedio', 'Saca los dos promedios: 15 entre 3 en cada caso. Lo distinto no es el centro.'),
+      ], 'Mira cómo se separan.'),
+      4: { pistas: ['La línea va en el promedio: suma los cuatro datos y parte entre cuatro.', 'Las distancias de la izquierda y las de la derecha deben compensarse.'] },
+      5: {
+        antes: [{ elige: 'Datos 4, 6 y 8, con promedio 6. Si sumas sus desviaciones, −2, 0 y 2, ¿qué sale?', opciones: [
+          no('4', 'Sumaste solo las distancias, sin signo. Con signo, las de abajo restan.'),
+          si('Cero'),
+          no('6, el promedio', 'El promedio es el centro, no la suma de las desviaciones. Suma −2, 0 y 2.'),
+        ], bien: 'Por eso hace falta otro truco. Mira.' }],
+        despues: [{ vamos: 5, otra: 'Es como sumar deudas y ahorros: se cancelan. Si elevas al cuadrado, una deuda también cuenta como distancia, y ya no se borran.' }],
+      },
+      6: { antes: [{ solo: 'cero', di: 'Con dos flechas a la misma distancia del 6, las dos desviaciones al cuadrado valen lo mismo. Busca una distancia cuyo cuadrado sea 9.' }],
+        pistas: ['Si las dos están a d del 6, la varianza es d al cuadrado.', '¿Qué número al cuadrado da 9?'] },
+      7: q('Todos los tiempos de una carrera suben 4 segundos. ¿Qué le pasa a la desviación estándar?', [
+        no('Sube 4', 'Si todos se corren juntos, como una fila que avanza un paso, ¿se separan entre sí?'),
+        si('No cambia'),
+        no('Se multiplica por 4', 'Sumar no es multiplicar. Al sumar, todos avanzan lo mismo y las distancias entre ellos se quedan.'),
+      ], 'Mira qué la cambia y qué no.'),
+      8: { pistas: ['Las dos máquinas tienen el mismo promedio: eso no decide.', '¿Cuál deja las botellas más parecidas entre sí?'] },
+      9: {
+        antes: [{ elige: 'Dos grupos van de 2 a 8, con promedio 5. En A, tres datos están en 5; en B, cuatro están a 3 de distancia. ¿Cuál está más disperso?', opciones: [
+          no('Ninguno: tienen el mismo rango', 'El rango solo mira el más bajo y el más alto. ¿Qué pasa con los datos de adentro?'),
+          no('El grupo A', 'En A casi todos están justo en el promedio. ¿Eso es estar regado?'),
+          si('El grupo B'),
+        ], bien: 'Mira por qué el rango engaña.' }],
+        despues: [{ vamos: 9, otra: 'Es como medir un barrio solo por su casa más alta y la más baja: no sabes si las demás son todas iguales o muy distintas.' }],
+      },
+      10: { pistas: ['Los tres tienen promedio 7: compara qué tan lejos quedan los datos.', 'Dos datos muy lejos pesan mucho al elevar al cuadrado.'] },
+      11: q('Juan y Pedro tienen el mismo promedio en 100 m. Juan tiene menor desviación. ¿Qué dice eso?', [
+        no('Que Juan es más rápido', 'Con el mismo promedio, ninguno corre más rápido en general. ¿Qué mide la desviación?'),
+        si('Que los tiempos de Juan son más parejos'),
+        no('Que Juan corrió más carreras', 'La desviación no cuenta carreras: mide qué tan distintos son los tiempos entre sí.'),
+      ], 'Ahora revisa cada opción.'),
+      12: { pistas: ['Las dos venden lo mismo en promedio.', 'La desviación dice cuánto cambian las ventas de un día a otro.'] },
+      13: { pistas: ['La desviación es la raíz de la varianza.', 'Sumar 4 a todos los corre juntos: ¿se separan?'] },
+      14: q('Seis tiros caen cerca de 5 y uno muy lejos, en 20. ¿Cuál medida se mueve menos?', [
+        no('El promedio', 'El promedio usa el valor de todos: un 20 lo jala hacia arriba. ¿Cuál solo mira la posición?'),
+        si('La mediana'),
+        no('Las dos se mueven igual', 'Una usa el tamaño de los datos y otra solo su orden. ¿Cuál le importa qué tan lejos está el raro?'),
+      ], 'Mira por qué.'),
+    },
+    final: { elige: 'Para cerrar: dos termómetros marcan en promedio 20 °C; uno tiene desviación 0.5 y el otro 3. ¿Cuál es más confiable para un laboratorio?', opciones: [
+      no('El de desviación 3: mide más temperaturas', 'Variar más no es medir más. Si la temperatura no cambia, ¿quieres que el aparato salte mucho?'),
+      si('El de desviación 0.5'),
+      no('Da igual: tienen el mismo promedio', 'El promedio coincide, pero uno da lecturas más parecidas entre sí. Eso es lo que importa aquí.'),
+    ], bien: 'La dispersión mide qué tan lejos del promedio quedan los datos: menor desviación es más parejo.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-dispersion-2.js
+// Clase con tutor de icf-ma-dispersion-2 (mediana, cuartiles, diagrama de caja y percentiles).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-dispersion-2'] = {
+    saludo: 'Hoy vas a ordenar datos y partirlos en pedazos iguales: así salen la mediana, la caja y los percentiles. Yo pregunto y tú mueves los cortes.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Siete tiempos de llegada vienen en desorden. Para hallar el del medio, ¿qué haces primero?', [
+        no('Tomar el cuarto de la lista tal como viene', 'En desorden, el cuarto de la lista puede ser el más grande. ¿El «medio» de qué?'),
+        si('Ordenarlos de menor a mayor'),
+        no('Sumarlos y dividir entre siete', 'Eso da el promedio, que es otra medida. El del medio necesita una fila.'),
+      ], 'Mira cómo queda la fila.'),
+      1: q('Ya tienes la mediana de unos datos ordenados. ¿Cómo partirías cada mitad otra vez?', [
+        no('Con el promedio de cada mitad', 'Aquí todo se hace por posiciones, como con la mediana. ¿Qué buscabas en la fila?'),
+        si('Buscando el del medio de cada mitad'),
+        no('Dividiendo el mayor entre cuatro', 'Eso parte un número, no los datos. Se buscan cortes que dejen igual cantidad de datos.'),
+      ], 'Esos cortes son los cuartiles.'),
+      3: {
+        antes: [{ elige: 'De 200 personas, 150 sacaron menos que Ana en una prueba. ¿En qué percentil está?', opciones: [
+          no('En el 150', 'El percentil es un porcentaje, y no hay porcentajes mayores que 100. Compara 150 con el total.'),
+          si('En el 75'),
+          no('En el 25', 'Ese sería el porcentaje de los que no quedaron por debajo. El percentil cuenta los de abajo.'),
+        ], bien: 'Mira qué significa.' }],
+        despues: [{ vamos: 3, otra: 'Piensa en una fila para entrar al cine, ordenada de menor a mayor estatura: el percentil dice qué parte de la fila queda detrás de ti, no cuánto mides.' }],
+      },
+      4: { pistas: ['Cuenta cuántas cajas hay y saca el 85 % de ese número.', 'La compuerta debe dejar antes de ella esa cantidad de cajas.'] },
+      5: q('En un diagrama de caja, ¿qué parte de los datos queda dentro de la caja?', [
+        no('Todos los datos', 'Los bigotes salen de la caja hasta el mínimo y el máximo. ¿Hay datos ahí afuera?'),
+        si('La mitad central'),
+        no('Una cuarta parte', 'La caja tiene adentro la mediana y un cuarto a cada lado de ella. Cuenta los dos.'),
+      ], 'Mira los cuatro tramos.'),
+      6: { antes: [{ solo: 'cero', di: 'Con once datos, la mediana es el sexto. Quedan cinco a cada lado: el del medio de cada grupo de cinco es un cuartil.' }],
+        pistas: ['Separa los cinco datos de la izquierda del 9: ¿cuál queda en el centro?', 'Haz lo mismo con los cinco de la derecha.'] },
+      7: {
+        antes: [{ elige: 'Datos en orden: 2, 3, 5, 6, 9, 11, 14. ¿Cuál es Q1, el medio de la mitad de abajo?', opciones: [
+          no('5', 'Ese es el último de la mitad de abajo, pegado a la mediana. Busca el del centro de ese grupo de tres.'),
+          si('3'),
+          no('2', 'Ese es el mínimo, la punta del bigote. El cuartil está más adentro.'),
+        ], bien: 'Mira la caja completa.' }],
+        despues: [{ vamos: 7, otra: 'Es como partir una barra de chocolate en dos y luego cada mitad en dos: no importa el peso de cada pedazo, sino que haya cuatro partes con la misma cantidad.' }],
+      },
+      8: { pistas: ['El promedio usa el total: ¿cuánto deben sumar cinco datos para dar 9 de promedio?', 'Mira la mediana mientras arrastras: solo le importa el orden.'] },
+      9: q('Dos cajas: la de B es mucho más larga que la de A. ¿Qué indica eso?', [
+        no('Que B tiene más datos', 'Cada caja tiene un cuarto de sus datos en cada tramo, sean pocos o muchos. ¿Qué cambia si se estira?'),
+        si('Que los datos de B están más regados'),
+        no('Que B tiene mayor promedio', 'La caja muestra mediana y cuartiles, no el promedio. Y el largo no dice dónde está el centro.'),
+      ], 'Mira cómo se comparan.'),
+      10: { pistas: ['20 y 30 son el primer y el tercer cuartil.', '¿Cuántos cuartos de los datos hay entre esos dos cortes?'] },
+      11: q('Sara quedó en el percentil 90 de 400 estudiantes. ¿Qué quiere decir?', [
+        no('Que sacó 90 puntos', 'El percentil no es una nota. Alguien con 40 puntos puede estar en el percentil 90 si la prueba fue difícil.'),
+        no('Que acertó el 90 % de las preguntas', 'No habla de sus preguntas sino de los demás. ¿Con quién se compara?'),
+        si('Que el 90 % de los estudiantes quedó por debajo'),
+      ], 'Ahora cuenta cuántos son.'),
+      12: { pistas: ['El percentil cuenta los de abajo.', 'Saca el 60 % de 250.'] },
+      13: { pistas: ['Con la caja ves el largo, pero no el promedio ni cuántos datos hay.', 'Descarta lo que la caja no puede decir.'] },
+      14: q('Mides el largo y el peso de cada pieza. ¿Cómo mirarías las dos medidas a la vez?', [
+        no('Con una caja para las dos', 'Una caja resume una sola medida. Con dos medidas por pieza, ¿cómo pones una pieza?'),
+        si('Un punto por pieza: largo en un eje y peso en el otro'),
+        no('Sumando el largo y el peso', 'Se mezclarían centímetros con gramos. Cada medida va por su lado.'),
+      ], 'Mira lo que viene.'),
+    },
+    final: { elige: 'Para cerrar: en un curso de 40, Leo quedó en el percentil 25 de estatura. ¿Qué es cierto?', opciones: [
+      no('Mide 25 cm más que el promedio', 'El percentil no da centímetros. Cuenta personas en la fila.'),
+      si('Unas 10 personas miden menos que él'),
+      no('Es de los más altos del curso', 'El 25 % por debajo es poco. ¿Dónde queda él en la fila?'),
+    ], bien: 'Ordenar, buscar el medio y partir en cuartos: el percentil es un lugar en la fila, no una nota.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-dispersion-3.js
+// Clase con tutor de icf-ma-dispersion-3 (diagrama de dispersión, correlación y por qué no es causa).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-dispersion-3'] = {
+    saludo: 'Hoy vas a mirar dos medidas a la vez: horas de estudio y puntaje, paraguas y choques. Vas a saber si van juntas, qué tan fuerte, y por qué eso no prueba una causa.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Ana estudió 2 horas y sacó 40 puntos. En un plano con horas abajo y puntaje arriba, ¿dónde va su punto?', [
+        no('En (40, 2)', 'El primer número va en el eje de abajo. ¿Qué pusimos abajo: horas o puntaje?'),
+        si('En (2, 40)'),
+        no('En 42, sumando', 'Sumar horas con puntos mezcla cosas distintas. Cada dato va en su propio eje.'),
+      ], 'Mira cómo aparece la nube.'),
+      1: q('Una recta que baja de izquierda a derecha, ¿qué pendiente tiene?', [
+        no('Positiva', 'Positiva es cuando al avanzar a la derecha se sube. ¿Esta sube?'),
+        si('Negativa'),
+        no('Cero', 'Pendiente cero es una recta plana, sin subir ni bajar. Esta sí cambia.'),
+      ], 'Ahora piensa en una nube con esa forma.'),
+      3: q('En una nube, los puntos bajan de izquierda a derecha. ¿Qué tipo de relación hay?', [
+        no('Positiva', 'Positiva sería que al crecer una, crece la otra. Aquí, al crecer una, ¿qué hace la otra?'),
+        no('Ninguna', 'Si no hubiera relación, la nube no tendría rumbo. Esta sí lo tiene.'),
+        si('Negativa'),
+      ], 'Mira la línea de tendencia.'),
+      4: { pistas: ['r negativo: más minutos jugados, menos energía.', 'Para acercarte a −1, la nube debe pegarse a una recta que baja.'] },
+      5: {
+        antes: [{ elige: '¿Cuál relación es más fuerte: r = −0.9 o r = 0.5?', opciones: [
+          no('r = 0.5, porque es positivo', 'El signo dice hacia dónde va la nube, no qué tan apretada está. Mira la distancia a los extremos.'),
+          si('r = −0.9'),
+          no('Ninguna: los signos no se pueden comparar', 'Sí se puede: la fuerza es qué tan cerca está de 1 o de −1, sin importar el lado.'),
+        ], bien: 'Mira nubes de distinta fuerza.' }],
+        despues: [{ vamos: 5, otra: 'Piensa en una fila de hormigas: si van en línea perfecta, la relación es fuerte; si caminan desordenadas pero en el mismo sentido, es débil.' }],
+      },
+      6: { pistas: ['r = 1 pide todos los puntos sobre la recta y subiendo.', 'Sigue apretando la nube hasta que no quede ningún punto suelto.'] },
+      7: {
+        antes: [{ elige: 'Los días con más paraguas en la calle hay más choques. ¿Los paraguas causan choques?', opciones: [
+          no('Sí: los datos lo muestran', 'Los datos muestran que van juntos. ¿Un paraguas puede chocar un carro?'),
+          si('No: la lluvia aumenta las dos cosas'),
+          no('Sí: los paraguas tapan la vista', 'Puede sonar posible, pero ¿qué otra cosa hay esos días que también aumenta los choques?'),
+        ], bien: 'Mira cómo se descubre.' }],
+        despues: [{ vamos: 7, otra: 'Es como notar que quien lleva bufanda tose más: la bufanda no da tos, el frío trae las dos.' }],
+      },
+      8: { antes: [{ solo: 'cero', di: 'Cuando dos cosas suben juntas, busca una **tercera** que las empuje a las dos.' }] },
+      9: q('En una nube que sube aparece un punto raro: mucho estudio y poco puntaje. ¿Qué le pasa a la correlación?', [
+        no('Se vuelve negativa', 'Un solo punto no voltea toda la nube. Los demás siguen subiendo.'),
+        si('Se debilita, pero sigue positiva'),
+        no('No cambia nada', 'Ese punto queda lejos de la tendencia. ¿La nube sigue igual de apretada?'),
+      ], 'Mira la otra trampa.'),
+      10: { pistas: ['Estira la recta mes a mes y mira qué tiempo predice.', 'Un tiempo de 0 segundos es imposible: ¿por qué la recta lo predice?'] },
+      11: q('En 30 ciudades, con más bibliotecas hay menos delitos (r = −0.7). ¿Qué puedes asegurar?', [
+        no('Que construir bibliotecas baja los delitos', 'Eso es una causa, y para afirmarla haría falta un experimento. ¿Qué dicen solo los datos?'),
+        no('Que no hay relación, porque r es negativo', 'Negativo no es «nada»: dice que una baja cuando la otra sube.'),
+        si('Que suelen ir en sentidos opuestos'),
+      ], 'Ahora revisa las opciones.'),
+      12: { pistas: ['r = 0.6 es positivo y moderado.', 'Descarta las que dicen «siempre», «causa» o «ninguna relación».'] },
+      13: { pistas: ['Para x = 10, reemplaza en 2x + 15.', 'Para y = 25, resta 15 y parte entre 2.'] },
+      14: q('Ocho puntos sin ninguna dirección. ¿Cómo queda r?', [
+        no('Cerca de 1', 'Cerca de 1 sería una nube apretada que sube. Aquí no hay rumbo.'),
+        si('Cerca de cero'),
+        no('Cerca de −1', 'Cerca de −1 sería una nube apretada que baja. ¿Estos puntos bajan?'),
+      ], 'Mira qué queda entonces.'),
+    },
+    final: { elige: 'Para cerrar: en un colegio, quienes duermen más horas sacan mejores notas (r = 0.4). ¿Qué conclusión es válida?', opciones: [
+      no('Dormir más sube las notas de cualquiera', 'Eso es una causa para todos. Los datos solo dicen cómo suelen ir juntas.'),
+      no('No hay relación: 0.4 está lejos de 1', 'Lejos de 1 no es cero. ¿Hacia dónde va la nube?'),
+      si('Suelen ir juntas, con una relación positiva moderada'),
+    ], bien: 'Sentido, fuerza y nunca causa sin experimento: ya lees cualquier nube de puntos.' },
+  };
+})();
+;
+//#archivo js/tutor-icf-ma-ecuaciones-1.js
+// Clase con tutor de icf-ma-ecuaciones-1 (plantear ecuaciones: la balanza, de la frase a la letra, comprobar, lo que se paga
+// una vez y lo que se repite). Cada explicación va precedida de una predicción con cosas de la plaza o de un paseo.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-ma-ecuaciones-1'] = {
+    saludo: 'Hoy vas a convertir problemas con palabras en una ecuación y a resolverla sin adivinar. Yo te pregunto primero y tú lo pruebas en la figura.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Una caja cerrada y 3 dulces sueltos pesan lo mismo que 11 dulces. ¿Cómo averiguas cuántos hay en la caja sin abrirla?', [
+        no('Sumo 11 y 3', 'Si juntas los dulces de los dos lados, la caja queda con más acompañantes, no sola. ¿Qué estorba al lado de la caja?'),
+        si('Quito 3 dulces de cada lado'),
+        no('Quito 3 dulces solo del lado de la caja', 'Si quitas de un solo plato, la balanza se ladea. ¿Qué tienes que hacer en el otro plato?'),
+      ], 'Eso es despejar. Mira.'),
+      1: q('Rosa pone una caja cerrada y 2 pesas en un plato y 9 pesas en el otro. La balanza queda derecha. ¿Cuánto guarda la caja?', [
+        no('11 kilos', 'Si la caja guardara eso, el plato de la caja pesaría más que el otro. ¿Quedaría derecha?'),
+        no('9 kilos', 'La caja no está sola en su plato: la acompañan 2 pesas. ¿Cuánto le falta a ella para igualar?'),
+        si('7 kilos'),
+      ], 'Sin abrir la caja. Mira cómo.'),
+      2: { antes: [{ solo: 'cero', di: 'Un truco: lo que acompaña a la caja es lo que hay que quitar, y se quita igual en el otro plato.' }] },
+      3: {
+        antes: [{ elige: 'Cuatro cajas y 3 pesas equilibran a dos cajas y 13 pesas. ¿Qué conviene hacer primero?', opciones: [
+          no('Quitar 4 cajas de un lado', 'En el otro plato solo hay dos cajas: no puedes quitar cuatro allá. Busca lo que haya en los dos platos.'),
+          si('Quitar dos cajas de cada lado'),
+          no('Sumar las cajas de los dos lados', 'Sumar de un plato al otro no deja nada solo. ¿Qué tienen en común los dos platos?'),
+        ], bien: 'Mira paso a paso.' }],
+        despues: [{ vamos: 3, otra: 'Piensa en dos amigos con la misma plata: si cada uno gasta lo mismo, siguen empatados. La balanza funciona igual.' }],
+      },
+      4: { pistas: ['Fíjate qué hay repetido en los dos platos: cajas y pesas.', 'Si en un plato hay 6 cajas y en el otro 4, ¿cuántas puedes quitar de cada uno?'] },
+      5: q('Ana tiene x pesos y Beto tiene cuatro más que Ana. ¿Cómo escribes lo de Beto?', [
+        no('$4x$', 'Eso sería cuatro veces lo de Ana. ¿«Cuatro más» es multiplicar o agregar?'),
+        si('$x + 4$'),
+        no('$y$', 'Una letra nueva añade otra incógnita. ¿Puedes decir lo de Beto usando lo que ya sabes de Ana?'),
+      ], 'Con una sola letra se escribe todo. Mira.'),
+      6: {
+        antes: [{ solo: 'cero', di: '«El triple» son tres copias de la barra de Iris. «Menos 5» es cortarle 5 al final, no a cada copia.' }],
+        pistas: ['Primero arma tres barras iguales a la de Iris, después corta.', 'Juntos suman 39: Iris más el tío. ¿Cuántas barras de Iris hay en total?'],
+      },
+      7: {
+        antes: [{ elige: 'Dos números suman 37 y uno tiene 9 más que el otro. Ya sabes que el menor es 14. ¿Qué haces antes de responder?', opciones: [
+          no('Nada, ya está la respuesta', 'Quizá preguntaban por el otro, o por los dos. ¿Y si te equivocaste en la cuenta?'),
+          si('Hallo el otro y compruebo que suman 37'),
+          no('Vuelvo a resolver la ecuación igual', 'Repetir la misma cuenta repite el mismo error. Mejor mira si cumple lo que dice el enunciado.'),
+        ], bien: 'Mira cómo se comprueba.' }],
+        despues: [{ vamos: 7, otra: 'Es como revisar el vuelto en la tienda: no rehaces la cuenta del cajero, miras si lo que te dieron cuadra con lo que pagaste.' }],
+      },
+      8: { pistas: ['Si los tres fueran iguales, ¿cuánto valdría cada uno?', 'Al de abajo le falta uno y al de arriba le sobra uno: se compensan.'] },
+      9: q('Un paseo cobra el bus de 120 mil para todos y 45 mil por persona. ¿Qué parte va con la letra?', [
+        no('El bus', 'El bus cuesta lo mismo si van tres o treinta. ¿Cambia con el número de personas?'),
+        si('Los 45 mil de cada persona'),
+        no('Los dos', 'Si el bus fuera con la letra, lo pagarías una vez por cada viajero. ¿Así se cobra un bus?'),
+      ], 'Ese es el dato que más confunde. Mira.'),
+      10: { antes: [{ solo: 'cero', di: 'El alquiler se paga una sola vez, juegue quien juegue. Sácalo primero y lo que queda es lo de los jugadores.' }] },
+      11: q('Lina pagó 30 mil por un estuche de 6 mil y varios cuadernos de 4 mil. ¿Cuál número va pegado a la c?', [
+        no('El 6', 'El estuche es uno solo. ¿Se repite su precio por cada cuaderno?'),
+        no('El 30', 'Ese es lo que pagó en total. ¿El total va multiplicando o va al otro lado del igual?'),
+        si('El 4'),
+      ], 'Mira cómo se descartan las opciones.'),
+      12: { pistas: ['Pregúntate: ¿qué se paga por cada repuesto?', 'La revisión va suelta y el total va al otro lado del igual.'] },
+    },
+    final: { elige: 'Para cerrar: un gimnasio cobra 50 mil de inscripción y 30 mil por mes. Carlos pagó 230 mil. ¿Qué ecuación sirve?', opciones: [
+      no('$50m + 30 = 230$', 'La inscripción se paga una sola vez. ¿Debería multiplicarse por los meses?'),
+      si('$30m + 50 = 230$'),
+      no('$30m = 230$', 'Faltó algo que Carlos también pagó. ¿Dónde quedó la inscripción?'),
+    ], bien: 'Letra para lo que no sabes, lo repetido con la letra, lo de una vez suelto: ya planteas ecuaciones.' },
+    nota: 'La balanza es una comparación: sirve para sumas y restas; con números negativos la idea de «pesas» ya no alcanza.',
+  };
+})();
+;
 //#archivo js/tutor-icf-ma-ecuaciones-2.js
 // Clase con tutor de icf-ma-ecuaciones-2 (expresiones algebraicas: piezas, términos semejantes, producto como rectángulo,
 // factor común y reemplazar con negativos). Las preguntas usan las piezas del taller de don Efra.

@@ -7269,2333 +7269,2431 @@ xpSuma('icf-sc-mundo-2', {
   });
 }
 ;
-//#archivo js/tutor.js
-// Clase con tutor (spec 2026-12-09-clase-con-tutor): la explicación de una lección como conversación socrática.
-// Arriba, la figura (las mismas escenas de Explora: XPD); abajo, un tutor que escribe, pregunta antes de explicar, deja
-// comprobar con las manos y solo entonces nombra la idea. Se detiene solo cuando el estudiante tiene que hacer algo.
-//
-//   TUTOR['<id de lección>'] = {
-//     saludo: 'frase con que abre la clase',
-//     pasos: { <índice del paso de Explora>: { antes: [actos], despues: [actos] } },
-//     salta: { repaso: [índices que no ve quien viene a repasar] },
-//     final: { elige, opciones, bien },        // la pregunta que conecta todo
-//     nota: 'qué está simplificado',
-//   }
-//   Actos:  { di: 'texto' }
-//           { elige: 'pregunta', opciones: [{ t, ok: true } | { t, pista }], bien: 'lo que añade al acertar' }
-//           { vamos: <índice de un paso «muestra»> }      «¿cómo vamos?»: deja verla otra vez
-//   Un acto con `solo: 'cero' | 'medio' | 'repaso'` sale solo para ese nivel.
-// Va después de explora.js y antes de player.js (makePlayer prueba primero tutorPlayer). Sin guion, la lección sigue con Explora.
+//#archivo js/habla.js
+// Voz de las explicaciones Explora y de la clase con tutor (spec 2026-11-23-explora-leccion-interactiva, sección «Voz»): convierte lo que se lee en
+// pantalla (con TeX entre $…$, **negritas** y símbolos) en lo que se dice en voz alta. Lo usan tools/explora-frases.js (que
+// arma la lista de frases de una lección) y las pruebas. `DICHO` corrige a mano las frases que la regla general no dice bien.
 
-const TUTOR = {};
-const TUTOR_NIVELES = [['cero', 'Empiezo de cero'], ['medio', 'Algo recuerdo'], ['repaso', 'Vengo a repasar']];
-
-// ---- lo puro ----
-const tuPlano = t => String(t ?? '').replace(/\\[a-zA-Z]+/g, ' ').replace(/[$*{}¿?¡!.,;:()«»]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-const tuActo = a => ({ ...a, tipo: a.elige ? 'elige' : a.vamos != null ? 'vamos' : 'di' });
-
-// Los actos de los pasos lo…hi para un nivel: lo que el guion pone antes y después de cada paso de Explora, y el paso mismo.
-function tutorActos(def, guion, nivel, lo, hi) {
-  const va = a => !a.solo || a.solo === nivel, salta = new Set(guion.salta?.[nivel] || []), out = [];
-  const ultimo = def.pasos.length - 1, conFinal = hi === ultimo && guion.final;
-  for (let k = lo; k <= hi; k++) {
-    if (conFinal && k === ultimo) out.push({ ...tuActo(guion.final), final: true });   // la pregunta que conecta todo, antes del resumen
-    if (salta.has(k)) { out.push({ tipo: 'salta', k }); continue; }
-    const g = guion.pasos?.[k] || {};
-    let q = 0;   // las preguntas de `antes` se numeran sin contar el nivel: la clave del diario no cambia si cambia el nivel
-    (g.antes || []).forEach(a => { const c = a.elige ? tutorClave(k, q++) : null; if (va(a)) out.push(c ? { ...tuActo(a), clave: c } : tuActo(a)); });
-    out.push({ tipo: 'paso', k });
-    (g.despues || []).filter(va).forEach(a => out.push(tuActo(a)));
-  }
-  return out;
-}
-
-const tutorResponde = (acto, i) => { const o = acto.opciones[i]; return o.ok ? { ok: true } : { ok: false, pista: o.pista }; };
-
-// El ánimo cambia: no es lo mismo acertar de una que corregirse. De vez en cuando lleva el nombre.
-const TU_ANIMO = {
-  primera: ['Eso es, a la primera.', 'Exacto. Lo viste rápido.', 'Así es. Buen ojo.', 'Justo eso.'],
-  tras: ['Ahora sí. Y lo corregiste tú, que es lo que cuenta.', 'Eso. Equivocarse y ajustar también es aprender.', 'Ya lo tienes. Ese cambio de idea vale mucho.', 'Bien resuelto. Te costó y lo sacaste.'],
+// En el navegador queda como `zukaHablar(texto)` (todo va dentro de una función: aquí `tex` es otra que la de la app).
+(function (raiz) {
+const DICHO = {
+  // pu-cm-1
+  'El reflejo de −6 es 6. Por eso −(−6) = 6: el reflejo de un reflejo vuelve al original.':
+    'El reflejo de menos seis es seis. Por eso, menos de menos seis es seis: el reflejo de un reflejo vuelve al original.',
+  'Se escribe con barras, |3 − (−2)|. Las barras dicen: «cuenta los pasos, sin importar el sentido».':
+    'Se escribe con dos barras: valor absoluto de tres menos menos dos. Las barras dicen: cuenta los pasos, sin importar el sentido.',
+  '× y ÷ están en la **misma** capa: entre ellas va primero la que está más a la izquierda. Toca en orden.':
+    'La multiplicación y la división están en la misma capa: entre ellas va primero la que está más a la izquierda. Toca en orden.',
+  'Un detalle: en $-3^2$ la potencia va antes que el menos, que está **afuera**. En $(-3)^2$ se eleva todo. Toca cada resultado.':
+    'Un detalle: en menos tres al cuadrado, sin paréntesis, la potencia va antes que el menos, que está afuera. Con el menos tres entre paréntesis, se eleva todo. Toca cada resultado.',
+  // alg-0b
+  'Con $B = \\{2, 3, 5, 7\\}$, pon $\\subseteq$ o $\\not\\subset$.':
+    'B es el conjunto dos, tres, cinco y siete. Marca si cada uno está contenido en B, o no lo está.',
 };
-function tutorAnimo(aLaPrimera, n, nombre, racha = 0) {
-  const l = TU_ANIMO[aLaPrimera ? 'primera' : 'tras'], t = l[n % l.length];
-  const base = nombre && n % 3 === 0 ? `${nombre}, ${t[0].toLowerCase()}${t.slice(1)}` : t;
-  return aLaPrimera && racha >= 3 && racha % 3 === 0 ? `${base} Llevas ${racha} seguidas a la primera.` : base;
+
+function tex(src) {
+  let s = src;
+  s = s.replace(/\\tfrac\{\\pi\}\{2\}|\\frac\{\\pi\}\{2\}/g, ' pi medios ');
+  s = s.replace(/\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' $1 sobre $2 ');
+  s = s.replace(/\^\\circ/g, ' grados');
+  s = s.replace(/\^2\b/g, ' al cuadrado').replace(/\^3\b/g, ' al cubo').replace(/\^\{?(-?\w+)\}?/g, ' a la $1');
+  s = s.replace(/\|([^|]+)\|/g, ' valor absoluto de $1, ');
+  s = s.replace(/\\sqrt\{([^{}]*)\}/g, ' raíz de $1 ').replace(/\\approx/g, ' es aproximadamente ');
+  s = s.replace(/\\text\{\s*([^{}]*)\}/g, ' $1 ');
+  s = s.replace(/\\not\s*\\subset(?:eq)?|\\nsubseteq/g, ' no está contenido en ');   // ⊄ antes que ⊆
+  const pal = { cdot: ' por ', times: ' por ', div: ' entre ', pi: ' pi ', theta: ' theta ', in: ' pertenece a ', notin: ' no pertenece a ',
+    quad: ', ', ',': ' ', ' ': ' ', le: ' menor o igual que ', ge: ' mayor o igual que ', neq: ' distinto de ',
+    subseteq: ' está contenido en ', subset: ' está contenido en ', cup: ' unión ', cap: ' intersección ',
+    emptyset: ' conjunto vacío ', varnothing: ' conjunto vacío ' };
+  s = s.replace(/\\(notin|in|cdot|times|div|pi|theta|quad|le|ge|neq|subseteq|subset|cup|cap|emptyset|varnothing|,| )(?![a-zA-Z])/g, (m, w) => pal[w] ?? ' ');
+  // Las llaves de conjunto (\{ \}) antes que las de agrupar: si no, queda la barra sola y la voz dice «barra invertida».
+  s = s.replace(/\\\{|\\\}/g, ' ').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}]/g, ' ').replace(/\\/g, ' ');
+  return s;
 }
 
-// Pistas que crecen: cada vez que se pide una, sale la siguiente (un empujón algo mayor); nunca la respuesta. Son las del
-// guion (`pistas` del paso). Sin ellas, la `pista` del paso de Explora, salvo si es la reacción a un error («Esa…», «Eso…»):
-// en Explora sale después de una elección equivocada y, pedida antes de intentar, no tendría sentido. Se acaban: la última
-// avisa que ya no hay más.
-function tutorPistas(guion, def, k) {
-  const g = guion.pasos?.[k]?.pistas || [], p = def.pasos[k]?.pista;
-  if (g.length) return [...g];
-  return p && !/^((es[aeo]s?|aquel\w*)\b|así no|no:)/i.test(p.trim()) ? [p] : [];
-}
-const tutorPista = (lista, n) => (n < lista.length ? lista[n] : 'Ya te di todas las pistas que tengo. Prueba en la figura: mover y mirar también es pensar.');
-
-// Diario de errores: las preguntas del guion que se fallaron (clave «paso:orden»). Al empezar una parte posterior, hasta dos
-// vuelven como calentamiento; la que se acierta a la primera sale del diario.
-const tutorClave = (k, j) => `${k}:${j}`;
-
-// Ritmo de la conversación (pedido del 2026-12-09: «las explicaciones pasan muy rápido»). El tutor escribe palabra a palabra a
-// TU_PALABRA ms y después deja leer: 0.6 s más 0.15 s por palabra, hasta 4.5 s. Un toque en la conversación adelanta.
-const TU_PALABRA = 70;
-const tutorLectura = txt => Math.min(4500, 600 + 150 * String(txt).split(/\s+/).filter(Boolean).length);
-function tutorRepaso(guion, errores, lo, max = 2) {
-  const out = [];
-  for (const c of errores || []) {
-    const [k, j] = c.split(':').map(Number), a = (guion.pasos?.[k]?.antes || []).filter(x => x.elige)[j];
-    if (a && k < lo && out.length < max) out.push({ ...tuActo(a), repaso: c, bien: '' });
-  }
-  return out;
+// Fracciones (5/6 → cinco sextos), unidades (42 km → 42 kilómetros), porcentajes y miles (50 000 → 50000).
+const NUM = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+const PARTE = { 2: 'medio', 3: 'tercio', 4: 'cuarto', 5: 'quinto', 6: 'sexto', 7: 'séptimo', 8: 'octavo', 9: 'noveno', 10: 'décimo',
+  12: 'doceavo', 15: 'quinceavo', 20: 'veinteavo', 24: 'veinticuatroavo', 25: 'veinticincoavo', 30: 'treintavo', 100: 'centésimo' };
+const UNIDAD = { 'km/h': ['kilómetro por hora', 'kilómetros por hora'], 'm²': ['metro cuadrado', 'metros cuadrados'], 'm³': ['metro cúbico', 'metros cúbicos'],
+  'cm²': ['centímetro cuadrado', 'centímetros cuadrados'], km: ['kilómetro', 'kilómetros'], cm: ['centímetro', 'centímetros'], m: ['metro', 'metros'],
+  kg: ['kilogramo', 'kilogramos'], g: ['gramo', 'gramos'], h: ['hora', 'horas'], s: ['segundo', 'segundos'] };
+const DEC = ['', 'diez', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+const ESP = { 1: 'uno', 13: 'trece', 14: 'catorce', 15: 'quince', 16: 'dieciséis', 17: 'diecisiete', 18: 'dieciocho', 19: 'diecinueve',
+  21: 'veintiuno', 22: 'veintidós', 23: 'veintitrés', 24: 'veinticuatro', 25: 'veinticinco', 26: 'veintiséis', 27: 'veintisiete', 28: 'veintiocho', 29: 'veintinueve' };
+const letras = n => ESP[n] ?? NUM[n] ?? (n % 10 ? `${DEC[n / 10 | 0]} y ${letras(n % 10)}` : DEC[n / 10]);
+// 0.25 → cero punto veinticinco; 0.05 → cero punto cero cinco; 0.20 → cero punto veinte.
+const decimal = (a, b) => `${a.length < 3 ? letras(+a) : a} punto ${b[0] === '0' || b.length > 2 ? [...b].map(x => letras(+x)).join(' ') : letras(+b)}`;
+function cantidades(s) {
+  s = s.replace(/(?<!\d )\b(\d{1,3}) (\d{3})\b(?! \d{3}\b)/g, (m, n, r) => `${n === '1' ? '' : n + ' '}mil${+r ? ' ' + +r : ''}`);
+  s = s.replace(/(?<![\d.])(\d+)\.(\d+)(?![\d.]\d)/g, (m, a, b) => decimal(a, b));
+  s = s.replace(/\b\d{1,3}(?: \d{3})+\b/g, n => n.replace(/ /g, ''));
+  s = s.replace(/(\d+) ?(km\/h|cm²|m²|m³|km|cm|kg|m|g|h|s)(?![\wáéíóúñ²³\/])/g,
+    (m, n, u) => `${n === '1' ? (u === 'h' ? 'una' : 'un') : n} ${UNIDAD[u][n === '1' ? 0 : 1]}`);
+  s = s.replace(/(\d) ?%/g, '$1 por ciento');
+  return s.replace(/(?<![\d.\/])(\d+)\/(\d+)(?![\d.\/])/g, (m, a, b) => (PARTE[b] ? `${NUM[a] ?? a} ${PARTE[b]}${a === '1' ? '' : 's'}` : `${a} sobre ${b}`));
 }
 
-// Los problemas de un guion (lista vacía = bien). Es lo que hace cumplir el enfoque: una sola correcta, una pista propia y
-// distinta para cada error, ninguna pista trae la respuesta, se pregunta antes de explicar y nada es un párrafo.
-function tutorRevisa(id, guion, def) {
-  const mal = [], n = def.pasos.length, emoji = /\p{Extended_Pictographic}/u;
-  const texto = (t, donde) => {
-    if (!t || typeof t !== 'string') return mal.push(`${donde}: sin texto`);
-    if (emoji.test(t)) mal.push(`${donde}: lleva emoji`);
-    if (t.replace(/[$*\\]/g, '').length > 220) mal.push(`${donde}: muy largo`);
-  };
-  const pregunta = (a, donde) => {
-    texto(a.elige, donde);
-    const ops = a.opciones || [], buenas = ops.filter(o => o.ok), malas = ops.filter(o => !o.ok);
-    if (buenas.length !== 1) mal.push(`${donde}: debe tener una sola correcta`);
-    if (malas.length < 2) mal.push(`${donde}: al menos dos errores típicos`);
-    const clave = tuPlano(buenas[0]?.t), vistas = new Set();
-    for (const o of ops) {
-      texto(o.t, `${donde} «${o.t}»`);
-      if (o.ok) continue;
-      if (!o.pista || o.pista.length < 20) { mal.push(`${donde} «${o.t}»: sin pista propia`); continue; }
-      texto(o.pista, `${donde} «${o.t}»`);
-      if (vistas.has(tuPlano(o.pista))) mal.push(`${donde} «${o.t}»: pista repetida`);
-      vistas.add(tuPlano(o.pista));
-      if (clave.length >= 3 && ` ${tuPlano(o.pista)} `.includes(` ${clave} `)) mal.push(`${donde} «${o.t}»: la pista delata la respuesta`);
-    }
-    if (a.bien) texto(a.bien, donde);
-  };
-  const acto = (a, donde) => {
-    if (a.solo && !TUTOR_NIVELES.some(([v]) => v === a.solo)) mal.push(`${donde}: nivel «${a.solo}» no existe`);
-    if (a.elige) return pregunta(a, donde);
-    if (a.vamos != null) { if (def.pasos[a.vamos]?.tipo !== 'muestra') mal.push(`${donde}: «¿cómo vamos?» debe apuntar a una explicación`); if (a.otra) texto(a.otra, donde); else mal.push(`${donde}: «¿cómo vamos?» necesita otra forma de explicarlo (otra)`); return; }
-    texto(a.di, donde);
-  };
-  texto(guion.saludo, 'saludo');
-  for (const [k, g] of Object.entries(guion.pasos || {})) {
-    if (!(+k >= 0 && +k < n)) { mal.push(`paso ${k}: no existe en la explicación`); continue; }
-    (g.antes || []).forEach((a, j) => acto(a, `paso ${k}, antes ${j + 1}`));
-    (g.despues || []).forEach((a, j) => acto(a, `paso ${k}, después ${j + 1}`));
-    (g.pistas || []).forEach((t, j) => texto(t, `paso ${k}, pista ${j + 1}`));
-    if (g.pistas && def.pasos[k].tipo === 'muestra') mal.push(`paso ${k}: las pistas son para un «tu turno»`);
-  }
-  for (const [nivel, l] of Object.entries(guion.salta || {})) {
-    if (nivel === 'cero') mal.push('quien empieza de cero no se salta nada');
-    for (const k of l) if (!def.pasos[k] || def.pasos[k].tipo === 'cierre') mal.push(`salta ${k}: no se puede saltar`);
-  }
-  def.pasos.forEach((p, k) => { if (p.tipo === 'muestra' && !(guion.pasos?.[k]?.antes || []).some(x => x.elige)) mal.push(`paso ${k}: explicación sin pregunta antes`); });
-  const todos = Object.values(guion.pasos || {}).flatMap(g => [...(g.antes || []), ...(g.despues || [])]);
-  if (!todos.some(x => x.solo === 'cero')) mal.push('nada solo para quien empieza de cero');
-  if (!(guion.salta?.repaso || []).length) mal.push('quien repasa no se salta nada');
-  if (todos.filter(x => x.vamos != null).length < 2) mal.push('al menos dos pausas «¿cómo vamos?»');
-  if (!guion.final?.elige) mal.push('falta la pregunta final que conecta todo');
-  else pregunta(guion.final, 'final');
-  if (guion.nota) texto(guion.nota, 'nota');
-  return mal;
-}
-
-// ---- la pantalla ----
-function tutorPlayer(host, lesson, course, opts) {
-  const def = EXPLORA[lesson.id], guion = TUTOR[lesson.id];
-  const tramo = (opts.clip || lesson.clip).xp;
-  if (!def || !guion || opts.feed || (typeof S !== 'undefined' && S.tutor === false)) return null;
-  if (opts.clip && opts.clip !== lesson.clip && tramo == null) return null;
-  if (def.pasos.some(p => !XP[p.tipo] || !XPD[p.tipo])) return null;
-  const [lo, hi] = xpTramo(def, tramo);
-  const mem = XP_MEM[lesson.id] ||= { memo: {}, estados: [], hechos: [], i: 0 };
-  const { memo, estados, hechos } = mem;
-  const st = typeof S !== 'undefined' ? S : {};
-  const guarda = () => { if (typeof save === 'function') save(); };
-  const ALTO = {};
-  let run = 0, muerto = false, clean = null, i = lo, otro = null, soltar = null, animos = 0, racha = 0, timers = [], ahora = null;   // ahora: lo que se espera del estudiante (para el robot)
-
-  const lesEl = host.closest('.lesson');
-  lesEl?.classList.add('has-explora');
-  const keys = e => {
-    if (!['Enter', ' ', 'ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
-    e.stopPropagation();   // la lección no avanza con estas teclas; la escena sí las recibe
-    if (e.target.closest?.('.xp-stage') && e.target.onkeydown) e.target.onkeydown(e);
-  };
-  document.addEventListener('keydown', keys, true);
-  const suelta = () => { document.removeEventListener('keydown', keys, true); lesEl?.classList.remove('has-explora'); };
-
-  host.innerHTML = `<div class="explora tutor">
-    <header class="xp-top">
-      <div class="xp-segs">${def.caps.map(() => '<i><b></b></i>').join('')}</div>
-      <div class="xp-meta tu-barra"><span class="tu-av" aria-hidden="true"><img src="brand/robot/hola.webp" alt=""></span>
-        <span class="tu-quien"><b>Tu tutor</b><span class="xp-cap"></span></span>
-        <button type="button" class="tu-btn tu-otra" aria-label="Empezar de nuevo esta parte" title="Empezar de nuevo esta parte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button></div>
-    </header>
-    <div class="tu-cuerpo">
-      <section class="tu-fig" aria-label="Figura de la clase"><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p></section>
-      <section class="tu-chat" aria-label="Conversación con el tutor"><div class="tu-ajustes"><button type="button" class="tu-btn tu-nivel" hidden></button><button type="button" class="tu-btn tu-clasica">Ver la explicación clásica</button></div><div class="tu-msgs" role="log" aria-live="polite"></div></section>
-    </div>
-    <footer class="xp-foot"><button type="button" class="btn xp-next" hidden></button></footer>
-  </div>`;
-  const $x = q => host.querySelector(q);
-  const root = $x('.tutor'), stage = $x('.xp-stage'), read = $x('.xp-read'), nota = $x('.xp-nota'), chat = $x('.tu-chat'), msgs = $x('.tu-msgs'), next = $x('.xp-next');
-  root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
-  if (typeof ATM !== 'undefined') ATM.pon(root, lesson.id);
-
-  // El robot acompaña con el gesto: piensa mientras pregunta, duda con un error y celebra un acierto.
-  const gesto = pose => { const im = $x('.tu-av img'); if (im && !im.src.endsWith(`${pose}.webp`)) im.src = `brand/robot/${pose}.webp`; };
-  const diario = () => ((st.tutorErr ||= {})[lesson.id] ||= []);
-  const ideas = () => def.pasos.filter((p, k) => hechos[k] && p.tipo === 'muestra').map(p => p.idea);
-  function chrome() {
-    const p = def.pasos[i];
-    host.querySelectorAll('.xp-segs i').forEach((seg, c) => {
-      const mine = def.pasos.map((q, k) => (q.cap === c ? k : -1)).filter(k => k >= 0);
-      seg.firstChild.style.width = mine.filter(k => hechos[k]).length / mine.length * 100 + '%';
-      seg.classList.toggle('now', c === p.cap);
-    });
-    $x('.xp-cap').textContent = def.caps[p.cap];
-    const niv = TUTOR_NIVELES.find(([v]) => v === st.tutorNivel), b = $x('.tu-nivel');
-    b.hidden = !niv; if (niv) b.textContent = `Nivel: ${niv[1]} · cambiar`;
-  }
-
-  // --- conversación ---
-  const baja = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: xpStill() ? 'auto' : 'smooth' }); };
-  function burbuja(quien, html, cls = '') {
-    const d = document.createElement('div');
-    d.className = `tu-b tu-${quien}${cls ? ' ' + cls : ''}`;
-    d.innerHTML = html;
-    msgs.appendChild(d); baja();
-    return d;
-  }
-  const chk = r => { if (r !== run || muerto) throw ALTO; };
-  // Espera que se puede adelantar con un toque en la conversación.
-  const espera = (ms, r) => new Promise(res => {
-    if (ms <= 0) return res();
-    const fin = () => { clearTimeout(id); soltar = null; res(); }, id = setTimeout(fin, ms);
-    timers.push(id); soltar = fin;
-  }).then(() => chk(r));
-  chat.addEventListener('click', e => { if (!e.target.closest('button, input, a')) { root.classList.add('tu-prisa'); soltar?.(); } });
-  // El tutor escribe: primero los tres puntos, después el texto palabra a palabra.
-  async function di(txt, r, cls = '', lee = true) {   // lee: deja tiempo de lectura (sin él, cuando después viene «Sigue»)
-    chk(r); txt = String(txt ?? '');
-    const still = xpStill(), b = burbuja('t', '<span class="tu-dots" aria-label="Escribiendo"><i></i><i></i><i></i></span>', cls);
-    root.classList.remove('tu-prisa');
-    await espera(still ? 0 : Math.min(1200, 380 + txt.length * 6), r);
-    b.innerHTML = xpPalabras(txt, TU_PALABRA); baja();
-    await espera(still ? 0 : b.querySelectorAll('.xp-w').length * TU_PALABRA + (lee ? tutorLectura(txt) : 300), r);
-    b.classList.add('tu-ya'); baja();
-    return b;
-  }
-  const yo = txt => burbuja('yo', tex(txt));
-  // «Sigue»: el estudiante decide cuándo pasar a lo siguiente (cada momento de una explicación y después de cada idea).
-  let pendiente = null;
-  const sigue = (r, t = 'Sigue') => new Promise((res, rej) => {
-    chk(r);
-    const caja = burbuja('ops', `<button type="button" class="tu-op tu-sigue">${t}</button>`, 'tu-ayuda tu-avanza');
-    const b = caja.firstChild;
-    pendiente = () => { caja.remove(); pendiente = null; rej(ALTO); };
-    b.onclick = () => { xpTick(); caja.remove(); pendiente = null; if (r !== run || muerto) return rej(ALTO); res(); };
-    foco(caja);
+// Símbolos escritos sin TeX (Matemáticas del Preicfes, 2026-12-05): cuando la frase habla del signo, se nombra el signo;
+// si no, se dice lo que significa. Exponentes en superíndice y unidades al cuadrado. Las llaves de un conjunto escrito sin TeX
+// se dejan: la voz las calla, y cambiarlas por «el conjunto» dañaba las frases de Teoría de Conjuntos.
+const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+const SIGNO = { '≈': 'aproximado', '≠': 'distinto', '%': 'por ciento', '√': 'raíz' };
+function simbolos(s) {
+  s = s.replace(/(signo|con)\s+([≈≠%√])/g, (m, a, x) => `${a === 'con' ? 'con el signo' : a} de ${SIGNO[x]}`);
+  s = s.replace(/≈/g, ' es aproximadamente ').replace(/≠/g, ' es distinto de ').replace(/%/g, ' por ciento');
+  s = s.replace(/√\s*(\d+)/g, 'raíz de $1').replace(/√/g, ' raíz ');
+  s = s.replace(/\b(cm|m|km)([²³])/g, (m, u, e) => `${{ cm: 'centímetros', m: 'metros', km: 'kilómetros' }[u]} ${e === '²' ? 'cuadrados' : 'cúbicos'}`);
+  s = s.replace(/\s*([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, e) => {
+    const n = [...e].map(c => SUP[c]).join('');
+    return n === '2' ? ' al cuadrado' : n === '3' ? ' al cubo' : ` a la ${n.replace('-', 'menos ')}`;
   });
-  // El foco sigue a lo que hay que responder (teclado y lector de pantalla); en pantallas táctiles no se abre el teclado solo.
-  const foco = caja => { const fino = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches; (fino && caja.querySelector('input') || caja.querySelector('.tu-op:not(:disabled)'))?.focus({ preventScroll: true }); };
-  // Pregunta con opciones: la equivocada recibe su pista y se vuelve a intentar; nunca se muestra la respuesta.
-  async function elige(a, r) {
-    await di(a.elige, r, a.final ? 'tu-final' : '');
-    const caja = burbuja('ops', a.opciones.map((o, k) => `<button type="button" class="tu-op" data-k="${k}">${tex(o.t)}</button>`).join(''));
-    caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Elige una respuesta'); foco(caja);
-    let fallos = 0;
-    ahora = { pregunta: a }; gesto('think');
-    for (;;) {
-      const k = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op:not(:disabled)'); if (b) res(+b.dataset.k); }; });
-      chk(r); xpTick();
-      caja.onclick = null;
-      const resp = tutorResponde(a, k);
-      yo(a.opciones[k].t);
-      if (resp.ok) {
-        XS.idea(); caja.remove(); ahora = null; gesto(fallos ? 'bien' : 'cheer');
-        racha = fallos ? 0 : racha + 1;
-        const c = a.repaso || a.clave, d = diario(), ya = d.indexOf(c);
-        if (c && fallos && ya < 0) d.push(c);                 // lo que costó vuelve después como calentamiento
-        if (a.repaso && !fallos && ya >= 0) d.splice(ya, 1);  // y sale del diario cuando ya sale a la primera
-        if (c) guarda();
-        await di(`${tutorAnimo(!fallos, animos++, st.tutorNombre, racha)}${a.bien ? ' ' + a.bien : ''}`, r);
+  s = s.replace(/\^\s*/g, ' a la ');
+  return ciencia(s);
+}
+
+// Química y física (Ciencias del Preicfes, 2026-12-05). Una fórmula con subíndices se lee como en clase: CO₂ «ce o dos»,
+// C₆H₁₂O₆ «ce seis hache doce o seis», NaCl «ene a ce ele». La flecha de una reacción «produce»; los huecos «?» de un
+// ejercicio se callan; λ es lambda, Ω ohmios, V voltios y A amperios después de un número.
+const LETRA = { A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'efe', G: 'ge', H: 'hache', I: 'i', J: 'jota', K: 'ka', L: 'ele',
+  M: 'eme', N: 'ene', O: 'o', P: 'pe', Q: 'cu', R: 'erre', S: 'ese', T: 'te', U: 'u', V: 'uve', W: 'uve doble', X: 'equis', Y: 'ye', Z: 'zeta' };
+const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+const FORMULAS = ['NaCl', 'HCl', 'NaOH', 'KOH', 'KCl', 'CaO', 'NaHCO', 'CaCO'];
+function formula(f) {
+  return f.match(/[A-Z][a-z]?|[₀-₉]+/g).map(p => /[₀-₉]/.test(p) ? letras(+[...p].map(c => SUB[c]).join(''))
+    : [...p].map(c => LETRA[c.toUpperCase()]).join(' ')).join(' ');
+}
+function ciencia(s) {
+  s = s.replace(/(^|[\s:→])\?(?=\s*[A-Z])/g, '$1 ');
+  // Un símbolo de dos letras suelto en una reacción (Al + O₂, Na + Cl₂): si no, «Al» suena a la palabra «al».
+  // Solo en una reacción (con flecha) y nunca en palabras como «El» o «La».
+  if (s.includes('→')) s = s.replace(/(?<![\p{L}])[A-Z][a-z](?![\p{L}₀-₉])(?=\s*[+→])|(?<=[+→]\s*)[A-Z][a-z](?![\p{L}₀-₉])/gu,
+    f => (/^(El|La|Lo|Le|Si|No|Ya|Es|Un|Se|Ni|Mi|Tu|Yo)$/.test(f) ? f : formula(f)));
+  s = s.replace(/(flecha|signo)\s*→/g, '$1');
+  s = s.replace(/(?<![\p{L}])((?:[A-Z][a-z]?[₀-₉]*)*[A-Z][a-z]?[₀-₉]+(?:[A-Z][a-z]?[₀-₉]*)*)(?![\p{L}])/gu, f => formula(f));
+  s = s.replace(new RegExp(`(?<![\\p{L}])(${FORMULAS.join('|')})(?![\\p{L}])`, 'gu'), f => formula(f));
+  s = s.replace(/(^|[\s:→])\?(?=\s*[A-Z])/g, '$1 ').replace(/\s*[→⟶]\s*/g, ' produce ');
+  s = s.replace(/([A-Za-z])_\{?(\d)\}?/g, '$1 $2');
+  s = s.replace(/λ/g, 'lambda').replace(/(\d)\s*Ω/g, '$1 ohmios').replace(/Ω/g, ' ohmios ');
+  return s.replace(/(\d)\s?V\b/g, '$1 voltios').replace(/(\d)\s?A\b(?![\p{L}])/gu, '$1 amperios');
+}
+
+// Lo que se dice. Las fórmulas pasan por `tex` y luego todo por los símbolos comunes.
+function hablar(txt) {
+  if (DICHO[txt]) return DICHO[txt];
+  let s = String(txt).replace(/\*\*/g, '');
+  // Rótulos que se leen pero no se dicen: repetidos en cada paso suenan a máquina (pedido del usuario, 2026-11-24).
+  s = s.replace(/^(?:Tu turno\.|(?:Primera|Segunda|Tercera|Cuarta|Quinta|Sexta|Última) idea:|Empecemos por la idea:)\s*(\S)/, (m, c) => c.toUpperCase())
+    .replace(/^([¿¡])(\S)/, (m, a, c) => a + c.toUpperCase())
+    .replace(/^Eso es todo lo que construiste\. Con estas ideas ya puedes con los ejercicios\.$/, 'Muy bien, ya tienes lo que necesitas. Vamos a practicar.');
+  s = s.replace(/\$([^$]+)\$/g, (m, f) => tex(f));
+  s = cantidades(s);
+  s = simbolos(s);
+  // Barras escritas sin TeX (no la raya suelta de «[A | I]»): |AB| es la longitud de un segmento; lo demás, valor absoluto.
+  s = s.replace(/([\p{L}\p{N}])?\|(?!\s)([^|]{0,30}[^|\s])\|/gu,
+    (m, antes, x) => `${antes ? antes + ' ' : ''}${/^[A-Z]{2}$/.test(x) ? 'la longitud de' : 'valor absoluto de'} ${x}`);
+  s = s.replace(/\)\s*\(/g, ') por (');                                    // (−3)(−4): se multiplica
+  s = s.replace(/π\/2\b/g, 'pi medios').replace(/(\d*)π\/(\d+)/g, (m, a, b) => `${a ? a + ' ' : ''}pi sobre ${b}`).replace(/(\d)π/g, '$1 pi').replace(/π/g, 'pi');
+  s = s.replace(/[−-](?=\s*[\d(a-zA-Zπ])/g, ' menos ').replace(/−/g, ' menos ');   // «queda −.»: el signo solo
+  s = s.replace(/\+/g, ' más ').replace(/=/g, ' igual a ').replace(/</g, ' menor que ').replace(/>/g, ' mayor que ');
+  s = s.replace(/[·×]/g, ' por ').replace(/÷/g, ' entre ').replace(/∈/g, ' pertenece a ').replace(/∉/g, ' no pertenece a ');
+  s = s.replace(/°/g, ' grados').replace(/[()]/g, ' ');
+  return s.replace(/\s+([,.:;…!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+}
+
+raiz.zukaHablar = hablar;
+if (typeof module !== 'undefined' && module.exports) module.exports = { hablar, DICHO };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+;
+//#archivo js/tres.js
+// TRES: escenario 3D de la clase con tutor (spec 2026-12-09-clase-3d-narrada). Usa three.js (js/vendor/three.min.js, global
+// THREE), que se baja la primera vez que una clase lo pide. Tres partes:
+//   TRES.monta(host, opts) → T: escenario con luces, sombras suaves, órbita con el dedo, etiquetas HTML con TeX, piezas en la
+//     gama de la marca (T.caja, T.esfera, T.cilindro, T.tubo, T.flecha, T.linea, T.plano, T.ejes, T.curva, T.etiqueta…),
+//     movimiento (T.anima, T.camara, T.cada) y manos (T.toca, T.arrastra: un mando con su deslizador accesible, T.dice).
+//   TRES.lamina(T, svg) → convierte un dibujo de Explora (SVG) en piezas con volumen sobre una lámina, y lo sigue cuando cambia.
+//   TRES.escenas['<mundo>'] → la maqueta de un mundo (archivos js/tres-<mundo>.js), con estados por lección y capítulo.
+// Sin WebGL, con «reducir movimiento» o si three.js no carga, `TRES.puede()` es falso y la clase sigue en 2D.
+const TRES = (() => {
+  let carga = null, gl = null;
+  const quieto = () => (typeof xpStill === 'function' ? xpStill() : false);
+  const puede = () => {
+    if (typeof window === 'undefined' || typeof document === 'undefined' || quieto() || TRES.apagado) return false;
+    if (gl == null) {
+      try { const c = document.createElement('canvas'); gl = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
+      catch (e) { gl = false; }
+    }
+    return gl;
+  };
+  function cargar() {
+    if (typeof THREE !== 'undefined') return Promise.resolve(THREE);
+    return carga ||= new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'js/vendor/three.min.js?v=187b'; s.async = true;
+      s.onload = () => (typeof THREE !== 'undefined' ? res(THREE) : rej(new Error('three')));
+      s.onerror = () => { carga = null; rej(new Error('three')); };
+      document.head.appendChild(s);
+    });
+  }
+  // Espera three.js como mucho `ms`; si tarda más, la clase sigue en 2D.
+  const listo = (ms = 5000) => Promise.race([cargar().then(() => true), new Promise(r => setTimeout(() => r(false), ms))]).catch(() => false);
+
+  // --- colores: la gama de la marca, leída de las variables del tema (así cambian con claro y oscuro) ---
+  function tinta(nombre) {
+    const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+    const base = { a: v('--z-azul') || '#0066ff', b: v('--z-cian') || '#00c9ef', c: v('--z-turquesa') || '#00c990', d: v('--z-lima') || '#78e600',
+      n: v('--z-profundo') || '#082344', ok: v('--ok') || '#22c55e', bad: v('--bad') || '#ef4444', oro: v('--gold') || '#f5b400',
+      tinta: v('--ink') || '#eef4ff', gris: v('--mute') || '#8a94a8', fondo: v('--bg') || '#07080f', carta: v('--card') || '#111522', blanco: '#ffffff' };
+    if (base[nombre]) return base[nombre];
+    const m = /^([abcdn])([13])$/.exec(nombre || '');   // a1 claro, a3 oscuro
+    if (m) { const c = new THREE.Color(base[m[1]]); return '#' + c.lerp(new THREE.Color(m[2] === '1' ? '#ffffff' : '#000000'), m[2] === '1' ? 0.38 : 0.35).getHexString(); }
+    return nombre || base.a;
+  }
+  const claro = () => document.documentElement.dataset.theme === 'light';
+
+  // ---------------------------------------------------------------------------------------------------------- escenario
+  function monta(host, o = {}) {
+    const T3 = THREE;
+    const raiz = document.createElement('div');
+    raiz.className = 'tres';
+    raiz.innerHTML = '<canvas class="tres-lienzo" tabindex="0" role="img"></canvas><div class="tres-etqs" aria-hidden="true"></div><div class="tres-dice" role="status" hidden></div><div class="tres-mandos"></div><div class="tres-teclas" aria-label="Piezas que se pueden tocar"></div>';
+    host.appendChild(raiz);
+    const lienzo = raiz.querySelector('canvas'), capa = raiz.querySelector('.tres-etqs'), cartel = raiz.querySelector('.tres-dice'), mandos = raiz.querySelector('.tres-mandos');
+    lienzo.setAttribute('aria-label', o.titulo || 'Escena en 3D: arrastra para girarla');
+    const renderer = new T3.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'low-power' });
+    const tactil = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    renderer.setPixelRatio(Math.min(tactil ? 1.5 : 2, window.devicePixelRatio || 1));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
+    renderer.toneMapping = T3.NeutralToneMapping ?? T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+    const scene = new T3.Scene();
+    const camera = new T3.PerspectiveCamera(o.fov || 38, 1, 0.1, 400);
+    const luces = new T3.Group(); scene.add(luces);
+    const hemi = new T3.HemisphereLight(0xeef4ff, 0x40506a, 1.6); luces.add(hemi);
+    const sol = new T3.DirectionalLight(0xffffff, 2.2); sol.position.set(-6, 10, 9); sol.castShadow = true;
+    sol.shadow.mapSize.set(tactil ? 512 : 1024, tactil ? 512 : 1024); sol.shadow.radius = 5; sol.shadow.bias = -0.0005;
+    Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 0.5, far: 60 });
+    luces.add(sol, sol.target);
+    const relleno = new T3.DirectionalLight(0x9fd8ff, 0.45); relleno.position.set(8, 3, -4); luces.add(relleno);
+    const mundo = new T3.Group(); scene.add(mundo);
+
+    // Órbita: ángulos alrededor de `mira`. El dedo gira; la rueda o dos dedos acercan. Quieta, la escena «respira» un poco.
+    const orb = { th: 0, ph: 1.2, r: 12, vth: 0, vph: 0, mira: new T3.Vector3(), min: 4, max: 40, phMin: 0.25, phMax: 1.5, thMax: Math.PI, base: 0 };
+    function ponCamara(en, mira) {
+      orb.mira.set(...mira);
+      const d = new T3.Vector3(...en).sub(orb.mira);
+      orb.r = d.length(); orb.ph = Math.acos(Math.max(-1, Math.min(1, d.y / orb.r))); orb.th = Math.atan2(d.x, d.z); orb.base = orb.th;
+    }
+    ponCamara(o.camara?.en || [0, 5, 12], o.camara?.mira || [0, 0, 0]);
+    if (o.orbita) Object.assign(orb, o.orbita);
+    const t0 = performance.now();
+    // Encuadre solo: cada tanto se mira dónde cae lo visible en pantalla; si algo se sale por un lado, la cámara se aleja
+    // poco a poco, y si sobra mucho espacio, vuelve. Así una maqueta ancha cabe en un celular de pie sin tocar su código.
+    orb.ajuste = 1; let ajusteMeta = 1, encuadreT = 0;
+    const caja3 = new T3.Box3(), esq = new T3.Vector3();
+    function encuadre(t) {
+      if (o.fijo || t - encuadreT < 250) return;
+      encuadreT = t;
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      mundo.updateMatrixWorld(true);
+      mundo.traverseVisible(m => {
+        if (!m.isMesh || m.userData.sinEncuadre || !m.geometry) return;
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        caja3.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+        // una losa plana y ancha (la mesa o el tablero de fondo) puede asomarse cortada: no cuenta
+        const ex = caja3.max.x - caja3.min.x, ey = caja3.max.y - caja3.min.y, ez = caja3.max.z - caja3.min.z;
+        if (Math.max(ex, ez) > 7 && Math.min(ex, ey, ez) < 0.45) return;
+        for (let i = 0; i < 8; i++) {
+          esq.set(i & 1 ? caja3.max.x : caja3.min.x, i & 2 ? caja3.max.y : caja3.min.y, i & 4 ? caja3.max.z : caja3.min.z).project(camera);
+          if (esq.z > 1) continue;
+          x0 = Math.min(x0, esq.x); x1 = Math.max(x1, esq.x); y0 = Math.min(y0, esq.y); y1 = Math.max(y1, esq.y);
+        }
+      });
+      const cw = capa.clientWidth || 1, ch = capa.clientHeight || 1;
+      for (const e of etqs) if (e.rect && !e.el.classList.contains('num')) {
+        x0 = Math.min(x0, e.rect[0] / cw * 2 - 1); x1 = Math.max(x1, e.rect[2] / cw * 2 - 1);
+        y1 = Math.max(y1, 1 - e.rect[1] / ch * 2); y0 = Math.min(y0, 1 - e.rect[3] / ch * 2);
+      }
+      if (x0 > x1) return;
+      const sale = Math.max(x1, -x0, y1, -y0);   // 1 = justo en el borde
+      if (sale > 0.94) ajusteMeta = Math.min(2.6, orb.ajuste * Math.min(1.25, sale / 0.88));
+      else if (sale < 0.72) ajusteMeta = Math.max(0.6, orb.ajuste * Math.max(0.85, sale / 0.82));   // sobra espacio: se acerca
+    }
+    function colocaCamara(t) {
+      if (!arrastrando) { encuadre(t); orb.ajuste += (ajusteMeta - orb.ajuste) * 0.08; }
+      const sway = quieto() || arrastrando || o.fijo ? 0 : Math.sin((t - t0) / 3200) * 0.035;
+      const th = orb.th + sway, s = Math.sin(orb.ph);
+      const r = orb.r * (o.fijo ? 1 : orb.ajuste);   // el encuadre solo (abajo) acerca o aleja según quepa lo visible
+      camera.position.set(orb.mira.x + r * s * Math.sin(th), orb.mira.y + r * Math.cos(orb.ph), orb.mira.z + r * s * Math.cos(th));
+      camera.lookAt(orb.mira);
+    }
+
+    // Etiquetas HTML (con TeX) pegadas a un punto o a una pieza.
+    const etqs = new Set();
+    const v3 = new T3.Vector3();
+    function etiqueta(txt, op = {}) {
+      const el = document.createElement('div');
+      el.className = `tres-etq${op.cls ? ' ' + op.cls : ''}`;
+      el.innerHTML = typeof tex === 'function' ? tex(String(txt)) : String(txt);
+      if (op.c) el.style.setProperty('--etq', tinta(op.c));
+      capa.appendChild(el);
+      const e = { el, en: op.en ? new T3.Vector3(...op.en) : null, obj: op.obj || null, off: op.off || [0, 0, 0], visible: true };
+      etqs.add(e);
+      e.quita = () => { el.remove(); etqs.delete(e); };
+      e.texto = t => { el.innerHTML = typeof tex === 'function' ? tex(String(t)) : String(t); e.wh = null; };
+      e.ver = b => { e.visible = b; el.style.display = b ? '' : 'none'; };
+      return e;
+    }
+    // Cada etiqueta va sobre su punto, pero sin salirse del cuadro ni montarse en otra: si choca, baja o sube lo justo.
+    function pintaEtqs() {
+      const w = capa.clientWidth, h = capa.clientHeight, puestas = [];
+      const lista = [];
+      for (const e of etqs) {
+        e.rect = null;
+        if (!e.visible) continue;
+        let oculta = false; for (let o = e.obj; o; o = o.parent) if (!o.visible) { oculta = true; break; }
+        e.el.style.display = oculta ? 'none' : '';
+        if (oculta) continue;
+        if (e.obj) { e.obj.getWorldPosition(v3); v3.x += e.off[0]; v3.y += e.off[1]; v3.z += e.off[2]; } else v3.copy(e.en);
+        v3.project(camera);
+        const fuera = v3.z > 1;
+        e.el.style.opacity = fuera ? 0 : '';
+        if (fuera) continue;
+        if (!e.wh) e.wh = [e.el.offsetWidth || 40, e.el.offsetHeight || 20];
+        lista.push({ e, x: (v3.x + 1) / 2 * w, y: (1 - v3.y) / 2 * h });
+      }
+      lista.sort((a, b) => (a.e.el.classList.contains('num') - b.e.el.classList.contains('num')) || a.y - b.y);
+      for (const q of lista) {
+        const [ew, eh] = q.e.wh;
+        q.e.rect = [q.x - ew / 2, q.y - eh / 2, q.x + ew / 2, q.y + eh / 2];   // donde quería ir (para el encuadre)
+        let x = Math.max(ew / 2 + 4, Math.min(w - ew / 2 - 4, q.x)), y = Math.max(eh / 2 + 4, Math.min(h - eh / 2 - 4, q.y));
+        if (!q.e.el.classList.contains('num')) {
+          for (let vuelta = 0; vuelta < 8; vuelta++) {
+            const choca = puestas.find(p => Math.abs(p.x - x) < (p.w + ew) / 2 + 2 && Math.abs(p.y - y) < (p.h + eh) / 2 + 2);
+            if (!choca) break;
+            y = choca.y + (choca.h + eh) / 2 + 3;
+            if (y > h - eh / 2 - 4) y = choca.y - (choca.h + eh) / 2 - 3;
+          }
+          puestas.push({ x, y, w: ew, h: eh });
+        }
+        q.e.el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      }
+    }
+
+    // Materiales y piezas
+    const usados = new Set();
+    // Un material que ya nadie usa se libera (una maqueta que se repinta en cada paso de un mando crea muchos).
+    function sueltaMat(m) { for (const x of [].concat(m || [])) if (usados.has(x)) { usados.delete(x); x.dispose(); } }
+    function mat(c = 'a', op = {}) {
+      const m = new T3.MeshStandardMaterial({ color: new T3.Color().setStyle(tinta(c)), roughness: op.rugoso ?? 0.5, metalness: op.metal ?? 0.04,
+        transparent: op.opac != null && op.opac < 1, opacity: op.opac ?? 1, emissive: op.brillo ? new T3.Color().setStyle(tinta(op.brillo === true ? c : op.brillo)) : 0x000000,
+        emissiveIntensity: op.brillo ? 0.55 : 0, side: op.doble ? T3.DoubleSide : T3.FrontSide });
+      if (!op.brillo && op.propia !== 0) { m.emissive.copy(m.color); m.emissiveIntensity = op.propia ?? 0.3; }   // luz propia: los colores no se apagan
+      usados.add(m); return m;
+    }
+    function pon(obj, op = {}) {
+      if (op.en) obj.position.set(...op.en);
+      if (op.rot) obj.rotation.set(...op.rot);
+      if (op.esc != null) Array.isArray(op.esc) ? obj.scale.set(...op.esc) : obj.scale.setScalar(op.esc);
+      obj.traverse(x => { if (x.isMesh) { x.castShadow = op.sombra !== false; x.receiveShadow = true; } });
+      (op.dentro || mundo).add(obj);
+      if (op.etq) obj.userData.etq = etiqueta(op.etq, { obj, off: op.etqOff || [0, 0.6, 0], c: op.etqC });
+      return obj;
+    }
+    const malla = (g, c, op) => pon(new T3.Mesh(g, mat(c, op)), op);
+    const V = a => new T3.Vector3(...a);
+    const T = {
+      THREE: T3, scene, camera, renderer, mundo, raiz, tinta, claro,
+      grupo: (op = {}) => pon(new T3.Group(), op),
+      caja: (op = {}) => { const [w, h, d] = op.t || [1, 1, 1]; return malla(new T3.RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * (op.redondo ?? 0.12)), op.c, op); },
+      esfera: (op = {}) => malla(new T3.SphereGeometry(op.r || 0.5, 40, 24), op.c, op),
+      cilindro: (op = {}) => malla(new T3.CylinderGeometry(op.r ?? 0.4, op.r2 ?? op.r ?? 0.4, op.h || 1, 40), op.c, op),
+      cono: (op = {}) => malla(new T3.ConeGeometry(op.r || 0.4, op.h || 1, 40), op.c, op),
+      toro: (op = {}) => malla(new T3.TorusGeometry(op.r || 1, op.grosor || 0.08, 16, 80), op.c, op),
+      // Tubo por puntos (un cable, una trayectoria). `cerrado` para un circuito.
+      tubo: (pts, op = {}) => malla(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts.map(V), !!op.cerrado, 'catmullrom', op.tension ?? 0.2), op.seg || 120, op.r || 0.06, 10, !!op.cerrado), op.c || 'n1', op),
+      linea: (pts, op = {}) => T.tubo(pts, { r: op.r || 0.025, tension: 0, seg: Math.max(2, pts.length * 8), ...op }),
+      flecha(de, a, op = {}) {
+        const A = V(de), B = V(a), d = B.clone().sub(A), L = d.length(), g = new T3.Group(), pc = Math.min(L * 0.35, op.punta || 0.45), r = op.r || 0.06;
+        const cuerpo = new T3.Mesh(new T3.CylinderGeometry(r, r, Math.max(0.001, L - pc), 16), mat(op.c || 'b', op)); cuerpo.position.y = (L - pc) / 2;
+        const punta = new T3.Mesh(new T3.ConeGeometry(r * 2.6, pc, 24), mat(op.c || 'b', op)); punta.position.y = L - pc / 2;
+        g.add(cuerpo, punta); g.position.copy(A); g.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), d.normalize());
+        return pon(g, { ...op, en: undefined });
+      },
+      plano: (op = {}) => { const [w, d] = op.t || [10, 10]; const m = malla(new T3.PlaneGeometry(w, d), op.c || 'n', { ...op, rot: op.rot || [-Math.PI / 2, 0, 0], rugoso: 0.9 }); m.castShadow = false; return m; },
+      // Sombra en el piso sin piso visible.
+      piso: (op = {}) => { const m = new T3.Mesh(new T3.PlaneGeometry(op.t || 40, op.t || 40), new T3.ShadowMaterial({ opacity: claro() ? 0.16 : 0.32 })); m.rotation.x = -Math.PI / 2; m.position.y = op.y ?? 0; m.receiveShadow = true; m.userData.sinEncuadre = true; mundo.add(m); return m; },
+      // Ejes con marcas: x e y (y z si se pide), en unidades de la escena.
+      ejes(op = {}) {
+        const g = T.grupo({ dentro: op.dentro }), [x0, x1] = op.x || [-5, 5], [y0, y1] = op.y || [-3, 3], c = op.c || 'gris';
+        T.flecha([x0, 0, 0], [x1 + 0.4, 0, 0], { c, r: 0.025, punta: 0.3, dentro: g });
+        T.flecha([0, y0, 0], [0, y1 + 0.4, 0], { c, r: 0.025, punta: 0.3, dentro: g });
+        if (op.z) T.flecha([0, 0, op.z[0]], [0, 0, op.z[1] + 0.4], { c, r: 0.025, punta: 0.3, dentro: g });
+        const paso = op.paso || 1;
+        if (op.marcas !== false) {
+          for (let x = Math.ceil(x0 / paso) * paso; x <= x1; x += paso) if (x) { T.caja({ t: [0.03, 0.22, 0.03], c, en: [x, 0, 0], dentro: g, sombra: false }); if (op.numeros !== false) etiqueta(String(+x.toFixed(2)), { en: [x, -0.38, 0], cls: 'num' }); }
+          for (let y = Math.ceil(y0 / paso) * paso; y <= y1; y += paso) if (y) { T.caja({ t: [0.22, 0.03, 0.03], c, en: [0, y, 0], dentro: g, sombra: false }); if (op.numeros !== false) etiqueta(String(+y.toFixed(2)), { en: [-0.4, y, 0], cls: 'num' }); }
+        }
+        if (op.ex) etiqueta(op.ex, { en: [x1 + 0.7, 0, 0], cls: 'eje' });
+        if (op.ey) etiqueta(op.ey, { en: [0, y1 + 0.8, 0], cls: 'eje' });
+        return g;
+      },
+      // Gráfica y = f(x) como un tubo, de x0 a x1 (se recorta a `y`).
+      curva(f, op = {}) {
+        const [a, b] = op.x || [-5, 5], n = op.n || 120, pts = [];
+        for (let k = 0; k <= n; k++) { const x = a + (b - a) * k / n, y = f(x); if (Number.isFinite(y) && (!op.y || (y >= op.y[0] && y <= op.y[1]))) pts.push([x, y, op.z || 0]); }
+        return pts.length > 1 ? T.tubo(pts, { r: op.r || 0.05, c: op.c || 'b', tension: 0.1, seg: n * 2, ...op }) : T.grupo();
+      },
+      etiqueta,
+      // Partículas: n esferitas que se mueven con `mueve(p, t, k)` (p = posición, la escena la escribe).
+      particulas(n, op = {}) {
+        const g = new T3.InstancedMesh(new T3.SphereGeometry(op.r || 0.08, 12, 8), mat(op.c || 'b', op), n), m4 = new T3.Matrix4(), p = new T3.Vector3();
+        pon(g, op); g.castShadow = false;
+        const pos = Array.from({ length: n }, (_, k) => op.ini ? new T3.Vector3(...op.ini(k)) : new T3.Vector3());
+        const pinta = t => { pos.forEach((q, k) => { if (op.mueve) op.mueve(q, t, k); m4.makeTranslation(q.x, q.y, q.z); g.setMatrixAt(k, m4); }); g.instanceMatrix.needsUpdate = true; };
+        pinta(0); if (op.mueve) T.cada(t => pinta(t));
+        g.userData.pos = pos; return g;
+      },
+      color(obj, c) { obj.traverse(x => { if (x.material?.color) x.material.color.setStyle(tinta(c)); }); },
+      brillo(obj, b = true, c) { obj.traverse(x => { if (x.material?.emissive) { x.material.emissive.setStyle(tinta(c || '#ffffff')); if (c) x.material.emissive.setStyle(tinta(c)); x.material.emissiveIntensity = b ? 0.6 : 0; } }); },
+      ver(obj, b) { obj.visible = !!b; if (obj.userData.etq) obj.userData.etq.ver(!!b); },
+      quita(obj) { obj.userData.etq?.quita(); obj.parent?.remove(obj); obj.traverse(x => { if (x.isMesh) { x.geometry.dispose(); sueltaMat(x.material); } }); },
+    };
+
+    // Movimiento: tweens con arranque y frenada suaves; con «reducir movimiento», el valor final.
+    const loops = new Set(), tweens = new Set();
+    T.cada = fn => { loops.add(fn); return () => loops.delete(fn); };
+    const suave = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+    const resorte = k => 1 - Math.cos(k * Math.PI * 2.6) * Math.exp(-6 * k);
+    T.tween = (ms, on, op = {}) => new Promise(res => {
+      if (quieto() || !ms) { on(1); return res(); }
+      const tw = { t0: performance.now(), ms, on, res, curva: op.resorte ? resorte : suave };
+      tweens.add(tw);
+    });
+    T.anima = (obj, a, ms = 700, op = {}) => {
+      const de = { en: obj.position.clone(), rot: obj.rotation.clone(), esc: obj.scale.clone() };
+      const en = a.en ? V(a.en) : null, rot = a.rot ? new T3.Euler(...a.rot) : null, esc = a.esc != null ? (Array.isArray(a.esc) ? V(a.esc) : new T3.Vector3().setScalar(a.esc)) : null;
+      const mats = []; if (a.opac != null || a.c) obj.traverse(x => { if (x.material) mats.push([x.material, x.material.opacity, x.material.color?.clone()]); });
+      const cA = a.c ? new T3.Color().setStyle(tinta(a.c)) : null;
+      return T.tween(ms, k => {
+        if (en) obj.position.lerpVectors(de.en, en, k);
+        if (rot) obj.rotation.set(de.rot.x + (rot.x - de.rot.x) * k, de.rot.y + (rot.y - de.rot.y) * k, de.rot.z + (rot.z - de.rot.z) * k);
+        if (esc) obj.scale.lerpVectors(de.esc, esc, k);
+        for (const [m, o0, c0] of mats) { if (a.opac != null) { m.transparent = true; m.opacity = o0 + (a.opac - o0) * Math.min(1, k); } if (cA && c0) m.color.lerpColors(c0, cA, Math.min(1, k)); }
+      }, op);
+    };
+    T.camara = (en, mira = [orb.mira.x, orb.mira.y, orb.mira.z], ms = 900) => {
+      const a = { th: orb.th, ph: orb.ph, r: orb.r, m: orb.mira.clone() };
+      ponCamara(en, mira);
+      const b = { th: orb.th, ph: orb.ph, r: orb.r, m: orb.mira.clone() };
+      Object.assign(orb, { th: a.th, ph: a.ph, r: a.r }); orb.mira.copy(a.m);
+      let dth = b.th - a.th; dth = Math.atan2(Math.sin(dth), Math.cos(dth));
+      return T.tween(ms, k => { orb.th = a.th + dth * k; orb.ph = a.ph + (b.ph - a.ph) * k; orb.r = a.r + (b.r - a.r) * k; orb.mira.lerpVectors(a.m, b.m, k); orb.base = orb.th; });
+    };
+    T.orbita = op => Object.assign(orb, op);
+
+    // Toques y mandos. Lo que se toca sobresale al pasar el dedo; un mando se arrastra sobre su eje y tiene su deslizador.
+    const ray = new T3.Raycaster(), pt = new T3.Vector2(), tocables = new Map(), arrastres = new Map();
+    // Con teclado: cada pieza tocable tiene un botón (invisible hasta recibir el foco) con el nombre de su etiqueta.
+    const teclas = raiz.querySelector('.tres-teclas');
+    const nombreDe = o => {
+      for (const e of etqs) for (let p = e.obj; p; p = p.parent) if (p === o) return e.el.textContent.trim();
+      for (const e of etqs) if (e.obj) for (let p = o; p; p = p.parent) if (p === e.obj) return e.el.textContent.trim();
+      return '';
+    };
+    const pintaTeclas = () => {
+      teclas.textContent = ''; let k = 0;
+      for (const [o, fn] of tocables) {
+        if (o.userData?.sinTecla) continue;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'tres-tecla';
+        b.textContent = `Tocar: ${(nombreDe(o) || `pieza ${++k}`).slice(0, 60)}`;
+        b._o = o; b.onclick = () => { if (typeof XS !== 'undefined') XS.pop?.(); levanta(o); fn(o); };
+        teclas.appendChild(b);
+      }
+      vistaTeclas();
+    };
+    const vistaTeclas = () => { for (const b of teclas.children) { let v = true; for (let p = b._o; p; p = p.parent) if (!p.visible) { v = false; break; } b.hidden = !v; } };
+    let teclaT = 0, teclaVista = 0;
+    const tocaCambia = () => { clearTimeout(teclaT); teclaT = setTimeout(pintaTeclas, 0); };
+    T.toca = (obj, fn) => { if (fn) tocables.set(obj, fn); else tocables.delete(obj); tocaCambia(); return () => { tocables.delete(obj); tocaCambia(); }; };
+    T.dice = (txt, ms = 4200) => {
+      cartel.innerHTML = typeof tex === 'function' ? tex(String(txt)) : String(txt); cartel.hidden = false;
+      clearTimeout(cartel._t); cartel._t = setTimeout(() => { cartel.hidden = true; }, ms);
+      T.alDecir?.(String(txt));
+    };
+    T.arrastra = (obj, op) => {
+      // op: { eje: 'x'|'y'|'z', de, a, paso, valor, nombre, al(v), mapa(v) → posición en el eje }
+      const ejeV = { x: new T3.Vector3(1, 0, 0), y: new T3.Vector3(0, 1, 0), z: new T3.Vector3(0, 0, 1) }[op.eje || 'x'];
+      const de = op.de ?? 0, a = op.a ?? 1, paso = op.paso || (a - de) / 100;
+      const enEje = v => (op.mapa ? op.mapa(v) : v);
+      const fila = document.createElement('label');
+      fila.className = 'tres-mando';
+      fila.innerHTML = `<span>${op.nombre || 'Mueve'}</span><input type="range" min="${de}" max="${a}" step="${paso}" value="${op.valor ?? de}"><output></output>`;
+      mandos.appendChild(fila);
+      const inp = fila.querySelector('input'), out = fila.querySelector('output');
+      const m = { obj, op, ejeV, valor: op.valor ?? de };
+      m.pon = (v, desde) => {
+        v = Math.min(a, Math.max(de, Math.round((v - de) / paso) * paso + de)); v = +v.toFixed(6);
+        if (v === m.valor && desde !== 'ini') return;
+        m.valor = v; inp.value = v; out.textContent = op.texto ? op.texto(v) : String(+v.toFixed(3));
+        const p = enEje(v); obj.position[op.eje || 'x'] = p;
+        if (desde !== 'ini') { if (typeof XS !== 'undefined') XS.tick?.(((v - de) / ((a - de) || 1)) * 18 - 6); }
+        op.al?.(v, desde);
+      };
+      inp.oninput = () => m.pon(+inp.value, 'barra');
+      arrastres.set(obj, m);
+      m.pon(m.valor, 'ini');
+      m.quita = () => { fila.remove(); arrastres.delete(obj); };
+      return m;
+    };
+    let arrastrando = null, pinzaD = 0, ultimo = null, movido = 0;
+    const toLocal = e => { const r = lienzo.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); };
+    function golpe(mapa) {
+      ray.setFromCamera(pt, camera);
+      const objs = [...mapa.keys()].filter(o => o.visible);
+      const hit = ray.intersectObjects(objs, true)[0];
+      if (!hit) return null;
+      let o = hit.object; while (o && !mapa.has(o)) o = o.parent;
+      return o ? { o, hit } : null;
+    }
+    const dedos = new Map();
+    lienzo.addEventListener('pointerdown', e => {
+      dedos.set(e.pointerId, [e.clientX, e.clientY]);
+      try { lienzo.setPointerCapture(e.pointerId); } catch (er) { /* sin captura */ }
+      if (dedos.size === 2) { const [p1, p2] = [...dedos.values()]; pinzaD = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]); arrastrando = { tipo: 'pinza' }; return; }
+      toLocal(e); movido = 0;
+      const g = golpe(arrastres);
+      if (g) {
+        const m = arrastres.get(g.o), plano = new T3.Plane(), n = camera.getWorldDirection(new T3.Vector3()).negate();
+        plano.setFromNormalAndCoplanarPoint(n, g.hit.point);
+        arrastrando = { tipo: 'mando', m, plano, de: g.hit.point.clone(), v0: m.valor };
+        raiz.classList.add('agarra'); return;
+      }
+      arrastrando = { tipo: 'orbita', x: e.clientX, y: e.clientY };
+      ultimo = performance.now();
+    });
+    lienzo.addEventListener('pointermove', e => {
+      if (dedos.has(e.pointerId)) dedos.set(e.pointerId, [e.clientX, e.clientY]);
+      if (!arrastrando) {   // al pasar el ratón: la mano sobre lo que se toca o se arrastra
+        if (e.pointerType === 'mouse') { toLocal(e); raiz.classList.toggle('mano', !!(golpe(arrastres) || golpe(tocables))); }
         return;
       }
-      fallos++; XS.nope(); gesto('duda');
-      const b = caja.querySelector(`[data-k="${k}"]`); b.disabled = true; b.classList.add('no');
-      caja.classList.add('tu-espera');
-      await di(resp.pista, r, 'tu-pista');
-      caja.classList.remove('tu-espera'); msgs.appendChild(caja); baja(); foco(caja);   // las opciones quedan de últimas, para intentar otra vez
-    }
-  }
-  // Un paso de Explora dentro de la conversación: la escena arriba, el tutor lo plantea y espera a que se cumpla.
-  async function paso(k, r) {
-    chk(r);
-    const p = def.pasos[k], t = XP[p.tipo], sola = p.tipo === 'muestra';
-    clean?.(); clean = null;
-    i = mem.i = k; chrome();
-    if (typeof ATM !== 'undefined') ATM.mueve(root, k);
-    let s = estados[k] ?? t.ini(p), fallos = 0, dicho = null, hecho;
-    const fin = new Promise(res => { hecho = res; });
-    const leer = () => {
-      read.innerHTML = tex(t.lee(s, p));
-      const d = t.dice?.(s, p) || '';
-      nota.classList.remove('aviso');
-      if (!sola) nota.innerHTML = tex(d);   // en una explicación, cada momento lo dice el tutor (decir) y espera «Sigue»
-    };
-    const api = {
-      memo, ideas,
-      // La explicación le pide al tutor que diga cada frase; el momento siguiente no empieza hasta que el estudiante toca «Sigue».
-      decir(txt, listo) {
-        if (!sola || r !== run || k !== i || hechos[k]) return false;
-        if (txt === p.texto) { timers.push(setTimeout(() => listo(true), 0)); return true; }   // la frase de entrada ya la dijo el tutor
-        if (txt === dicho) return false;
-        dicho = txt;
-        (async () => { await di(txt, r, 'tu-mom', false); await sigue(r); listo(true); })().catch(x => { if (x !== ALTO) throw x; });
-        return true;
-      },
-      nota: m => { if (r !== run || k !== i) return; if (!m) return leer(); fallos++; nota.classList.add('aviso'); nota.textContent = m; },
-      set(ns, vivo) { if (r !== run || k !== i || (sola && hechos[k])) return; s = estados[k] = ns; leer(); if (!vivo && !hechos[k] && t.ok(s, p)) { hechos[k] = true; chrome(); hecho(); } },
-    };
-    const monta = () => {
-      stage.onclick = null; stage.className = `xp-stage t-${p.tipo}`; nota.textContent = ''; read.innerHTML = '';
-      root.classList.toggle('tu-mira', sola);
-      clean = XPD[p.tipo](stage, p, s, api) || null;
-      if (!sola) leer();
-      XS.whoosh(1);
-    };
-    if (sola) { await di(p.texto, r); monta(); }   // primero la frase, después corre la figura
-    else { monta(); const b = await di(p.texto, r, p.tipo === 'cierre' ? '' : 'tu-turno'); if (p.tipo !== 'cierre') b.insertAdjacentHTML('afterbegin', '<small>Tu turno, arriba en la figura</small>'); }
-    if (p.tipo === 'cierre') { hechos[k] = true; chrome(); return; }
-    let ayuda = null;
-    if (!hechos[k] && !sola) {
-      const lista = tutorPistas(guion, def, k); let n = 0;
-      if (lista.length) {
-        ayuda = burbuja('ops', '<button type="button" class="tu-op tu-pide">Dame una pista</button>', 'tu-ayuda');
-        ayuda.onclick = async e => {
-          if (!e.target.closest('.tu-pide') || ayuda.classList.contains('tu-espera')) return;
-          fallos++; ayuda.classList.add('tu-espera'); gesto('think');
-          try { await di(tutorPista(lista, n++), r, 'tu-pista'); } catch (x) { if (x !== ALTO) throw x; return; }
-          if (!ayuda.isConnected) return;
-          if (n > lista.length) return ayuda.remove();
-          ayuda.querySelector('.tu-pide').textContent = n < lista.length ? 'Otra pista, un poco más' : 'Sigo sin verlo';
-          ayuda.classList.remove('tu-espera'); msgs.appendChild(ayuda); baja();
-        };
+      if (arrastrando.tipo === 'pinza' && dedos.size === 2) {
+        const [p1, p2] = [...dedos.values()], d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
+        orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * pinzaD / (d || 1))); pinzaD = d; return;
       }
-    }
-    if (!hechos[k]) { ahora = { paso: k, sola, resuelve: () => api.set(t.sol(p)), falla: () => api.nota('…'), pista: () => ayuda?.querySelector('.tu-pide')?.click() }; gesto(sola ? 'hola' : 'think'); await fin; }
-    ahora = null; ayuda?.remove(); pendiente?.(); chk(r);
-    if (!sola) {
-      XS.idea(); xpChispas(stage); gesto(fallos ? 'bien' : 'cheer');
-      racha = fallos ? 0 : racha + 1;
-      if (p.tipo !== 'apuesta') await di(tutorAnimo(!fallos, animos++, st.tutorNombre, racha), r);
-    } else await espera(xpStill() ? 0 : 500, r);
-    if (p.idea && p.tipo !== 'apuesta') {
-      burbuja('t', `<span>Idea</span><p>${tex(p.idea)}</p>`, 'tu-idea');
-      if (sola) await espera(xpStill() ? 0 : tutorLectura(p.idea), r);
-      else await sigue(r);   // tras construir algo, la idea queda a la vista hasta que el estudiante quiera seguir
-    }
-  }
-  // «¿Cómo vamos?»: una pausa para respirar. Quien no lo tiene claro ve otra vez la explicación.
-  async function vamos(a, r) {
-    await di('¿Cómo vamos hasta aquí?', r);
-    const caja = burbuja('ops', '<button type="button" class="tu-op" data-k="1">Voy bien, sigamos</button><button type="button" class="tu-op" data-k="0">Muéstramelo otra vez</button>');
-    foco(caja);
-    const k = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op'); if (b) res(+b.dataset.k); }; });
-    chk(r); caja.remove();
-    yo(k ? 'Voy bien, sigamos' : 'Muéstramelo otra vez');
-    if (k) return;
-    if (a.otra) await di(`Te lo digo de otra manera. ${a.otra}`, r);   // otro ángulo, no la misma frase
-    await di(a.otra ? 'Ahora míralo de nuevo en la figura, sin afán.' : 'Claro. Míralo de nuevo, sin afán.', r);
-    estados[a.vamos] = undefined; hechos[a.vamos] = false;
-    await paso(a.vamos, r);
-  }
-  // Nombre (opcional) y nivel: se preguntan una vez y quedan en el dispositivo.
-  async function presenta(r) {
-    await di('Hola. Voy a acompañarte en esta clase. ¿Cómo te llamo?', r);
-    const f = burbuja('ops', `<form class="tu-nombre"><input type="text" maxlength="18" autocomplete="given-name" aria-label="Tu nombre" placeholder="Tu nombre"><button type="submit" class="tu-op">Listo</button><button type="button" class="tu-op" data-sin>Prefiero no decirlo</button></form>`);
-    foco(f);
-    const nombre = await new Promise(res => {
-      f.querySelector('form').onsubmit = e => { e.preventDefault(); res(f.querySelector('input').value.trim().replace(/[<>&"']/g, '').slice(0, 18)); };
-      f.querySelector('[data-sin]').onclick = () => res('');
+      if (arrastrando.tipo === 'mando') {
+        toLocal(e); ray.setFromCamera(pt, camera);
+        const q = new T3.Vector3(); if (!ray.ray.intersectPlane(arrastrando.plano, q)) return;
+        const { m } = arrastrando, dl = q.sub(arrastrando.de).dot(m.ejeV);
+        const op = m.op, de = op.de ?? 0, a = op.a ?? 1, p0 = op.mapa ? op.mapa(arrastrando.v0) : arrastrando.v0;
+        // del desplazamiento en el eje al valor: se invierte el mapa con una búsqueda (el mapa es creciente)
+        const meta = p0 + dl; let lo = de, hi = a;
+        for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; ((op.mapa ? op.mapa(mid) : mid) < meta) ? lo = mid : hi = mid; }
+        m.pon((lo + hi) / 2, 'dedo'); movido++; return;
+      }
+      const dx = e.clientX - arrastrando.x, dy = e.clientY - arrastrando.y;
+      arrastrando.x = e.clientX; arrastrando.y = e.clientY; movido += Math.abs(dx) + Math.abs(dy);
+      orb.vth = -dx * 0.008; orb.vph = -dy * 0.006;
+      orb.th += orb.vth; orb.ph = Math.min(orb.phMax, Math.max(orb.phMin, orb.ph + orb.vph));
+      orb.th = Math.max(orb.base - orb.thMax, Math.min(orb.base + orb.thMax, orb.th));
     });
-    chk(r); f.remove();
-    st.tutorNombre = nombre;
-    if (nombre) yo(nombre);
-    await di(`${nombre ? `Mucho gusto, ${nombre}. ` : 'Listo, sin nombre. '}¿Cómo llegas a este tema?`, r);
-    const caja = burbuja('ops', TUTOR_NIVELES.map(([v, l]) => `<button type="button" class="tu-op" data-v="${v}">${l}</button>`).join(''));
-    foco(caja);
-    const nivel = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op'); if (b) res(b.dataset.v); }; });
-    chk(r); caja.remove();
-    st.tutorNivel = nivel; guarda(); chrome();
-    yo(TUTOR_NIVELES.find(([v]) => v === nivel)[1]);
-    await di(nivel === 'cero' ? 'Perfecto, vamos desde el principio y sin afán.' : nivel === 'repaso' ? 'Bien. Entonces me salto el calentamiento y voy a lo que importa.' : 'Bien. Lo vamos armando y tú me dices si algo no cuadra.', r);
-  }
-  const fin = () => {
-    next.textContent = hi !== def.pasos.length - 1 ? 'A practicar' : opts.clip?.fin ? 'Terminar' : 'A practicar';
-    next.hidden = false;
-    if (!xpStill()) next.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  };
-  async function clase(r, preguntaNivel) {
-    try {
-      msgs.innerHTML = ''; next.hidden = true; chrome();
-      if (!stage.firstChild) { stage.className = 'xp-stage'; stage.innerHTML = `<div class="tu-portada"><img src="brand/robot/think.webp" alt=""><b>${esc(lesson.title || '')}</b><span>Aquí arriba va la figura. Abajo conversamos.</span></div>`; }
-      if (preguntaNivel || !st.tutorNivel) await presenta(r);
-      if (lo === 0) await di(guion.saludo, r);
-      const repaso = tutorRepaso(guion, diario(), lo);
-      if (repaso.length) {
-        await di(repaso.length > 1 ? 'Antes de seguir, dos rápidas de lo que ya vimos. Es solo para calentar.' : 'Antes de seguir, una rápida de lo que ya vimos. Es solo para calentar.', r);
-        for (const a of repaso) await elige(a, r);
+    const suelta = e => {
+      dedos.delete(e.pointerId);
+      if (arrastrando?.tipo === 'mando') { raiz.classList.remove('agarra'); arrastrando.m.op.alSoltar?.(arrastrando.m.valor); }
+      else if (arrastrando?.tipo === 'orbita' && movido < 6) {   // un toque quieto: tocar una pieza
+        toLocal(e); const g = golpe(tocables);
+        if (g) { if (typeof XS !== 'undefined') XS.pop?.(); levanta(g.o); tocables.get(g.o)(g.o); }
       }
-      const actos = tutorActos(def, guion, st.tutorNivel, lo, hi);
-      let saltado = false;
-      for (const a of actos) {
-        chk(r);
-        if (a.tipo === 'salta') { hechos[a.k] = true; if (!saltado) { saltado = true; await di('Esto ya lo conoces, así que lo paso de largo.', r); } continue; }
-        saltado = false;
-        if (a.tipo === 'paso') await paso(a.k, r);
-        else if (a.tipo === 'elige') await elige(a, r);
-        else if (a.tipo === 'vamos') await vamos(a, r);
-        else await di(a.di, r);
-      }
-      chk(r);
-      if (hi === def.pasos.length - 1 && guion.nota) burbuja('t', tex(guion.nota), 'tu-honesto');
-      chrome(); fin();
-    } catch (e) { if (e !== ALTO) throw e; }
-  }
-  const para = () => { run++; pendiente?.(); timers.forEach(clearTimeout); timers = []; soltar = null; clean?.(); clean = null; };
-  function reinicia(preguntaNivel) {
-    para();
-    for (let k = lo; k <= hi; k++) { estados[k] = undefined; hechos[k] = false; }
-    racha = 0;
-    stage.innerHTML = ''; read.innerHTML = ''; nota.textContent = '';
-    clase(run, preguntaNivel);
-  }
-  $x('.tu-otra').onclick = () => { XS.pop(); reinicia(false); };
-  $x('.tu-nivel').onclick = () => { XS.pop(); reinicia(true); };
-  next.onclick = () => opts.onEnd?.();
-  // Volver a la explicación de siempre: Explora toma el mismo lugar, con la misma memoria de lo ya hecho.
-  $x('.tu-clasica').onclick = () => {
-    para(); suelta(); st.tutor = false; guarda();
-    host.innerHTML = '';
-    otro = exploraPlayer(host, lesson, course, opts);
-    otro?.play();
-    if (typeof toast === 'function') toast('Puedes volver a la clase con tutor en Ajustes.');
-  };
+      if (!dedos.size) arrastrando = null;
+    };
+    lienzo.addEventListener('pointerup', suelta); lienzo.addEventListener('pointercancel', suelta);
+    lienzo.addEventListener('wheel', e => { e.preventDefault(); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+    lienzo.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
+      if (!d) return; e.preventDefault(); e.stopPropagation();
+      orb.th = Math.max(orb.base - orb.thMax, Math.min(orb.base + orb.thMax, orb.th + d[0])); orb.ph = Math.min(orb.phMax, Math.max(orb.phMin, orb.ph + d[1]));
+    });
+    function levanta(o) { if (o.userData.alza) return o.userData.alza(); const y = o.position.y; if (o.userData.alto) return; o.userData.alto = true; T.anima(o, { en: [o.position.x, y + 0.25, o.position.z] }, 220).then(() => T.anima(o, { en: [o.position.x, y, o.position.z] }, 420, { resorte: true })).then(() => { o.userData.alto = false; }); }
 
-  return {
-    play() {
-      if (otro) return otro.play();
-      const listo = st.tutorNivel && def.pasos.slice(lo, hi + 1).every((_, k) => hechos[lo + k]);
-      if (!listo) { for (let k = lo; k <= hi; k++) { estados[k] = undefined; hechos[k] = false; } return clase(run, false); }
-      // Esta parte ya se hizo (se volvió desde un ejercicio): queda su última figura y se puede seguir o repasar.
-      i = hi; chrome();
-      const p = def.pasos[hi];
-      stage.className = `xp-stage t-${p.tipo}`;
-      clean = XPD[p.tipo](stage, p, estados[hi] ?? XP[p.tipo].sol(p), { memo, ideas, decir: () => false, nota() {}, set() {} }) || null;
-      burbuja('t', xpPalabras('Esta parte ya la hicimos. Puedes seguir o repasarla desde el comienzo con la flecha de arriba.'), 'tu-ya');
-      fin();
-    },
-    peek: () => ({ i, ahora, fin: !next.hidden, hechos: hechos.slice(lo, hi + 1) }),
-    destroy() { muerto = true; para(); suelta(); otro?.destroy(); host.innerHTML = ''; },
-  };
-}
+    // Tamaño, ciclo y limpieza
+    let w = 0, h = 0, vivo = true, pausa = false;
+    const mide = () => { const nw = raiz.clientWidth, nh = raiz.clientHeight; if (!nw || !nh || (nw === w && nh === h)) return; w = nw; h = nh; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); T.alMedir?.(w, h); };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(mide) : null; ro?.observe(raiz);
+    // Sin nada que se mueva (ni tweens, ni ciclos, ni dedo, ni inercia, ni cámara acercándose), no se vuelve a dibujar.
+    let quietoDesde = 0, ultimaFirma = '';
+    T.despierta = () => { quietoDesde = 0; };
+    const ciclo = t => {
+      if (!vivo) return;
+      mide();
+      const firma = `${w}x${h}|${orb.th.toFixed(4)}|${orb.ph.toFixed(4)}|${orb.r.toFixed(3)}|${orb.ajuste.toFixed(3)}|${orb.mira.x.toFixed(3)},${orb.mira.y.toFixed(3)},${orb.mira.z.toFixed(3)}`;
+      const activo = tweens.size || loops.size || arrastrando || Math.abs(orb.vth) > 1e-4 || firma !== ultimaFirma || !o.fijo;
+      ultimaFirma = firma;
+      if (!activo) { if (!quietoDesde) quietoDesde = t; if (t - quietoDesde > 300) return; } else quietoDesde = 0;
+      for (const tw of [...tweens]) { const k = Math.min(1, (t - tw.t0) / tw.ms); tw.on(tw.curva(k)); if (k >= 1) { tweens.delete(tw); tw.on(1); tw.res(); } }
+      if (!arrastrando && (Math.abs(orb.vth) > 1e-4)) { orb.th = Math.max(orb.base - orb.thMax, Math.min(orb.base + orb.thMax, orb.th + orb.vth)); orb.vth *= 0.9; }
+      for (const f of loops) f(t / 1000);
+      colocaCamara(t);
+      renderer.render(scene, camera);
+      pintaEtqs();
+      if (t - teclaVista > 400) { teclaVista = t; vistaTeclas(); }
+    };
+    renderer.setAnimationLoop(ciclo);
+    T.pausa = b => { pausa = !!b; quietoDesde = 0; renderer.setAnimationLoop(pausa || !vivo ? null : ciclo); raiz.classList.toggle('quieta', pausa); };
+    // Quita lo que se montó (piezas, etiquetas, toques, mandos, ciclos) y deja el escenario listo para otra cosa.
+    T.limpia = () => {
+      for (const f of [...arrastres.values()]) f.quita();
+      tocables.clear(); loops.clear();
+      for (const tw of [...tweens]) { tweens.delete(tw); tw.res(); }
+      for (const e of [...etqs]) e.quita();
+      for (const c of [...mundo.children]) { mundo.remove(c); c.traverse(x => { if (x.isMesh || x.isInstancedMesh) { x.geometry.dispose(); x.material?.map?.dispose?.(); } }); }
+      usados.forEach(m => m.dispose()); usados.clear();
+      cartel.hidden = true;
+    };
+    // Un alcance: todo lo que se añada después (piezas, etiquetas, toques, mandos, ciclos) se puede deshacer junto.
+    T.alcance = () => {
+      const ya = { m: new Set(mundo.children), e: new Set(etqs), t: new Set(tocables.keys()), a: new Set(arrastres.keys()), l: new Set(loops) };
+      return () => {
+        for (const [o, m] of [...arrastres]) if (!ya.a.has(o)) m.quita();
+        for (const o of [...tocables.keys()]) if (!ya.t.has(o)) tocables.delete(o);
+        tocaCambia();
+        for (const f of [...loops]) if (!ya.l.has(f)) loops.delete(f);
+        for (const e of [...etqs]) if (!ya.e.has(e)) e.quita();
+        for (const c of [...mundo.children]) if (!ya.m.has(c)) T.quita(c);
+        cartel.hidden = true;
+      };
+    };
+    T.olvida = m => usados.delete(m);
+    T.destruye = () => { vivo = false; T.limpia(); renderer.setAnimationLoop(null); ro?.disconnect(); renderer.dispose(); renderer.forceContextLoss?.(); raiz.remove(); };
+    T.mat = mat; T.pon = pon;
+    mide();
+    return T;
+  }
+
+  // ---------------------------------------------------------------------------------------------- lámina: SVG → piezas 3D
+  // El dibujo de siempre se pinta fuera de la vista; cada pieza (relleno, trazo o texto) pasa a 3D con su color ya resuelto
+  // (las variables de CSS se leen con getComputedStyle), en su lugar y con algo de grosor. Las piezas que no cambian se quedan;
+  // las nuevas entran con un resorte; las que se van se apagan. Una pieza tocada se levanta.
+  const HOJAS = ['path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'text'];
+  function lamina(T, svg, o = {}) {
+    const T3 = THREE, vb = svg.viewBox.baseVal, W = vb.width || 340, H = vb.height || 200, ancho = o.ancho || 10, s = ancho / W;
+    const raizG = new T3.Group(); T.mundo.add(raizG);
+    raizG.scale.set(s, -s, s); raizG.position.set(-ancho / 2, (H * s) / 2 + 0.15, 0);   // y del SVG hacia abajo
+    const tabla = T.caja({ t: [ancho + 0.5, H * s + 0.5, 0.22], c: claro() ? 'blanco' : 'carta', en: [0, 0.15, -0.16], redondo: 0.25, rugoso: 0.92, metal: 0, propia: 0.3 });
+    const piezas = new Map();   // firma → { g, firma, tipo }
+    const loader = new T3.SVGLoader();
+    const num = v => +parseFloat(v || 0).toFixed(2);
+    const color = (v, el) => {
+      if (!v || v === 'none' || v === 'transparent' || /^rgba\(.*,\s*0\)$/.test(v)) return null;
+      if (v.startsWith('url(')) {   // degradado: su primer color
+        const id = /#([^")]+)/.exec(v)?.[1], st = id && svg.querySelector(`#${CSS.escape(id)} stop`);
+        return st ? getComputedStyle(st).stopColor || st.getAttribute('stop-color') : null;
+      }
+      return v;
+    };
+    function hojas() {
+      const out = [];
+      // VIVA hace entrar las piezas con el.animate (la regla CSS no las para): se terminan antes de leer colores y opacidades.
+      try { svg.getAnimations?.({ subtree: true }).forEach(a => { try { a.finish(); } catch (e) {} }); } catch (e) {}
+      for (const el of svg.querySelectorAll(HOJAS.join(','))) {
+        if (el.closest('defs, clipPath, mask, pattern, marker, linearGradient, radialGradient')) continue;
+        if (el.tagName === 'text' && el.parentElement?.closest('text')) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        let op = 1; for (let n = el; n && n !== svg; n = n.parentElement) op *= +getComputedStyle(n).opacity;
+        if (op < 0.03) continue;
+        const fill = color(cs.fill, el), stroke = color(cs.stroke, el), sw = parseFloat(cs.strokeWidth) || 0;
+        if (!fill && !(stroke && sw > 0)) continue;
+        const m = svg.getScreenCTM()?.inverse().multiply(el.getScreenCTM() || svg.getScreenCTM());
+        if (!m) continue;
+        const mat = [m.a, m.b, m.c, m.d, m.e, m.f].map(x => +x.toFixed(3));
+        const geo = el.tagName === 'text' ? el.textContent : ['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'width', 'height', 'x1', 'y1', 'x2', 'y2', 'points'].map(a => el.getAttribute(a) ?? '').join('|');
+        const fo = +cs.fillOpacity, so = +cs.strokeOpacity;
+        out.push({ el, cs, fill, stroke, sw, op, fo, so, mat, firma: [el.tagName, geo, fill, stroke, sw, op.toFixed(2), fo, so, mat.join(','), el.tagName === 'text' ? cs.font : ''].join('§'), estilo: [el.tagName, fill, stroke, sw].join('§') });
+      }
+      return out;
+    }
+    function texto(h, z) {
+      const el = h.el; let bb; try { bb = el.getBBox(); } catch (e) { return null; }
+      if (!bb.width || !bb.height) return null;
+      const k = 8, cv = document.createElement('canvas'), pad = 2;
+      cv.width = Math.ceil((bb.width + pad * 2) * k); cv.height = Math.ceil((bb.height + pad * 2) * k);
+      const c = cv.getContext('2d');
+      c.scale(k, k); c.font = `${h.cs.fontStyle} ${h.cs.fontWeight} ${h.cs.fontSize} ${h.cs.fontFamily}`;
+      c.textBaseline = 'alphabetic'; c.fillStyle = h.fill || h.stroke || '#fff';
+      // la línea base: el renglón de getBBox empieza arriba; el texto se dibuja desde x de la caja
+      const mt = c.measureText('Hg'), asc = mt.fontBoundingBoxAscent ?? parseFloat(h.cs.fontSize) * 0.8;
+      if (h.stroke && h.sw > 0 && h.fill) { c.lineWidth = h.sw; c.strokeStyle = h.stroke; c.lineJoin = 'round'; c.strokeText(el.textContent, pad, pad + asc); }
+      c.fillText(el.textContent, pad, pad + asc);
+      const tx = new T3.CanvasTexture(cv); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4;
+      const m = new T3.Mesh(new T3.PlaneGeometry(bb.width + pad * 2, bb.height + pad * 2), new T3.MeshBasicMaterial({ map: tx, transparent: true, opacity: h.op, depthWrite: false }));
+      m.position.set(bb.x - pad + (bb.width + pad * 2) / 2, bb.y - pad + (bb.height + pad * 2) / 2, 0);
+      m.scale.y = -1;   // el grupo voltea y; el texto vuelve a quedar derecho
+      const g = new T3.Group(); g.add(m);
+      g.matrixAutoUpdate = false; g.matrix.set(h.mat[0], h.mat[2], 0, h.mat[4], h.mat[1], h.mat[3], 0, h.mat[5], 0, 0, 1, z, 0, 0, 0, 1);
+      return g;
+    }
+    function forma(h, z, alto) {
+      if (h.el.tagName === 'text') return texto(h, z);
+      const clon = h.el.cloneNode(false);
+      for (const a of ['class', 'style', 'transform', 'fill', 'stroke', 'stroke-width', 'opacity', 'fill-opacity', 'stroke-opacity', 'stroke-dasharray']) clon.removeAttribute(a);
+      clon.setAttribute('fill', h.fill || 'none'); clon.setAttribute('stroke', h.stroke || 'none'); clon.setAttribute('stroke-width', h.sw);
+      clon.setAttribute('stroke-linecap', h.cs.strokeLinecap); clon.setAttribute('stroke-linejoin', h.cs.strokeLinejoin);
+      let data; try { data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg">${clon.outerHTML}</svg>`); } catch (e) { return null; }
+      const g = new T3.Group();
+      for (const p of data.paths) {
+        const st = p.userData.style;
+        if (h.fill && st.fill !== 'none') {
+          const shapes = T3.SVGLoader.createShapes(p);
+          if (shapes.length) {
+            const geo = alto > 0 ? new T3.ExtrudeGeometry(shapes, { depth: alto, bevelEnabled: false, curveSegments: 18 }) : new T3.ShapeGeometry(shapes, 18);
+            const mm = T.mat(h.fill, { opac: h.op * (isNaN(h.fo) ? 1 : h.fo), rugoso: 0.55, doble: true, propia: 0.22 });
+            const me = new T3.Mesh(geo, mm); me.castShadow = alto > 0; me.receiveShadow = true; g.add(me);
+          }
+        }
+        if (h.stroke && h.sw > 0) {
+          const sty = T3.SVGLoader.getStrokeStyle(h.sw, h.stroke, h.cs.strokeLinejoin, h.cs.strokeLinecap, 4);
+          const mm = new T3.MeshBasicMaterial({ color: new T3.Color().setStyle(h.stroke), transparent: h.op * (isNaN(h.so) ? 1 : h.so) < 1, opacity: h.op * (isNaN(h.so) ? 1 : h.so), side: T3.DoubleSide, depthWrite: h.op >= 1 });
+          for (const sp of p.subPaths) {
+            const geo = T3.SVGLoader.pointsToStroke(sp.getPoints(), sty);
+            if (geo) { const me = new T3.Mesh(geo, mm); me.position.z = (alto || 0) + 0.05; g.add(me); }
+          }
+        }
+      }
+      if (!g.children.length) return null;
+      g.matrixAutoUpdate = false;
+      g.matrix.set(h.mat[0], h.mat[2], 0, h.mat[4], h.mat[1], h.mat[3], 0, h.mat[5], 0, 0, 1, z, 0, 0, 0, 1);
+      return g;
+    }
+    // Cada pieza en su grupo «capa» (lo que se anima: z y escala), con la forma dentro (en coordenadas del SVG).
+    const altoDe = h => (h.fill && h.el.tagName !== 'text' && h.el.tagName !== 'line' ? 5 : 0);
+    // Cada pieza se apoya sobre lo que tapa: su base es la cima más alta de las piezas anteriores que se le cruzan.
+    function capas(hs) {
+      const cajas = hs.map(h => {
+        let b; try { b = h.el.getBBox(); } catch (e) { return null; }
+        const [a, bb, c, d, e, f] = h.mat, p = h.sw / 2;
+        const xs = [], ys = [];
+        for (const [x, y] of [[b.x - p, b.y - p], [b.x + b.width + p, b.y - p], [b.x - p, b.y + b.height + p], [b.x + b.width + p, b.y + b.height + p]]) { xs.push(a * x + c * y + e); ys.push(bb * x + d * y + f); }
+        return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      });
+      const zs = [];
+      hs.forEach((h, k) => {
+        let z = 0.6; const q = cajas[k];
+        for (let j = 0; j < k; j++) { const o = cajas[j]; if (q && o && o[0] < q[2] && q[0] < o[2] && o[1] < q[3] && q[1] < o[3]) z = Math.max(z, zs[j] + Math.max(altoDe(hs[j]), 0.3) + 0.5); }
+        zs.push(z);
+      });
+      return zs;
+    }
+    function crea(h, k, nueva, z) {
+      const alto = altoDe(h);
+      const f = forma(h, 0, alto); if (!f) return null;
+      const capa = new T3.Group(); capa.add(f); capa.position.z = z;
+      raizG.add(capa);
+      const pz = { g: capa, firma: h.firma, estilo: h.estilo, el: h.el, z };
+      if (h.fill && h.el.tagName !== 'text') {   // tocar una pieza la levanta un momento
+        capa.userData.sinTecla = true;   // levantar una pieza del dibujo es un adorno: no necesita botón de teclado
+        T.toca(capa, () => {});
+        capa.userData.alza = () => { if (capa.userData.alto) return; capa.userData.alto = true; const z0 = pz.z;
+          T.tween(200, q => { capa.position.z = z0 + 8 * q; }).then(() => T.tween(520, q => { capa.position.z = z0 + 8 * (1 - q); }, { resorte: true })).then(() => { capa.userData.alto = false; }); };
+      }
+      if (nueva && !quieto()) {
+        capa.position.z = z + 18; capa.scale.set(1, 1, 0.01);
+        T.tween(520, q => { capa.position.z = z + 18 * (1 - q); capa.scale.z = Math.max(0.01, q); }, { resorte: true });
+      }
+      return pz;
+    }
+    function borra(pz, suave) {
+      const fin = () => { T.toca(pz.g, null); raizG.remove(pz.g); pz.g.traverse(x => { if (x.isMesh) { x.geometry.dispose(); x.material.map?.dispose(); x.material.dispose(); T.olvida?.(x.material); } }); };
+      if (!suave || quieto()) return fin();
+      const mats = []; pz.g.traverse(x => { if (x.material) { x.material.transparent = true; mats.push([x.material, x.material.opacity]); } });
+      T.tween(260, q => mats.forEach(([m, o0]) => { m.opacity = o0 * (1 - q); })).then(fin);
+    }
+    let primera = true;
+    function actualiza() {
+      const hs = hojas(), zs = capas(hs), viejas = new Map([...piezas]); piezas.clear();
+      const libres = [];
+      hs.forEach((h, k) => {
+        const ya = viejas.get(h.firma + '#' + k) || [...viejas.entries()].find(([key, p]) => p.firma === h.firma)?.[1];
+        if (ya) {   // igual que antes: se queda (si cambió de capa, se acomoda)
+          for (const [key, p] of viejas) if (p === ya) { viejas.delete(key); break; }
+          const z = zs[k]; if (ya.z !== z) { ya.z = z; ya.g.position.z = z; }
+          piezas.set(h.firma + '#' + k, ya);
+        } else libres.push([h, k]);
+      });
+      // Lo que cambió de forma o de lugar con el mismo estilo (algo que se mueve): se reemplaza sin entrada.
+      const porEstilo = new Map(); for (const [key, p] of viejas) { if (!porEstilo.has(p.estilo)) porEstilo.set(p.estilo, []); porEstilo.get(p.estilo).push([key, p]); }
+      for (const [h, k] of libres) {
+        const par = porEstilo.get(h.estilo)?.shift();
+        if (par) { viejas.delete(par[0]); borra(par[1], false); }
+        const pz = crea(h, k, !primera && !par, zs[k]);
+        if (pz) piezas.set(h.firma + '#' + k, pz);
+      }
+      for (const p of viejas.values()) borra(p, true);
+      primera = false;
+    }
+    // El dibujo cambia (momentos de la explicación): se sigue con un observador, a lo sumo diez veces por segundo.
+    let pend = 0;
+    const obs = new MutationObserver(() => { if (pend) return; pend = setTimeout(() => { pend = 0; actualiza(); }, 90); });
+    obs.observe(svg, { subtree: true, childList: true, attributes: true, characterData: true });
+    actualiza();
+    // Encuadre: la lámina entera a la vista, un poco inclinada.
+    const encuadra = (ms = 0) => {
+      const alto = H * s + 0.6, an = ancho + 0.8, vf = T.camera.fov * Math.PI / 180, asp = T.camera.aspect || 1;
+      const d = Math.max(alto / 2 / Math.tan(vf / 2), an / 2 / Math.tan(vf / 2) / asp) * 1.08;
+      const en = [-d * 0.2, d * 0.14, d * 0.97], mira = [0, 0.05, 0];
+      if (ms) return T.camara(en, mira, ms);
+      T.camara(en, mira, 0); return Promise.resolve();
+    };
+    T.orbita({ thMax: 0.75, phMin: 0.75, phMax: 2.0, min: 4, max: 60 });
+    encuadra();
+    const antes = T.alMedir; T.alMedir = () => { encuadra(); antes?.(); };
+    return {
+      grupo: raizG, actualiza, encuadra,
+      destruye() { obs.disconnect(); clearTimeout(pend); T.alMedir = antes; for (const p of piezas.values()) borra(p, false); piezas.clear(); T.quita(tabla); T.mundo.remove(raizG); },
+    };
+  }
+
+  // ------------------------------------------------------------------------------------------------- maqueta de un mundo
+  // TRES.escenas['<mundo>'] = { titulo, camara: { en, mira }, monta(T) → ctx, actos: { '<lección>': { k: acto } } }
+  // acto = { invita, pon(T, ctx), meta?: { cumple(ctx) → bool, bien } }: va antes del paso k de la explicación. La maqueta se
+  // arma una vez por clase; cada acto pone su estado y lo que añade (mandos, toques, etiquetas) se quita al terminar.
+  function maqueta(T, id) {
+    const def = TRES.escena(id);
+    if (!def) return null;
+    if (def.camara) T.camara(def.camara.en, def.camara.mira, 0);
+    if (def.orbita) T.orbita(def.orbita);
+    const ctx = def.monta(T) || {};
+    let deshace = null;
+    return {
+      def, ctx,
+      acto: k => def.actos?.[id]?.[k] || null,
+      ve(k) {
+        deshace?.(); deshace = null;
+        const a = def.actos?.[id]?.[k]; if (!a) return null;
+        deshace = T.alcance();
+        a.pon?.(T, ctx);
+        return a;
+      },
+      cumple: k => { const a = def.actos?.[id]?.[k]; return !a?.meta || !!a.meta.cumple(ctx); },
+      suelta() { deshace?.(); deshace = null; },
+      destruye() { deshace?.(); deshace = null; },
+    };
+  }
+
+  return { puede, cargar, listo, monta, lamina, maqueta, tinta, escenas: {}, apagado: false,
+    // La maqueta del mundo de una lección: 'icf-cn-electrico-2' → TRES.escenas['icf-cn-electrico'].
+    escena: id => TRES.escenas[String(id).replace(/-\d+$/, '')] || null };
+})();
 ;
-//#archivo js/tutor-icf-ma-lineal-1.js
-// Clase con tutor de icf-ma-lineal-1 (la pendiente). Guion socrático sobre los pasos de la explicación de Explora:
-// antes de cada explicación va una predicción; las ayudas `solo: 'cero'` son para quien empieza; quien repasa se salta el plano.
-TUTOR['icf-ma-lineal-1'] = {
-  saludo: 'Hoy vamos a entender qué dice la **inclinación** de una recta. Yo pregunto, tú pruebas en la figura y al final le ponemos nombre.',
-  salta: { repaso: [0, 1, 2] },
-  pasos: {
-    0: { antes: [
-      { solo: 'cero', di: 'Una idea antes de empezar: una gráfica es solo una forma de guardar **parejas de datos**, como «minuto 2, 10 litros».' },
-      { elige: 'Un tanque tiene 10 litros a los 2 minutos. Para guardar ese dato en una gráfica, ¿cuántos números necesita el punto?', opciones: [
-        { t: 'Uno: los 10 litros', pista: 'Con solo los litros no sabrías en qué momento los había. ¿Qué otro dato trae la frase?' },
-        { t: 'Dos: el minuto y los litros', ok: true },
-        { t: 'Tres: minuto, litros y tanque', pista: 'El tanque es de qué hablamos, no una medida. Cuenta solo las cantidades que cambian.' },
-      ], bien: 'Mira cómo los junta el plano.' },
-    ] },
-    3: {
-      antes: [
-        { elige: 'Un tanque pasa de 6 a 10 litros entre el minuto 1 y el 3. Antes de mostrártelo: ¿cuánto crees que sube **por cada minuto**?', opciones: [
-          { t: '4 litros', pista: 'Eso es lo que subió en todo el tramo. ¿En cuántos minutos se repartió esa subida?' },
-          { t: '10 litros', pista: 'Ese es el nivel al final, no lo que cambió. Fíjate en la diferencia entre el antes y el después.' },
-          { t: '2 litros', ok: true },
-          { t: '3 litros', pista: 'Ese número viene del reloj, no del agua. Separa lo que avanza el tiempo de lo que sube el nivel.' },
-        ], bien: 'Ahora míralo en la gráfica, a ver si coincide.' },
-      ],
-      despues: [{ vamos: 3, otra: 'Piensa en una escalera: la pendiente es cuánto sube cada escalón. Si todos los escalones son iguales, da lo mismo en cuál la midas.' }],
-    },
-    4: { pistas: ['Mira cuánto creció la planta entre los dos puntos y cuántas semanas pasaron.', 'Reparte ese crecimiento en partes iguales, una por semana: eso sube cada escalón.'], antes: [{ solo: 'cero', di: 'Una pista para lo que viene: primero mira cuánto creció **en total** y entre cuántas semanas se reparte.' }] },
-    5: { antes: [
-      { elige: 'La batería de un celular se va gastando. Si dibujas su carga contra las horas, ¿cómo va la recta hacia la derecha?', opciones: [
-        { t: 'Sube', pista: 'Subir sería tener más carga cada hora. ¿Eso le pasa a una batería mientras la usas?' },
-        { t: 'Baja', ok: true },
-        { t: 'Queda horizontal', pista: 'Horizontal quiere decir que nada cambia con las horas. ¿La carga se queda quieta?' },
-      ], bien: 'Y eso se nota en el **signo** de la pendiente. Mira.' },
-    ] },
-    6: { antes: [{ solo: 'cero', di: 'Pista: si pierde 2 en cada paso, en varios pasos pierde varias veces 2. Cuenta los pasos hasta el 8.' }] },
-    7: { antes: [
-      { elige: 'Un carro recorre 180 kilómetros en 3 horas. Si divides 180 entre 3, ¿qué significa el 60 que sale?', opciones: [
-        { t: '60 kilómetros en total', pista: 'El total ya lo tenías: eran 180. Al dividir entre las horas, ¿qué le toca a cada una?' },
-        { t: '60 horas de viaje', pista: 'Las horas eran 3 y no cambiaron. Piensa cuál fue la cantidad que repartiste.' },
-        { t: '60 kilómetros por cada hora', ok: true },
-      ], bien: 'Dos unidades juntas: lo que cambia y por cada cuánto.' },
-    ] },
-    9: {
-      antes: [
-        { elige: 'Dos rectas se ven igual de inclinadas y sus ejes horizontales van de 0 a 8. En una, el eje vertical llega a 24; en la otra, a 240. ¿Tienen la misma pendiente?', opciones: [
-          { t: 'Sí, porque se ven iguales', pista: 'Verse igual depende de cómo se dibujó el eje. ¿Cuánto sube de verdad cada una según sus números?' },
-          { t: 'No: la del eje hasta 240 sube mucho más', ok: true },
-          { t: 'No se puede saber', pista: 'Sí se puede: los ejes traen números. Con ellos se mide cuánto sube cada recta.' },
-        ], bien: 'Lo empinado engaña. Compruébalo.' },
-      ],
-      despues: [{ vamos: 9, otra: 'Es como un mapa: dos ciudades pueden verse a un dedo de distancia en dos mapas distintos. Los kilómetros los dice la escala, no el dedo.' }],
-    },
-    11: { antes: [
-      { elige: 'Un tanque tiene 50 litros y pierde 5 por minuto. Antes de ver las tablas: ¿qué debe decir la tabla en el minuto 2?', opciones: [
-        { t: '55 litros', pista: 'Eso sería ganar agua. La frase dice que pierde: ¿hacia dónde van los números?' },
-        { t: '45 litros', pista: 'Eso es después de un solo minuto. ¿Cuántos minutos han pasado en el minuto 2?' },
-        { t: '40 litros', ok: true },
-      ], bien: 'Con eso en mente, mira cómo se descartan las tablas una por una.' },
-    ] },
-    13: { antes: [{ solo: 'cero', di: 'Ve por partes: con los dos datos saca cuánto baja **por hora**. Después úsalo para devolverte y para avanzar.' }] },
+//#archivo js/tres-icf-cn-electrico.js
+// Maqueta 3D del mundo «Electricidad» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Dos montajes sobre la mesa:
+// un circuito (pila, cables, bombillo, resistencia con su perilla, interruptor, electrones que corren) y dos cargas para la
+// ley de Coulomb. Cada acto va antes de un paso de la explicación y muestra solo uno de los dos.
+TRES.escenas['icf-cn-electrico'] = {
+  titulo: 'Circuito y cargas en 3D: arrastra para girar, toca y mueve los mandos',
+  camara: { en: [0, 7.5, 9], mira: [0, 0.4, 0] },
+  orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+  monta(T) {
+    T.piso({ y: 0 });
+    const c = { V: 10, R: 2, largo: 1, cerrado: true, toques: 0, signo: [-1, -1], cambios: 0, d: 1 };
+    c.I = () => (c.cerrado ? c.V / (c.R * c.largo) : 0);
+
+    // --- circuito ---
+    const circ = c.circ = T.grupo();
+    T.caja({ t: [10.4, 0.3, 5.6], c: 'n', en: [0, -0.15, 0], dentro: circ, redondo: 0.06, rugoso: 0.9 });
+    const esq = [[-4, 0.25, -2], [4, 0.25, -2], [4, 0.25, 2], [-4, 0.25, 2]];
+    T.linea([...esq, esq[0]], { r: 0.07, c: 'oro', dentro: circ });
+    const pila = T.cilindro({ r: 0.42, h: 1.7, c: 'a', en: [-4, 0.62, 0], rot: [Math.PI / 2, 0, 0], dentro: circ });
+    T.cilindro({ r: 0.2, h: 0.2, c: 'gris', en: [-4, 0.62, -0.95], rot: [Math.PI / 2, 0, 0], dentro: circ });
+    T.etiqueta('pila', { obj: pila, off: [-0.9, 0.5, 0] });
+    c.etqV = T.etiqueta('10 V', { obj: pila, off: [0, 0.75, 0], cls: 'num' });
+    const vidrio = c.vidrio = T.esfera({ r: 0.62, c: 'oro', en: [0, 1.25, -2], opac: 0.88, propia: 0.1, dentro: circ });
+    T.cilindro({ r: 0.3, h: 0.5, c: 'gris', en: [0, 0.45, -2], dentro: circ });
+    T.etiqueta('bombillo', { obj: vidrio, off: [0, 1, 0] });
+    const res = c.res = T.caja({ t: [0.7, 0.55, 1.6], c: 'b', en: [4, 0.45, 0], dentro: circ, redondo: 0.3 });
+    [-0.45, 0, 0.45].forEach((z, k) => T.caja({ t: [0.74, 0.58, 0.12], c: ['n', 'oro', 'c'][k], en: [0, 0, z], dentro: res, sombra: false }));
+    T.etiqueta('resistencia', { obj: res, off: [1.1, 0.5, 0] });
+    c.perilla = T.esfera({ r: 0.22, c: 'blanco', en: [4, 0.95, -0.6], dentro: circ });
+    // interruptor: una palanca que se abre y se cierra al tocarla
+    T.caja({ t: [1.2, 0.18, 0.5], c: 'gris', en: [0, 0.3, 2], dentro: circ });
+    const palanca = c.palanca = T.caja({ t: [1.3, 0.12, 0.22], c: 'c', en: [0, 0.48, 2], dentro: circ, redondo: 0.4 });
+    T.etiqueta('interruptor', { obj: palanca, off: [0, 0.55, 0.6] });
+    T.toca(palanca, () => {
+      c.cerrado = !c.cerrado; c.toques++;
+      T.anima(palanca, { rot: [0, 0, c.cerrado ? 0 : -0.7] }, 260);
+      T.dice(c.cerrado ? 'Cerrado: el camino da la vuelta y los electrones corren.' : 'Abierto: el camino se corta y todo se detiene.');
+      pinta();
+    });
+    c.lectura = T.etiqueta('', { en: [0, 3.3, -2], cls: 'grande' });
+    // electrones: puntos que recorren el cable; van más rápido con más corriente
+    const per = [[-4, -2], [4, -2], [4, 2], [-4, 2]], lados = [8, 4, 8, 4], P = 24;
+    const enCable = u => { let d = (((u % 1) + 1) % 1) * P; for (let i = 0; i < 4; i++) { if (d <= lados[i]) { const a = per[i], b = per[(i + 1) % 4]; return [a[0] + (b[0] - a[0]) * d / lados[i], a[1] + (b[1] - a[1]) * d / lados[i]]; } d -= lados[i]; } return per[0]; };
+    let fase = 0, antes = 0;
+    T.particulas(30, { r: 0.1, c: 'b', brillo: true, dentro: circ, mueve: (q, t, k) => { const [x, z] = enCable(fase + k / 30); q.set(x, 0.42, z); } });
+    T.cada(t => { const dt = Math.min(0.05, t - antes || 0); antes = t; fase -= c.I() * dt * 0.012; });
+
+    // --- cargas (Coulomb) ---
+    const carg = c.carg = T.grupo();
+    T.caja({ t: [10.4, 0.3, 4], c: 'n', en: [0, -0.15, 0], dentro: carg, redondo: 0.06, rugoso: 0.9 });
+    for (let x = -4; x <= 4; x += 1.6) T.caja({ t: [0.04, 0.02, 3.4], c: 'gris', en: [x, 0.02, 0], dentro: carg, sombra: false });
+    c.q = [-1, 1].map((s, k) => T.esfera({ r: 0.55, c: 'a', en: [k ? -2.4 + 1.6 : -2.4, 0.8, 0], dentro: carg }));
+    c.qEtq = c.q.map(q => T.etiqueta('−', { obj: q, off: [0, 0, 0], cls: 'signo' }));
+    c.q.forEach((q, k) => T.toca(q, () => { c.signo[k] *= -1; c.cambios++; pinta(); T.dice(c.signo[0] === c.signo[1] ? 'Signos iguales: se repelen.' : 'Signos distintos: se atraen.'); }));
+    c.fuerza = T.etiqueta('', { en: [0, 2.3, 0], cls: 'grande' });
+    c.flechas = [];
+
+    function pinta() {
+      const I = c.I();
+      c.vidrio.material.emissive.setStyle(T.tinta('oro'));
+      c.vidrio.material.emissiveIntensity = Math.min(1.6, I / 3.5);
+      c.etqV.texto(`${c.V} V`);
+      c.lectura.texto(c.cerrado ? `$I = ${+(I).toFixed(2)}$ A` : 'apagado');
+      c.perilla.position.z = -0.6 + (c.R - 1) * 0.24;
+      // cargas
+      c.q.forEach((q, k) => { T.color(q, c.signo[k] > 0 ? 'c' : 'a'); c.qEtq[k].texto(c.signo[k] > 0 ? '+' : '−'); });
+      c.q[1].position.x = c.q[0].position.x + c.d * 1.6;
+      const F = 720 / (c.d * c.d), igual = c.signo[0] === c.signo[1];
+      c.fuerza.texto(`$F = ${+F.toFixed(1)}$ · ${igual ? 'se repelen' : 'se atraen'}`);
+      c.flechas.forEach(f => T.quita(f)); c.flechas = [];
+      const L = Math.min(2.4, 0.5 + F / 400), x0 = c.q[0].position.x, x1 = c.q[1].position.x;
+      const dir = igual ? -1 : 1;
+      c.flechas.push(T.flecha([x0 - (dir < 0 ? 0.6 : -0.6), 0.8, 0], [x0 - (dir < 0 ? 0.6 + L : -0.6 - L), 0.8, 0], { c: 'oro', r: 0.06, dentro: carg }));
+      c.flechas.push(T.flecha([x1 + (dir < 0 ? 0.6 : -0.6), 0.8, 0], [x1 + (dir < 0 ? 0.6 + L : -0.6 - L), 0.8, 0], { c: 'oro', r: 0.06, dentro: carg }));
+    }
+    c.pinta = pinta;
+    c.muestra = cual => { T.ver(circ, cual === 'circ'); T.ver(carg, cual === 'carg'); [c.etqV, c.lectura].forEach(e => e.ver(cual === 'circ')); [...c.qEtq, c.fuerza].forEach(e => e.ver(cual === 'carg')); };
+    pinta();
+    return c;
   },
-  final: { elige: 'Para cerrar, júntalo todo: una recta pasa por (1, 30) y por (3, 20). ¿Qué te dice su pendiente?', opciones: [
-    { t: 'Sube 5 por cada 1', pista: 'Mira los valores de izquierda a derecha: pasan de 30 a 20. ¿Eso es crecer?' },
-    { t: 'Baja 10 por cada 1', pista: 'Diez es todo lo que cambió. ¿Entre cuántos pasos se reparte ese cambio?' },
-    { t: 'Baja 5 por cada 1', ok: true },
-    { t: 'Baja 2 por cada 1', pista: 'Dos es lo que avanzó hacia la derecha, no lo que cambió la altura. El cambio de altura va arriba en la división.' },
-  ], bien: 'Signo, reparto y unidades: ya lees una pendiente completa.' },
-  nota: 'Los datos de esta clase son inventados para practicar. Cada gráfica está a escala con los números de sus ejes.',
+  actos: {
+    'icf-cn-electrico-1': {
+      0: {
+        invita: 'Antes de empezar, juega con este circuito. Toca el interruptor de abajo para abrirlo y otra vez para cerrarlo. Mira qué hacen los electrones.',
+        pon(T, c) { c.muestra('circ'); c.cerrado = true; c.V = 10; c.R = 2; c.largo = 1; c.toques = 0; c.pinta(); T.camara([0, 7.5, 9], [0, 0.4, 0], 700); },
+        meta: { cumple: c => c.toques >= 2 && c.cerrado, bien: 'Eso es. Con el camino cerrado los electrones corren y el bombillo prende; abierto, todo se detiene.', resuelve(c) { c.toques = 2; c.cerrado = true; c.pinta(); } },
+      },
+      7: {
+        invita: 'Ahora la pila empuja con 10 voltios. Arrastra la perilla de la resistencia hasta que pasen exactamente 5 amperios.',
+        pon(T, c) {
+          c.muestra('circ'); c.cerrado = true; c.V = 10; c.largo = 1; c.R = 5; c.pinta();
+          T.camara([5.5, 6, 6.5], [2.5, 0.5, 0], 800);
+          T.arrastra(c.perilla, { eje: 'z', de: 1, a: 6, paso: 1, valor: 5, nombre: 'Resistencia', texto: v => `${v} Ω`, mapa: v => -0.6 + (v - 1) * 0.24, al: v => { c.R = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.R === 2, bien: 'Diez entre dos, cinco amperios. La corriente es el empuje repartido entre lo que estorba.', resuelve(c) { c.R = 2; c.pinta(); } },
+      },
+      13: {
+        invita: 'Este cable se puede alargar. Mueve el mando del largo hasta el doble y mira qué le pasa a la corriente.',
+        pon(T, c) {
+          c.muestra('circ'); c.cerrado = true; c.V = 12; c.R = 2; c.largo = 1; c.pinta();
+          T.camara([0, 8.5, 8], [0, 0.3, 0], 800);
+          const marca = T.esfera({ r: 0.2, c: 'blanco', en: [-2, 0.3, 2.6] });
+          T.arrastra(marca, { eje: 'x', de: 1, a: 4, paso: 1, valor: 1, nombre: 'Largo del cable', texto: v => `×${v}`, mapa: v => -2 + (v - 1) * 1.3, al: v => { c.largo = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.largo === 2, bien: 'Con el doble de largo, el doble de resistencia: pasa la mitad de la corriente, 3 amperios.', resuelve(c) { c.largo = 2; c.pinta(); } },
+      },
+    },
+    'icf-cn-electrico-2': {
+      0: {
+        invita: 'Estas dos esferas tienen carga. Toca cada una para cambiarle el signo y mira cuándo se atraen y cuándo se repelen.',
+        pon(T, c) { c.muestra('carg'); c.signo = [-1, -1]; c.cambios = 0; c.d = 2; c.pinta(); T.camara([0, 5.5, 8.5], [0, 0.6, 0], 700); },
+        meta: { cumple: c => c.cambios >= 2, bien: 'Lo viste tú: cargas iguales se repelen y distintas se atraen.', resuelve(c) { c.cambios = 2; } },
+      },
+      11: {
+        invita: 'A un cuadro de distancia la fuerza es 720. Arrastra la esfera de la derecha hasta el doble de distancia y lee la fuerza.',
+        pon(T, c) {
+          c.muestra('carg'); c.signo = [-1, 1]; c.d = 1; c.pinta(); T.camara([0, 6, 8], [0, 0.6, 0], 700);
+          T.arrastra(c.q[1], { eje: 'x', de: 1, a: 4, paso: 1, valor: 1, nombre: 'Distancia', texto: v => `${v} cuadros`, mapa: v => c.q[0].position.x + v * 1.6, al: v => { c.d = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.d === 2, bien: 'Al doble de distancia no queda la mitad: queda la cuarta parte. 720 entre 4, 180.', resuelve(c) { c.d = 2; c.pinta(); } },
+      },
+    },
+  },
 };
 ;
-//#archivo js/tutor-icf-cn-electrico-1.js
-// Clase con tutor de icf-cn-electrico-1 (circuitos, ley de Ohm, serie y paralelo, potencia). Antes de cada explicación va una
-// predicción sacada de la vida diaria (mangueras, luces de Navidad, el recibo de la luz); quien repasa se salta el «desde cero».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-electrico-1'] = {
-    saludo: 'Hoy vas a entender por qué prende un bombillo y por qué en casa «se va la luz» cuando conectas todo a la vez. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Una bomba empuja agua por una tubería cerrada. Si aprietas la manguera en un punto, ¿qué pasa con el agua que pasa cada segundo?', [
-        no('Pasa más', 'Piensa en un pasillo que se angosta: ¿cabe más gente o menos por segundo?'),
-        si('Pasa menos'),
-        no('Pasa igual', 'Si nada cambiara, pisar una manguera no haría nada. ¿Qué notas cuando la pisas?'),
-      ], 'Ese estorbo tiene nombre en electricidad. Mira.'),
-      3: q('Tienes una pila, un bombillo y un solo cable que va de la pila al bombillo. ¿Prende?', [
-        no('Sí, la pila ya le manda energía', 'Lo que entra al bombillo tiene que poder salir y seguir. ¿Por dónde volvería a la pila?'),
-        no('Sí, pero muy poquito', 'No es cuestión de cantidad. Mira si las cargas tienen por dónde dar la vuelta completa.'),
-        si('No, falta el camino de regreso'),
-      ], 'Sin vuelta completa no pasa nada. Mira.'),
-      5: q('Un cable es cobre por dentro y plástico por fuera. ¿Para qué crees que sirve el plástico?', [
-        no('Para que la corriente pase más rápido', 'Si el plástico ayudara a pasar la carga, el cable entero sería de plástico. ¿Por qué va solo por fuera?'),
-        si('Para que la carga no pase a quien lo toca'),
-        no('Solo para que se vea bien', 'Un cable pelado funciona igual, pero nadie quiere tocarlo. ¿Qué cambia al quitarle el forro?'),
-      ], 'Hay materiales que dejan pasar la carga y otros que no.'),
-      7: q('Una pila empuja carga por una resistencia. Si la cambias por una del doble, con la misma pila, ¿qué pasa con la corriente?', [
-        no('Se duplica', 'Más resistencia es más estorbo. ¿Con más estorbo pasa más o pasa menos?'),
-        no('Queda igual', 'La pila empuja igual, sí, pero el camino cambió. Recuerda la manguera apretada.'),
-        si('Baja a la mitad'),
-      ], 'Eso mismo lo dice una ley con nombre propio.'),
-      8: { antes: [{ solo: 'cero', di: 'Un truco: mira cuál dato falta. Si falta la corriente o la resistencia, se **divide**; si falta el voltaje, se **multiplica**.' }] },
-      9: {
-        antes: [{ elige: 'Una pila de 9 voltios empuja carga por una resistencia de 3 ohmios. ¿Cuántos amperios crees que pasan?', opciones: [
-          no('27 amperios', 'Multiplicar haría que más estorbo diera más corriente. ¿El estorbo ayuda o frena?'),
-          no('12 amperios', 'Sumar mezcla voltios con ohmios, que miden cosas distintas. Aquí el empuje se reparte entre el estorbo.'),
-          si('3 amperios'),
-          no('6 amperios', 'Restar tampoco sirve. Prueba cuántas veces cabe el estorbo en el empuje.'),
-        ], bien: 'Míralo en el circuito.' }],
-        despues: [{ vamos: 9, otra: 'Piensa en un tobogán de agua: el voltaje es qué tan alto está, la resistencia qué tan angosto es el tubo y la corriente cuánta agua baja cada segundo.' }],
-      },
-      11: { pistas: ['Fíjate en la cuenta que se escribe sola mientras mueves la resistencia.', 'Con 6 voltios, ¿entre qué número hay que repartir para que salga lo que te piden?'] },
-      13: q('Dos alambres del mismo metal y el mismo grosor. Uno mide el doble de largo. ¿Cuál resiste más?', [
-        no('El corto', 'Piensa en un pasillo lleno de gente: ¿chocas más veces si tiene pocos pasos o si tiene muchos?'),
-        si('El largo'),
-        no('Resisten igual', 'Mismo metal no basta. Los electrones chocan a lo largo de todo el camino: ¿da igual cuánto camino hay?'),
-      ]),
-      15: q('Dos bombillos van uno tras otro en un solo camino. La corriente del primero, comparada con la del segundo, es…', [
-        no('Mayor: el primero la recibe antes', 'La carga no se queda en el bombillo: sigue. ¿A dónde más podría irse si hay un solo camino?'),
-        si('Igual'),
-        no('Menor: al segundo le llega lo acumulado', 'Nada se acumula en el cable. Piensa en una fila de carros en una vía de un solo carril.'),
-      ], 'Ahora mira qué cambia si cada bombillo tiene su propio camino.'),
-      17: q('Luces de Navidad antiguas: se daña un bombillito y se apaga toda la tira. ¿Cómo crees que estaban conectados?', [
-        no('Cada uno con su propio camino', 'Con caminos propios, uno dañado no afectaría a los demás. ¿Qué tuvo que cortarse para apagarlos a todos?'),
-        si('Todos en un mismo camino'),
-        no('No importa: siempre se apagan todos', 'En tu casa se funde un bombillo y los demás siguen. Entonces la conexión sí importa.'),
-      ]),
-      19: q('Dos resistencias en serie, de 3 y 7 ohmios. Para la pila, ¿cuánto estorba el camino completo?', [
-        no('3 ohmios: manda la menor', 'La carga tiene que cruzar las dos, no escoge. ¿Dos tramos estrechos seguidos estorban como uno solo?'),
-        no('7 ohmios: manda la mayor', 'La mayor estorba mucho, pero después todavía falta cruzar la otra.'),
-        si('10 ohmios'),
-      ], 'Y con ese total sale la corriente. Mira cómo se reparte el voltaje.'),
-      20: {
-        antes: [{ solo: 'cero', di: 'Ve por partes: suma las resistencias, saca la corriente y al final multiplícala por la resistencia del bombillo 2.' }],
-        pistas: ['Los 12 voltios se reparten según cuánto estorba cada bombillo.', 'Para llevarse tres cuartas partes del voltaje, el bombillo 2 tiene que estorbar el triple que el 1.'],
-      },
-      21: {
-        antes: [{ elige: 'Una pila de 20 voltios alimenta dos ramas en paralelo. Cada rama va directo de un polo al otro. ¿Qué voltaje recibe cada rama?', opciones: [
-          no('10 voltios: se reparte', 'Repartirse pasa cuando van una tras otra. Aquí cada rama toca los dos polos de la pila por su cuenta.'),
-          si('20 voltios cada una'),
-          no('40 voltios entre las dos', 'La pila no fabrica más empuje por tener más ramas. Mira a qué está conectada cada una.'),
-        ], bien: 'Y cada rama se calcula sola.' }],
-        despues: [{ vamos: 21, otra: 'Imagina dos cajas de supermercado abiertas a la vez: cada fila avanza por su cuenta y la tienda atiende la suma de las dos.' }],
-      },
-      23: q('Dos bombillos en paralelo. Desenroscas uno. ¿Qué le pasa al otro?', [
-        no('Se apaga', 'Eso pasaría si compartieran camino. Aquí, ¿el camino del otro quedó abierto o sigue cerrado?'),
-        no('Brilla más: recibe lo del otro', 'Cada rama recibe el voltaje de la pila, no lo que le sobra a la vecina. ¿Cambió el voltaje de la pila?'),
-        si('Sigue igual'),
-      ], 'Así funciona tu casa. Mira por qué.'),
-      25: q('Una nevera queda prendida todo el día y una estufa se usa una hora. ¿De qué depende cuál gasta más energía?', [
-        no('Solo de cuál es más potente', 'Un aparato potente que casi no se usa gasta poco. ¿Qué otro dato falta?'),
-        no('Solo del tiempo encendido', 'Un cargador conectado todo el día gasta poco. ¿Qué tiene el aparato que también cuenta?'),
-        si('De la potencia y del tiempo, juntos'),
-      ], 'Eso es lo que cobra el recibo.'),
-      27: q('Un horno de 1 000 vatios funciona 2 horas. ¿Cuánta energía gasta?', [
-        no('500 vatios hora', 'Dividir diría que entre más tiempo, menos gasto. ¿Cuadra eso con el recibo de la luz?'),
-        si('2 000 vatios hora'),
-        no('1 002 vatios hora', 'Sumar mezcla vatios con horas. Piensa cuánto gasta en una hora y cuántas horas van.'),
-      ]),
-      30: q('A un bombillo con su pila le agregas otro igual en serie. ¿Cómo brillan ahora?', [
-        no('Igual que antes', 'Ahora el camino tiene el doble de estorbo. ¿Pasa la misma corriente?'),
-        no('Más, porque son dos', 'Dos bombillos no traen más empuje: la pila es la misma. ¿Qué le pasa a la corriente con más resistencia?'),
-        si('Menos cada uno'),
-      ], 'Y en paralelo la historia es otra. Mira.'),
-      32: q('Enchufas plancha, horno y secador a la vez y «se va la luz» en ese cuarto. ¿Qué crees que pasó?', [
-        no('Se acabó la electricidad de la casa', 'El resto de la casa sigue con luz. Algo cortó solo ese circuito: ¿para proteger qué?'),
-        no('Un aparato dañó a los otros', 'Al subir el interruptor, todos funcionan otra vez. No se dañaron: ¿qué se sumó al conectarlos juntos?'),
-        si('Pasó demasiada corriente y un interruptor cortó'),
-      ], 'Ese corte te cuida el cable. Mira cómo.'),
-      34: q('La corriente sale de la pila, pasa por el bombillo y regresa. ¿Cuánta corriente vuelve a la pila?', [
-        no('Menos: el bombillo gasta una parte', 'El bombillo gasta algo, sí, pero ¿qué? El agua que mueve un molino, ¿sale en menor cantidad?'),
-        no('Nada: se consume toda', 'Si no volviera nada, el camino no sería cerrado. ¿Qué necesitaba un circuito para funcionar?'),
-        si('La misma'),
-      ], 'Es una de las ideas que más engañan. Hay otras dos.'),
-      36: q('En un problema de dos bombillos, antes de mirar las opciones, ¿qué es lo primero que conviene identificar?', [
-        no('Cuál bombillo es más grande', 'El tamaño no dice por dónde pasa la carga. ¿Qué decide si lo que le pasa a uno afecta al otro?'),
-        si('Si están en serie o en paralelo'),
-        no('Cuántos voltios tiene la pila', 'El voltaje importa después. Antes hay que saber cuántos caminos tiene la carga.'),
-      ], 'Con eso se caen casi todas las opciones falsas.'),
+//#archivo js/tres-icf-cn-atomo.js
+// Maqueta 3D del mundo «Átomo y Enlaces» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Un átomo de Bohr que se
+// arma con mandos (protones, neutrones, electrones y sus capas), los niveles de energía con su luz, y los enlaces: el sodio
+// que entrega su electrón al cloro, un par compartido que se corre hacia el que más jala, el mar de electrones de un metal,
+// un bombillo que prueba muestras y las cargas de un compuesto iónico que suman cero.
+TRES.escenas['icf-cn-atomo'] = (() => {
+  const EL = [null, ['H', 'hidrógeno'], ['He', 'helio'], ['Li', 'litio'], ['Be', 'berilio'], ['B', 'boro'], ['C', 'carbono'], ['N', 'nitrógeno'],
+    ['O', 'oxígeno'], ['F', 'flúor'], ['Ne', 'neón'], ['Na', 'sodio'], ['Mg', 'magnesio'], ['Al', 'aluminio'], ['Si', 'silicio'], ['P', 'fósforo'],
+    ['S', 'azufre'], ['Cl', 'cloro'], ['Ar', 'argón'], ['K', 'potasio'], ['Ca', 'calcio']];
+  const NEU = [0, 0, 2, 4, 5, 6, 6, 7, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 22, 20, 20];   // neutrones del isótopo común
+  const capas = e => [Math.min(e, 2), Math.min(Math.max(e - 2, 0), 8), Math.min(Math.max(e - 10, 0), 8), Math.max(e - 18, 0)];
+  const R = [1.1, 1.85, 2.6, 3.3], Y = 1.6;
+  const carga = q => (q === 0 ? 'neutro' : `carga ${Math.abs(q)}${q > 0 ? '+' : '−'}`);
+  const rnd = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const tri = u => { const f = u - Math.floor(u); return f < 0.5 ? f * 2 : 2 - f * 2; };
+
+  // Herramientas comunes: piezas que se redibujan (c.dib), movimiento de cada cuadro (c.mueve) y mandos sobre un riel.
+  function base(T) {
+    T.piso({ y: 0 });
+    T.caja({ t: [10.6, 0.24, 6.6], c: 'n', en: [0, -0.12, 0], redondo: 0.05, rugoso: 0.9 });
+    const c = { g: T.grupo(), dyn: [], etqs: [], mueve: null, dib: null };
+    c.pz = (tipo, op = {}) => { const o = T[tipo]({ dentro: c.g, ...op }); c.dyn.push(o); return o; };
+    c.tz = (tipo, pts, op = {}) => { const o = T[tipo](pts, { dentro: c.g, ...op }); c.dyn.push(o); return o; };
+    c.fl = (de, a, op = {}) => { const o = T.flecha(de, a, { dentro: c.g, ...op }); c.dyn.push(o); return o; };
+    c.et = (t, op = {}) => { const e = T.etiqueta(t, op); c.etqs.push(e); return e; };
+    c.limpia = () => { c.mueve = null; c.dyn.forEach(o => T.quita(o)); c.etqs.forEach(e => e.quita()); c.dyn = []; c.etqs = []; };
+    c.redib = () => { c.limpia(); if (c.dib) c.dib(); };
+    c.escena = dib => { c.dib = dib; c.redib(); };
+    let antes = null;
+    T.cada(t => { const dt = antes == null ? 0 : Math.min(0.05, t - antes); antes = t; if (c.mueve) c.mueve(t, dt); });
+    c.mando = op => {
+      const [x0, x1] = op.x || [-4.4, -0.8], z = op.z ?? 3.5;
+      T.caja({ t: [x1 - x0 + 0.5, 0.08, 0.2], c: 'gris', en: [(x0 + x1) / 2, 0.06, z], redondo: 0.45 });
+      const bola = T.esfera({ r: 0.25, c: op.c || 'b', en: [x0, 0.32, z] });
+      T.etiqueta(op.nombre, { en: [(x0 + x1) / 2, 0.85, z], cls: 'eje' });
+      return T.arrastra(bola, { eje: 'x', de: op.de, a: op.a, paso: op.paso || 1, valor: op.valor, nombre: op.nombre, texto: op.texto || (v => String(v)),
+        mapa: v => x0 + (v - op.de) / (op.a - op.de) * (x1 - x0), al: v => { op.al(v); c.redib(); } });
+    };
+    return c;
+  }
+
+  // Átomo: núcleo con protones (azules) y neutrones (grises); electrones (lima) en sus capas. Devuelve los electrones.
+  function atomo(c, { p, n, e, en = [0, Y, 0], abierto = false }) {
+    const N = p + n, rr = N > 1 ? 0.2 * Math.cbrt(N) * (abierto ? 2.8 : 1) : 0;
+    let quedan = p;
+    for (let k = 0; k < N; k++) {
+      const y = N > 1 ? 1 - 2 * (k + 0.5) / N : 0, r = Math.sqrt(Math.max(0, 1 - y * y)), th = k * 2.39996;
+      const esP = quedan > 0 && (k % 2 === 0 || N - k <= quedan);
+      if (esP) quedan--;
+      c.pz('esfera', { r: 0.19, c: esP ? 'a' : 'gris', en: [en[0] + rr * r * Math.cos(th), en[1] + rr * y, en[2] + rr * r * Math.sin(th)] });
+    }
+    const els = [];
+    capas(e).forEach((m, s) => {
+      if (!m) return;
+      c.pz('toro', { r: R[s], grosor: 0.018, c: 'gris', en, rot: [Math.PI / 2, 0, 0], opac: 0.55, sombra: false });
+      for (let j = 0; j < m; j++) {
+        const f = j / m * Math.PI * 2 + s * 0.6;
+        els.push({ o: c.pz('esfera', { r: 0.12, c: 'd', brillo: true, en: [en[0] + R[s] * Math.cos(f), en[1], en[2] + R[s] * Math.sin(f)] }), s, f });
+      }
+    });
+    c.mueve = t => els.forEach(q => { const a = q.f + t * 0.5 / (q.s + 1); q.o.position.set(en[0] + R[q.s] * Math.cos(a), en[1], en[2] + R[q.s] * Math.sin(a)); });
+    return els;
+  }
+  // Nombre del elemento y cuenta de partículas, arriba del átomo.
+  function rotulos(c, st, extra) {
+    const el = EL[st.p] || ['?', '?'];
+    c.et(`${el[1]} (${el[0]})`, { en: [0, 4.1, 0], cls: 'grande' });
+    c.et(`${st.p} protones · ${st.n} neutrones · ${st.e} electrones`, { en: [0, 3.55, 0] });
+    if (extra) c.et(extra, { en: [0, 3.1, 0], cls: 'num' });
+  }
+  const dibAtomo = (c, extra) => () => { atomo(c, { ...c.st, abierto: c.abierto }); rotulos(c, c.st, extra && extra()); };
+  const CAM = [[0, 7.2, 8.6], [0, 1.6, 0]];
+
+  // Enlaces: dos átomos con su nube; el par de electrones se corre hacia el que más jala.
+  const ATS = [['Na', 0.9, 'sodio'], ['H', 2.2, 'hidrógeno'], ['C', 2.6, 'carbono'], ['Cl', 3.2, 'cloro']];
+
+  return {
+    titulo: 'Átomos y enlaces en 3D: arrastra para girar, toca las piezas y mueve los mandos',
+    camara: { en: CAM[0], mira: CAM[1] },
+    orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+    monta(T) {
+      const c = base(T);
+      c.st = { p: 6, n: 6, e: 6 };
+      c.abierto = false;
+      c.escena(dibAtomo(c));
+      return c;
     },
-    final: { elige: 'Para cerrar: en casa hay un televisor y una lámpara enchufados. Apagas la lámpara y el televisor sigue igual. ¿Qué te dice eso del circuito?', opciones: [
-      no('Que están en serie', 'En serie, apagar uno corta el único camino. ¿Eso fue lo que le pasó al televisor?'),
-      no('Que el televisor trae su propia pila', 'Los dos toman de la misma toma. Piensa cuántos caminos cerrados hay hacia ella.'),
-      si('Que están en paralelo: cada uno con su camino'),
-    ], bien: 'Camino cerrado, ley de Ohm, serie y paralelo: ya lees un circuito.' },
-    nota: 'El agua en la tubería es una comparación: ayuda a pensar, pero los electrones no son agua. Los circuitos de las figuras son ideales: cables sin resistencia y pilas que no se gastan.',
+    actos: {
+      'icf-cn-atomo-1': {
+        0: {
+          invita: 'Este es un átomo de carbono, aumentado millones de veces. Toca el centro para abrirlo y toca después la órbita de afuera. ¿Qué hay en el medio y qué gira alrededor?',
+          pon(T, c) {
+            c.st = { p: 6, n: 6, e: 6 }; c.abierto = false; c.visto = { nuc: false, capa: false };
+            c.escena(dibAtomo(c, () => (c.abierto ? 'protones (azules) y neutrones (grises)' : '')));
+            T.camara(CAM[0], CAM[1], 700);
+            const nuc = T.esfera({ r: 0.8, c: 'blanco', en: [0, Y, 0], opac: 0.06, sombra: false });
+            T.toca(nuc, () => {
+              c.abierto = !c.abierto; c.visto.nuc = true; c.redib();
+              T.dice(c.abierto ? 'El núcleo: 6 protones con carga positiva y 6 neutrones sin carga, bien apretados.' : 'Cerrado otra vez: el núcleo es diminuto comparado con todo el átomo.');
+            });
+            const capa = T.toro({ r: R[1], grosor: 0.28, c: 'blanco', en: [0, Y, 0], rot: [Math.PI / 2, 0, 0], opac: 0.06, sombra: false });
+            T.toca(capa, () => { c.visto.capa = true; T.dice('Electrones: carga negativa, girando lejos del núcleo. Entre ellos y el núcleo casi todo es vacío.'); });
+          },
+          meta: { cumple: c => c.visto.nuc && c.visto.capa, bien: 'Eso es: en el centro, el núcleo con protones y neutrones; alrededor, los electrones. Y casi todo lo demás es espacio vacío.', resuelve(c) { c.visto.nuc = c.visto.capa = true; } },
+        },
+        5: {
+          invita: 'Arma un núcleo de carbono con masa 12. Mueve el mando de protones y mira cómo cambia el nombre; luego mueve el de neutrones y mira la masa.',
+          pon(T, c) {
+            c.st = { p: 5, n: 4, e: 5 }; c.abierto = false;
+            c.dib = dibAtomo(c, () => `masa = ${c.st.p} + ${c.st.n} = ${c.st.p + c.st.n}`);
+            c.mando({ nombre: 'Protones', de: 1, a: 10, valor: 5, x: [-4.4, -0.8], al: v => { c.st.p = v; c.st.e = v; } });
+            c.mando({ nombre: 'Neutrones', de: 0, a: 10, valor: 4, x: [0.8, 4.4], c: 'gris', al: v => { c.st.n = v; } });
+            c.redib(); T.camara(CAM[0], CAM[1], 700);
+          },
+          meta: { cumple: c => c.st.p === 6 && c.st.n === 6, bien: 'Seis protones lo hacen carbono y, con seis neutrones, la masa es 6 + 6 = 12. Los protones deciden el elemento; la masa suma protones y neutrones.', resuelve(c) { c.st = { p: 6, n: 6, e: 6 }; c.redib(); } },
+        },
+        10: {
+          invita: 'Agrega electrones con el mando, de uno en uno, y mira en qué capa se acomoda cada uno. Busca el átomo que deja llenas sus dos primeras capas.',
+          pon(T, c) {
+            c.st = { p: 1, n: 0, e: 1 }; c.abierto = false;
+            c.dib = dibAtomo(c, () => `capas: ${capas(c.st.e).filter(Boolean).join(' · ')}`);
+            c.mando({ nombre: 'Electrones', de: 1, a: 18, valor: 1, x: [-3, 3], c: 'd', al: v => { c.st = { p: v, n: NEU[v], e: v }; } });
+            c.redib(); T.camara([0, 8, 8.5], CAM[1], 700);
+          },
+          meta: { cumple: c => c.st.e === 10, bien: 'El neón: 2 electrones en la primera capa y 8 en la segunda, las dos llenas. El que sigue, el sodio, ya tiene que abrir una tercera.', resuelve(c) { c.st = { p: 10, n: 10, e: 10 }; c.redib(); } },
+        },
+        12: {
+          invita: 'Toca la llama para darle energía al átomo y mira qué hace el electrón. Después toca el electrón para que regrese a su nivel. ¿Qué sale cuando baja?',
+          pon(T, c) {
+            const RN = [0.9, 1.6, 2.3, 3.0];
+            c.nivel = 1; c.destellos = 0; c.rE = RN[0];
+            c.escena(() => {
+              for (let k = 0; k < 7; k++) c.pz('esfera', { r: 0.17, c: k % 2 ? 'gris' : 'a', en: [0.16 * Math.cos(k * 2.4), Y + 0.16 * Math.sin(k * 1.7), 0.16 * Math.sin(k * 2.4)] });
+              RN.forEach((r, s) => c.pz('toro', { r, grosor: 0.02, c: 'gris', en: [0, Y, 0], rot: [Math.PI / 2, 0, 0], opac: 0.5, sombra: false }));
+              ['nivel 1', 'nivel 4'].forEach((t, k) => c.et(t, { en: [RN[k * 3] + 0.2, Y + 0.35, 0], cls: 'eje' }));
+              c.et('más lejos del núcleo, más energía', { en: [0, 3.6, 0] });
+            });
+            const el = T.esfera({ r: 0.16, c: 'd', brillo: true, en: [RN[0], Y, 0] });
+            T.cada(t => el.position.set(c.rE * Math.cos(t * 0.5), Y, c.rE * Math.sin(t * 0.5)));
+            const ir = n => { const r0 = c.rE, r1 = RN[n - 1]; c.nivel = n; return T.tween(600, k => { c.rE = r0 + (r1 - r0) * k; }); };
+            const llama = T.cono({ r: 0.4, h: 0.9, c: 'oro', brillo: true, en: [-4, 0.5, 1.6] });
+            T.etiqueta('energía', { obj: llama, off: [0, 0.9, 0], cls: 'eje' });
+            T.toca(llama, () => {
+              if (c.nivel >= 4) { T.dice('Ya está en el nivel más alto que dibujamos. Ahora toca el electrón.'); return; }
+              ir(c.nivel + 1); T.dice(`Recibió energía: el electrón subió al nivel ${c.nivel}. Allá arriba es inestable.`);
+            });
+            T.toca(el, () => {
+              const salto = c.nivel - 1;
+              if (!salto) { T.dice('Está en su nivel de abajo: primero dale energía con la llama.'); return; }
+              const luz = T.esfera({ r: 0.12 + 0.08 * salto, c: 'oro', brillo: true, en: [el.position.x, Y, el.position.z] });
+              T.anima(luz, { en: [el.position.x * 2.4, Y + 1 + salto * 0.4, el.position.z * 2.4], esc: 1.6 + salto * 0.4, opac: 0 }, 1500).then(() => T.quita(luz));
+              ir(1); c.destellos++;
+              T.dice(`Bajó ${salto} ${salto > 1 ? 'niveles' : 'nivel'} y devolvió la energía como luz${salto === 3 ? ': el salto más grande, la luz de más energía' : ''}.`);
+            });
+            T.camara([0, 6.8, 8], [0, 1.6, 0], 700);
+          },
+          meta: { cumple: c => c.destellos >= 1, bien: 'Al recibir energía el electrón subió de nivel; al regresar la devolvió como luz. Entre más grande el salto, más energía lleva esa luz.', resuelve(c) { c.destellos = 1; c.nivel = 1; } },
+        },
+        14: {
+          invita: 'Este es litio: 3 protones, 4 neutrones y 3 electrones. Mueve los mandos y conviértelo en un ion de carga 1+. Fíjate si sigue siendo litio.',
+          pon(T, c) {
+            c.st = { p: 3, n: 4, e: 3 }; c.abierto = false;
+            c.dib = dibAtomo(c, () => `masa ${c.st.p + c.st.n} · ${carga(c.st.p - c.st.e)}`);
+            c.mando({ nombre: 'Neutrones', de: 2, a: 6, valor: 4, x: [-4.4, -0.8], c: 'gris', al: v => { c.st.n = v; } });
+            c.mando({ nombre: 'Electrones', de: 0, a: 6, valor: 3, x: [0.8, 4.4], c: 'd', al: v => { c.st.e = v; } });
+            c.redib(); T.camara(CAM[0], CAM[1], 700);
+          },
+          meta: { cumple: c => c.st.p === 3 && c.st.e === 2, bien: 'Con un electrón menos es Li⁺: 3 positivos contra 2 negativos, carga 1+. Sigue siendo litio porque los protones no cambiaron. Cambiar neutrones da un isótopo; cambiar electrones, un ion.', resuelve(c) { c.st.e = 2; c.redib(); } },
+        },
+        17: {
+          invita: 'Este es sodio, con un solo electrón en su última capa. Mueve el mando de electrones hasta que su última capa quede completa por el camino más corto.',
+          pon(T, c) {
+            c.st = { p: 11, n: 12, e: 11 }; c.abierto = false;
+            c.dib = dibAtomo(c, () => { const cs = capas(c.st.e).filter(Boolean); return `última capa: ${cs[cs.length - 1] || 0} · ${carga(c.st.p - c.st.e)}`; });
+            c.mando({ nombre: 'Electrones', de: 7, a: 14, valor: 11, x: [-3, 3], c: 'd', al: v => { c.st.e = v; } });
+            c.redib(); T.camara([0, 8, 9], CAM[1], 700);
+          },
+          meta: { cumple: c => c.st.e === 10, bien: 'Soltó su único electrón externo y quedó con 10, como el neón: capa completa y carga 1+. Conseguir siete le costaría mucho más.', resuelve(c) { c.st.e = 10; c.redib(); } },
+        },
+      },
+      'icf-cn-atomo-2': {
+        0: {
+          invita: 'A la izquierda, sodio, con un electrón suelto afuera; a la derecha, cloro. Toca el sodio y mira adónde va su electrón y qué carga queda en cada uno.',
+          pon(T, c) {
+            c.entregado = false; c.dib = null; c.limpia();
+            const na = T.grupo({ en: [-2.2, Y, 0] }), cl = T.grupo({ en: [2.2, Y, 0] });
+            T.esfera({ r: 0.5, c: 'a', dentro: na }); T.esfera({ r: 1.3, c: 'a1', opac: 0.16, dentro: na, sombra: false });
+            T.esfera({ r: 0.55, c: 'b', dentro: cl }); T.esfera({ r: 1.1, c: 'b1', opac: 0.16, dentro: cl, sombra: false });
+            const eNa = T.etiqueta('Na · neutro', { obj: na, off: [0, 1.7, 0], cls: 'grande' }), eCl = T.etiqueta('Cl · neutro', { obj: cl, off: [0, 1.6, 0], cls: 'grande' });
+            const el = T.esfera({ r: 0.15, c: 'd', brillo: true, en: [-0.9, Y, 0] });
+            c.ec = -2.2; c.er = 1.3;
+            T.cada(t => el.position.set(c.ec + c.er * Math.cos(t * 1.1), Y + 0.15 * Math.sin(t * 2.2), c.er * Math.sin(t * 1.1)));
+            T.toca(na, () => {
+              if (c.entregado) { T.dice('Ya lo entregó: ahora quedan con cargas opuestas y se atraen.'); return; }
+              c.entregado = true;
+              T.tween(1800, k => {
+                const a = Math.min(1, k * 2), b = Math.max(0, k * 2 - 1), xNa = -2.2 + 0.7 * b, xCl = 2.2 - 0.7 * b;
+                na.position.x = xNa; cl.position.x = xCl; c.ec = xNa + (xCl - xNa) * a; c.er = 1.3 - 0.2 * a;
+              });
+              eNa.texto('Na⁺ · perdió uno'); eCl.texto('Cl⁻ · ganó uno');
+              T.dice('El sodio le regaló su electrón al cloro. Quedan Na⁺ y Cl⁻: cargas opuestas que se atraen.');
+            });
+            T.camara([0, 5.5, 8.5], [0, 1.6, 0], 700);
+          },
+          meta: { cumple: c => c.entregado, bien: 'El sodio regaló su electrón y el cloro lo recibió: quedaron Na⁺ y Cl⁻, y las cargas opuestas los pegan. Así es el enlace iónico.', resuelve(c) { c.entregado = true; } },
+        },
+        11: {
+          invita: 'A la derecha hay cloro, que jala los electrones con 3.2. Mueve el mando para cambiar el átomo de la izquierda y busca uno con el que el par quede justo en el medio.',
+          pon(T, c) {
+            c.idx = 0;
+            c.dib = () => {
+              const [sim, en, nom] = ATS[c.idx], dif = +(3.2 - en).toFixed(1), ion = dif >= 1.8;
+              c.pz('esfera', { r: 0.55, c: 'a', en: [-2.2, Y, 0] }); c.pz('esfera', { r: 1.15, c: 'a1', opac: 0.14, en: [-2.2, Y, 0], sombra: false });
+              c.pz('esfera', { r: 0.55, c: 'b', en: [2.2, Y, 0] }); c.pz('esfera', { r: 1.15, c: 'b1', opac: 0.14, en: [2.2, Y, 0], sombra: false });
+              if (!ion) c.tz('linea', [[-1.6, Y, 0], [1.6, Y, 0]], { r: 0.05, c: 'gris' });
+              const x = ion ? 1.25 : dif / 1.8 * 1.1;
+              const par = [c.pz('esfera', { r: 0.15, c: 'd', brillo: true, en: [x, Y + 0.25, 0] }), c.pz('esfera', { r: 0.15, c: 'd', brillo: true, en: [x, Y - 0.25, 0] })];
+              c.mueve = t => par.forEach((o, k) => o.position.set(x + 0.08 * Math.sin(t * 3 + k), Y + (k ? -0.25 : 0.25), 0.1 * Math.cos(t * 2.5 + k)));
+              c.et(`${nom} (${sim}) · jala ${en}`, { en: [-2.2, 3.1, 0] });
+              c.et('cloro (Cl) · jala 3.2', { en: [2.2, 3.1, 0] });
+              c.et(dif === 0 ? 'jalan igual: covalente apolar' : ion ? `diferencia ${dif}: el cloro se lo lleva, iónico` : `diferencia ${dif}: covalente polar`, { en: [0, 3.9, 0], cls: 'grande' });
+              if (dif > 0) c.et(ion ? 'Cl⁻' : 'δ−', { en: [2.2, 0.25, 0.9], cls: 'signo' });
+            };
+            c.mando({ nombre: 'Átomo de la izquierda', de: 0, a: 3, valor: 0, x: [-3, 3], c: 'a', texto: v => ATS[v][2], al: v => { c.idx = v; } });
+            c.redib(); T.camara([0, 5.5, 8.5], [0, 1.6, 0], 700);
+          },
+          meta: { cumple: c => c.idx === 3, bien: 'Dos cloros jalan igual, 3.2 y 3.2: el par queda en el medio, covalente apolar. Si uno jala un poco más, se corre hacia él; si jala muchísimo más, se lo lleva: iónico.', resuelve(c) { c.idx = 3; c.redib(); } },
+        },
+        14: {
+          invita: 'Este es un trozo de cobre por dentro: átomos en fila y electrones sueltos. Toca la fila de arriba para correrla un puesto y mira si el metal se rompe.',
+          pon(T, c) {
+            c.corridas = 0; c.dib = null; c.limpia();
+            const filas = [0, 1, 2].map(f => { const g = T.grupo({ en: [0, 0.6 + f * 0.85, 0] }); for (let i = 0; i < 6; i++) T.esfera({ r: 0.36, c: 'a', en: [-2.5 + i, 0, 0], dentro: g }); return g; });
+            const arriba = filas[2];
+            T.etiqueta('átomos de cobre (sin sus electrones externos)', { en: [0, 3.2, 0] });
+            const libres = Array.from({ length: 26 }, (_, k) => T.esfera({ r: 0.09, c: 'd', brillo: true, sombra: false, en: [0, 1, 0] }));
+            T.cada(t => libres.forEach((o, k) => o.position.set(-3.1 + 6.2 * tri(t * (0.05 + 0.06 * rnd(k, 1)) + rnd(k, 2)), 0.3 + 2.3 * tri(t * (0.07 + 0.05 * rnd(k, 3)) + rnd(k, 4)), -0.6 + 1.2 * tri(t * 0.08 + rnd(k, 5)))));
+            T.etiqueta('electrones libres', { en: [3.9, 2.4, 0], cls: 'eje' });
+            T.toca(arriba, () => {
+              c.corridas++;
+              T.anima(arriba, { en: [c.corridas % 2 ? 1 : 0, arriba.position.y, 0] }, 700, { resorte: true });
+              T.dice('La capa resbaló un puesto y el mar de electrones la sigue uniendo: se dobla, no se parte.');
+            });
+            T.camara([0, 4.5, 8.5], [0, 1.4, 0], 700);
+          },
+          meta: { cumple: c => c.corridas >= 1, bien: 'La fila resbaló y el mar de electrones la siguió uniendo: por eso un metal se dobla sin partirse. Y esos electrones sueltos son los que conducen.', resuelve(c) { c.corridas = 1; } },
+        },
+        16: {
+          invita: 'Toca cada una de las cuatro muestras para meterla al circuito. Mira con cuáles prende el bombillo y qué tienen por dentro las que lo prenden.',
+          pon(T, c) {
+            const MU = [['sal sólida', 'fija'], ['sal en agua', 'iones'], ['azúcar en agua', 'neutra'], ['cobre', 'metal']];
+            c.sel = -1; c.probadas = {};
+            T.cilindro({ r: 0.35, h: 1.4, c: 'a', en: [-3.8, 0.6, -1.4], rot: [0, 0, Math.PI / 2] });
+            const bulbo = T.esfera({ r: 0.5, c: 'oro', opac: 0.85, en: [0, 3.2, -1.6] }); T.cilindro({ r: 0.22, h: 0.4, c: 'gris', en: [0, 2.6, -1.6] });
+            T.linea([[-3.1, 0.6, -1.4], [-0.45, 0.6, -1.4], [-0.45, 2.3, 0.2]], { r: 0.04, c: 'gris' });
+            T.linea([[-4.5, 0.6, -1.4], [-4.8, 0.6, -2.4], [0, 0.6, -2.4], [0, 2.4, -1.6]], { r: 0.04, c: 'gris' });
+            T.linea([[0, 2.4, -1.6], [0.45, 2.4, -0.6], [0.45, 2.3, 0.2]], { r: 0.04, c: 'gris' });
+            T.cilindro({ r: 1, h: 1.6, c: 'b1', opac: 0.15, en: [0, 0.82, 0.2], sombra: false });
+            [-0.45, 0.45].forEach(x => T.cilindro({ r: 0.06, h: 1.8, c: 'gris', en: [x, 1.4, 0.2] }));
+            MU.forEach(([nom], k) => {
+              const pad = T.caja({ t: [1.7, 0.25, 0.8], c: 'n1', en: [-3.75 + k * 2.5, 0.15, 2.6], redondo: 0.3 });
+              T.etiqueta(nom, { obj: pad, off: [0, 0.5, 0] });
+              T.toca(pad, () => {
+                c.sel = k; c.probadas[k] = true; c.redib();
+                T.dice(k === 0 ? 'Sal sólida: hay iones, pero fijos en la red. El bombillo no prende.' : k === 1 ? 'Sal disuelta: los iones quedaron sueltos y se mueven. ¡Prende!'
+                  : k === 2 ? 'Azúcar disuelta: moléculas sin carga. No prende.' : 'Cobre: electrones libres que corren. ¡Prende, aun sólido!');
+              });
+            });
+            c.dib = () => {
+              const prende = c.sel === 1 || c.sel === 3, cs = [];
+              T.brillo(bulbo, prende, 'oro');
+              if (c.sel === 1 || c.sel === 2) c.pz('cilindro', { r: 0.92, h: 1.2, c: 'b', opac: 0.22, en: [0, 0.65, 0.2], sombra: false });
+              if (c.sel === 0) for (let k = 0; k < 18; k++) c.pz('esfera', { r: 0.13, c: (k + Math.floor(k / 3)) % 2 ? 'a' : 'b', en: [-0.3 + (k % 3) * 0.3, 0.3 + Math.floor(k / 9) * 0.3, -0.1 + (Math.floor(k / 3) % 3) * 0.3] });
+              if (c.sel === 1) for (let k = 0; k < 10; k++) cs.push(c.pz('esfera', { r: 0.12, c: k % 2 ? 'a' : 'b', en: [0, 0.6, 0.2] }));
+              if (c.sel === 2) for (let k = 0; k < 6; k++) { const g = c.pz('grupo', { en: [0, 0.6, 0.2] }); T.esfera({ r: 0.12, c: 'gris', en: [-0.1, 0, 0], dentro: g }); T.esfera({ r: 0.1, c: 'blanco', en: [0.12, 0.05, 0], dentro: g }); cs.push(g); }
+              if (c.sel === 3) { c.pz('caja', { t: [1.3, 0.4, 0.5], c: 'gris', en: [0, 0.4, 0.2], metal: 0.6 }); for (let k = 0; k < 8; k++) cs.push(c.pz('esfera', { r: 0.07, c: 'd', brillo: true, en: [0, 0.65, 0.2] })); }
+              c.mueve = t => cs.forEach((o, k) => o.position.set(c.sel === 3 ? -0.6 + 1.2 * tri(t * 0.15 + k / 8) : -0.6 + 1.2 * tri(t * (0.06 + 0.04 * rnd(k, 1)) + rnd(k, 2)),
+                c.sel === 3 ? 0.65 : 0.25 + 0.75 * tri(t * (0.05 + 0.04 * rnd(k, 3)) + rnd(k, 4)), 0.2 + (c.sel === 3 ? 0 : -0.5 + tri(t * 0.07 + rnd(k, 5)))));
+              c.et(c.sel < 0 ? 'toca una muestra' : prende ? 'el bombillo prende' : 'el bombillo no prende', { en: [0, 4.1, -1.6], cls: 'grande' });
+            };
+            c.redib(); T.camara([0, 6.5, 9], [0, 1.4, 0], 700);
+          },
+          meta: { cumple: c => Object.keys(c.probadas).length >= 4, bien: 'Prendió con el cobre y con la sal disuelta: los dos tienen cargas que se mueven. La sal sólida tiene iones, pero fijos; el azúcar disuelta no tiene cargas.', resuelve(c) { c.probadas = { 0: 1, 1: 1, 2: 1, 3: 1 }; } },
+        },
+        24: {
+          invita: 'El bario entrega 2 electrones y cada yodo recibe solo 1. Mueve el mando de los yodos hasta que la suma de las cargas dé cero y no sobre ningún electrón.',
+          pon(T, c) {
+            c.nI = 1;
+            c.dib = () => {
+              const ba = [0, Y, 0];
+              c.pz('esfera', { r: 0.62, c: 'c', en: ba });
+              c.et(c.nI >= 2 ? 'Ba²⁺' : 'Ba · le queda un electrón', { en: [0, Y + 1, 0], cls: 'grande' });
+              for (let i = 0; i < c.nI; i++) {
+                // un yodo: a la derecha; varios: en fila por delante del bario
+                const pos = c.nI === 1 ? [2.4, Y, 0] : [(i - (c.nI - 1) / 2) * 2.2, Y, 1.9];
+                c.pz('esfera', { r: 0.55, c: 'b', en: pos });
+                c.et(i < 2 ? 'I⁻' : 'I · sin electrón', { en: [pos[0], Y + 0.95, pos[2]], cls: i < 2 ? 'signo' : 'eje' });
+                if (i < 2) c.fl([pos[0] * 0.2, Y, pos[2] * 0.2], [pos[0] * 0.78, Y, pos[2] * 0.78], { c: 'd', r: 0.04 });
+              }
+              const suma = 2 - Math.min(c.nI, 2);
+              c.et(`suma de cargas: +2 ${Array.from({ length: Math.min(c.nI, 2) }, () => '− 1').join(' ')} = ${suma ? '+' + suma : '0'}${c.nI > 2 ? ' · sobra un yodo' : ''}`, { en: [0, 3.9, 0], cls: 'grande' });
+            };
+            c.mando({ nombre: 'Yodos', de: 1, a: 4, valor: 1, x: [-3, 3], c: 'b', al: v => { c.nI = v; } });
+            c.redib(); T.camara([0, 6.5, 8.5], [0, 1.6, 0], 700);
+          },
+          meta: { cumple: c => c.nI === 2, bien: 'Con dos yodos cada electrón del bario tiene adónde llegar: +2 − 1 − 1 = 0. Por eso la fórmula es BaI₂.', resuelve(c) { c.nI = 2; c.redib(); } },
+        },
+      },
+    },
   };
 })();
 ;
-//#archivo js/tutor-icf-cn-atomo-1.js
-// Clase con tutor de icf-cn-atomo-1 (partículas del átomo, modelos, capas, niveles y luz, isótopos e iones, octeto,
-// tabla periódica). Los errores son ideas previas reales: «el átomo es una bolita maciza», «el ion es otro elemento».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-atomo-1'] = {
-    saludo: 'Hoy vas a mirar dentro del átomo: qué lo hace ser carbono o hierro, por qué casi todo es vacío y de dónde sale el color de los fuegos artificiales. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('El núcleo del átomo es positivo y alrededor giran unas partículas. ¿Qué carga tienen esas de afuera?', [
-        no('Positiva, como el núcleo', 'Las cargas iguales se rechazan. Si fueran positivas, ¿se quedarían cerca del núcleo?'),
-        si('Negativa'),
-        no('Ninguna: son neutras', 'Algo tiene que mantenerlas amarradas al núcleo. Piensa en un imán: ¿qué se atrae?'),
-      ], 'Mira de qué está hecho todo.'),
-      3: q('Si un átomo fuera del tamaño de un estadio de fútbol, ¿qué tan grande sería su núcleo?', [
-        no('Como medio estadio', 'Casi todo el átomo es vacío. ¿Cabría eso con un núcleo tan gordo?'),
-        no('Como la cancha completa', 'Si el núcleo llenara la cancha, no habría espacio para que los electrones anden lejos.'),
-        si('Como una canica en el centro'),
-      ], 'Mira cuánto hay que partir el milímetro.'),
-      4: { pistas: ['Ubica las dos líneas entre las que cae el 100.'] },
-      5: q('Un átomo tiene 6 protones. Si le agregas un protón más, ¿qué pasa?', [
-        no('Sigue siendo el mismo, solo más pesado', 'Más pesado sí, pero los protones dicen algo más importante. ¿Qué identifican?'),
-        si('Se vuelve otro elemento'),
-        no('Queda con carga, como un ion', 'Los iones cambian sus electrones, no su núcleo. Aquí cambió algo dentro del núcleo.'),
-      ], 'Mira qué decide cada partícula.'),
-      6: { pistas: ['La masa cuenta protones y neutrones juntos.', 'Neutro quiere decir tantas cargas negativas como positivas.'] },
-      7: { antes: [{ solo: 'cero', di: 'Tres preguntas en orden: ¿cuántos protones tiene el carbono? ¿Cuántos neutrones faltan para llegar a 14? ¿Cuántos electrones lo dejan neutro?' }] },
-      8: {
-        antes: [{ elige: 'Disparas balas diminutas contra una lámina de oro muy delgada. ¿Qué crees que pasa con casi todas?', opciones: [
-          no('Rebotan, porque el oro es macizo', 'Si los átomos fueran bolitas macizas pegadas, rebotarían. Pero el experimento mostró otra cosa.'),
-          si('Pasan derecho'),
-          no('Se quedan pegadas en el oro', 'Van muy rápido. ¿Qué tendría que haber adentro para atraparlas a todas?'),
-        ], bien: 'Mira cómo cambió la idea del átomo.' }],
-        despues: [{ vamos: 8, otra: 'Es como armar un rompecabezas sin ver la caja: cada pieza nueva obliga a corregir el dibujo, sin que el anterior fuera tonto.' }],
+//#archivo js/tres-icf-cn-celula.js
+// Maqueta 3D del mundo «La Célula» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Varios montajes sobre la mesa,
+// armados una vez y mostrados de a uno (c.muestra): una célula grande con sus partes, tres clases de célula, una célula en un
+// tanque de agua con sal (ósmosis y pared), los niveles del cuerpo, el termostato del cuerpo, la glucosa y la insulina, la
+// escalera del ADN y el ribosoma que lee de tres en tres.
+TRES.escenas['icf-cn-celula'] = {
+  titulo: 'La célula en 3D: arrastra para girar, toca sus partes y mueve los mandos',
+  camara: { en: [0, 7.5, 9], mira: [0, 0.6, 0] },
+  orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+  monta(T) {
+    T.piso({ y: 0 });
+    const c = { g: {}, tocadas: new Set(), elegida: '', out: 5, pared: false, vioSin: false, nivel: 0, sudor: 0, glu: 90, comio: false, abajo: [], pos: 0 };
+    // azar fijo: siempre las mismas posiciones
+    const az = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const base = g => T.caja({ t: [10.4, 0.3, 5.6], c: 'n', en: [0, -0.15, 0], dentro: g, redondo: 0.06, rugoso: 0.9 });
+
+    // --- una célula vegetal grande: pared, membrana, citoplasma y núcleo (se tocan) ---
+    const una = c.g.una = T.grupo(); base(una);
+    const pared = T.caja({ t: [4.6, 3.4, 3.6], c: 'd', en: [0, 1.75, 0], opac: 0.22, dentro: una, redondo: 0.18 });
+    const memb = T.caja({ t: [4.2, 3.0, 3.2], c: 'b', en: [0, 1.75, 0], opac: 0.3, dentro: una, redondo: 0.3 });
+    const nucleo = T.esfera({ r: 0.75, c: 'a', en: [0.9, 1.9, 0.2], dentro: una });
+    T.esfera({ r: 0.28, c: 'a3', en: [1.1, 2.1, 0.5], dentro: una });   // nucléolo
+    const partes = [
+      [pared, 'pared', 'Pared: una caja dura por fuera que le da firmeza. La tienen las plantas.'],
+      [memb, 'membrana', 'Membrana: la bolsa fina que escoge qué entra y qué sale.'],
+      [nucleo, 'núcleo', 'Núcleo: guarda las instrucciones de la célula.'],
+    ];
+    partes.forEach(([o, n, txt]) => T.toca(o, () => { c.tocadas.add(n); T.brillo(o, true); T.dice(txt); }));
+
+    // --- tres clases de célula, una al lado de la otra ---
+    const tres = c.g.tres = T.grupo(); base(tres);
+    const bac = T.grupo({ dentro: tres, en: [-3.4, 0.8, 0] });
+    T.cilindro({ r: 0.45, h: 1.4, c: 'c', rot: [0, 0, Math.PI / 2], dentro: bac });
+    T.esfera({ r: 0.45, c: 'c', en: [-0.7, 0, 0], dentro: bac }); T.esfera({ r: 0.45, c: 'c', en: [0.7, 0, 0], dentro: bac });
+    T.tubo([[-0.6, 0.1, 0.46], [-0.2, -0.15, 0.5], [0.2, 0.15, 0.5], [0.6, -0.1, 0.46]], { r: 0.05, c: 'a3', dentro: bac });   // ADN suelto
+    const ani = T.grupo({ dentro: tres, en: [0, 1.3, 0] });
+    T.esfera({ r: 1.1, c: 'b', opac: 0.35, dentro: ani }); T.esfera({ r: 0.4, c: 'a', en: [0.25, 0.1, 0.2], dentro: ani });
+    const veg = T.grupo({ dentro: tres, en: [3.4, 1.3, 0] });
+    T.caja({ t: [2, 2, 2], c: 'd', opac: 0.3, dentro: veg, redondo: 0.12 }); T.caja({ t: [1.7, 1.7, 1.7], c: 'b', opac: 0.3, dentro: veg, redondo: 0.25 });
+    T.esfera({ r: 0.4, c: 'a', en: [0.3, 0.2, 0.2], dentro: veg });
+    [[bac, 'bacteria'], [ani, 'animal'], [veg, 'vegetal']].forEach(([g, n]) => T.toca(g, () => {
+      c.elegida = n;
+      T.dice(n === 'bacteria' ? 'Esta guarda su ADN suelto en el relleno: no tiene núcleo.' : `Esta tiene núcleo${n === 'vegetal' ? ' y además pared' : ''}: busca otra.`);
+    }));
+
+    // --- ósmosis: una célula dentro de un tanque con sal; la sal de afuera se cambia con un mando ---
+    const osmo = c.g.osmo = T.grupo(); base(osmo);
+    T.caja({ t: [8, 3.4, 4.4], c: 'b', en: [0, 1.75, 0], opac: 0.12, dentro: osmo, redondo: 0.05 });
+    const celO = c.celO = T.grupo({ dentro: osmo, en: [0, 1.7, 0] });
+    c.cuerpo = T.esfera({ r: 1.1, c: 'c', opac: 0.45, dentro: celO });
+    for (let k = 0; k < 15; k++) T.esfera({ r: 0.07, c: 'blanco', en: [(az(k) - 0.5) * 1.3, (az(k + 40) - 0.5) * 1.3, (az(k + 80) - 0.5) * 1.3], dentro: celO, sombra: false });
+    c.marco = T.caja({ t: [2.6, 2.6, 2.6], c: 'd', en: [0, 1.7, 0], opac: 0.25, dentro: osmo, redondo: 0.1 });
+    T.toca(c.marco, () => { c.pared = !c.pared; pinta(); T.dice(c.pared ? 'Con pared: la célula se llena hasta donde la pared la deja.' : 'Sin pared: solo la membrana la envuelve.'); });
+    // sal de afuera: tres puntos por unidad; los que sobran se esconden bajo la mesa
+    T.particulas(30, { r: 0.08, c: 'blanco', dentro: osmo, mueve: (q, t, k) => {
+      if (k >= c.out * 3) return q.set(0, -50, 0);
+      const lado = k % 2 ? 1 : -1;
+      q.set(lado * (1.9 + az(k) * 1.8), 0.5 + az(k + 7) * 2.6 + Math.sin(t + k) * 0.08, (az(k + 13) - 0.5) * 3.6);
+    } });
+    c.lecO = T.etiqueta('', { obj: c.marco, off: [0, 2.2, 0], cls: 'grande' });
+    // mando de la sal de afuera: un salero que corre por el borde derecho del tanque (lo pone cada acto)
+    c.salero = (T, v0) => {
+      const sal = T.cilindro({ r: 0.28, h: 0.6, c: 'blanco', en: [4.6, 0.4, 0] });
+      T.arrastra(sal, { eje: 'z', de: 0, a: 10, paso: 1, valor: v0, nombre: 'Sal de afuera', texto: v => `${v}`, mapa: v => -2 + v * 0.4, al: v => { c.out = v; c.pinta(); } });
+    };
+    c.agua = [];
+
+    // --- niveles del cuerpo: cinco pedestales que se encienden de uno en uno ---
+    const niv = c.g.niv = T.grupo(); base(niv);
+    const nombres = ['célula', 'tejido', 'órgano', 'sistema', 'organismo'];
+    c.peds = nombres.map((n, k) => {
+      const p = T.grupo({ dentro: niv, en: [-4 + k * 2, 0, 0] });
+      const ped = T.cilindro({ r: 0.75, h: 0.3, c: 'n1', en: [0, 0.15, 0], dentro: p });
+      const cosa = T.grupo({ dentro: p, en: [0, 0.3, 0] });
+      if (k === 0) T.esfera({ r: 0.25, c: 'b', en: [0, 0.3, 0], dentro: cosa });
+      if (k === 1) for (let i = 0; i < 9; i++) T.esfera({ r: 0.17, c: 'b', en: [(i % 3 - 1) * 0.36, 0.2 + Math.floor(i / 3) * 0.34, 0], dentro: cosa });
+      if (k === 2) T.esfera({ r: 0.55, c: 'a', en: [0, 0.6, 0], esc: [1, 1.15, 0.85], dentro: cosa });   // un corazón sencillo
+      if (k === 3) { T.esfera({ r: 0.35, c: 'a', en: [0, 0.9, 0], dentro: cosa }); T.tubo([[-0.5, 0.2, 0], [-0.4, 0.9, 0], [0, 1.3, 0], [0.4, 0.9, 0], [0.5, 0.2, 0]], { r: 0.06, c: 'c', dentro: cosa }); }
+      if (k === 4) { T.cilindro({ r: 0.3, r2: 0.4, h: 1, c: 'c', en: [0, 0.6, 0], dentro: cosa }); T.esfera({ r: 0.28, c: 'c', en: [0, 1.4, 0], dentro: cosa }); }
+      const e = T.etiqueta(n, { obj: p, off: [0, -0.45, 1] });
+      T.toca(p, () => { if (k === c.nivel + 1) { c.nivel = k; pinta(); T.dice(`Junta varios del nivel anterior y tienes un ${nombres[k]}.`); } });
+      return { p, ped, cosa, e };
+    });
+
+    // --- termostato del cuerpo: una persona en un cuarto caliente y su termómetro ---
+    const termo = c.g.termo = T.grupo(); base(termo);
+    const pers = T.grupo({ dentro: termo, en: [-1.5, 0, 0] });
+    T.cilindro({ r: 0.55, r2: 0.7, h: 2, c: 'c', en: [0, 1, 0], dentro: pers }); T.esfera({ r: 0.5, c: 'c', en: [0, 2.5, 0], dentro: pers });
+    T.esfera({ r: 0.9, c: 'oro', en: [-4, 3.4, -1.5], brillo: true, dentro: termo, etq: 'cuarto caliente', etqOff: [0, 1.2, 0] });
+    T.cilindro({ r: 0.32, h: 3.2, c: 'blanco', opac: 0.3, en: [2, 1.8, 0], dentro: termo });
+    T.esfera({ r: 0.45, c: 'oro', en: [2, 0.3, 0], dentro: termo });
+    c.columna = T.cilindro({ r: 0.2, h: 1, c: 'oro', en: [2, 1, 0], dentro: termo });
+    c.meta37 = T.caja({ t: [0.9, 0.05, 0.05], c: 'blanco', en: [2, 2.2, 0.3], dentro: termo, etq: 'meta 37 °C', etqOff: [1.1, 0, 0] });
+    T.particulas(16, { r: 0.07, c: 'b', dentro: termo, mueve: (q, t, k) => {
+      if (k >= c.sudor * 4) return q.set(0, -50, 0);
+      const f = (t * 0.5 + az(k)) % 1; q.set(-1.5 + (az(k + 3) - 0.5) * 1.2, 2.4 - f * 2.2, 0.75);
+    } });
+    c.lecT = T.etiqueta('', { obj: c.columna, off: [1.2, 0, 0], cls: 'grande' });
+
+    // --- glucosa: un vaso sanguíneo, el páncreas y un plato de comida ---
+    const glu = c.g.glu = T.grupo(); base(glu);
+    T.cilindro({ r: 0.55, h: 9, c: 'a', opac: 0.3, rot: [0, 0, Math.PI / 2], en: [0, 0.9, 1], dentro: glu });
+    [-3, -1, 1, 3].forEach(x => T.esfera({ r: 0.55, c: 'b', opac: 0.7, en: [x, 0.7, -0.6], dentro: glu }));   // células que toman glucosa
+    c.pancreas = T.caja({ t: [2.2, 0.7, 0.9], c: 'c', en: [2.6, 0.5, -2.1], dentro: glu, redondo: 0.45, etq: 'páncreas', etqOff: [0, 0.8, 0] });
+    c.plato = T.cilindro({ r: 0.8, h: 0.15, c: 'blanco', en: [-3.2, 0.1, -2.1], dentro: glu, etq: 'comida', etqOff: [0, 0.8, 0] });
+    T.esfera({ r: 0.35, c: 'oro', en: [-3.2, 0.35, -2.1], dentro: glu });
+    T.particulas(20, { r: 0.1, c: 'oro', dentro: glu, mueve: (q, t, k) => {
+      if (k >= Math.round(c.glu / 8)) return q.set(0, -50, 0);
+      q.set(-4.4 + ((az(k) * 8.8 + t * 0.8) % 8.8), 0.9 + (az(k + 5) - 0.5) * 0.6, 1 + (az(k + 9) - 0.5) * 0.6);
+    } });
+    c.lecG = T.etiqueta('', { obj: c.pancreas, off: [-2.6, 2.6, 2], cls: 'grande' });
+    T.toca(c.plato, () => { if (!c.comio) { c.comio = true; c.glu = 150; pinta(); T.dice('Comiste: una hora después la glucosa subió.'); } });
+    T.toca(c.pancreas, () => {
+      if (c.glu <= 90) { T.dice('La glucosa está en su valor: el páncreas casi no suelta insulina.'); return; }
+      c.glu = Math.max(90, c.glu - 20); pinta();
+      T.dice(c.glu > 90 ? 'Insulina: la glucosa entra a las células y baja.' : 'De vuelta a 90: el aviso se apaga.');
+    });
+
+    // --- ADN: una escalera de seis peldaños; la tira de abajo se arma tocando ---
+    const adn = c.g.adn = T.grupo(); base(adn);
+    const COL = { A: 'a', T: 'd', G: 'c', C: 'b', '?': 'gris' }, PAR = { A: 'T', T: 'A', G: 'C', C: 'G' };
+    c.arriba = ['G', 'A', 'T', 'C', 'C', 'A'];
+    T.caja({ t: [8.2, 0.18, 0.18], c: 'n1', en: [0, 2.6, 0], dentro: adn }); T.caja({ t: [8.2, 0.18, 0.18], c: 'n1', en: [0, 0.6, 0], dentro: adn });
+    c.bajas = c.arriba.map((b, i) => {
+      const x = -3.5 + i * 1.4;
+      const up = T.caja({ t: [0.9, 0.8, 0.6], c: COL[b], en: [x, 2.1, 0], dentro: adn });
+      T.etiqueta(b, { obj: up, off: [0, 0, 0.45], cls: 'signo' });
+      const dn = T.caja({ t: [0.9, 0.8, 0.6], c: 'gris', en: [x, 1.1, 0], dentro: adn });
+      const e = T.etiqueta('?', { obj: dn, off: [0, 0, 0.45], cls: 'signo' });
+      T.toca(dn, () => { const o = '?ATGC'; c.abajo[i] = o[(o.indexOf(c.abajo[i]) % 4) + 1]; pinta(); if (c.abajo[i] === PAR[b]) T.dice(`${b} con ${c.abajo[i]}: encajan.`); });
+      return { dn, e };
+    });
+    c.PAR = PAR;
+
+    // --- ribosoma: lee nueve letras de ARN de tres en tres ---
+    const ribo = c.g.ribo = T.grupo(); base(ribo);
+    const arn = 'AUGUUUGGC', AMI = ['metionina', 'fenilalanina', 'glicina'];
+    const COLR = { A: 'a', U: 'd', G: 'c', C: 'b' };
+    [...arn].forEach((b, i) => { const q = T.caja({ t: [0.7, 0.5, 0.6], c: COLR[b], en: [-3.6 + i * 0.9 + Math.floor(i / 3) * 0.15, 0.4, 0.8], dentro: ribo }); T.etiqueta(b, { obj: q, off: [0, 0, 0.4], cls: 'signo' }); });
+    // sobre el último codón leído (el codón k tiene su letra del medio en x = −2.7 + 2.85·k)
+    c.ribX = v => (v ? -2.7 + 2.85 * (v - 1) : -4.3);
+    c.ribosoma = T.grupo({ dentro: ribo, en: [-4.3, 0, 0.8] });
+    T.esfera({ r: 0.9, c: 'n1', opac: 0.55, en: [0, 1.25, 0], esc: [1.2, 0.8, 1], dentro: c.ribosoma });
+    T.esfera({ r: 0.7, c: 'n1', opac: 0.55, en: [0, -0.1, 0], esc: [1.3, 0.6, 1], dentro: c.ribosoma });
+    c.amis = AMI.map((n, k) => { const s = T.esfera({ r: 0.4, c: ['b', 'c', 'd'][k], en: [-2.7 + k * 0.85, 3, -0.6], dentro: ribo }); s.userData.e = T.etiqueta(n, { obj: s, off: [0, 0.75, 0] }); return s; });
+    c.lecR = T.etiqueta('', { obj: c.ribosoma, off: [0, 2.6, 0], cls: 'grande' });
+
+    function pinta() {
+      // ósmosis: con menos sal afuera que adentro (5) el agua entra y la célula se hincha
+      const d = 5 - c.out, s = c.pared ? Math.min(1.1, 1 + d * 0.06) : 1 + d * 0.07;
+      c.celO.scale.setScalar(Math.max(0.68, s));
+      const rompe = !c.pared && c.out === 0;
+      if (rompe) c.vioSin = true;
+      T.color(c.cuerpo, rompe ? 'bad' : 'c'); T.ver(c.marco, c.pared || !!c.marcoVisible);
+      c.marco.traverse(x => { if (x.material) x.material.opacity = c.pared ? 0.35 : 0.08; });
+      c.lecO.texto(`sal adentro 5 · afuera ${c.out}${rompe ? ' · ¡se puede romper!' : ''}`);
+      c.agua.forEach(f => T.quita(f)); c.agua = [];
+      if (d && !(c.pared && d > 1)) [-1, 1].forEach(l => c.agua.push(d > 0
+        ? T.flecha([l * 3.2, 1.7, 0], [l * 1.9, 1.7, 0], { c: 'b', r: 0.07, dentro: c.g.osmo })
+        : T.flecha([l * 1.3, 1.7, 0], [l * 2.9, 1.7, 0], { c: 'b', r: 0.07, dentro: c.g.osmo })));
+      // niveles
+      c.peds.forEach((p, k) => { T.ver(p.cosa, k <= c.nivel); p.e.ver(k <= c.nivel); T.brillo(p.ped, k === c.nivel + 1, 'b'); });
+      // termostato: 39 °C menos medio grado por cada paso de sudor
+      const temp = 39 - c.sudor * 0.5;
+      c.columna.scale.y = 0.4 + (temp - 34) * 0.5; c.columna.position.y = 0.3 + c.columna.scale.y / 2;
+      c.lecT.texto(`${temp.toFixed(1)} °C`);
+      // glucosa
+      c.lecG.texto(`glucosa: ${c.glu} mg/dL`);
+      // ADN
+      c.bajas.forEach((b, i) => { const l = c.abajo[i] || '?'; T.color(b.dn, COL[l]); b.e.texto(l); });
+      // ribosoma
+      c.ribosoma.position.x = c.ribX(c.pos);
+      c.amis.forEach((s, k) => T.ver(s, k < c.pos));
+      c.lecR.texto(`${c.pos * 3} letras leídas · ${c.pos} aminoácido${c.pos === 1 ? '' : 's'}`);
+    }
+    c.pinta = pinta;
+    const etqs = { osmo: [c.lecO], termo: [c.lecT], glu: [c.lecG], ribo: [c.lecR] };
+    c.muestra = cual => {
+      for (const [n, g] of Object.entries(c.g)) T.ver(g, n === cual);
+      for (const [n, es] of Object.entries(etqs)) es.forEach(e => e.ver(n === cual));
+    };
+    pinta();
+    return c;
+  },
+  actos: {
+    'icf-cn-celula-1': {
+      3: {
+        invita: 'Esta es una célula de hoja vista de cerca. Toca la caja de afuera, la bolsa fina y la esfera de adentro para saber qué hace cada una.',
+        pon(T, c) { c.muestra('una'); c.tocadas.clear(); c.pinta(); T.camara([0, 6, 8.5], [0, 1.6, 0], 700); },
+        meta: { cumple: c => c.tocadas.size >= 3, bien: 'Ya las conoces: la membrana escoge qué entra y sale, el núcleo guarda las instrucciones y la pared da firmeza.', resuelve(c) { ['pared', 'membrana', 'núcleo'].forEach(n => c.tocadas.add(n)); } },
       },
-      9: { pistas: ['Busca en los dibujos un punto pequeño en el centro.'] },
-      10: q('El litio tiene 3 electrones. La primera capa se llena con 2. ¿Dónde va el tercero?', [
-        no('En la primera capa, apretado', 'Si cupiera, la capa no se llenaría con 2. ¿Qué pasa cuando un bus se llena?'),
-        si('En una segunda capa'),
-        no('En el núcleo', 'En el núcleo viven protones y neutrones. Los electrones andan afuera.'),
-      ], 'Mira cómo se acomodan.'),
-      11: { antes: [{ solo: 'cero', di: 'Las capas de adentro se llenan primero: 2 en la primera y 8 en la segunda. Lo que sobre va en la tercera.' }] },
-      12: {
-        antes: [{ elige: 'Un electrón recibe calor y salta a un nivel más alto. ¿Qué pasa cuando vuelve a bajar?', opciones: [
-          no('Absorbe más energía', 'Para subir necesitó energía. Al bajar ya no la necesita: ¿qué hace con ella?'),
-          si('Suelta la energía como luz'),
-          no('Nada: solo cambia de lugar', 'Si no soltara nada, la energía que recibió desaparecería. ¿Puede?'),
-        ], bien: 'Mira de dónde sale la luz.' }],
-        despues: [{ vamos: 12, otra: 'Piensa en una pelota que subes por una escalera: al soltarla rebota escalón por escalón y en cada golpe suelta lo que le diste. Cada escalón suena distinto.' }],
+      5: {
+        invita: 'Aquí hay tres células distintas. Gíralas, míralas por dentro y toca la que guarda su ADN suelto, sin una bolsa que lo envuelva.',
+        pon(T, c) { c.muestra('tres'); c.elegida = ''; c.pinta(); T.camara([0, 6.5, 8], [0, 1, 0], 700); },
+        meta: { cumple: c => c.elegida === 'bacteria', bien: 'Es la bacteria: no tiene núcleo, por eso es procariota. La animal y la vegetal guardan su ADN en el núcleo: son eucariotas.', resuelve(c) { c.elegida = 'bacteria'; } },
       },
-      13: { pistas: ['Para soltar luz el electrón tiene que bajar.', 'El salto más grande va del nivel más alto al más bajo.'] },
-      14: q('Un átomo de litio pierde un electrón. ¿Sigue siendo litio?', [
-        no('No: ahora es otro elemento', 'El elemento lo deciden los protones. ¿Perdió alguno?'),
-        si('Sí, pero con carga'),
-        no('Sí, y sigue neutro', 'Perdió una carga negativa. ¿Las cargas quedaron iguales?'),
-      ], 'Dos maneras de cambiar sin dejar de ser litio.'),
-      16: { pistas: ['Para que siga siendo oxígeno, los protones no se tocan.', 'Carga negativa quiere decir que sobran electrones.'] },
-      17: q('El sodio tiene un solo electrón en su última capa. ¿Qué le resulta más fácil para quedar como un gas noble?', [
-        no('Ganar siete electrones', 'Le faltan muchísimos. ¿Hay un camino más corto?'),
-        si('Perder ese electrón'),
-        no('Quedarse como está', 'Con un solo electrón afuera, no está completo como un gas noble.'),
-      ], 'Mira la regla del octeto.'),
-      18: { antes: [{ solo: 'cero', di: 'Cuenta sus electrones externos: si son pocos, los suelta; si le faltan pocos para ocho, los gana; si ya tiene ocho, se queda.' }] },
-      21: q('Litio, sodio y potasio están en la misma columna, de arriba abajo. ¿Qué tienen en común?', [
-        no('La misma masa', 'Al bajar, cada uno tiene más partículas. ¿Pueden pesar igual?'),
-        si('Los mismos electrones externos'),
-        no('El mismo número de capas', 'Al bajar en la columna se agrega una capa. Lo que se repite es otra cosa.'),
-      ], 'La tabla los ordena así.'),
-      23: q('El sodio está a la izquierda de la tabla y el cloro a la derecha. ¿Qué tiende a hacer cada uno?', [
-        no('Los dos ganan electrones', 'El sodio tiene muy pocos afuera. ¿Le conviene conseguir siete más?'),
-        si('El sodio pierde y el cloro gana'),
-        no('El sodio gana y el cloro pierde', 'Al cloro le falta uno para ocho. ¿Le conviene soltar siete?'),
-      ], 'Mira las tres zonas de la tabla.'),
-      24: { pistas: ['Si gana 2 para llegar a 8, ¿cuántos tenía antes?'] },
-      25: q('Una casilla dice: K, número atómico 19, masa 39. ¿Cuántos neutrones tiene?', [
-        no('19', 'Ese número son los protones. La masa los suma con otra partícula.'),
-        no('39', 'Esa es la masa: protones y neutrones juntos. Hay que quitar una parte.'),
-        si('20'),
-      ], 'Cada número dice algo distinto.'),
-      26: { pistas: ['Primero la masa menos los protones.', 'Carga 2+ quiere decir que se fueron dos electrones.'] },
-      27: {
-        antes: [{ elige: 'La casilla del cloro dice masa 35.5. ¿Hay átomos de cloro con esa masa?', opciones: [
-          no('Sí, todos pesan 35.5', 'Protones y neutrones se cuentan enteros. ¿Se puede tener medio neutrón?'),
-          si('No: es un promedio de varios'),
-          no('Sí, la mitad de ellos', 'Ningún átomo tiene medio neutrón. Ese decimal sale de mezclar átomos distintos.'),
-        ], bien: 'Mira de dónde sale el decimal.' }],
-        despues: [{ vamos: 27, otra: 'Como la nota de un curso: nadie sacó 3.7 en un examen, pero el promedio de todos da 3.7.' }],
-      },
-      28: { pistas: ['10.8 queda mucho más cerca de 11.', 'Prueba con cuántos de cada 10 pesan 11 y haz el promedio.'] },
-      29: q('Un átomo gana un electrón. ¿Qué carga queda?', [
-        no('Positiva: ganó algo', 'Ganar suena a sumar, pero lo que ganó es negativo. ¿Qué carga tiene un electrón?'),
-        si('Negativa'),
-        no('Ninguna: sigue neutro', 'Antes tenía cargas iguales. Ahora hay una partícula más afuera: ¿siguen parejas?'),
-      ], 'Hay cuatro errores muy comunes. Mira.'),
-      30: { pistas: ['La carga es protones menos electrones.', 'Los neutrones salen de restar los protones a la masa.'] },
-      31: q('W tiene 10 protones y 10 neutrones, X tiene 10 y 12, Y tiene 11 y 11. ¿Cuáles son del mismo elemento?', [
-        no('W y Y, porque tienen iguales protones y neutrones', 'Que cada uno tenga sus números parejos no dice nada. ¿Qué número decide el elemento?'),
-        no('X y Y, porque pesan 22', 'Misma masa no es mismo elemento. Compara el dato que identifica.'),
-        si('W y X'),
-      ], 'Mira cómo se caen las trampas.'),
-      32: { pistas: ['Compara protones y electrones.', 'Pregúntate qué partícula cambió de verdad y cuál no.'] },
-    },
-    final: { elige: 'Para cerrar: un átomo tiene 12 protones, 12 neutrones y 10 electrones. ¿Qué es?', opciones: [
-      no('Un átomo neutro de otro elemento', 'Compara protones y electrones: ¿son iguales?'),
-      no('Un isótopo, porque cambió algo', 'Un isótopo cambia neutrones. Aquí lo que no cuadra son otras partículas.'),
-      si('Un ion positivo del mismo elemento de 12 protones'),
-    ], bien: 'Protones para el elemento, neutrones para la masa y electrones para la carga: ya lees un átomo.' },
-    nota: 'El dibujo de capas es el modelo de Bohr: ayuda mucho, pero los electrones no giran en órbitas como planetas. La regla del octeto tiene excepciones.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-atomo-2.js
-// Clase con tutor de icf-cn-atomo-2 (enlaces iónico, covalente y metálico; electronegatividad; pruebas de fundir,
-// disolver y conducir; cargas que suman cero). Errores previos reales: «todo lo que se disuelve conduce», «la sal sólida no tiene iones».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-atomo-2'] = {
-    saludo: 'Hoy vas a entender por qué la sal se parte, el cobre se dobla y el agua con azúcar no prende un bombillo. Todo depende de cómo se pegan los átomos. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4, 5, 6] },
-    pasos: {
-      0: q('Dos átomos de hidrógeno y uno de oxígeno forman agua. ¿Qué crees que hacen con sus electrones para quedar unidos?', [
-        no('Nada: se pegan como con goma', 'Los átomos no traen pegante. Lo único que pueden mover entre ellos son sus electrones.'),
-        si('Los comparten'),
-        no('El oxígeno se los roba del todo', 'Si se los robara, quedarían iones sueltos y el agua pura conduciría muy bien. ¿Lo hace?'),
-      ], 'Hay tres maneras de unirse. Mira.'),
-      3: q('Le acercas un bombillo con pila a un poco de sal en grano. ¿Prende?', [
-        no('Sí, la sal tiene cargas', 'Tener cargas no basta: tienen que poder moverse. ¿Se mueven en un grano duro?'),
-        si('No prende'),
-        no('Sí, pero muy poquito', 'No es cuestión de cantidad: pregúntate si algo puede correr dentro del grano.'),
-      ], 'Tres pruebas delatan el enlace.'),
-      4: { pistas: ['Mira los tres puntos de fusión.', 'Busca una temperatura que pase dos de ellos y no el tercero.'] },
-      5: q('El cloro tiene 7 electrones externos. ¿Qué le resulta más fácil para llegar a ocho?', [
-        no('Soltar los siete', 'Quedaría con la capa de abajo, sí, pero son siete. ¿Hay un camino más corto?'),
-        si('Conseguir uno'),
-        no('Quedarse así: siete ya es estable', 'La regla pide ocho en la última capa. Con siete, ¿está completo?'),
-      ], 'Ninguno lo logra solo.'),
-      7: q('El sodio le entrega un electrón al cloro. ¿Qué los mantiene juntos después?', [
-        no('Que comparten el electrón', 'Aquí el electrón pasó del todo al cloro. Ya no es de los dos.'),
-        si('Que quedan con cargas opuestas y se atraen'),
-        no('Nada: se separan', 'Uno quedó positivo y el otro negativo. ¿Qué pasa con cargas opuestas?'),
-      ], 'Mira cómo forman una red.'),
-      9: q('Dos átomos de cloro comparten un par de electrones. ¿Dónde queda el par?', [
-        no('Más cerca de uno de los dos', 'Son el mismo átomo: jalan con la misma fuerza. ¿Por qué ganaría uno?'),
-        si('Justo en el medio'),
-        no('Se va con uno de ellos', 'Eso pasaría si uno jalara muchísimo más. Aquí son iguales.'),
-      ], 'Y si uno jala más, cambia la historia.'),
-      11: {
-        antes: [{ elige: 'El cloro jala los electrones con 3.2 y el sodio con 0.9. ¿Qué pasa con el electrón que los une?', opciones: [
-          no('Queda en el medio', 'El medio es para quienes jalan igual. Aquí la diferencia es enorme.'),
-          no('Se corre un poco hacia el cloro', 'Eso pasa con una diferencia mediana, como hidrógeno y cloro. Esta es mucho mayor.'),
-          si('Pasa completo al cloro'),
-        ], bien: 'Mira las tres parejas.' }],
-        despues: [{ vamos: 11, otra: 'Es como jugar a la cuerda: entre iguales queda en el centro; si uno es más fuerte, se corre hacia él; y si es mucho más fuerte, se la lleva.' }],
-      },
-      12: { antes: [{ solo: 'cero', di: 'Compara los dos números de electronegatividad: no son iguales, pero tampoco tan distintos como sodio y cloro.' }] },
-      14: q('Un cable de cobre conduce aunque esté sólido. ¿Qué crees que lleva la corriente adentro?', [
-        no('Iones que se mueven por el cable', 'Los átomos del metal están fijos en su lugar. Algo más pequeño es lo que corre.'),
-        si('Electrones sueltos'),
-        no('El cobre derretido por dentro', 'El cable está frío y sólido, y aun así conduce. Algo corre sin fundirlo.'),
-      ], 'Por eso también se dobla.'),
-      16: q('Agua con azúcar: el azúcar se disolvió del todo. ¿Prende el bombillo?', [
-        no('Sí, todo lo disuelto conduce', 'Disolverse es repartirse. Pero ¿las partículas del azúcar tienen carga?'),
-        si('No'),
-        no('Sí, porque el agua siempre conduce', 'El agua pura casi no conduce. Lo que hace la diferencia es lo que tiene disuelto.'),
-      ], 'Mira los tres por dentro.'),
-      18: { pistas: ['Disolverse no basta: hace falta que haya cargas.', 'Busca lo que se disuelve en moléculas sin carga.'] },
-      20: q('Una sustancia funde a 900 °C. ¿Con eso ya sabes su enlace?', [
-        no('Sí: es iónica', 'Muchas iónicas funden alto, pero ¿solo ellas?'),
-        si('No: hace falta otra pista'),
-        no('Sí: es metálica', 'Algunos metales funden alto, pero no son los únicos.'),
-      ], 'Mira cómo se combinan las pistas.'),
-      21: { antes: [{ solo: 'cero', di: 'Recuerda el bombillo: el metal conduce sólido, lo iónico solo cuando sus iones se sueltan y lo covalente casi nunca.' }] },
-      22: {
-        antes: [{ elige: 'Una planta pasa de 20 a 30 cm y luego de 30 a 42. ¿En qué tramo creció más en porcentaje?', opciones: [
-          no('En el segundo: creció 12', 'Doce es más centímetros, sí. Pero 12 frente a 30, ¿es más que 10 frente a 20?'),
-          si('En el primero'),
-          no('Igual en los dos', 'Compara lo que creció con lo que medía al empezar cada tramo. ¿Da lo mismo?'),
-        ], bien: 'Hazlo paso a paso.' }],
-        despues: [{ vamos: 22, otra: 'Es como subir el precio de un dulce y el de un carro en mil pesos: es lo mismo en plata, pero para el dulce es muchísimo.' }],
-      },
-      23: { pistas: ['El 10 % de 25 es 2.5.', 'Repítelo cuatro veces y súmalo a la barra.'] },
-      24: q('El bario queda con carga 2+ y cada yodo con 1−. ¿Cuántos yodos hacen falta?', [
-        no('Uno', 'Con un yodo, la cuenta queda en 2 − 1. ¿Da cero?'),
-        si('Dos'),
-        no('Tres', 'Con tres, sobran cargas negativas. ¿Cuántos reciben justo lo que el bario entrega?'),
-      ], 'Mira cómo se cuadran las cargas.'),
-      25: { pistas: ['El oxígeno necesita dos electrones y cada sodio da uno.'] },
-      26: q('La sal disuelta en agua prende el bombillo. ¿Qué lleva la corriente ahí?', [
-        no('Electrones libres, como en un metal', 'Los electrones libres son de los metales. En la sal, ¿qué partículas quedaron sueltas?'),
-        si('Iones sueltos'),
-        no('El agua misma', 'El agua pura casi no conduce. Algo de la sal es lo que se mueve.'),
-      ], 'Hay cuatro errores muy comunes. Mira.'),
-      27: { pistas: ['En cada frase busca si hay cargas.', 'Y luego si esas cargas se pueden mover.'] },
-      28: q('Agua con bicarbonato prende el bombillo; agua con alcohol y aceite no. ¿Qué se puede concluir con esos datos?', [
-        no('Que el bicarbonato es un metal', 'Conducir disuelto no es ser metal. ¿Un metal se disuelve así en agua?'),
-        si('Que el bicarbonato suelta iones en el agua'),
-        no('Que el agua sola conduce', 'Nadie probó el agua sola. Una conclusión solo puede salir de lo que se midió.'),
-      ], 'Mira cómo caen las demás.'),
-      29: { pistas: ['El color no dice nada del enlace.', 'Mira quién conduce sólido y quién se parte.'] },
-    },
-    final: { elige: 'Para cerrar: un sólido blanco no conduce, pero fundido sí. ¿Qué tipo de enlace tiene?', opciones: [
-      no('Metálico', 'Un metal conduce también sólido. ¿Qué pasó aquí con el sólido?'),
-      no('Covalente', 'Lo covalente casi nunca conduce, ni sólido ni fundido. Aquí fundido sí conduce.'),
-      si('Iónico'),
-    ], bien: 'Entregar, compartir o soltar electrones, y preguntar si hay cargas que se mueven: ya deduces un enlace.' },
-    nota: 'Los límites entre polar e iónico no son tajantes: son una escala. Las cifras de electronegatividad están redondeadas.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-celula-1.js
-// Clase con tutor de icf-cn-celula-1 (la célula, la membrana, difusión, ósmosis y transporte activo). Las preguntas parten de
-// ideas previas reales: «la sal entra y la infla», «en equilibrio el agua se queda quieta», «la célula chupa el agua gastando».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-celula-1'] = {
-    saludo: 'Hoy vas a entender por qué la lechuga con sal se marchita y por qué los dedos se arrugan en la piscina. Todo pasa en una capa finísima: la membrana.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('¿Cuál de estas cosas crees que está hecha de células?', [
-        no('Una piedra de río', 'Una piedra no crece, no se alimenta ni se reproduce. ¿Está viva?'),
-        si('Una hoja de mata'),
-        no('Un vaso de agua', 'El agua es necesaria para la vida, pero ¿el agua sola crece o se reproduce?'),
-      ], 'Lo vivo comparte algo. Míralo.'),
-      2: { pistas: ['Primero: ¿está viva? Después: ¿se ve a simple vista o hace falta microscopio?'] },
-      3: q('La célula tiene una bolsa fina que la envuelve. ¿Qué crees que hace esa bolsa?', [
-        no('Deja pasar todo, como una malla rota', 'Si dejara pasar todo, la célula se vaciaría. ¿Cómo guardaría lo suyo?'),
-        no('No deja pasar nada', 'Una célula sellada no podría recibir comida ni oxígeno. ¿Cómo viviría?'),
-        si('Escoge qué entra y qué sale'),
-      ]),
-      5: q('Una bacteria no tiene núcleo. ¿Dónde crees que están sus instrucciones, su ADN?', [
-        no('No tiene ADN', 'Sin instrucciones no podría hacer copias de sí misma. ¿Las bacterias se reproducen?'),
-        si('Sueltas en el interior'),
-        no('En la pared de afuera', 'La pared es protección, como una caja. Las instrucciones van adentro.'),
-      ], 'Esa diferencia separa dos grandes grupos. Mira.'),
-      6: { pistas: ['Mira dos cosas: ¿tiene núcleo? ¿tiene pared?'] },
-      7: {
-        antes: [{ elige: 'La membrana está hecha de capas de grasa. ¿Qué crees que la cruza más fácil?', opciones: [
-          no('La sal, porque se disuelve fácil', 'Disolverse en agua no es lo mismo que cruzar grasa. ¿La sal se mezcla con el aceite?'),
-          si('Una molécula pequeñita como el oxígeno'),
-          no('Una proteína grande', 'Piensa en un colador: ¿qué pasa primero, un grano de arena o una piedra?'),
-        ], bien: 'Mira cómo escoge.' }],
-        despues: [{ vamos: 7, otra: 'Es como la portería de un edificio: los visitantes pequeños entran sin anunciarse, los que traen carga pasan por un torniquete, y un camión no entra.' }],
-      },
-      8: { pistas: ['Fíjate en el tamaño y en si tiene carga eléctrica.'] },
-      9: q('Dos vasos con la misma cucharada de sal: uno con un litro de agua y otro con medio litro. ¿Cuál sabe más salado?', [
-        no('Los dos igual: tienen la misma sal', 'La sal es igual, pero ¿en cuánta agua se reparte? Piensa en un jugo con más o menos agua.'),
-        si('El de medio litro'),
-        no('El de un litro: tiene más líquido', 'Más agua diluye. ¿Un jugo con mucha agua sabe más o menos?'),
-      ]),
-      10: { pistas: ['Compara cuánta sal le toca a cada porción de agua, no el total.'] },
-      11: {
-        antes: [{ elige: 'Echas una gota de tinta en un vaso de agua quieta. ¿Qué crees que pasa?', opciones: [
-          no('Se queda en su sitio si nadie revuelve', 'Las partículas nunca están quietas. ¿El olor de una arepa se queda en la cocina?'),
-          si('Se riega sola hasta teñir todo igual'),
-          no('Se va al fondo y se queda ahí', 'Algo puede bajar, pero la tinta termina coloreando todo. ¿Por qué se mueve a donde no hay?'),
-        ], bien: 'Mira por qué.' }],
-        despues: [{ vamos: 11, otra: 'Piensa en un salón lleno y otro vacío con la puerta abierta: la gente camina sin rumbo y, solo por azar, más pasan hacia el vacío.' }],
-      },
-      12: { pistas: ['Al final, ¿a cada lado le quedan las mismas partículas?'] },
-      13: q('Una célula tiene más sal adentro que afuera. La membrana deja pasar el agua, no la sal. ¿Qué crees que hace el agua?', [
-        no('Sale, para llevarse la sal', 'La sal casi no cruza. Lo que se mueve es el agua. ¿Hacia dónde?'),
-        si('Entra'),
-        no('No se mueve', 'Hay una diferencia entre adentro y afuera. ¿Algo tiende a igualarla?'),
-      ], 'El agua busca lo salado. Mira.'),
-      14: { pistas: ['Busca los casos en que adentro hay más soluto que afuera.'] },
-      15: { pistas: ['La célula deja de hincharse cuando afuera y adentro quedan igual de salados.'] },
-      16: { antes: [{ solo: 'cero', di: 'Antes de mover: si afuera queda más salado que adentro, ¿hacia dónde irá el agua?' }] },
-      17: q('El agua destilada no tiene nada disuelto. ¿Crees que es más o menos concentrada que el interior de una célula?', [
-        no('Más concentrada, porque es agua pura', 'Concentración es cuánto soluto hay. ¿Cuánto tiene el agua destilada?'),
-        si('Menos concentrada'),
-        no('Igual de concentrada', 'Adentro la célula lleva sales. ¿El agua destilada también?'),
-      ]),
-      18: { pistas: ['Con 0 afuera y 5 adentro, ¿dónde hay más soluto? Hacia allá va el agua.'] },
-      19: q('Llevar una sustancia de donde hay poca a donde ya hay mucha. ¿Crees que eso le cuesta a la célula?', [
-        no('No, todo movimiento es gratis', 'Subir agua a un tanque en la azotea, ¿es gratis?'),
-        si('Sí, gasta energía'),
-        no('Solo si la sustancia es grande', 'El tamaño no es lo que cobra aquí. Fíjate en la dirección: ¿a favor o en contra?'),
-      ]),
-      20: { pistas: ['Busca el caso que va de menos a más.'] },
-      21: {
-        antes: [{ elige: 'La célula necesita mucho potasio adentro, más que afuera. Si apagas su energía, ¿qué crees que pasa?', opciones: [
-          no('Lo conserva igual', 'Sin nada que lo sostenga, ¿qué hace la difusión con las diferencias?'),
-          si('El potasio se reparte hasta quedar igual'),
-          no('Entra todavía más', 'Meter más donde ya hay mucho va en contra. ¿Puede pasar sin energía?'),
-        ], bien: 'Por eso hay una bomba. Mira.' }],
-        despues: [{ vamos: 21, otra: 'Es como sacar agua de un bote que tiene un hueco: mientras echas baldes, el bote se sostiene; si paras, el agua vuelve a igualarse.' }],
-      },
-      22: { antes: [{ solo: 'cero', di: 'Recuerda: acumular donde ya hay más es ir en contra. Necesitas más energía mientras más diferencia quieras.' }] },
-      23: q('Un glóbulo rojo y una célula de tomate se meten en agua pura. Entra agua a los dos. ¿Cuál crees que puede reventar?', [
-        no('El de tomate, porque es más grande', 'El tamaño no lo decide. ¿Cuál tiene una caja dura por fuera?'),
-        si('El glóbulo rojo'),
-        no('Ninguno: el agua no rompe nada', 'Infla un globo con agua sin parar. ¿Qué pasa al final?'),
-      ]),
-      24: { pistas: ['¿Cuál de las dos tiene pared?'] },
-      25: q('Una célula está en un líquido igual de concentrado que su interior. ¿Qué crees que hace el agua?', [
-        no('Se queda quieta: no cruza', 'Las moléculas de agua nunca paran de moverse. ¿Dejan de chocar con la membrana?'),
-        si('Entra tanta como sale'),
-        no('Entra, porque la célula la necesita', 'La célula no chupa el agua. Mira si hay diferencia de concentración.'),
-      ], 'Esa es una idea que engaña mucho. Mira.'),
-      26: { pistas: ['¿Dónde quedó más soluto: dentro de la fresa o en el azúcar de afuera?'] },
-      27: q('Una rodaja de pepino pasa de 20 a 23 gramos. ¿Qué crees que es su cambio en porcentaje?', [
-        no('3 %', 'Ganó 3 gramos, sí, pero ¿3 de cuántos? Compara con lo que pesaba al comienzo.'),
-        si('15 %'),
-        no('23 %', 'Eso es lo que pesa ahora, no lo que cambió. Primero resta.'),
-      ]),
-      28: {
-        antes: [{ solo: 'cero', di: 'El truco: resta para saber cuánto cambió y divide entre la masa del comienzo, no la del final.' }],
-        pistas: ['Perdió 50 − 44 gramos.', 'Ahora divide eso entre 50 y pásalo a porcentaje.'],
-      },
-      29: q('Le echas sal a una tajada de berenjena y se ablanda. ¿Qué crees que pasó?', [
-        no('La sal entró a las células y las infló', 'Si se inflaran, se pondría firme, no blanda. ¿La sal cruza fácil la membrana?'),
-        si('Salió agua de sus células'),
-        no('La sal gastó energía de la berenjena', 'La ósmosis no cobra energía. Mira hacia dónde quedó más soluto.'),
-      ], 'Es el primer error de la lista. Hay otros dos.'),
-      30: { pistas: ['Revisa qué cruza la membrana, si el agua se detiene alguna vez y si la ósmosis cuesta.'] },
-      31: q('Alguien dice que una tajada de zanahoria en agua muy salada gana masa. ¿Qué decides tú primero?', [
-        no('Gana masa: la sal pesa', 'La sal casi no cruza. ¿Hacia dónde va el agua si afuera está más salado?'),
-        si('Pierde masa: el agua sale'),
-        no('No cambia: la zanahoria es dura', 'La pared aguanta, pero el agua sí cruza. Mira dónde hay más soluto.'),
-      ], 'Decidido eso, solo queda revisar el «porque».'),
-      32: { pistas: ['El mango seco está muy concentrado por dentro.', 'Revisa también que la razón no diga algo falso, como que gasta energía.'] },
-      34: { antes: [{ solo: 'cero', di: 'Escoge la respuesta que va en contra del cambio: si sube la temperatura, lo que la baje.' }] },
-    },
-    final: { elige: 'Para cerrar: después de un rato en la piscina, tus dedos se arrugan. Tu piel guarda más sales que el agua de la piscina. ¿Qué crees que pasó?', opciones: [
-      no('Salió agua de la piel', 'Afuera hay menos soluto que adentro. ¿Hacia dónde va el agua?'),
-      no('Entró cloro y gastó energía', 'La ósmosis es pasiva, sin gasto. Mira solo dónde hay más soluto.'),
-      si('Entró agua a la piel'),
-    ], bien: 'Membrana que escoge, agua que va a lo más concentrado y energía solo para ir en contra.' },
-    nota: 'Lo de los dedos es una forma sencilla de verlo: también influye el sistema nervioso. La membrana real tiene muchas más puertas que las dibujadas.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-celula-2.js
-// Clase con tutor de icf-cn-celula-2 (niveles de organización, sistemas, homeostasis, insulina, CO₂ y riñón). Las preguntas
-// parten de ideas previas reales: «homeostasis es que nada cambie», «la insulina sube el azúcar», «el CO₂ es aire que sobró».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-celula-2'] = {
-    saludo: 'Hoy vas a entender cómo tu cuerpo se mantiene a 37 grados aunque afuera haga frío o calor, y cómo baja el azúcar después del almuerzo.',
-    salta: { repaso: [0, 1, 2] },
-    pasos: {
-      0: q('Muchas células de músculo juntas, todas parecidas. ¿Qué crees que forman?', [
-        no('Un órgano', 'Un órgano junta varias clases de tejido, como el corazón. ¿Aquí hay varias clases o una sola?'),
-        si('Un tejido'),
-        no('Un sistema', 'Un sistema es un equipo de órganos. Estamos todavía en un nivel más pequeño.'),
-      ], 'Mira cómo se arman los niveles.'),
-      2: { pistas: ['Pregunta de cada cosa: ¿es una capa de células, una pieza o un equipo de piezas?'] },
-      3: q('¿A qué sistema crees que pertenecen los riñones?', [
-        no('Al digestivo, porque tienen que ver con la orina', 'El digestivo rompe la comida. Los riñones trabajan con la sangre. ¿Qué le hacen?'),
-        si('Al excretor: filtran la sangre'),
-        no('Al circulatorio, porque reciben sangre', 'Casi todo órgano recibe sangre. Piensa en su tarea propia.'),
-      ]),
-      4: { pistas: ['Piensa qué hace cada órgano: romper comida, filtrar sangre o tomar aire.'] },
-      5: q('Comes una arepa. ¿Cómo crees que llega a tus células el azúcar que trae?', [
-        no('La arepa entera pasa a la sangre', 'Una arepa no cabe por un vaso sanguíneo. ¿Qué tiene que pasarle antes?'),
-        si('Se corta en glucosas que la sangre reparte'),
-        no('Se queda en el estómago y desde ahí da energía', 'El estómago no alimenta directamente a tus pies. ¿Quién lleva las cosas a todo el cuerpo?'),
-      ]),
-      6: { pistas: ['Recuerda de dónde viene la glucosa y quién la lleva por el cuerpo.'] },
-      7: q('Después de almorzar, tu azúcar en la sangre sube. ¿Crees que eso es un problema?', [
-        no('Sí: el cuerpo debe mantenerlo siempre igual', 'Ni respirando lo mantienes todo quieto. ¿Qué importa más: que no suba o que vuelva?'),
-        si('No, si después vuelve a su valor'),
-        no('No: el azúcar puede quedarse alto sin pasar nada', 'Demasiada glucosa por mucho tiempo daña vasos y nervios. Algo tiene que regresarla.'),
-      ], 'Esa es la clave de esta lección.'),
-      8: { pistas: ['Busca la persona cuya temperatura de una hora después no es la del comienzo.'] },
-      9: {
-        antes: [{ elige: 'Abres la nevera y entra calor. ¿Qué crees que hace el termostato?', opciones: [
-          no('Calienta más, para seguir el cambio', 'Si siguiera el cambio, la nevera se calentaría sin parar. ¿Para qué tendría motor?'),
-          si('Enciende el motor hasta volver a la meta'),
-          no('Nada, espera a que se enfríe sola', 'Con la puerta abierta muchas veces, ¿se enfriaría sola? Algo tiene que responder.'),
-        ], bien: 'Tu cuerpo funciona igual.' }],
-        despues: [{ vamos: 9, otra: 'Piensa en un conductor en una carretera: si el carro se va a la derecha, gira a la izquierda; cuando vuelve al centro, deja el timón quieto.' }],
-      },
-      10: { pistas: ['La respuesta que corrige va en contra del cambio. Subió: ¿qué lo baja?'] },
-      11: q('Hace frío y empiezas a tiritar. ¿Qué crees que es el tiritar?', [
-        no('El cambio que causa el frío', 'El cambio fue la temperatura que bajó. Tiritar vino después. ¿Qué papel cumple?'),
-        si('La respuesta del cuerpo'),
-        no('La señal de que algo está dañado', 'Tiritar es útil: los músculos que tiemblan producen calor. ¿Para qué lo haría?'),
-      ]),
-      12: { pistas: ['Ordénalo: algo detecta, algo actúa y algo corrige.'] },
       13: {
-        antes: [{ elige: 'Una hormona viaja por la sangre a todo el cuerpo. ¿Qué células crees que le responden?', opciones: [
-          no('Todas, porque les llega a todas', 'Una carta pasa por todo el barrio, pero ¿quién la abre?'),
-          si('Solo las que tienen su receptor'),
-          no('Solo las de la glándula que la hizo', 'La glándula la suelta para que viaje lejos. ¿Para qué la mandaría por la sangre?'),
-        ], bien: 'Mira el recorrido.' }],
-        despues: [{ vamos: 13, otra: 'Es como una emisora de radio: todos los hogares reciben la señal, pero solo la escucha quien tiene el radio encendido en esa estación.' }],
+        invita: 'La célula tiene 5 de sal adentro y está en agua con 1. Mueve el mando de la sal de afuera hasta 8 o más y mira hacia dónde va el agua.',
+        pon(T, c) {
+          c.muestra('osmo'); c.pared = false; c.marcoVisible = false; c.out = 1; c.pinta(); T.camara([0, 6, 9], [0, 1.6, 0], 700);
+          c.salero(T, 1);
+        },
+        meta: { cumple: c => c.out >= 8, bien: 'Con más sal afuera, el agua sale de la célula y la encoge. El agua siempre va hacia el lado más salado: eso es la ósmosis.', resuelve(c) { c.out = 8; c.pinta(); } },
       },
-      14: { pistas: ['Empieza en el órgano que la suelta y termina en la cerradura de la célula.'] },
-      15: {
-        antes: [{ elige: 'Comes y la glucosa sube. El páncreas suelta insulina. ¿Qué crees que hace la insulina?', opciones: [
-          no('Sube todavía más la glucosa', 'Se oye junto a la diabetes, pero piensa en el termostato: ¿la respuesta sigue el cambio o va en contra?'),
-          si('Hace que las células tomen la glucosa'),
-          no('Destruye la glucosa en la sangre', 'La glucosa es combustible: botarla sería un desperdicio. ¿A dónde le conviene llevarla?'),
-        ], bien: 'Mira el ciclo completo.' }],
-        despues: [{ vamos: 15, otra: 'Piensa en un portero: cuando llega mucha gente a la calle, abre las puertas del edificio. Cuando la calle se vacía, las cierra.' }],
-      },
-      16: { pistas: ['Avanza con calma: mira cuándo la curva vuelve cerca de su valor de ayunas.'] },
-      17: { antes: [{ solo: 'cero', di: 'Antes de mover: si la llave que abre las células no está, ¿qué le pasa a la glucosa que queda en la sangre?' }] },
-      18: q('Los pulmones toman oxígeno del aire. ¿Cómo crees que llega a un músculo de tu pierna?', [
-        no('Baja solo por dentro del cuerpo', 'El aire no se cuela entre los músculos. ¿Qué viaja por todo el cuerpo?'),
-        si('Lo lleva la sangre'),
-        no('Por el sistema digestivo', 'El digestivo maneja comida, no aire. ¿Qué sistema reparte?'),
-      ]),
-      19: { pistas: ['Uno toma el oxígeno del aire; ¿quién lo lleva al resto?'] },
-      20: {
-        antes: [{ elige: 'Empiezas a trotar y respiras más rápido. ¿Por qué crees que pasa?', opciones: [
-          no('Porque el CO₂ es aire que no alcanzaste a usar', 'El CO₂ no es aire sobrante: lo fabrican tus células. ¿Qué hacen más cuando corres?'),
-          si('Porque tus células producen más CO₂ y hay que sacarlo'),
-          no('Porque los pulmones se cansan', 'Un pulmón cansado respiraría más lento, no más rápido. Busca qué cambió en las células.'),
-        ], bien: 'Mira de dónde sale.' }],
-        despues: [{ vamos: 20, otra: 'Es como una cocina: entre más ollas se prenden, más humo sale y más rápido hay que encender el extractor.' }],
-      },
-      21: { pistas: ['Cada respiración saca una cantidad fija. ¿Cuántas hacen falta para sacar 4 porciones?'] },
-      22: q('Pasas un día de calor sin beber. ¿Cómo crees que sale tu orina?', [
-        no('Abundante, para limpiar más', 'Si tu sangre perdió agua, ¿conviene botar mucha más?'),
-        si('Poca y oscura'),
-        no('Igual que siempre', 'El riñón no es un tubo fijo: responde. Recuerda el termostato.'),
-      ]),
-      23: { pistas: ['Al sudar, la sangre perdió agua. ¿Conviene soltar más o guardar?'] },
-      24: q('El corazón pasa de 80 a 100 latidos por minuto. ¿En qué porcentaje crees que subió?', [
-        no('20 %', 'Subió 20, pero ¿20 de cuántos? El porcentaje compara con el valor de antes.'),
-        si('25 %'),
-        no('80 %', 'Eso era el valor de antes, no lo que cambió. Primero resta.'),
-      ]),
-      25: {
-        antes: [{ solo: 'cero', di: 'Resta para saber cuánto subió y divide entre el valor de antes, 80, no entre el de después.' }],
-        pistas: ['Subió 104 − 80.', 'Ahora divide eso entre 80 y pásalo a porcentaje.'],
-      },
-      26: q('Una amiga dice: «homeostasis es que nada cambie dentro del cuerpo». ¿Qué le responderías?', [
-        no('Tiene razón: todo se mantiene fijo', 'Recuerda la glucosa después del almuerzo: subió. ¿Eso rompió la homeostasis?'),
-        si('Los valores cambian, pero el cuerpo los devuelve'),
-        no('Tiene razón, salvo cuando hay fiebre', 'No es solo la fiebre: cada comida y cada carrera mueven algo. Piensa en lo que importa.'),
-      ], 'Es la primera confusión. Mira las otras dos.'),
-      27: { pistas: ['Revisa qué hace la insulina, de dónde sale el CO₂ y por dónde viaja una hormona.'] },
-      28: q('Una persona pasa de un cuarto frío a uno caliente. ¿Cómo crees que se ve en su temperatura que mantiene el equilibrio?', [
-        no('Sube y baja igual que la del cuarto', 'Eso sería seguir al ambiente, como un termómetro de pared. ¿Para qué regularía?'),
-        si('Cambia muy poco, cerca de su valor'),
-        no('Se queda en un valor nuevo más alto', 'Si sube y no vuelve, ¿se corrigió el cambio?'),
-      ]),
-      29: { pistas: ['¿Cuál de los dos animales se mantiene estable aunque cambie el sol?'] },
-      30: { antes: [{ solo: 'cero', di: 'En la montaña cada vuelta de sangre trae menos oxígeno. Piensa qué se gana si da más vueltas.' }] },
-      31: { pistas: ['Las células producen 3 porciones por cada 12 respiraciones que sacan 1.'] },
-    },
-    final: { elige: 'Para cerrar: un niño corre mucho al sol. Suda, respira rápido y orina poco. ¿Qué tienen en común esas tres cosas?', opciones: [
-      no('Son señales de que está enfermo', 'Son respuestas normales y útiles. ¿Hacia dónde llevan su cuerpo?'),
-      si('Son respuestas que devuelven su interior a la meta'),
-      no('Las hace el sistema digestivo', 'Las hacen la piel, los pulmones y el riñón. Lo común no es el órgano: es para qué sirven.'),
-    ], bien: 'Niveles, sistemas en equipo y un cuerpo que corrige cada cambio: eso es homeostasis.' },
-    nota: 'Los números de glucosa, latidos y respiraciones son ejemplos redondos. La regulación real usa varias hormonas y nervios a la vez.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-celula-3.js
-// Clase con tutor de icf-cn-celula-3 (ADN, transcripción, código genético y mutaciones). Las preguntas parten de ideas
-// previas reales: «el ADN sale al ribosoma», «toda mutación daña», «cada letra es un aminoácido», «cada célula tiene otro ADN».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-celula-3'] = {
-    saludo: 'Hoy vas a ver cómo cuatro letras guardadas en el núcleo terminan siendo tu pelo, tu sangre y tus enzimas. Yo pregunto y tú predices.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Una proteína es una cadena de aminoácidos. ¿Qué crees que decide el trabajo que hace?', [
-        no('Su tamaño: las grandes hacen más', 'Una llave enorme no abre una puerta si sus dientes no encajan. ¿Qué importa más que el tamaño?'),
-        si('Su forma, que sale del orden de la cadena'),
-        no('El color que tiene', 'Las proteínas no trabajan por su color. Piensa en por qué una llave abre una cerradura y otra no.'),
-      ], 'Mira la cadena.'),
-      2: { pistas: ['Piensa en una llave: primero cómo quedó hecha, después qué abre.'] },
-      3: q('Tu ADN está escrito con letras. ¿Cuántas letras distintas crees que usa?', [
-        no('Las 27 del alfabeto', 'Es un código mucho más sencillo que el idioma. ¿Te sorprendería que fueran muy pocas?'),
-        si('Solo cuatro'),
-        no('Veinte, una por aminoácido', 'Veinte son los aminoácidos, pero el ADN los escribe combinando unas pocas letras.'),
-      ]),
-      4: { pistas: ['La A siempre va con la T. ¿Cuál queda para la G?'] },
-      5: q('Una tira del ADN tiene una G en un punto. ¿Qué crees que hay enfrente, en la otra tira?', [
-        no('Otra G', 'Los peldaños son parejas que encajan como piezas distintas. ¿Dos piezas iguales encajan?'),
-        si('Una C'),
-        no('Cualquier letra', 'Si fuera cualquiera, no se podría copiar el ADN sin errores. Las parejas son fijas.'),
-      ], 'Por eso una tira dice cómo es la otra.'),
-      6: { pistas: ['Ve de a una letra: ¿qué va frente a C? ¿y frente a A?'] },
-      7: {
-        antes: [{ elige: 'El ADN está en el núcleo y las proteínas se fabrican afuera. ¿Qué crees que sale del núcleo?', opciones: [
-          no('El ADN entero', 'Sacar el recetario original lo expone a dañarse. ¿Qué harías con un libro valioso de la biblioteca?'),
-          si('Una copia de una receta'),
-          no('La proteína ya hecha', 'El núcleo guarda instrucciones; no es una fábrica de proteínas. ¿Quién lleva la instrucción afuera?'),
-        ], bien: 'Mira cómo se copia.' }],
-        despues: [{ vamos: 7, otra: 'Es como fotocopiar una página de un libro que no se presta: el libro se queda y tú te llevas la hoja a la cocina.' }],
-      },
-      8: { pistas: ['Ojo: la A del ADN no se copia como T.'] },
-      9: q('El ADN dice A. ¿Qué letra crees que pone el ARN enfrente?', [
-        no('T, como en el ADN', 'El ARN tiene una diferencia en sus letras. Una de las cuatro la cambia por otra.'),
-        si('U'),
-        no('A, la misma', 'La copia no repite la letra: pone su pareja. ¿Cuál es la pareja de la A en el ARN?'),
-      ]),
-      10: { antes: [{ solo: 'cero', di: 'Ve letra por letra: C da G, A da U, T da A y G da C. En el ARN nunca queda una T.' }] },
-      11: q('El ribosoma lee la copia y arma la proteína. ¿Quién crees que le trae los aminoácidos?', [
-        no('El ADN', 'El ADN se quedó en el núcleo. ¿Puede estar en dos sitios a la vez?'),
-        si('Otro ARN, el de transferencia'),
-        no('Llegan solos y se pegan', 'Si llegaran al azar, la proteína saldría revuelta. Alguien tiene que reconocer cada trío.'),
-      ]),
-      12: { pistas: ['Uno es la copia, otro la máquina y otro el que trae piezas.'] },
-      13: {
-        antes: [{ elige: 'Un ARN tiene 9 letras. ¿Cuántos aminoácidos crees que indica?', opciones: [
-          no('9: uno por letra', 'Con 4 letras solo saldrían 4 aminoácidos distintos, y hay 20. ¿Cómo se forman más?'),
-          si('3'),
-          no('4: uno por tipo de letra', 'El tipo de letra no cuenta: se cuentan grupos. ¿De a cuántas letras?'),
-        ], bien: 'Mira la lectura.' }],
-        despues: [{ vamos: 13, otra: 'Piensa en un mensaje donde cada palabra tiene tres letras exactas: «SOL ARO PAN». Lees palabra por palabra, no letra por letra.' }],
-      },
-      14: { pistas: ['Divide las letras entre 3.'] },
-      15: q('Hay 64 codones y solo 20 aminoácidos. ¿Qué crees que pasa?', [
-        no('Sobran codones que no sirven', 'Casi ninguno sobra. Si hay más palabras que cosas, ¿qué puede pasar con algunas palabras?'),
-        si('Varios codones indican el mismo aminoácido'),
-        no('Cada codón da un aminoácido distinto', 'Con 64 codones y 20 aminoácidos no alcanza para uno distinto cada uno.'),
-      ], 'Y algunos tienen otro oficio.'),
-      16: { pistas: ['Prueba cambiando la letra del medio.'] },
-      17: { pistas: ['Cambia solo la tercera y mira el nombre que aparece.'] },
-      18: q('En un gen, el codón GAA cambia a GAG, que indica el mismo aminoácido. ¿Qué le pasa a la proteína?', [
-        no('Se daña: toda mutación daña', 'Si el aminoácido es el mismo, ¿cambió algo en la cadena?'),
-        si('Queda igual'),
-        no('Se corta en ese punto', 'Cortarse pasa con una señal de pare. ¿GAG lo es?'),
-      ]),
-      19: { pistas: ['Un cambio afecta un solo codón; el otro corre todos los que siguen.'] },
-      20: {
-        antes: [{ elige: 'En un mensaje se quita la cuarta letra. ¿Qué crees que pasa con los aminoácidos?', opciones: [
-          no('Cambia solo uno', 'Si quitas una letra, ¿cómo quedan armados los grupos de tres que siguen?'),
-          si('Cambian todos desde ese punto'),
-          no('Nada: falta una letra, no importa', 'Lee «SOL ARO PAN» quitando la O: «SLA ROP AN». ¿Dice lo mismo?'),
-        ], bien: 'Míralo en el mensaje.' }],
-        despues: [{ vamos: 20, otra: 'Es como abotonar una camisa: si te saltas un ojal arriba, todos los botones de abajo quedan corridos.' }],
-      },
-      21: { pistas: ['Cuenta los aminoácidos distintos desde la letra 4 hasta el final.'] },
-      22: q('En la anemia falciforme cambia una sola letra del gen de la hemoglobina. ¿Qué crees que pasa?', [
-        no('Nada, una letra es muy poco', 'A veces una letra sí basta: depende del codón nuevo. ¿Indica el mismo aminoácido?'),
-        si('Cambia un aminoácido y el glóbulo se deforma'),
-        no('Desaparece toda la sangre', 'Los glóbulos siguen ahí, pero con algo distinto. Piensa en la forma de la proteína.'),
-      ]),
-      23: { antes: [{ solo: 'cero', di: 'Primero copia el ADN a ARN letra por letra. Después busca qué aminoácido indica ese trío.' }] },
-      24: q('Una neurona y una célula de tu piel. ¿Crees que tienen el mismo ADN?', [
-        no('No, cada órgano tiene su ADN', 'Todas tus células vienen de una sola. ¿De dónde sacarían otro libro?'),
-        si('Sí, pero leen recetas distintas'),
-        no('Sí, y por eso hacen lo mismo', 'Una neurona no fabrica uñas. Si el libro es el mismo, ¿qué cambia?'),
-      ]),
-      25: { pistas: ['Las dos vienen de la misma primera célula. ¿Qué es distinto entonces?'] },
-      26: q('Un compañero dice: «el ADN viaja hasta el ribosoma». ¿Qué le dirías?', [
-        no('Tiene razón: el ribosoma lo lee', 'El ribosoma lee algo, sí. ¿Es el original o la copia?'),
-        si('No: el ADN se queda y viaja su copia'),
-        no('Tiene razón, pero solo en bacterias', 'Aquí hablamos de células con núcleo. Recuerda la fotocopia.'),
-      ], 'Es la primera confusión. Mira las otras.'),
-      27: { pistas: ['Revisa qué sale del núcleo, qué letra usa el ARN en vez de T y cómo se cuentan los aminoácidos.'] },
-      28: q('El ADN dice TAC. ¿Qué crees que dice su ARN?', [
-        no('TAC', 'Copiar no es repetir: cada letra pone su pareja.'),
-        no('ATG', 'Vas bien con las parejas, pero revisa: ¿el ARN usa T?'),
-        si('AUG'),
-      ]),
-      29: { pistas: ['Revisa tres cosas: parejas, nada de T y contar de tres en tres.'] },
-      31: { antes: [{ solo: 'cero', di: 'Cada hijo recibe una copia de cada progenitor. Haz el cuadro con las dos copias de uno arriba y las del otro al lado.' }] },
-    },
-    final: { elige: 'Para cerrar: en un gen se quita una sola letra al comienzo. ¿Qué es lo más probable para su proteína?', opciones: [
-      no('Cambia un solo aminoácido', 'Quitar no es cambiar. ¿Cómo quedan los tríos que siguen?'),
-      si('Cambian casi todos sus aminoácidos'),
-      no('Queda igual: hay codones de repuesto', 'Los codones repetidos ayudan cuando una letra cambia, no cuando se corre toda la lectura.'),
-    ], bien: 'ADN, copia en ARN, lectura de tres en tres y mutaciones que pesan distinto: ya lees un gen.' },
-    nota: 'Se simplificó: el ADN real tiene partes que no son recetas y la célula corrige muchos errores. El ribosoma empieza a leer en un codón de inicio.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-cts-1.js
-// Clase con tutor de icf-cn-cts-1 (microbios, vacunas y antibióticos, resistencia, riesgo por cada cien, protección de grupo y
-// placebo). Las predicciones salen de la droguería y del barrio; los errores son las ideas previas típicas: «el antibiótico sirve
-// para la gripa», «el remedio crea la resistencia», «más enfermos vacunados = la vacuna falla».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-cts-1'] = {
-    saludo: 'Hoy vas a saber cuándo sirve un antibiótico, por qué una vacuna te protege aunque no te la pongan a ti y cómo leer un dato de salud sin que te engañen.',
-    salta: { repaso: [0, 1, 2] },
-    pasos: {
-      0: q('Tienes gripa y alguien te ofrece un antibiótico. ¿Te sirve?', [
-        no('Sí: el antibiótico cura cualquier infección', 'Los microbios no son todos iguales. ¿Qué causa la gripa: una bacteria o un virus?'),
-        si('No: la gripa es de virus'),
-        no('Sí, pero solo si es fuerte', 'No es cuestión de dosis. El antibiótico ataca algo que el virus no tiene.'),
-      ], 'Conocer al microbio dice qué remedio sirve.'),
-      1: { antes: [{ solo: 'cero', di: 'Los pájaros comen al que más se nota. En pasto verde, ¿cuál se nota más: el pardo o el verde?' }] },
-      3: q('¿Cuál de estos se puede multiplicar solo, sin meterse en una célula?', [
-        no('Un virus', 'Un virus es apenas un paquete de instrucciones: necesita una fábrica ajena para copiarse.'),
-        si('Una bacteria'),
-        no('Los dos', 'Uno de ellos no es una célula completa. ¿Puede algo así crecer por su cuenta?'),
-      ]),
-      4: { pistas: ['La tuberculosis y la infección de una herida tienen algo en común.'] },
-      5: q('Una vacuna, ¿cuándo te sirve?', [
-        no('Cuando ya estás enfermo, para curarte', 'Una vacuna entrena a las defensas. ¿Sirve entrenar cuando el partido ya empezó?'),
-        si('Antes de que llegue el microbio'),
-        no('Solo contra bacterias', 'Las hay contra virus, como la del sarampión. Lo que solo sirve contra bacterias es otra cosa.'),
-      ]),
-      6: { pistas: ['La varicela es de virus: ¿qué remedio no le hace nada?'] },
-      7: {
-        antes: [{ elige: 'Usas un antibiótico muchas veces y deja de servir. ¿Qué pasó?', opciones: [
-          no('El antibiótico volvió fuertes a las bacterias', 'El remedio no les enseña nada. Piensa en las pocas que ya aguantaban desde antes.'),
-          si('Sobrevivieron las que ya resistían y se multiplicaron'),
-          no('El cuerpo se acostumbró al remedio', 'El que cambió no fue tu cuerpo sino la población de bacterias. ¿Cuáles quedaron?'),
-        ], bien: 'Mira cómo pasa, uso tras uso.' }],
-        despues: [{ vamos: 7, otra: 'Es como fumigar un jardín: las pocas plagas que aguantan el veneno quedan solas y llenan el jardín. El veneno no las creó, las escogió.' }],
-      },
-      8: { pistas: ['Cada uso deja vivas a las resistentes, que vuelven a crecer.'] },
-      9: q('Con cinturón hubo 5 heridos de 500 personas; sin cinturón, 3 de 20. ¿Dónde fue mayor el riesgo?', [
-        no('Con cinturón: hubo 5 y no 3', 'Los grupos no son del mismo tamaño. ¿Qué parte de cada grupo se hirió?'),
-        si('Sin cinturón'),
-        no('Igual: la diferencia es pequeña', 'Divide cada número entre su grupo y compara.'),
-      ]),
-      10: { antes: [{ solo: 'cero', di: 'Riesgo es casos entre personas del grupo. Haz las dos divisiones antes de comparar.' }] },
-      11: {
-        antes: [{ elige: 'Con toldillo, 6 de 200 enfermaron de dengue; sin toldillo, 9 de 50. ¿Cuántas veces mayor fue el riesgo sin toldillo?', opciones: [
-          no('1.5 veces: 9 contra 6', 'Comparaste los casos sin mirar el tamaño de los grupos. Pasa cada uno a «por cada cien».'),
-          si('6 veces'),
-          no('4 veces: 200 contra 50', 'Comparaste el tamaño de los grupos, no el riesgo. ¿Cuántos de cada cien se enfermaron?'),
-        ], bien: 'Mira la cuenta por cada cien.' }],
-        despues: [{ vamos: 11, otra: 'Es como comparar dos equipos por goles por partido: uno metió 30 en 30 partidos y otro 20 en 10. El segundo mete el doble, aunque tenga menos goles.' }],
-      },
-      12: { pistas: ['Saca el riesgo de A por cada cien.', 'Un cuarto de ese riesgo, en 300 personas, ¿cuántos casos son?'] },
-      13: q('Te cae una pelota en la mano y quieren ver si se fracturó un hueso. ¿Qué se usa?', [
-        no('Una ecografía', 'La ecografía sirve para tejidos blandos, como ver a un bebé. ¿Qué atraviesa la carne y se frena en el hueso?'),
-        si('Rayos X'),
-        no('Un termómetro', 'El termómetro mide la temperatura, no muestra por dentro.'),
-      ], 'Cada técnica ve algo y tiene su cuidado.'),
-      15: q('En un barrio casi todos están vacunados. Llega un enfermo. ¿Qué pasa con los pocos sin vacuna?', [
-        no('Se enferman todos', 'Para llegar a ellos, el virus tiene que pasar por otros primero. ¿Por quién pasa?'),
-        si('Quedan más protegidos de lo que estarían solos'),
-        no('No les pasa nada nunca', 'Protegidos no es lo mismo que invencibles: si el enfermo los toca directo, pueden enfermarse.'),
-      ]),
-      16: { antes: [{ solo: 'cero', di: 'El enfermo contagia a quien tenga cerca. Si casi todos a su alrededor están vacunados, ¿a quién le pasa el virus?' }] },
-      17: q('Un microbio A contagia a 4 por enfermo y el sarampión a unas 15. ¿Cuál necesita más gente vacunada para apagarse?', [
-        no('A, porque es más común', 'Lo que cuenta es a cuántos contagia cada enfermo. ¿Cuál pasa a más gente?'),
-        si('El sarampión'),
-        no('Los dos lo mismo: el 80 %', 'Con 80 % vacunado, uno que contagia a 15 todavía encuentra a 3 sin vacuna. ¿Basta?'),
-      ]),
-      18: { pistas: ['Para que se apague, cada enfermo debe contagiar a menos de uno.', 'Si contagia a 5, ¿qué parte de esos 5 debe estar vacunada para que quede menos de 1?'] },
-      19: {
-        antes: [{ elige: 'Con un remedio mejoraron 70 de cada 100. ¿Puedes decir que el remedio sirvió en esos 70?', opciones: [
-          no('Sí: todos mejoraron por el remedio', 'Mucha gente mejora sola o por confiar en la pastilla. ¿Cómo lo sabrías sin comparar?'),
-          si('No sin un grupo con placebo'),
-          no('No: el remedio no sirve', 'Tampoco se puede decir eso sin comparar. Falta un dato.'),
-        ], bien: 'Mira cómo se mide con placebo.' }],
-        despues: [{ vamos: 19, otra: 'Es como saber si un abono funciona: siembras dos matas iguales, a una le echas abono y a la otra no. La diferencia es el abono.' }],
-      },
-      20: { pistas: ['300 de 400 y 220 de 400: pásalos a porcentaje.'] },
-      21: q('Hubo 12 enfermos entre 600 vacunados y 8 entre 40 sin vacunar. Alguien dice: «la vacuna falla». ¿Qué le respondes?', [
-        no('Tiene razón: hubo más enfermos vacunados', 'Eran muchos más vacunados. Mira qué parte de cada grupo se enfermó.'),
-        si('El riesgo fue mucho mayor sin vacuna'),
-        no('Ninguna vacuna protege', 'Proteger no es garantizar cero casos. Compara por cada cien.'),
-      ], 'Esa y otras dos trampas.'),
-      23: q('De 200 que se lavaban las manos se enfermaron 6; de 50 que no, 8. ¿Qué concluyes?', [
-        no('Lavarse no sirve: hubo enfermos', 'Proteger no es garantizar cero enfermos. Compara la parte de cada grupo.'),
-        no('Los que no se lavaban se enfermaron más en total', 'En total fueron 8 contra 6, cierto, pero los grupos son distintos. ¿Y por cada cien?'),
-        si('Sin lavarse, el riesgo fue más de cinco veces mayor'),
-      ]),
-      24: { pistas: ['Si los dos grupos duraron lo mismo, ¿qué aportó el jarabe?'] },
-    },
-    final: { elige: 'Para cerrar: un anuncio dice «con nuestra pastilla se curó el 80 %». ¿Qué te falta saber para creerle?', opciones: [
-      no('Nada: 80 % es mucho', 'Mucha gente mejora sola. ¿Contra qué se comparó?'),
-      si('Cuántos mejoraron con un placebo'),
-      no('Si la pastilla es cara', 'El precio no dice si funciona. Lo que dice es una comparación.'),
-    ], bien: 'Saber quién causa la enfermedad, comparar por cada cien y medir contra un placebo: eso es leer salud con evidencia.' },
-    nota: 'Las cifras de contagio (4, 15) y el 95 % del sarampión son aproximados y varían según la población. La protección de grupo baja el riesgo, no lo vuelve cero.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-cts-2.js
-// Clase con tutor de icf-cn-cts-2 (recursos renovables, kWh, CO₂ en toneladas, efecto invernadero, residuos, huella de una casa y
-// costo-beneficio). Las predicciones salen del recibo de la luz, el bus y la basura del colegio; los errores son las ideas previas
-// típicas: «el efecto invernadero es puro daño», «el hueco de ozono calienta la Tierra», «kW y kWh son lo mismo», «renovable es gratis».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-cts-2'] = {
-    saludo: 'Hoy vas a leer el recibo de la luz, contar el CO₂ de una casa y pesar en una balanza lo bueno y lo malo de una tecnología. Yo pregunto, tú pruebas.',
-    salta: { repaso: [0, 1, 2] },
-    pasos: {
-      0: q('En una hidroeléctrica, ¿qué hace que se produzca la electricidad?', [
-        no('El agua tiene electricidad guardada', 'El agua del río no te da corriente al tocarla. Algo tiene que moverse para que aparezca.'),
-        si('El agua cae y hace girar una turbina'),
-        no('Se quema el agua', 'El agua no arde. Piensa en la fuerza con que baja desde la represa.'),
-      ]),
-      1: { antes: [{ solo: 'cero', di: 'Del aire, el carbono pasa a los seres vivos cuando las plantas hacen fotosíntesis. Ese es el único lugar que lo saca del aire.' }] },
-      3: q('¿Por qué el petróleo es un recurso no renovable?', [
-        no('Porque contamina', 'Contaminar es otro problema. Lo que decide si es renovable es cuánto tarda en volver a formarse.'),
-        si('Porque tardó millones de años en formarse'),
-        no('Porque es caro', 'El precio sube y baja. La pregunta es si la naturaleza lo repone a tiempo.'),
-      ]),
-      4: { pistas: ['Si crecen 40 al año, ¿cuántos puedes talar sin bajar de 500?'] },
-      5: q('Los paneles solares no echan humo. ¿Tienen algún costo para el ambiente?', [
-        no('Ninguno: son limpios', 'No echan humo al funcionar, pero algo hay que hacer para fabricarlos y guardar la energía de noche.'),
-        si('Sí: fabricarlos y sus baterías exigen minerales'),
-        no('Sí: sueltan gases al calentarse', 'Un panel no quema nada. Mira más bien de dónde salen sus materiales.'),
-      ], 'Toda fuente tiene ventajas y costos.'),
-      7: {
-        antes: [{ elige: 'Una plancha de 1 000 W funciona 2 horas. ¿Cuánta energía gasta?', opciones: [
-          no('1 000 W', 'Eso es qué tan rápido gasta, no cuánto gastó. Falta tener en cuenta las horas.'),
-          si('2 kWh'),
-          no('0.5 kWh', 'Dividir diría que más tiempo prendida gasta menos. ¿Cuadra eso con el recibo?'),
-        ], bien: 'Potencia por tiempo. Mira.' }],
-        despues: [{ vamos: 7, otra: 'Los kW son como la velocidad de un carro y los kWh como los kilómetros recorridos: el recibo cobra el recorrido, no la velocidad.' }],
-      },
-      8: { pistas: ['En 30 días tiene que gastar 12 kWh: ¿cuánto por día?', 'A 0.1 kW, ¿cuántas horas dan esos kWh de cada día?'] },
-      9: q('Un bus suelta 4 500 kg de CO₂. ¿Cuántas toneladas son?', [
-        no('4 500 toneladas', 'Una tonelada son 1 000 kg. ¿Puede haber más toneladas que kilos?'),
-        si('4.5 toneladas'),
-        no('45 toneladas', 'Corriste la coma de más. ¿Cuántos grupos de mil caben en 4 500?'),
-      ]),
-      10: { antes: [{ solo: 'cero', di: 'Cada bloque es una tonelada, 1 000 kg. Mira cuántos miles hay en 7 500 y qué parte de bloque sobra.' }] },
-      11: {
-        antes: [{ elige: 'Sin gases de efecto invernadero, ¿cómo estaría la Tierra?', opciones: [
-          no('Más fresca y mejor', 'Esos gases guardan parte del calor del suelo. Sin ellos, ¿cuánto calor se quedaría?'),
-          si('Helada'),
-          no('Igual', 'Si no hicieran nada, nadie hablaría de ellos. ¿Qué hacen con el calor que devuelve el suelo?'),
-        ], bien: 'El problema no es que exista. Mira.' }],
-        despues: [{ vamos: 11, otra: 'Es como una cobija: una te abriga bien en la noche; cinco cobijas encima te hacen sudar. El problema es echarle cobijas de más.' }],
-      },
-      12: { pistas: ['¿Cuántos tramos de 10 km hay en 150 km?'] },
-      13: q('En una gráfica de barras, las líneas van de 40 en 40. Una barra queda justo en la mitad entre 80 y 120. ¿Cuánto vale?', [
-        no('90', 'La mitad de un tramo de 40 no es 10. ¿Cuánto es la mitad de 40?'),
-        si('100'),
-        no('80', 'Eso sería si la barra llegara a la línea de abajo. Está en la mitad.'),
-      ]),
-      14: { pistas: ['175 queda entre 150 y 200.'] },
-      15: q('¿Qué ayuda más al ambiente con las bolsas plásticas?', [
-        no('Reciclarlas', 'Reciclar ayuda, pero también gasta energía y agua. ¿Hay algo que evite la bolsa desde antes?'),
-        si('No pedirlas: llevar tu propia bolsa'),
-        no('Quemarlas', 'Quemarlas suelta humo y gases. Eso empeora las cosas.'),
-      ]),
-      16: { pistas: ['Reducir es que el residuo ni siquiera aparezca.'] },
-      17: q('Una cáscara de plátano, ¿a dónde va?', [
-        no('Al reciclaje con el plástico', 'El reciclaje es para materiales que se funden o se rehacen. La cáscara viene de un ser vivo.'),
-        si('Al compost'),
-        no('Con las pilas', 'Las pilas van aparte por sus sustancias peligrosas. Una cáscara no tiene eso.'),
-      ]),
-      19: q('Con la tabla de emisiones por kWh, ¿qué fuente sale en cero si se cuenta su fabricación?', [
-        no('La solar', 'No echa humo al funcionar, pero fabricar los paneles sí suelta gases. ¿Queda en cero?'),
-        no('La represa', 'Suelta poco gas, pero inunda tierra y su construcción gasta cemento.'),
-        si('Ninguna'),
-      ], 'Por eso «nada» es una trampa.'),
-      20: { antes: [{ solo: 'cero', di: 'kWh por gramos de cada kWh da gramos. Para pasar a kilos, divide entre 1 000.' }] },
-      21: {
-        antes: [{ elige: 'Una casa con bombillos LED, un televisor y una ducha eléctrica de 20 minutos al día. ¿Qué gasta más kWh al mes?', opciones: [
-          no('Los bombillos: están prendidos más horas', 'Muchas horas, pero de muy poca potencia. Multiplica potencia por horas antes de decidir.'),
-          no('El televisor', 'Gasta más que los bombillos, pero hay un aparato de 3 000 W en la lista.'),
-          si('La ducha, aunque se use poco'),
-        ], bien: 'Mira la cuenta de cada uno.' }],
-        despues: [{ vamos: 21, otra: 'Es como el gasto de un mes: un café diario parece poco, pero un almuerzo caro a la semana puede pesar más. Cuenta precio por veces.' }],
-      },
-      22: { pistas: ['Busca el aparato que más kWh gasta: ahí un pequeño cambio rinde más.', 'Hay que bajar 30 kWh al mes: prueba primero con el aparato más gastón y mira cuánto baja.'] },
-      23: q('Un bus eléctrico no echa humo en la calle. Para decidir si conviene, ¿qué haces?', [
-        no('Comprarlo: es eléctrico', 'Mirar solo lo bueno es mirar una columna. ¿Cuánto cuesta y qué pide su batería?'),
-        si('Poner beneficios y costos en una balanza'),
-        no('Descartarlo: es caro', 'Mirar solo lo malo también es mirar una columna. ¿Qué se gana con él?'),
-      ]),
-      24: { antes: [{ solo: 'cero', di: 'Beneficio es lo que se gana; costo, lo que se paga en plata o ambiente; corrección, lo que se hace después para bajar un costo.' }] },
-      25: q('¿Qué tiene que ver el hueco de la capa de ozono con el calentamiento global?', [
-        no('Es su causa principal', 'El ozono filtra los rayos ultravioleta, los que queman la piel. ¿Eso es lo mismo que guardar calor?'),
-        si('Muy poco: es otro problema'),
-        no('Por el hueco entra el calor', 'El calor lo guardan otros gases. El hueco deja pasar más ultravioleta, no más calor.'),
-      ], 'Esa y otras dos confusiones.'),
-      27: q('Se construye una represa y se inunda un bosque. ¿Cuál es la consecuencia más directa?', [
-        no('El río desaparece', 'El río sigue: solo se represa. Busca lo que pasa de inmediato.'),
-        no('Se acaba el oxígeno del planeta', 'Eso es exagerado y lejano. ¿Qué le pasa al bosque mismo?'),
-        si('El bosque queda bajo el agua y se pierde'),
-      ]),
-      28: { pistas: ['Reducir es que la botella ni siquiera llegue al colegio.'] },
-    },
-    final: { elige: 'Para cerrar: tu familia quiere bajar la huella de carbono de la casa. ¿Qué tiene más efecto?', opciones: [
-      no('Desconectar los bombillos LED', 'Gastan muy poquitos kWh. Busca el aparato de mayor potencia por horas.'),
-      si('Acortar la ducha eléctrica'),
-      no('Apagar el televisor un día al mes', 'Un día al mes es muy poco tiempo. Piensa en lo que gasta más cada día.'),
-    ], bien: 'Potencia por horas, la fuente que la produce y la balanza de costos: ya decides con datos.' },
-    nota: 'Las emisiones por kWh y por kilómetro van redondeadas. El «18 bajo cero» sin efecto invernadero es un promedio del planeta.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-cts-3.js
-// Clase con tutor de icf-cn-cts-3 (evidencia, placebo y grupo control, buen experimento, muestras, correlación y causa, azar y
-// conflicto de interés). Las predicciones salen de anuncios, cadenas de WhatsApp y la playa; los errores son las ideas previas
-// típicas: «a mí me sirvió, luego sirve», «si van juntos, uno causa al otro» y «9 de cada 10 es prueba suficiente».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-cts-3'] = {
-    saludo: 'Hoy vas a aprender a no tragarte cualquier dato: qué es una prueba de verdad, para qué sirve un placebo y por qué ir juntos no es lo mismo que causar.',
-    salta: { repaso: [0, 1, 2] },
-    pasos: {
-      0: q('Tu vecina dice: «ese jarabe a mí me curó la tos». ¿Eso prueba que el jarabe sirve?', [
-        no('Sí: ella lo vivió', 'Ella puede decir la verdad, pero la tos también se quita sola. ¿Cómo sabrías qué la curó?'),
-        si('No: es un caso suelto, sin comparar'),
-        no('Sí, si lo dicen muchas personas', 'Mil casos sin compararse con nadie siguen sin decir qué habría pasado sin el jarabe.'),
-      ], 'Una evidencia es otra cosa. Mira.'),
-      1: { antes: [{ solo: 'cero', di: 'Saca el riesgo de A por cada cien; la mitad de eso es el de B. Luego busca cuántos casos dan ese riesgo en 200 personas.' }] },
-      3: q('¿Cuál de estas frases se puede poner a prueba midiendo?', [
-        no('«El reguetón es la mejor música»', 'Eso es un gusto: no hay aparato que mida «lo mejor». Busca una que se pueda contar.'),
-        si('«Dormir poco baja las notas»'),
-        no('«Es injusto cobrar por el agua»', 'Eso es un juicio de valor. Se puede discutir, pero no se mide con una regla.'),
-      ], 'Y no toda prueba pesa igual.'),
-      4: { pistas: ['¿Hay números que alguien midió y comparó?'] },
-      5: q('Un anuncio muestra a cinco personas felices que bajaron de peso con un té. ¿Qué falla?', [
-        no('Nada: se ven los resultados', 'Solo se muestran los casos que salieron bien. ¿Y los que no bajaron?'),
-        si('Se escogieron solo los casos buenos y no se comparó'),
-        no('Que son pocas personas, nada más', 'Aun con cincuenta, si nadie las compara con quien no tomó el té, faltaría algo.'),
-      ]),
-      6: { pistas: ['La más sólida compara dos grupos.'] },
-      7: {
-        antes: [{ elige: 'Con un remedio mejoran 70 de 100; con placebo, 45 de 100. ¿Cuánto aporta de verdad el remedio?', opciones: [
-          no('70 puntos', 'Muchos de esos 70 habrían mejorado igual. ¿Cuántos mejoraron sin medicina?'),
-          si('25 puntos'),
-          no('115 puntos', 'Sumar los dos grupos no tiene sentido: son personas distintas comparadas.'),
-        ], bien: 'Mira qué muestra el grupo control.' }],
-        despues: [{ vamos: 7, otra: 'Es como pesar una fruta en una canasta: primero pesas la canasta vacía y la restas. El placebo es la canasta.' }],
-      },
-      8: { pistas: ['¿Qué número, restado de 64, deja 12?'] },
-      9: q('En un experimento, ¿por qué se reparten las personas al azar?', [
-        no('Para que sea más rápido', 'Repartir al azar no ahorra tiempo. Piensa en qué pasaría si escogieras tú a quién le das el remedio.'),
-        si('Para que los grupos queden parecidos'),
-        no('Para que nadie sepa nada', 'Que nadie sepa es otra regla, el doble ciego. El azar resuelve otro problema.'),
-      ]),
-      10: { antes: [{ solo: 'cero', di: 'Tres reglas: repartir al azar, comparar con un control y que ni el paciente ni quien mide sepa quién recibió qué.' }] },
-      11: {
-        antes: [{ elige: 'Quieres saber cuánta gente del pueblo hace ejercicio. Preguntas a la salida del gimnasio. ¿Qué pasa?', opciones: [
-          no('Sale bien: es gente del pueblo', 'Son del pueblo, sí, pero solo un tipo de gente. ¿A quién dejaste por fuera?'),
-          si('Sale mucho más alto de lo real'),
-          no('Sale más bajo de lo real', 'A la salida del gimnasio, ¿qué tipo de persona te encuentras casi siempre?'),
-        ], bien: 'Eso se llama muestra sesgada.' }],
-        despues: [{ vamos: 11, otra: 'Es como probar si la sopa quedó salada: revuelves y pruebas una cucharada. Si solo pruebas de arriba, donde cayó la sal, te engañas.' }],
-      },
-      12: { pistas: ['Primero arregla cómo se escogen: al azar.', 'Con pocas personas manda la suerte: sube cuántos.'] },
-      13: q('¿Cuál pregunta puede responder la ciencia sola, midiendo?', [
-        no('¿Vale la pena gastar en una vacuna?', 'Medir dice cuánto sirve, pero «vale la pena» también pesa lo que la gente valora.'),
-        si('¿Cuántos se enferman con y sin vacuna?'),
-        no('¿Es justo obligar a vacunarse?', 'Eso mezcla datos con valores: la sociedad decide, con los datos en la mano.'),
-      ]),
-      15: q('En una playa, los días que se venden más helados hay más quemaduras de sol. ¿Qué concluyes?', [
-        no('Los helados causan quemaduras', 'Un helado no le hace nada a la piel. ¿Qué podría traer las dos cosas a la vez?'),
-        si('Hay algo detrás de las dos: el sol'),
-        no('Las quemaduras hacen que la gente compre helados', 'La flecha al revés tampoco está probada. Busca una tercera cosa.'),
-      ]),
-      16: { pistas: ['Puede haber algo detrás de los libros y de las notas, como el estudio de los papás.'] },
-      17: q('Entre niños de primaria, los de pie más grande leen mejor. ¿Por qué?', [
-        no('El pie grande ayuda a leer', 'Pensemos en un niño de 6 años y otro de 10. ¿En qué más se diferencian?'),
-        si('Los mayores tienen pie más grande y más práctica'),
-        no('Es un error de medición', 'El dato es real. Lo que falla es la conclusión, no la medida.'),
-      ]),
-      18: { antes: [{ solo: 'cero', di: 'Prohibir los helados no cambia el sol. Busca en los mandos lo que de verdad causa las quemaduras.' }] },
-      19: {
-        antes: [{ elige: 'Con un remedio mejoran 11 de 20; con placebo, 10 de 20. ¿El remedio sirve?', opciones: [
-          no('Sí: 5 puntos más', 'Esos 5 puntos son una sola persona. ¿Eso no puede pasar por pura suerte?'),
-          si('No se sabe: puede ser azar'),
-          no('No: el placebo es igual de bueno', 'Tampoco se puede decir eso con tan pocos. Falta un dato.'),
-        ], bien: 'El tamaño del grupo ayuda a decidir.' }],
-        despues: [{ vamos: 19, otra: 'Lanza 10 monedas y puede salir 6 caras sin trampa. Lanza 2 000 y que salgan 1 100 caras ya huele a moneda cargada.' }],
-      },
-      20: { pistas: ['Saca el riesgo de A por cada cien.', 'Ese mismo riesgo, en 200 personas, ¿cuántos casos da?'] },
-      21: q('Un estudio dice que una bebida mejora la memoria, y lo pagó la marca. ¿Qué haces?', [
-        no('Descartarlo: seguro es falso', 'Que lo pagara la marca no lo vuelve falso. Obliga a mirarlo con más cuidado.'),
-        no('Creerlo: es un estudio', 'Un estudio solo, pagado por quien gana, no cierra el tema. ¿Qué más pedirías?'),
-        si('Mirarlo con cuidado y buscar si otros lo repitieron'),
-      ]),
-      22: { pistas: ['¿Quién mide gana algo si sale de cierta manera?'] },
-      23: q('Una cadena dice: «a mi tío le funcionó, así que funciona». ¿Cuál es la trampa?', [
-        no('Que el tío miente', 'Puede decir la verdad. El problema está en sacar una regla de un solo caso.'),
-        si('Tomar un caso suelto como prueba'),
-        no('Ninguna: un caso real es prueba', 'Un caso no dice qué les pasó a los demás ni qué habría pasado sin eso.'),
-      ], 'Esa y otras dos trampas.'),
-      25: q('«9 de cada 10 dentistas recomiendan la crema X». ¿Qué haría falta para confiar?', [
-        no('Nada: los dentistas saben', 'Que sean expertos no dice cuántos eran ni cómo se escogieron. ¿Fueron 10 en total?'),
-        si('Saber cuántos se encuestaron y quién pagó'),
-        no('Saber si la crema es la más cara', 'El precio no dice si funciona ni si la encuesta fue limpia.'),
-      ]),
-      26: { pistas: ['Busca la que se responde con un conteo y una comparación.'] },
-    },
-    final: { elige: 'Para cerrar: un video dice que un batido «quema grasa» y muestra a 3 personas que bajaron de peso. ¿Qué pides antes de creer?', opciones: [
-      no('Más videos de gente feliz', 'Más testimonios sin comparar siguen subiendo poco en la escalera. ¿Contra quién se comparan?'),
-      si('Un experimento con grupo control, al azar y con muchos casos'),
-      no('Que lo recomiende alguien famoso', 'La fama no es evidencia. Lo que pesa es una comparación bien hecha.'),
-    ], bien: 'Comparar, escoger al azar, contar suficientes y preguntar quién paga: así se lee la evidencia.' },
-    nota: 'El ejemplo del pie y la lectura es un caso clásico de causa común. En estudios reales, para decidir si algo es azar se usan pruebas estadísticas que aquí no se calculan.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-ecosistemas-1.js
-// Clase con tutor de icf-cn-ecosistemas-1 (niveles de organización, cadenas y redes tróficas, la regla del 10 %,
-// bioacumulación). Cada explicación arranca con una predicción de la vida diaria (la charca, el potrero, el río).
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-ecosistemas-1'] = {
-    saludo: 'Hoy vas a entender por qué hay muchísimo pasto y muy pocas águilas, y a dónde se va la energía de la comida. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
-    pasos: {
-      0: q('En una charca hay muchas ranas de la misma clase. ¿Cómo se llama ese grupo de ranas?', [
-        no('Un ecosistema', 'Un ecosistema incluye también el agua, la luz y las otras especies. ¿Solo hay ranas en la charca?'),
-        si('Una población'),
-        no('Una comunidad', 'Comunidad suena a muchos, pero junta a ranas, peces, garzas y matas. Aquí hablamos de una sola clase.'),
-      ], 'Mira cómo cada palabra encierra a la anterior.'),
-      3: q('En un potrero hay una vaca, el pasto, la lluvia y el sol. ¿Cuáles de esos están vivos?', [
-        no('Todos, porque el sol y la lluvia hacen crecer', 'Ayudar a que algo viva no es estar vivo. ¿La lluvia nace, crece y muere?'),
-        si('La vaca y el pasto'),
-        no('Solo la vaca', 'El pasto no se mueve, pero ¿crece, se reproduce y se seca? Eso también es estar vivo.'),
-      ], 'Esa diferencia tiene un nombre técnico. Mira.'),
-      5: q('Una mata fabrica azúcar con la luz. Cuando una oruga se la come y se mueve, ¿qué pasa con esa energía al final?', [
-        no('Se queda para siempre en la oruga', 'Tu cuerpo se calienta al hacer ejercicio. ¿De dónde sale ese calor?'),
-        si('Buena parte sale como calor'),
-        no('Vuelve a la planta por el suelo', 'Lo que vuelve al suelo es materia, como el abono. La energía, ¿se puede volver a usar como luz?'),
-      ], 'Recuerda cómo entra y cómo sale.'),
-      7: q('Las plantas no comen a nadie. ¿De dónde sacan la energía para vivir?', [
-        no('Del suelo, por las raíces', 'Del suelo toman agua y minerales, que no traen energía. Una mata en un cuarto oscuro, ¿crece?'),
-        si('De la luz del Sol'),
-        no('Del agua que absorben', 'El agua es una materia prima, no combustible. ¿Qué le falta a una mata regada pero sin luz?'),
-      ], 'Con eso ya sabes quién fabrica la comida. Mira los tres papeles.'),
-      9: q('Pasto → saltamontes → sapo. ¿Qué quiere decir la flecha entre el saltamontes y el sapo?', [
-        no('Que el saltamontes ataca al sapo', 'Un saltamontes no caza sapos. La flecha no es una lanza: ¿qué viaja del uno al otro?'),
-        si('Que el sapo se come al saltamontes'),
-        no('Que los dos comen lo mismo', 'Si comieran lo mismo, las flechas saldrían del pasto hacia cada uno. Mira de dónde sale esta.'),
-      ], 'La flecha sigue el camino de la comida.'),
-      10: { antes: [{ solo: 'cero', di: 'Empieza siempre por quien usa la luz: ese es el productor. Luego cuenta: el que se lo come es primario, y el siguiente, secundario.' }] },
-      11: q('Algas → bocachico → bagre. ¿Qué nivel ocupa el bagre?', [
-        no('Consumidor primario', 'Primario es quien come productores. ¿El bagre come algas o come peces que comieron algas?'),
-        si('Consumidor secundario'),
-        no('Productor', 'Productor es quien fabrica su comida con luz. ¿El bagre hace eso?'),
-      ], 'Cuenta las flechas desde el productor.'),
-      13: {
-        antes: [{ elige: 'Las plantas de un potrero guardan 20 000 unidades de energía. ¿Cuánto crees que pasa a los animales que se las comen?', opciones: [
-          no('Las 20 000 completas', 'Si pasara todo, arriba habría tanta energía como abajo. ¿Hay tantas águilas como matas de pasto?'),
-          no('La mitad, 10 000', 'Es menos de lo que imaginas: los animales gastan muchísimo en vivir. Piensa en una porción mucho más chica.'),
-          si('Cerca de 2 000'),
-        ], bien: 'Míralo nivel por nivel.' }],
-        despues: [{ vamos: 13, otra: 'Es como pasar agua con las manos de persona a persona en una fila: en cada mano se riega casi toda, y al final llegan unas gotas.' }],
-      },
-      14: { pistas: ['Quitar un cero es dividir entre 10.', 'Hazlo dos veces seguidas: una para cada paso.'] },
-      17: {
-        antes: [{ elige: 'Un grillo come 100 kJ de pasto. ¿A dónde se va la mayor parte de esa energía?', opciones: [
-          no('Se vuelve carne nueva del grillo', 'Si casi todo fuera carne, el grillo crecería como un globo con cada comida. ¿Qué hace todo el día?'),
-          si('Sale como calor al vivir y moverse'),
-          no('Se la pasa entera a la rana', 'La rana solo se come lo que quedó en el cuerpo del grillo. ¿Qué gastó él antes?'),
-        ], bien: 'Sigue los 100 kJ en la figura.' }],
-        despues: [{ vamos: 17, otra: 'Piensa en tu sueldo: la mayor parte se va en gastos del mes, otra parte se pierde, y solo un poquito queda ahorrado. Eso ahorrado es lo que hereda el siguiente.' }],
-      },
-      18: { pistas: ['Lo que comió tiene que repartirse completo entre las tres partes.', 'Resta del total lo que se fue como calor y lo que botó.'] },
-      19: q('El carbono de una hoja seca y la energía de su azúcar, ¿se portan igual en la cadena?', [
-        no('Sí, los dos se pierden como calor', 'El carbono es materia: no se convierte en calor y desaparece. ¿Qué hacen los hongos con la hoja seca?'),
-        no('Sí, los dos dan vueltas sin parar', 'El calor que sale de un animal no vuelve a ser luz para la planta. Una de las dos no regresa.'),
-        si('No: la materia vuelve y la energía se va'),
-      ], 'Mira el camino de cada una.'),
-      21: q('Pasto → saltamontes → sapo → culebra. Una enfermedad acaba con los sapos. ¿Qué pasa con los saltamontes?', [
-        no('Bajan, porque la cadena se daña', 'Piensa en quién se los comía. Si ese cazador desaparece, ¿hay más o menos saltamontes?'),
-        si('Aumentan'),
-        no('No cambian: no les tocaron nada', 'No les tocaron a ellos, pero sí a quien los comía. En una cadena todo está amarrado.'),
-      ], 'Mira cómo se mueve toda la fila.'),
-      23: q('Un ratón come pasto y también come grillos. ¿Cuántos niveles de la cadena ocupa?', [
-        no('Uno solo: cada animal tiene su nivel', 'El nivel depende de lo que come. ¿Comer pasto y comer grillos lo pone en el mismo escalón?'),
-        si('Dos'),
-        no('Ninguno: rompe la cadena', 'No rompe nada: solo cruza cadenas. Piensa en qué escalón queda con cada comida.'),
-      ], 'Cuando se cruzan las cadenas, sale una red.'),
-      24: { antes: [{ solo: 'cero', di: 'Mira cada comida por separado: ¿el pasto es productor o consumidor? ¿Y el grillo? El ratón queda un escalón arriba de cada una.' }] },
-      25: { pistas: ['Busca quién se come a los grillos.', 'Ese cazador también es comida de la culebra, pero no del gavilán.'] },
-      27: {
-        antes: [{ elige: 'Un hato pasa de 20 a 30 venados y otro de 60 a 75. ¿Cuál creció más en porcentaje?', opciones: [
-          no('El de 60 a 75, porque subió 15', 'Subir 15 es más cantidad, sí. Pero 15 frente a 60, ¿es mucho o poco comparado con 10 frente a 20?'),
-          si('El de 20 a 30'),
-          no('Crecieron igual: los dos subieron', 'Los dos subieron, pero no lo mismo comparado con lo que tenían. Mira qué fracción de lo inicial subió cada uno.'),
-        ], bien: 'Haz la cuenta con la figura.' }],
-        despues: [{ vamos: 27, otra: 'Si tienes 2 000 pesos y te regalan 1 000, creciste mucho; si tienes un millón y te regalan 1 000, casi nada. Lo que importa es con cuánto empezaste.' }],
-      },
-      28: { pistas: ['El 25 % es la cuarta parte.', 'Calcula la cuarta parte de lo que había al empezar y súmasela.'] },
-      29: q('Con el mismo terreno, ¿qué alimenta a más personas: sembrar papa o criar cerdos con esa papa?', [
-        no('Los cerdos: la carne alimenta más', 'La carne llena, pero el cerdo gastó casi toda la energía de la papa en vivir. ¿Cuánta llega a ti?'),
-        si('Comer la papa directamente'),
-        no('Da igual: la energía es la misma', 'Recuerda la regla de cada paso. ¿Cuántos pasos hay en cada camino hasta ti?'),
-      ], 'Mira cómo cambia de nivel la misma persona.'),
-      31: q('El mercurio de la minería llega al río. ¿Dónde crees que habrá más mercurio en cada kilo?', [
-        no('En las algas, porque están en el agua', 'Las algas toman un poquito. Pero una sardina come miles de algas: ¿con cuánto se queda?'),
-        no('Igual en todos: está en el mismo río', 'Cada uno come a muchos del nivel de abajo. ¿Qué pasa si el mercurio no se bota del cuerpo?'),
-        si('En el águila que come peces'),
-      ], 'La energía se pierde, pero esta sustancia no. Mira.'),
-      32: { antes: [{ solo: 'cero', di: 'Aquí sube al revés que la energía: en cada nivel la sustancia se multiplica en vez de dividirse.' }] },
-      34: q('Los productores guardan 4 000 kJ. ¿Cuánto le llega al consumidor terciario?', [
-        no('400 kJ', 'Esa es la parte del primero. Al terciario hay que llegar dando más pasos.'),
-        no('40 kJ', 'Ese es el secundario. Cuenta otra vez cuántos pasos hay hasta el terciario.'),
-        si('4 kJ'),
-      ], 'Tres pasos, tres divisiones. Mira.'),
-      35: { pistas: ['Cada casilla es la anterior dividida entre 10.'] },
-      36: q('¿Por qué casi no hay águilas y en cambio hay muchísimo pasto?', [
-        no('Porque las águilas se cazan entre ellas', 'Aun sin cazarse, serían pocas. Piensa en cuánta energía alcanza a llegar hasta arriba.'),
-        si('Porque arriba llega muy poca energía'),
-        no('Porque el pasto se reproduce más rápido', 'Es cierto que crece rápido, pero eso no explica por qué arriba alcanza para tan pocos. Recuerda la décima parte.'),
-      ], 'Es un error muy repetido. Mira.'),
-      37: q('En «grillo → rana», ¿hacia dónde va la energía?', [
-        no('De la rana al grillo', 'La rana no le da nada al grillo. ¿Quién termina con la comida en la barriga?'),
-        si('Del grillo a la rana'),
-        no('Va y vuelve entre los dos', 'Al comer, la energía pasa en un solo sentido. ¿El grillo recupera algo?'),
-      ], 'Léela como «es comido por».'),
-      39: q('Pasto → grillo → rana → garza. Una fumigación mata casi todos los grillos. ¿Qué pasa primero?', [
-        no('Las ranas aumentan', 'Los grillos eran la comida de las ranas. Sin comida, ¿una población crece?'),
-        no('El pasto se acaba', 'Sin grillos, ¿quién se está comiendo el pasto ahora?'),
-        si('Las ranas pierden su comida y bajan'),
-        no('La garza aumenta', 'La garza está dos eslabones lejos. Busca primero el efecto directo, junto a los grillos.'),
-      ], 'Mira cómo se descartan las demás.'),
-      40: { pistas: ['Cuenta los pasos desde el fitoplancton hasta los secundarios.', 'Son dos pasos: divide entre 10 dos veces.'] },
-      41: { antes: [{ solo: 'cero', di: 'Aquí vas al revés: de arriba hacia abajo. Si arriba llega la décima parte, abajo había diez veces más.' }] },
-    },
-    final: { elige: 'Para cerrar: en un lago, los peces grandes tienen mucho mercurio y son pocos. ¿Qué explica las dos cosas?', opciones: [
-      no('Que los peces grandes viven más años', 'Vivir más ayuda a juntar, pero no explica por qué son pocos. Piensa en su lugar en la cadena.'),
-      si('Que están arriba de la cadena: llega poca energía y el mercurio se concentra'),
-      no('Que el mercurio los mata y por eso son pocos', 'Aun sin mercurio serían pocos. ¿Qué pasa con la energía en cada paso?'),
-    ], bien: 'Energía que se pierde, materia que circula y lo que no se degrada se acumula: ya lees un ecosistema.' },
-    nota: 'El 10 % por nivel es un promedio: en la realidad varía entre más o menos 5 % y 20 %. Las cadenas de las figuras son simplificadas.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-ecosistemas-2.js
-// Clase con tutor de icf-cn-ecosistemas-2 (la materia circula: ciclos del agua, el carbono y el nitrógeno, eutrofización y
-// prueba justa). Las preguntas parten de ideas previas reales: «la planta come tierra», «lo podrido desaparece».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-ecosistemas-2'] = {
-    saludo: 'Hoy vas a seguir a los átomos: de dónde salen, a dónde van y por qué nunca se acaban. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4, 5, 6] },
-    pasos: {
-      0: q('Te comes una arepa. ¿Qué pasa con los átomos de la arepa?', [
-        no('Se gastan y desaparecen', 'Si los átomos se gastaran, ¿de qué estaría hecho tu cuerpo, que creció comiendo?'),
-        si('Siguen existiendo: cambian de lugar'),
-        no('Se convierten en energía pura', 'La energía sale del azúcar, pero los átomos que la formaban, ¿a dónde van al respirar?'),
-      ], 'Mira de qué estamos hechos.'),
-      3: q('Un charco se seca al sol de la tarde. ¿Qué pasó con esa agua?', [
-        no('Se acabó: dejó de existir', 'Piensa en la ropa que se seca en la cuerda: el agua no se destruye, ¿a dónde se fue?'),
-        no('Se la tragó el suelo', 'Pasa también en un piso de cemento, que no traga nada. ¿Hacia dónde se fue?'),
-        si('Subió al aire como vapor'),
-      ], 'Sigue la vuelta completa del agua.'),
-      5: q('¿Un árbol suelta agua al aire?', [
-        no('No, solo la toma por la raíz', 'Si solo tomara, ¿a dónde iría toda el agua que sube por el tronco cada día?'),
-        si('Sí, por las hojas, como vapor'),
-        no('Solo cuando llueve encima', 'Bajo una carpa de plástico sobre una rama, aun sin lluvia, se forman gotas. ¿De dónde salen?'),
-      ], 'Y eso tiene que ver con la lluvia. Mira.'),
-      6: { antes: [{ solo: 'cero', di: 'Recuerda: cada árbol soltaba mucha agua como vapor por sus hojas. Piensa qué pasa con ese aporte si quedan solo matas cortas.' }] },
-      7: q('El CO₂ del aire, ¿cómo entra a los seres vivos?', [
-        no('Por la respiración de los animales', 'Al respirar, los animales sueltan ese gas, no lo guardan. ¿Quién lo usa para fabricar algo?'),
-        si('Por la fotosíntesis de las plantas'),
-        no('Por la lluvia que lo baja al suelo', 'La lluvia lleva agua, no fabrica nada con ese gas. ¿Qué proceso lo vuelve azúcar?'),
-      ], 'Mira cómo va y vuelve.'),
-      9: q('¿Las plantas respiran?', [
-        no('No: las plantas hacen fotosíntesis en vez de respirar', 'Las células de la raíz están a oscuras y aun así viven. ¿De dónde sacan energía?'),
-        no('Solo de noche', 'De día también gastan energía para vivir. ¿Por qué se detendría eso con la luz?'),
-        si('Sí, siempre, como todo ser vivo'),
-      ], 'Ponlos frente a frente.'),
-      11: q('Un átomo de carbono está en el aire. ¿Cuál es la única forma de que entre a un ser vivo?', [
-        no('Que un animal lo respire', 'El animal inhala oxígeno y suelta ese gas: no lo guarda en su cuerpo. ¿Quién sí lo atrapa?'),
-        si('Que una planta lo use en la fotosíntesis'),
-        no('Que caiga al suelo con la lluvia', 'Del suelo vuelve al aire, pero esa no es la puerta para entrar a lo vivo. ¿Quién fabrica con él?'),
-      ], 'Síguelo en su viaje.'),
-      12: { pistas: ['Mira qué flechas salen del aire.', 'Solo un ser lo atrapa directo desde ahí, con luz.'] },
-      14: {
-        antes: [{ elige: 'Se quema un bosque viejo. ¿Qué pasa con el carbono que guardaba en su madera?', opciones: [
-          no('Se destruye con el fuego', 'El fuego cambia las cosas de forma, pero los átomos no desaparecen. ¿Qué sale del fuego?'),
-          si('Vuelve al aire en muy poco tiempo'),
-          no('Se queda en la ceniza', 'La ceniza pesa muchísimo menos que el bosque. ¿Dónde está el resto?'),
-        ], bien: 'Mira dónde se guarda y qué tan rápido sale.' }],
-        despues: [{ vamos: 14, otra: 'Es como una alcancía: el bosque ahorró moneda a moneda durante años, y quemarlo es romperla y gastar todo en una tarde.' }],
-      },
-      16: q('El aire tiene muchísimo nitrógeno. ¿Puede una mata tomarlo directo de ahí?', [
-        no('Sí, por las hojas, como el CO₂', 'Con el CO₂ sí funciona. Pero entonces ninguna mata necesitaría abono con nitrógeno, ¿no?'),
-        si('No, necesita ayuda de bacterias'),
-        no('Sí, por la raíz, del aire del suelo', 'Rodeada de nitrógeno y aun así le falta. Algo tiene que convertirlo antes.'),
-      ], 'Mira quién hace el trabajo.'),
-      18: q('En las raíces del fríjol hay bolitas. ¿Qué crees que son?', [
-        no('Una enfermedad de la raíz', 'Si fuera una plaga, la mata sufriría. Pero las que tienen bolitas crecen mejor. ¿Por qué?'),
-        no('Reservas de agua de la planta', 'El agua no se guarda así en la raíz. Lo que hay adentro está vivo y trabaja.'),
-        si('Casas de bacterias que le ayudan'),
-      ], 'Mira lo que pasa adentro.'),
-      20: {
-        antes: [{ elige: 'Al río le llega mucho abono de los cultivos. ¿Qué crees que les pasa a los peces?', opciones: [
-          no('Crecen más, porque hay más alimento', 'El abono alimenta a las algas, no a los peces. ¿Qué pasa cuando las algas se disparan y mueren?'),
-          si('Mueren porque les falta oxígeno'),
-          no('Mueren envenenados por el abono', 'El abono en esa cantidad no los envenena. Sigue la cadena: algas, descomposición y… ¿qué se gasta?'),
-        ], bien: 'Mira la cadena completa.' }],
-        despues: [{ vamos: 20, otra: 'Piensa en un cuarto cerrado lleno de gente: no es que la gente sea tóxica, es que todos gastan el mismo aire y al final falta.' }],
-      },
-      21: { pistas: ['Las algas no mataron a los peces de una vez: hubo pasos en medio.', 'Pregúntate qué gastan las bacterias cuando descomponen.'] },
-      22: q('Una planta acuática a oscuras en un tubo con indicador. ¿Qué hace con el CO₂?', [
-        no('Lo toma, porque es planta', 'Para tomarlo necesita fotosíntesis. ¿Hay luz en ese tubo?'),
-        si('Lo suelta, porque solo respira'),
-        no('Nada: a oscuras se detiene', 'Una planta a oscuras sigue viva. ¿Qué hace todo ser vivo, de día y de noche?'),
-      ], 'Compara los tres tubos.'),
-      23: { antes: [{ solo: 'cero', di: 'Recuerda el código: amarillo es mucho CO₂ y azul es poco. Primero decide si el caracol suelta o toma ese gas.' }] },
-      24: q('Quieres saber si el compost hace crecer más una mata. ¿Qué tiene que cambiar entre las materas?', [
-        no('Todo, para ver muchas diferencias', 'Si cambias abono, agua y luz a la vez, ¿cómo sabes cuál de ellos fue la causa?'),
-        si('Solo el abono'),
-        no('El abono y el agua, porque van juntos', 'Si la del compost recibe más agua, quizás creció por el agua. ¿Cómo lo separarías?'),
-      ], 'Así se arma una prueba justa.'),
-      25: { pistas: ['Mira cuánta agua recibieron las otras dos materas.'] },
-      26: {
-        antes: [{ elige: 'Una mata midió 80 cm y otra 100. ¿Cuánto más alta es la de 100, en porcentaje?', opciones: [
-          no('20 %', 'Veinte es la diferencia en centímetros, no el porcentaje. ¿Veinte de cuántos?'),
-          no('20 de 100, o sea un quinto', 'Dividiste entre la más alta. La comparación se hace contra la de referencia, la de 80.'),
-          si('25 %'),
-        ], bien: 'Hazlo despacio.' }],
-        despues: [{ vamos: 26, otra: 'Es como una nota que sube de 80 a 100 puntos: la pregunta es qué parte de los 80 de antes ganaste.' }],
-      },
-      27: { pistas: ['50 % más es sumar la mitad.', 'Saca la mitad de la altura de A y agrégasela.'] },
-      28: q('Un árbol pesa toneladas. ¿De dónde sacó casi toda esa masa?', [
-        no('De la tierra donde está sembrado', 'Si fuera así, al pie de cada árbol grande habría un hueco enorme. ¿Lo hay?'),
-        no('Del abono que le echaron', 'Los árboles del monte nadie los abona, y crecen igual. Algo más les da la materia.'),
-        si('Del aire y del agua'),
-      ], 'Hace siglos alguien lo midió. Mira.'),
-      29: q('Una pila de compost pesa 25 kg y semanas después 16. ¿Qué pasó con los 9 kg?', [
-        no('Se destruyeron al pudrirse', 'Recuerda: los átomos no desaparecen. ¿Qué hacen hongos y bacterias al comer?'),
-        si('Salieron al aire como gas y vapor'),
-        no('Se hundieron en el suelo', 'Aunque la pila esté sobre cemento, igual pierde peso. ¿Hacia dónde más puede ir?'),
-      ], 'Sigue los kilos que faltan.'),
-      30: { pistas: ['Lo que quedó más lo que salió debe dar lo del comienzo.'] },
-      31: q('Para saber si la luz hace que una planta acuática tome CO₂, ¿qué par de tubos sirve?', [
-        no('Planta a la luz y caracol a oscuras', 'Ahí cambian dos cosas a la vez: la luz y el ser vivo. ¿Cuál fue la causa?'),
-        no('Un solo tubo con planta a la luz', 'Sin otro tubo, ¿con qué comparas el color?'),
-        si('Misma planta, uno a la luz y otro a oscuras'),
-      ], 'Mira cómo caen las demás.'),
-      32: { antes: [{ solo: 'cero', di: 'Fíjate qué tienen de especial las raíces de la arveja. Ya lo viste con el fríjol.' }] },
-    },
-    final: { elige: 'Para cerrar: un tronco caído en la selva desaparece en unos años. ¿Qué pasó con su carbono?', opciones: [
-      no('Se destruyó con el tiempo', 'Ya viste que la materia no se destruye. ¿Quién se alimentó del tronco?'),
-      si('Los descomponedores lo devolvieron al aire y al suelo'),
-      no('Se volvió energía y se fue como calor', 'La energía sí se va como calor, pero los átomos de carbono no. ¿Dónde quedan?'),
-    ], bien: 'Agua, carbono y nitrógeno dan la vuelta: la materia circula y no se pierde.' },
-    nota: 'El experimento del sauce es real y se simplificó. El indicador de los tubos es como el azul de bromotimol; los colores varían según el indicador.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-ecosistemas-3.js
-// Clase con tutor de icf-cn-ecosistemas-3 (relaciones entre especies, presa y depredador, capacidad de carga, invasoras).
-// Las predicciones salen del parque, la finca y el río; los errores son ideas previas reales («todo el que vive encima es parásito»).
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-ecosistemas-3'] = {
-    saludo: 'Hoy vas a entender cómo se ayudan, se estorban y se comen las especies, y por qué ninguna población crece para siempre. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Un ave hace su nido en un árbol. Para entender esa relación, ¿qué conviene preguntar?', [
-        no('Cuál de los dos es más grande', 'El tamaño no dice si se ayudan o se estorban. ¿Qué le cambia a cada uno vivir así?'),
-        si('Qué gana o pierde cada uno'),
-        no('Cuál llegó primero al lugar', 'El orden de llegada no cambia la relación. Piensa en lo que le pasa a cada uno.'),
-      ], 'Mira cómo se anota.'),
-      3: q('Todas las vacas de una finca, juntas, ¿qué forman?', [
-        no('Una especie', 'La especie es el tipo de ser, esté donde esté. Aquí hablamos de las vacas de un lugar.'),
-        si('Una población'),
-        no('Una comunidad', 'La comunidad junta a vacas, pasto, garzas y todo lo vivo. ¿Aquí hay más de una clase?'),
-      ], 'Tres palabras que el examen usa sin explicar.'),
-      5: q('Las abejas toman néctar de las flores y les llevan el polen. ¿A quién le va mejor?', [
-        no('Solo a la abeja: ella se lleva el néctar', 'La flor también necesita algo que ella sola no puede hacer. ¿Quién mueve su polen?'),
-        no('Solo a la flor: le regalan el viaje del polen', 'La abeja no trabaja gratis. ¿Qué se lleva a cambio?'),
-        si('A las dos'),
-      ], 'Hay cinco combinaciones. Mira.'),
-      7: {
-        antes: [{ elige: 'La garrapata chupa sangre de una res. ¿Por qué casi nunca la mata?', opciones: [
-          no('Porque es muy pequeña para hacerle daño', 'Sí le hace daño: le quita sangre. Piensa en qué le pasaría a la garrapata si la res muriera.'),
-          si('Porque necesita a la res viva'),
-          no('Porque la res se defiende', 'Una res no se quita las garrapatas sola. ¿A quién le conviene que siga viva?'),
-        ], bien: 'Mira tres relaciones de cerca.' }],
-        despues: [{ vamos: 7, otra: 'Piensa en un inquilino: si te ayuda con la casa, ganan los dos; si no molesta, te da igual; si no paga y se come tu mercado, pierdes tú.' }],
-      },
-      8: { antes: [{ solo: 'cero', di: 'Pregunta por separado: ¿qué gana la rémora? ¿Y al tiburón le quitan algo o no se entera?' }] },
-      10: q('El gavilán caza de día y la lechuza de noche, pero comen los mismos ratones. ¿Les afecta convivir?', [
-        no('No: nunca se encuentran', 'No se ven, pero el ratón que atrapa uno ya no lo come el otro. ¿Eso no les afecta?'),
-        si('Sí, los dos pierden comida'),
-        no('Sí, se ayudan a controlar los ratones', 'Los dos cazan, sí, pero entre más caza uno, menos le queda al otro.'),
-      ], 'Competir no es pelear. Mira.'),
-      12: q('Un año hay muchísimos conejos. ¿Qué crees que pasa con los zorros después?', [
-        no('Bajan, porque los conejos los superan', 'Los conejos no atacan zorros. ¿Qué significan tantos conejos para quien se los come?'),
-        si('Suben, un tiempo después'),
-        no('No cambian', 'Con tanta comida, ¿crían igual que en un año de escasez?'),
-      ], 'Mira el vaivén.'),
-      14: {
-        antes: [{ elige: 'En la gráfica, los ratones llegan a su punto más alto en el año 3. ¿Cuándo crees que llegan los gavilanes al suyo?', opciones: [
-          no('También en el año 3', 'Los gavilanes necesitan tiempo para criar con esa comida. ¿Crecen al mismo tiempo?'),
-          no('Antes, en el año 1', 'Sin muchos ratones todavía, ¿con qué comida subirían los gavilanes?'),
-          si('Varios años después'),
-        ], bien: 'Léela año por año.' }],
-        despues: [{ vamos: 14, otra: 'Es como un restaurante nuevo y la clientela: primero hay comida de sobra, después llega la gente, se acaba la comida y la gente se va.' }],
-      },
-      15: { pistas: ['Mira la curva de los gavilanes, no la de los ratones.', 'Avanza año por año y busca el momento en que deja de subir.'] },
-      17: q('Un bosque sostiene 3 monos por hectárea y tiene 20 hectáreas. ¿Cuántos monos puede mantener?', [
-        no('23', 'Sumar mezcla monos con hectáreas. Si cada hectárea da para 3, ¿cuántos grupos de 3 hay?'),
-        si('60'),
-        no('Los que nazcan: no hay límite', 'Cada hectárea tiene comida para unos pocos. Con más monos, ¿alcanza?'),
-      ], 'Mira qué pasa si se pasan.'),
-      19: q('Sueltas 10 chigüiros en una sabana. ¿Cómo crees que crece la población con los años?', [
-        no('Sube sin parar', 'El pasto y el agua del lugar no aumentan. ¿Qué pasa cuando ya no alcanzan para todos?'),
-        si('Sube y luego se queda cerca de un tope'),
-        no('Se queda siempre en 10', 'Si hay comida de sobra, nacen más de los que mueren. ¿Se quedan quietos?'),
-      ], 'Cuéntalos año por año.'),
-      20: { pistas: ['Fíjate en la línea punteada: es el tope.'] },
-      21: {
-        antes: [{ elige: 'Alguien suelta el pez león en el Caribe, donde nadie lo come. ¿Qué pasa con los peces de aquí?', opciones: [
-          no('Nada: hay espacio para todos', 'El pez león come peces pequeños sin parar. ¿Los de aquí saben huir de él?'),
-          si('Bajan, mientras el pez león se multiplica'),
-          no('Aprenden a comérselo pronto', 'Eso tarda muchísimo. Mientras tanto, ¿quién frena al recién llegado?'),
-        ], bien: 'Mira qué hace a una especie invasora.' }],
-        despues: [{ vamos: 21, otra: 'Es como un jugador que entra a un partido donde nadie lo puede marcar: hace todos los goles y los demás quedan por fuera.' }],
-      },
-      22: { pistas: ['Compara los dos números de abajo, año por año.'] },
-      23: q('Desaparecen las abejas de una región de cultivos de fruta. ¿A quién afecta?', [
-        no('Solo a las abejas', 'Las flores necesitaban a alguien que les llevara el polen. Sin él, ¿hay frutos?'),
-        no('A nadie más: el viento poliniza', 'Algunas plantas sí usan el viento, pero muchas frutas dependen de animales. ¿Qué les pasa?'),
-        si('A las plantas, sus frutos y a quien los cosecha'),
-      ], 'Una relación sostiene a otras.'),
-      25: q('En una red, desaparece el gavilán, que comía ratones y culebras. ¿Qué pasa primero?', [
-        no('Bajan los ratones y las culebras', 'El gavilán los cazaba. Sin cazador, ¿tienen más o menos peligro?'),
-        si('Suben los ratones y las culebras'),
-        no('Nada cambia: hay otras especies', 'Mira sus vecinos directos: quiénes eran su comida. Algo les cambió.'),
-      ], 'Empieza siempre por los vecinos.'),
-      27: { antes: [{ solo: 'cero', di: 'Busca qué come la rana. Si tiene una sola comida, quitarla la deja sin nada.' }] },
-      28: q('Una sabana de 12 hectáreas tiene pasto para 3 chigüiros por hectárea. Hay 44. ¿Cuántos sobran?', [
-        no('Ninguno: cabe uno por hectárea de más', 'Primero calcula cuántos caben en total y compáralos con los 44.'),
-        no('32', 'Restaste 12 de 44, pero 12 son hectáreas, no chigüiros. ¿Cuántos caben en todas?'),
-        si('8'),
-      ], 'Hazlo paso a paso.'),
-      29: { pistas: ['Cada hectárea da para un grupo de 3.'] },
-      30: q('Las barbas de viejo cuelgan de las ramas de un árbol. ¿Qué relación crees que tienen con él?', [
-        no('Parasitismo: le chupan la savia', 'Mira si tienen raíces metidas en el árbol. ¿De dónde toman el agua?'),
-        si('Comensalismo: solo lo usan de apoyo'),
-        no('Mutualismo: le dan sombra al árbol', 'El árbol no necesita sombra en sus ramas. ¿Qué gana el árbol realmente?'),
-      ], 'Antes de decir parásito, pregunta qué pierde el otro.'),
-      31: q('Se quitan todos los gavilanes de una reserva. ¿Qué crees que les pasa a los ratones a la larga?', [
-        no('Les va bien para siempre', 'Crecen, sí. Pero el pasto del lugar es el mismo. ¿Hasta dónde pueden llegar?'),
-        no('Desaparecen', 'Sin cazador, ¿por qué desaparecerían? Piensa en qué los frena ahora.'),
-        si('Llegan al tope y los frena el hambre'),
-      ], 'El depredador no es el malo. Mira.'),
-      33: q('Dos escarabajos comen semillas. Solos, cada uno llega a 300. Juntos, uno llega a 250 y el otro a 40. ¿Qué relación es?', [
-        no('Mutualismo: viven juntos', 'Vivir en el mismo lugar no es ayudarse. ¿Les fue mejor o peor que solos?'),
-        no('Depredación: uno se come al otro', 'Los dos comen semillas. Nada dice que uno coma escarabajos.'),
-        si('Competencia'),
-        no('Comensalismo: a uno le da igual', 'Compara a cada uno solo y acompañado: ¿a alguno le dio igual?'),
-      ], 'Mira cómo caen las demás.'),
-    },
-    final: { elige: 'Para cerrar: llegan unos caracoles de otro país a un humedal. Comen las mismas plantas que los locales y nadie se los come. ¿Qué es lo más probable?', opciones: [
-      no('Conviven sin problema', 'Comen lo mismo y la comida es limitada. ¿Quién tiene la ventaja si a uno nadie lo frena?'),
-      si('Los forasteros crecen y desplazan a los locales'),
-      no('Los locales se los comen', 'Los locales comen plantas, no caracoles. ¿Quién frena al recién llegado?'),
-    ], bien: 'Quién gana y quién pierde, el tope del lugar y los vecinos en la red: ya lees un ecosistema vivo.' },
-    nota: 'Las curvas de presa y depredador son un modelo: en la naturaleza los ciclos son menos regulares. La capacidad de carga también cambia con las lluvias y las estaciones.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-electrico-2.js
-// Clase con tutor de icf-cn-electrico-2 (carga eléctrica, frotamiento, Coulomb, imanes, electroimán, inducción y generador). Las
-// predicciones salen de la peinilla, el globo, la brújula y la represa; los errores son las ideas previas típicas: «frotar crea
-// carga», «al doble de distancia, la mitad», «un imán quieto da corriente» y «el imán atrae todo metal».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-electrico-2'] = {
-    saludo: 'Hoy vas a entender por qué una peinilla levanta papelitos, cómo una grúa levanta chatarra y de dónde sale la luz de tu casa. Yo pregunto, tú pruebas.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Un átomo neutro pierde un electrón. ¿Con qué carga queda?', [
-        no('Negativa: perdió algo', 'Perdió un negativo, no un positivo. Si te quitan una deuda, ¿quedas debiendo más o menos?'),
-        si('Positiva'),
-        no('Sigue neutro', 'Antes estaban empatados positivos y negativos. Si se va uno de un solo lado, ¿sigue el empate?'),
-      ]),
-      2: { antes: [{ solo: 'cero', di: 'Carga es protones menos electrones. Para −2, tiene que haber dos electrones más que protones.' }] },
-      3: q('Frotas una peinilla en tu pelo y la acercas a unos papelitos sueltos. ¿Qué pasa?', [
-        no('Nada: el papel no tiene carga', 'El papel es neutro, pero tiene cargas adentro que pueden moverse un poquito. ¿Qué harían?'),
-        si('Los papelitos saltan hacia la peinilla'),
-        no('Los papelitos se alejan', 'Seguro lo has visto: se pegan a la peinilla. Piensa por qué.'),
-      ]),
-      4: { pistas: ['Las dos quedaron con el mismo signo.'] },
-      5: q('Frotas un globo con un paño de lana y el globo queda negativo. ¿Y la lana?', [
-        no('Queda neutra', 'Los electrones que llegaron al globo salieron de algún lado. ¿De dónde?'),
-        no('También negativa', 'Si las dos ganaran electrones, ¿de dónde salieron? La carga no se fabrica.'),
-        si('Positiva, en la misma cantidad'),
-      ], 'No se crea carga: cambia de dueño.'),
-      6: { pistas: ['Al trapo le faltan los 5 electrones que se fueron.'] },
-      7: {
-        antes: [{ elige: 'Un globo negativo atrae un papelito neutro. ¿Cómo puede atraer algo que no tiene carga?', opciones: [
-          no('Le pasa electrones desde lejos', 'Si le pasara electrones, el papel quedaría negativo y se repelerían. ¿Qué otra cosa puede pasar?'),
-          si('Las cargas del papel se acomodan'),
-          no('Es magnetismo, no electricidad', 'Un globo de caucho no es imán. Lo que hizo fue frotarse.'),
-        ], bien: 'Mira cómo se acomodan.' }],
-        despues: [{ vamos: 7, otra: 'Es como un salón donde entra alguien famoso: nadie entra ni sale, pero los fans se corren hacia la puerta y los que no lo quieren ver, al fondo.' }],
-      },
-      8: { pistas: ['Lo negativo busca a lo positivo.'] },
-      9: q('Dos cargas se atraen. Las alejas. ¿Qué pasa con la fuerza?', [
-        no('Crece, porque tienen más espacio', 'Piensa en dos imanes: ¿se sienten más cuando los acercas o cuando los alejas?'),
-        si('Baja'),
-        no('No cambia: las cargas son las mismas', 'Las cargas son las mismas, sí, pero la distancia también cuenta.'),
-      ]),
-      10: { antes: [{ solo: 'cero', di: 'Dos cambios, uno a la vez: la distancia al doble divide entre 2 por 2; la carga al triple multiplica por 3, sin cuadrado.' }] },
-      11: {
-        antes: [{ elige: 'Dos cargas se atraen con fuerza 720. Las pones al doble de distancia. ¿Qué fuerza queda?', opciones: [
-          no('360: la mitad', 'Con la distancia no basta dividir entre 2. La fuerza cae más rápido: ¿entre cuánto?'),
-          si('180'),
-          no('1 440: el doble', 'Alejarlas no puede aumentar la fuerza. Revisa hacia dónde va la cuenta.'),
-        ], bien: 'Mira cómo cae con 3 y con 4 veces la distancia.' }],
-        despues: [{ vamos: 11, otra: 'Es como la luz de una linterna en la pared: al doble de distancia, la mancha cubre cuatro veces más área y cada parte queda cuatro veces más oscura.' }],
-      },
-      12: { pistas: ['La novena parte es dividir entre 3 por 3.'] },
-      13: q('Una carga se triplica y la distancia queda igual. ¿Qué le pasa a la fuerza de 720?', [
-        no('Se multiplica por 9', 'El cuadrado es solo para la distancia. La carga cuenta tal cual.'),
-        si('Se triplica'),
-        no('No cambia', 'Más carga es más empuje. Si una de las dos crece, ¿la fuerza se queda quieta?'),
-      ], 'Y con dos cambios, uno a la vez.'),
-      14: { pistas: ['Al doble de distancia la fuerza queda en la cuarta parte.', '360 es la mitad de 720: combina un cambio de carga con uno de distancia.'] },
-      15: q('Partes un imán de barra por la mitad. ¿Qué te queda?', [
-        no('Un polo norte suelto y un polo sur suelto', 'Si así fuera, podrías tener un imán de un solo polo. Nadie ha logrado eso. ¿Qué tendría cada trozo?'),
-        si('Dos imanes completos, cada uno con dos polos'),
-        no('Dos pedazos que ya no son imanes', 'El magnetismo está en todo el material, no en las puntas. ¿Por qué se perdería al partirlo?'),
-      ]),
-      16: { pistas: ['Las latas de aluminio y las monedas de cobre no se pegan.'] },
-      17: q('Pones una brújula cerca de un imán. ¿Qué hace la aguja?', [
-        no('Sigue apuntando al norte de la Tierra', 'El imán está mucho más cerca que el polo de la Tierra. ¿A cuál le hará caso?'),
-        si('Gira y se alinea con el campo del imán'),
-        no('Se queda quieta', 'La aguja también es un imán. ¿Dos imanes cerca se ignoran?'),
-      ]),
-      18: { pistas: ['Afuera del imán el campo va de N a S: sigue esa dirección por encima del centro.'] },
-      19: q('Enrollas un cable en un clavo y le pasas corriente. ¿Qué le pasa al clavo?', [
-        no('Se calienta y nada más', 'Algo se calienta, sí, pero acércale unos clips. ¿Qué crees que hacen?'),
-        si('Se vuelve imán'),
-        no('Nada: el clavo no está en el circuito', 'La corriente no pasa por el clavo, pero el clavo está dentro de algo que la corriente produce.'),
-      ]),
-      21: q('Un electroimán levanta clips. Abres el interruptor. ¿Qué pasa?', [
-        no('Sigue levantándolos: ya quedó imantado', 'El clavo de hierro dulce casi no guarda el magnetismo. ¿Qué lo mantenía como imán?'),
-        si('Los clips caen'),
-        no('Los lanza lejos', 'Sin corriente no hay fuerza que empuje. Solo deja de atraer.'),
-      ], 'Un imán con interruptor. Mira.'),
-      22: { antes: [{ solo: 'cero', di: 'Dos cosas: el interruptor cerrado, para que haya corriente, y el número de vueltas, que decide cuántos clips levanta.' }] },
       23: {
-        antes: [{ elige: 'Dentro de una bobina con un bombillo, sin pila, dejas un imán muy fuerte quieto. ¿Prende?', opciones: [
-          no('Sí, porque el imán es fuerte', 'La fuerza del imán ayuda solo cuando hay algo más. ¿Qué tiene que pasar con el campo?'),
-          si('No: hace falta que algo cambie'),
-          no('Sí, pero solo un ratico', 'Quieto, el campo no cambia nunca. ¿Por qué empezaría a prender?'),
-        ], bien: 'Mira qué pasa al moverlo.' }],
-        despues: [{ vamos: 23, otra: 'Es como un columpio: tenerlo quieto en alto no lo mueve; hay que empujarlo una y otra vez. La corriente aparece solo mientras el campo se mueve.' }],
+        invita: 'Baja la sal de afuera hasta 0, como en agua destilada. Prueba sin pared y luego toca el marco para ponérsela. ¿Cuál de las dos aguanta?',
+        pon(T, c) {
+          c.muestra('osmo'); c.pared = false; c.marcoVisible = true; c.vioSin = false; c.out = 5; c.pinta(); T.camara([0, 6, 9], [0, 1.6, 0], 700);
+          c.salero(T, 5);
+        },
+        meta: { cumple: c => c.vioSin && c.pared && c.out === 0, bien: 'Sin pared, el agua entra hasta que la célula puede reventar, como un glóbulo rojo. Con pared se llena hasta donde la pared deja y queda rígida.', resuelve(c) { c.out = 0; c.pared = false; c.pinta(); c.pared = true; c.pinta(); } },
       },
-      24: { pistas: ['Fuerte o no, quieto no sirve.'] },
-      25: q('En una hidroeléctrica, ¿qué mueve al imán del generador?', [
-        no('La electricidad de la represa', 'La electricidad es lo que sale, no lo que entra. ¿Qué se mueve antes?'),
-        si('Una turbina que gira con el agua'),
-        no('Un motor con pilas gigantes', 'Si usara pilas, gastaría más energía de la que da. ¿Qué tiene de sobra una represa?'),
-      ]),
-      26: { pistas: ['Más rápido y más fuerte: los dos mandos al tope.'] },
-      27: q('El polo norte de una brújula apunta al norte de la Tierra. ¿Qué polo magnético hay cerca del norte geográfico?', [
-        no('Un polo norte', 'Polos iguales se rechazan. Si allá hubiera un norte, ¿la aguja se acercaría?'),
-        si('Un polo sur'),
-        no('Ninguno: la Tierra no es imán', 'Entonces la brújula no tendría por qué apuntar siempre igual. Algo la orienta.'),
-      ]),
-      28: { pistas: ['N con N se rechazan.'] },
-      29: q('Una lata de aluminio, ¿se pega a un imán?', [
-        no('Sí: es de metal', 'No todos los metales se comportan igual frente a un imán. ¿Has visto una lata pegada a la nevera?'),
-        si('No'),
-        no('Solo si el imán es muy fuerte', 'Un imán común ni se inmuta con el aluminio. El asunto no es la fuerza sino el material.'),
-      ], 'Esa y otras dos ideas engañan.'),
-      31: q('Una peinilla levanta 2 papelitos con 5 frotes, 4 con 10 y 8 con 20. ¿Qué conclusión tiene evidencia?', [
-        no('La electricidad de la peinilla nunca se acaba', 'Eso va mucho más allá de lo medido. ¿Se midió cuánto dura?'),
-        si('Con más frotes levanta más papelitos'),
-        no('Con plástico pasaría igual', 'Solo se probó una peinilla. ¿Se puede hablar de otros materiales?'),
-      ]),
-      32: { pistas: ['Cambia solo la humedad y deja igual los frotes, la peinilla y el papel.'] },
     },
-    final: { elige: 'Para cerrar: el dinamo de una bicicleta prende la luz solo mientras pedaleas. ¿Por qué?', opciones: [
-      no('Porque guarda la carga del pedaleo', 'Si la guardara, la luz seguiría prendida al parar. ¿Pasa eso?'),
-      no('Porque frota la rueda y la carga', 'Frotar da cargas quietas, no una corriente que siga. Aquí gira un imán.'),
-      si('Porque el imán gira y el campo cambia'),
-    ], bien: 'Cargas que se mudan, fuerzas que caen con la distancia y campos que cambian: así funciona la electricidad.' },
-    nota: 'En la figura las fuerzas van en números sin unidades para ver la proporción. En la Tierra, el polo magnético no coincide exactamente con el polo geográfico.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-energia-1.js
-// Clase con tutor de icf-cn-energia-1 (energía potencial y cinética, conservación, roce y calor, el cuadrado de la rapidez).
-// Predicciones con cosas de la casa y de la calle: la matera que cae, el columpio que se frena, el carro que necesita frenar.
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-energia-1'] = {
-    saludo: 'Hoy vas a entender a dónde va la energía cuando algo cae, rueda o se frena, y por qué ir el doble de rápido es mucho más peligroso. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Una pila prende un bombillo hasta que se agota. ¿Qué pasó con la energía de la pila?', [
-        no('Se acabó: dejó de existir', 'El bombillo alumbró y se calentó. ¿De dónde salieron esa luz y ese calor?'),
-        si('Se volvió luz y calor'),
-        no('Se quedó guardada en el bombillo', 'Si se quedara ahí, podrías usar el bombillo como pila. ¿Puedes?'),
-      ], 'Mira qué hace la energía en la casa.'),
-      3: q('Subir una manzana de unos 100 gramos un metro pide 1 julio. ¿Cuántos milijulios son medio julio?', [
-        no('5 milijulios', '«Mili» es la milésima parte. ¿Cuántas milésimas caben en un julio entero?'),
-        no('50 milijulios', 'Si un julio fueran 100 milijulios, sería «centi». Mili divide entre mil.'),
-        si('500 milijulios'),
-      ], 'Mira las unidades antes de comparar datos.'),
-      5: q('Una bola quieta arriba de una pista sin roce empieza a bajar. ¿Qué pasa con su energía total?', [
-        no('Aumenta, porque va cada vez más rápido', 'Gana rapidez, sí, pero también pierde algo. ¿Qué le pasa a su altura?'),
-        no('Disminuye, porque baja de altura', 'Pierde altura, sí, pero gana algo a cambio. ¿Qué le pasa a su rapidez?'),
-        si('Se queda igual'),
-      ], 'Mira cómo se pasa de una forma a otra.'),
-      7: { pistas: ['Las dos barras tienen que quedar del mismo tamaño.', 'Si se reparten mitad y mitad, ¿a qué altura le queda la mitad de la potencial?'] },
-      8: q('Una caja de 4 kg está a 2 m del piso. ¿Cuánta energía potencial guarda?', [
-        no('6 julios', 'Sumaste masa y altura. La energía crece multiplicando: más masa y más altura juntas.'),
-        si('80 julios'),
-        no('8 julios', 'Te faltó la jalada de la Tierra sobre cada kilo. ¿Cuántos newtons por kilo eran?'),
-      ], 'Mira cada letra de la fórmula.'),
-      9: { pistas: ['Cada metro de altura le da a la maleta 5 por 10 julios.'] },
-      11: {
-        antes: [{ elige: 'Un balón de 0.4 kg va a 10 m/s. ¿Cuánta energía cinética lleva?', opciones: [
-          no('4 julios', 'Multiplicaste masa por rapidez una sola vez. La rapidez entra dos veces en la cuenta.'),
-          no('40 julios', 'Vas bien con la rapidez, pero falta el último paso de la fórmula: ¿qué parte se toma?'),
-          si('20 julios'),
-        ], bien: 'Hazlo paso a paso.' }],
-        despues: [{ vamos: 11, otra: 'Piensa en recibir un balonazo: uno lento casi no duele, pero uno rápido duele muchísimo más que el doble. La rapidez pesa más que la masa.' }],
+    'icf-cn-celula-2': {
+      0: {
+        invita: 'Cinco pedestales, de lo más pequeño a lo más grande. Toca el pedestal que brilla para subir de nivel, hasta llegar al último.',
+        pon(T, c) { c.muestra('niv'); c.nivel = 0; c.pinta(); T.camara([0, 5.5, 9], [0, 0.8, 0], 700); },
+        meta: { cumple: c => c.nivel === 4, bien: 'Células, tejido, órgano, sistema y organismo: cada nivel está hecho del anterior, como cajas una dentro de otra.', resuelve(c) { c.nivel = 4; c.pinta(); } },
       },
-      12: { antes: [{ solo: 'cero', di: 'Primero la mitad de la masa: la mitad de 4 es 2. Luego busca qué número por sí mismo, multiplicado por 2, da 50.' }] },
-      13: q('Un columpio se va frenando solo. ¿A dónde se va su energía?', [
-        no('Desaparece poco a poco', 'La energía no desaparece. Toca la cadena del columpio después de un rato: ¿está igual?'),
-        si('Pasa a calor por el roce'),
-        no('Se queda en el columpio para después', 'Si estuviera guardada, el columpio volvería a moverse solo. ¿Lo hace?'),
-      ], 'Mira qué hace el roce.'),
+      9: {
+        invita: 'Esta persona entró a un cuarto caliente y su temperatura subió a 39 °C. Mueve el mando del sudor y llévala de vuelta a su meta.',
+        pon(T, c) {
+          c.muestra('termo'); c.sudor = 0; c.pinta(); T.camara([0, 5.5, 8.5], [0, 1.6, 0], 700);
+          const gota = T.esfera({ r: 0.22, c: 'b', en: [-3.4, 0.3, 2.6] });
+          T.arrastra(gota, { eje: 'x', de: 0, a: 4, paso: 1, valor: 0, nombre: 'Sudor', texto: v => ['nada', 'poco', 'medio', 'bastante', 'mucho'][v], mapa: v => -3.4 + v * 0.7, al: v => { c.sudor = v; c.pinta(); } });
+        },
+        meta: { cumple: c => 39 - c.sudor * 0.5 === 37, bien: 'La respuesta fue en contra del cambio: subió el calor y el sudor enfrió hasta 37 °C. Al llegar a la meta, la respuesta se apaga: retroalimentación negativa.', resuelve(c) { c.sudor = 4; c.pinta(); } },
+      },
       15: {
-        antes: [{ elige: 'Un carro con 200 J baja por una pista áspera. ¿Con cuánta cinética llega abajo?', opciones: [
-          no('Con los 200 J completos', 'Eso pasaría sin roce. Aquí la pista y las ruedas se calientan: ¿de dónde sale ese calor?'),
-          si('Con menos de 200 J'),
-          no('Con más de 200 J, porque bajó rápido', 'Nada le dio energía extra en el camino. ¿De dónde saldría?'),
-        ], bien: 'Mira las tres barras.' }],
-        despues: [{ vamos: 15, otra: 'Es como pagar con un billete y recibir vueltas: la plata no desaparece, se reparte. Una parte queda en tu bolsillo y otra se fue al calor.' }],
+        invita: 'La glucosa está en 90. Toca el plato para comer y después toca el páncreas cuantas veces haga falta para devolverla a su valor.',
+        pon(T, c) { c.muestra('glu'); c.glu = 90; c.comio = false; c.pinta(); T.camara([0, 6.5, 8.5], [0, 0.6, 0], 700); },
+        meta: { cumple: c => c.comio && c.glu === 90, bien: 'La comida subió la glucosa a 150; el páncreas soltó insulina, la llave que la deja entrar a las células, hasta volver a 90.', resuelve(c) { c.comio = true; c.glu = 90; c.pinta(); } },
       },
-      16: { pistas: ['Lo que no llega como cinética se volvió calor.', 'Calcula cuánto calor hace falta y mira cómo cambia con el roce.'] },
-      17: {
-        antes: [{ elige: 'Un carro va al doble de velocidad. ¿Cuánta energía cinética lleva comparada con antes?', opciones: [
-          no('El doble', 'Así funciona con la masa. Pero la rapidez entra dos veces en la cuenta.'),
-          si('Cuatro veces'),
-          no('La misma: es el mismo carro', 'Si el carro no cambió, la masa es igual, pero la rapidez sí cambió. ¿Pesa en la energía?'),
-        ], bien: 'Mira cómo crece.' }],
-        despues: [{ vamos: 17, otra: 'Piensa en un cuadrado de baldosas: si cada lado mide el doble, el piso no tiene el doble de baldosas sino cuatro veces más.' }],
-      },
-      18: { pistas: ['Primero mira cuántas veces cabe 20 en 80.', 'Ese número, por sí mismo, da cuánto crece la energía.'] },
-      20: q('Una matera de 4 kg cae desde 1.8 m y guarda 72 J arriba. Abajo, sin roce, ¿cuánta cinética tiene?', [
-        no('Menos, porque perdió altura', 'Perdió altura, sí. Pero sin roce, ¿a dónde se fue esa energía potencial?'),
-        si('Los mismos 72 J'),
-        no('Nada, porque ya llegó al piso', 'Justo antes de tocar el piso va a toda velocidad. ¿Eso es tener cero?'),
-      ], 'Con eso se despeja la rapidez.'),
-      21: { pistas: ['Primero calcula la energía arriba.', 'Con la mitad de la masa igual a 1, v por v es igual a esa energía.'] },
-      22: q('Una patinadora baja por una rampa en U sin roce. ¿Dónde va más rápido?', [
-        no('Arriba, donde empezó', 'Arriba está quieta. Su energía allí, ¿es de movimiento o de altura?'),
-        si('Abajo, en el punto más bajo'),
-        no('Igual en todas partes', 'Sube y baja, y su altura cambia. Si su potencial cambia, ¿su cinética se queda quieta?'),
-      ], 'Mira cómo se reparte.'),
-      24: {
-        antes: [{ elige: 'Una bola de 1 kg y una de 2 kg se sueltan desde la misma altura, sin roce. ¿Cuál llega más rápido?', opciones: [
-          no('La de 2 kg, porque pesa más', 'Guarda el doble de energía, sí, pero también tiene el doble de masa que mover.'),
-          no('La de 1 kg, porque es más liviana', 'Lo liviano no la acelera más en el vacío. Piensa en la cuenta de las dos energías.'),
-          si('Llegan igual de rápido'),
-        ], bien: 'Míralo con tres bolas.' }],
-        despues: [{ vamos: 24, otra: 'Dos niños bajan por el mismo rodadero sin roce: uno pesado y uno liviano. El pesado trae más energía, pero también tiene más que mover. Llegan a la par.' }],
-      },
-      25: { antes: [{ solo: 'cero', di: 'Recuerda las dos primeras bolas: misma altura y distinta masa. ¿Qué pasó con su rapidez al llegar?' }] },
-      26: q('Un balón rebota cada vez más bajito. ¿Su energía se gastó?', [
-        no('Sí, se gastó y desapareció', 'En cada golpe se oye un ruido y el piso se calienta un poquito. ¿De dónde salió eso?'),
-        si('No: se volvió calor y sonido'),
-        no('No: sigue toda en el balón', 'Si siguiera toda en el balón, rebotaría igual de alto. ¿Lo hace?'),
-      ], 'Hay tres errores muy comunes. Mira.'),
-      27: { pistas: ['La rapidez se duplicó. ¿Por cuánto se multiplica la energía?', 'Los frenos tienen que volver calor esa energía: la distancia crece igual.'] },
-      28: q('Una pelota se suelta desde 4 m sin roce y arriba tiene 20 J. A la mitad del camino, ¿cuánto suman potencial y cinética?', [
-        no('10 J: ya gastó la mitad', 'Perdió la mitad de su altura, sí. Pero sin roce, esa energía no se gastó: ¿en qué se volvió?'),
-        si('20 J'),
-        no('40 J: se suman las dos de arriba', 'Arriba la cinética era cero. Lo que una gana, la otra lo pierde.'),
-      ], 'Mira cómo se descartan las tablas.'),
-      30: { antes: [{ solo: 'cero', di: 'Primero la potencial con masa por 10 por altura. Lo que no llegó como cinética se volvió calor.' }] },
     },
-    final: { elige: 'Para cerrar: dejas caer un huevo desde un segundo piso y otro desde el doble de altura. ¿Qué pasa con el segundo?', opciones: [
-      no('Llega al doble de rapidez', 'Doble altura da doble energía, pero la rapidez entra dos veces. ¿Crece igual?'),
-      si('Llega con el doble de energía, y algo más rápido'),
-      no('Llega igual, porque es el mismo huevo', 'Mismo huevo, pero distinta altura. ¿Cambia la energía que guarda arriba?'),
-    ], bien: 'Potencial, cinética, roce y el cuadrado de la rapidez: ya sigues la energía de punta a punta.' },
-    nota: 'Se usa g = 10 en vez de 9.8 para que las cuentas salgan limpias. Las pistas sin roce son un ideal: en la vida real siempre algo pasa a calor.',
-  };
-})();
-;
-//#archivo js/tutor-icf-cn-energia-2.js
-// Clase con tutor de icf-cn-energia-2 (temperatura y calor, equilibrio térmico, conducción, convección y radiación,
-// aislantes, calor específico, mezclas). Los errores son ideas previas reales: «el frío entra», «la lana da calor».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-energia-2'] = {
-    saludo: 'Hoy vas a entender por qué el tinto se enfría, por qué una reja de metal se siente fría y por qué el termo sirve para frío y para caliente. Yo pregunto y tú pruebas en la figura.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Un tinto caliente se deja en la mesa. ¿Por qué se enfría?', [
-        no('Porque el frío del aire le entra', 'El frío no es algo que viaje. ¿Qué tiene de más el tinto que el aire no tiene?'),
-        si('Porque le entrega calor al aire'),
-        no('Porque su calor se destruye solo', 'La energía no se destruye. Si se fue del tinto, ¿a dónde llegó?'),
-      ], 'Mira primero las partículas.'),
-      3: q('Una taza y una olla con agua están a 60 °C. ¿Cuál guarda más energía?', [
-        no('Las dos igual, porque marcan lo mismo', 'Marcan igual porque sus partículas se agitan igual. Pero ¿tienen el mismo número de partículas?'),
-        si('La olla'),
-        no('La taza, porque se siente más caliente', 'Las dos están a la misma temperatura. Piensa cuál tiene más agua para entregar energía.'),
-      ], 'Por eso temperatura y calor no son lo mismo.'),
-      5: q('Juntas un bloque a 80 °C con uno igual a 20 °C. ¿Hasta cuándo pasa calor?', [
-        no('Hasta que el caliente queda en 20', 'El frío también cambia mientras recibe. ¿Se queda en 20 recibiendo energía?'),
-        si('Hasta que los dos marcan lo mismo'),
-        no('Para siempre, sin parar', 'El calor pasa por una diferencia. ¿Qué pasa cuando esa diferencia se acaba?'),
-      ], 'Mira cómo se igualan.'),
-      7: q('Una sopa a 70 °C queda en un cuarto a 22 °C. ¿Hasta qué temperatura baja sola?', [
-        no('Hasta 0 °C', 'Para bajar de 22 tendría que entregar calor a algo más frío. ¿Hay algo así en el cuarto?'),
-        si('Hasta 22 °C'),
-        no('Hasta el punto medio, 46 °C', 'El punto medio sale con dos cosas iguales. El cuarto es enorme frente a la sopa: ¿cambia mucho?'),
-      ], 'Eso tiene un nombre.'),
-      8: { pistas: ['Con cantidades iguales, la mezcla queda en el punto medio.', 'Pregúntate a qué temperatura está el agua fría y cuántos vasos equilibran los calientes.'] },
-      9: q('El Sol calienta la Tierra a través del espacio vacío. ¿Cómo llega ese calor?', [
-        no('Por contacto, partícula a partícula', 'En el vacío no hay partículas que se toquen. ¿Cómo pasaría de una a otra?'),
-        no('Por el aire, que sube y baja', 'Entre el Sol y la Tierra no hay aire. Algo viaja sin necesitar nada en medio.'),
-        si('En ondas, sin nada en medio'),
-      ], 'Hay tres caminos. Mira.'),
-      11: {
-        antes: [{ elige: 'Calientas agua en una olla solo por abajo, pero se calienta toda. ¿Cómo llega el calor arriba?', opciones: [
-          no('Pasa de partícula en partícula sin moverse', 'Eso pasa en un sólido. En el agua, el agua misma puede moverse: ¿qué hace la caliente?'),
-          si('El agua caliente sube y la fría baja'),
-          no('Llega en ondas desde la llama', 'Las ondas calientan un poco, pero mira las burbujitas y los remolinos: el agua da vueltas.'),
-        ], bien: 'Cada camino tiene su señal.' }],
-        despues: [{ vamos: 11, otra: 'Piensa en pasar un balde: conducción es pasarlo de mano en mano en una fila; convección es que una persona corra con él; radiación es lanzarlo por el aire.' }],
+    'icf-cn-celula-3': {
+      5: {
+        invita: 'La tira de arriba del ADN ya está. Toca cada ficha gris de abajo para cambiarle la letra hasta que todas encajen con su pareja.',
+        pon(T, c) { c.muestra('adn'); c.abajo = c.arriba.map(() => '?'); c.pinta(); T.camara([0, 4.5, 9], [0, 1.6, 0], 700); },
+        meta: { cumple: c => c.arriba.every((b, i) => c.abajo[i] === c.PAR[b]), bien: 'G con C y A con T, siempre. Por eso, conociendo una tira del ADN, se escribe la otra sin verla: CTAGGT.', resuelve(c) { c.abajo = c.arriba.map(b => c.PAR[b]); c.pinta(); } },
       },
-      12: { antes: [{ solo: 'cero', di: 'Tres preguntas: ¿el calor recorre un sólido? ¿Algo caliente sube? ¿Llega sin tocar? Cada respuesta es un camino.' }] },
       13: {
-        antes: [{ elige: 'Una varilla de metal y una de madera tienen la punta en la llama. ¿En cuál se quema primero la mano?', opciones: [
-          no('En la de madera, porque se prende', 'La punta de madera puede encenderse, pero lejos de la llama, ¿llega el calor a tu mano?'),
-          si('En la de metal'),
-          no('Igual en las dos: es la misma llama', 'La llama es la misma, pero el material cambia qué tan rápido viaja el calor.'),
-        ], bien: 'Mira por qué.' }],
-        despues: [{ vamos: 13, otra: 'Un conductor es una autopista para el calor; un aislante es una trocha llena de huecos. El calor llega igual, pero por la trocha tarda muchísimo.' }],
+        invita: 'Este ARN tiene nueve letras. Arrastra el ribosoma por la tira y cuenta cuántos aminoácidos salen cuando termina de leerla.',
+        pon(T, c) {
+          c.muestra('ribo'); c.pos = 0; c.pinta(); T.camara([0, 5.5, 8.5], [0, 1.2, 0], 700);
+          T.arrastra(c.ribosoma, { eje: 'x', de: 0, a: 3, paso: 1, valor: 0, nombre: 'Codones leídos', texto: v => `${v}`, mapa: c.ribX, al: v => { c.pos = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.pos === 3, bien: 'Nueve letras, tres codones y tres aminoácidos: 9 ÷ 3 = 3. El ribosoma lee de tres en tres.', resuelve(c) { c.pos = 3; c.pinta(); } },
       },
-      14: { pistas: ['Busca el material que frena más el calor.', 'El que atrapa aire quieto es el que mejor guarda.'] },
-      15: q('Un chocolate a 90 °C se enfría en un cuarto a 20 °C. ¿Cuándo baja más rápido?', [
-        no('Al final, cuando ya está tibio', 'Al final se parece mucho al cuarto. ¿Hay mucha diferencia que empuje el calor?'),
-        si('Al comienzo'),
-        no('Igual todo el tiempo', 'El calor pasa más rápido con más diferencia de temperatura. ¿La diferencia es igual con el chocolate hirviendo y ya tibio?'),
-      ], 'Mira cómo se acuesta la curva.'),
-      17: q('Una caja negra y una blanca quedan al sol. ¿Cuál se calienta más?', [
-        no('La blanca, porque brilla más', 'Brilla porque devuelve la luz. Lo que se devuelve, ¿calienta la caja?'),
-        si('La negra'),
-        no('Igual, porque reciben el mismo sol', 'Reciben lo mismo, pero no todas se quedan con lo mismo. ¿Cuál absorbe más?'),
-      ], 'Mira las dos curvas.'),
-      19: q('Al mediodía en la playa, la arena quema y el mar está fresco. ¿Por qué?', [
-        no('Porque el mar recibe menos sol', 'El sol les da a los dos por igual. Lo distinto es cuánto cuesta calentar cada uno.'),
-        si('Porque al agua le cuesta más subir un grado'),
-        no('Porque el agua está fría por dentro', 'Es cierto que es grande, pero aun en un balde al sol el agua tarda más. ¿Qué tiene de especial?'),
-      ], 'Eso tiene un nombre.'),
-      20: { pistas: ['Divide el calor entre lo que pide cada grado.', 'Con el triple de agua, el mismo calor se reparte entre el triple.'] },
-      21: {
-        antes: [{ elige: 'Mezclas 1 kg de agua a 70 °C con 3 kg a 10 °C. ¿La mezcla queda más cerca de cuál?', opciones: [
-          no('Justo en el medio, 40 °C', 'El medio sale si las cantidades son iguales. ¿Lo son aquí?'),
-          si('Más cerca de 10 °C'),
-          no('Más cerca de 70 °C, porque el calor manda', 'El caliente entrega calor, pero hay tres kilos fríos para calentar. ¿Quién tira más?'),
-        ], bien: 'Mira cómo cuenta cada kilo.' }],
-        despues: [{ vamos: 21, otra: 'Es como un promedio de notas donde un examen vale triple: la nota final se acerca a ese examen.' }],
-      },
-      22: { antes: [{ solo: 'cero', di: 'Cuenta cada kilo como un voto: dos votos para 76 y uno para 16. El resultado se corre hacia los dos votos.' }] },
-      23: { pistas: ['35 está mucho más cerca de 20 que de 80.', 'Necesitas más vasos fríos que calientes.'] },
-      24: q('Envuelves un hielo en lana. ¿Qué pasa?', [
-        no('Se derrite más rápido: la lana da calor', 'La lana te calienta porque guarda tu calor. Ella sola, ¿produce algo?'),
-        si('Se derrite más despacio'),
-        no('Se derrite igual: la lana no hace nada', 'La lana sí hace algo con el calor que intenta pasar. ¿Lo deja pasar fácil?'),
-      ], 'Hay tres ideas equivocadas. Mira.'),
-      25: { pistas: ['Piensa en el equilibrio, no en lo que sientes al pisarlas.'] },
-      26: q('Una lata fría de la nevera en tu mano. ¿Qué pasa entre la mano y la lata?', [
-        no('La lata le pasa frío a la mano', 'El frío no viaja. ¿Qué es lo único que pasa de un cuerpo al otro?'),
-        si('La mano le pasa calor a la lata'),
-        no('No pasa nada: no hay energía', 'Tu mano se enfría y la lata se calienta. Algo tuvo que pasar.'),
-      ], 'Mira cómo se descartan las opciones.'),
     },
-    final: { elige: 'Para cerrar: en una noche fría, ¿por qué te cubres con una cobija?', opciones: [
-      no('Porque la cobija produce calor', 'Una cobija sola en la cama sigue fría. ¿De dónde sale el calor que sientes?'),
-      si('Porque frena el calor que sale de tu cuerpo'),
-      no('Porque impide que entre el frío', 'El frío no entra. ¿Qué es lo que en realidad se escapa sin cobija?'),
-    ], bien: 'Calor que va de lo caliente a lo frío, equilibrio, caminos y aislantes: ya explicas lo que sientes.' },
-    nota: 'Las curvas de enfriamiento de las figuras son modelos. En la vida real también influyen el viento, la tapa del vaso y la evaporación.',
-  };
-})();
+  },
+};
 ;
-//#archivo js/tutor-icf-cn-gases-1.js
-// Clase con tutor de icf-cn-gases-1 (presión, Boyle, kelvin, Charles y Gay-Lussac). Las predicciones salen del balón, la jeringa,
-// el buzo y la lata de aerosol; los errores son las ideas previas típicas: «la botella vacía no tiene nada», «al calentar las
-// partículas se inflan», «de 10 °C a 20 °C es el doble» y «al apretar aparece más gas».
-(() => {
-  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
-  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
-  TUTOR['icf-cn-gases-1'] = {
-    saludo: 'Hoy vas a entender por qué un balón se pone duro al inflarlo, por qué una lata de aerosol no va al fuego y qué le pasa al aire de un buzo.',
-    salta: { repaso: [0, 1, 2, 3, 4] },
-    pasos: {
-      0: q('Una botella de plástico «vacía» y bien tapada. ¿Qué hay adentro?', [
-        no('Nada: está vacía', 'Intenta aplastarla tapada: algo la empuja desde adentro. ¿Qué es?'),
-        si('Aire: partículas que no se ven'),
-        no('Solo un poco de humedad', 'Aunque estuviera seca, la botella tapada no se aplasta fácil. ¿Qué la llena?'),
-      ], 'El aire ocupa espacio aunque no lo veas.'),
-      1: { antes: [{ solo: 'cero', di: 'En lo inverso, multiplicar da siempre lo mismo: 4 bombas por 6 horas son 24. ¿Cuántas bombas por 3 horas dan 24?' }] },
-      3: q('Le metes más aire a un balón con el inflador. ¿Por qué se pone más duro?', [
-        no('Porque cada partícula se agranda', 'Las partículas no crecen al entrar. Piensa más bien en cuántas hay ahora.'),
-        si('Porque hay más partículas chocando contra la pared'),
-        no('Porque el aire de adentro se calienta mucho', 'Se calienta un poquito, pero el balón sigue duro cuando se enfría. ¿Qué cambió de verdad?'),
-      ]),
-      5: q('Un balón rígido marca 1 atm. Le metes el triple de partículas. ¿Qué presión marca?', [
-        no('1 atm: el balón es el mismo', 'Más partículas en la misma caja chocan más seguido. ¿Eso no cambia el empuje?'),
-        no('4 atm: se suman', 'No se suma un número fijo: los choques crecen en la misma medida que las partículas.'),
-        si('3 atm'),
-      ], 'Ese empuje tiene unidad propia: la atmósfera.'),
-      6: { pistas: ['Para el triple de choques necesitas el triple de partículas.'] },
+//#archivo js/tres-icf-cn-cts.js
+// Maqueta 3D del mundo «Ciencia, Tecnología y Sociedad» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Montajes
+// armados una vez y mostrados de a uno (c.muestra): una bacteria y un virus frente a un antibiótico, una colonia con unas pocas
+// resistentes, un barrio que se vacuna, un contador de kWh, la Tierra con su capa de gases, un ensayo con placebo, un pueblo
+// donde se escoge una muestra y el sol que mueve a la vez los helados y las quemaduras.
+TRES.escenas['icf-cn-cts'] = {
+  titulo: 'Ciencia y sociedad en 3D: arrastra para girar, toca y mueve los mandos para comparar',
+  camara: { en: [0, 7.5, 9], mira: [0, 0.8, 0] },
+  orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+  monta(T) {
+    T.piso({ y: 0 });
+    const c = { g: {}, anti: false, dosis: false, dias: 0, vac: 0, plancha: false, horas: 0, gases: 0, dado: new Set(), muestras: new Set(), sol: 0, probo: false };
+    const az = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const base = g => T.caja({ t: [10.4, 0.3, 5.6], c: 'n', en: [0, -0.15, 0], dentro: g, redondo: 0.06, rugoso: 0.9 });
+    const bacteria = (dentro, en, esc = 1, col = 'c') => { const g = T.grupo({ dentro, en, esc }); T.cilindro({ r: 0.25, h: 0.7, c: col, rot: [0, 0, Math.PI / 2], dentro: g }); T.esfera({ r: 0.25, c: col, en: [-0.35, 0, 0], dentro: g }); T.esfera({ r: 0.25, c: col, en: [0.35, 0, 0], dentro: g }); return g; };
+    const persona = (dentro, en, esc = 1, col = 'n1') => { const p = T.grupo({ dentro, en, esc }); T.cilindro({ r: 0.2, r2: 0.26, h: 0.6, c: col, en: [0, 0.3, 0], dentro: p }); T.esfera({ r: 0.18, c: col, en: [0, 0.78, 0], dentro: p }); return p; };
+    const pastilla = (dentro, en) => { const g = T.grupo({ dentro, en }); T.cilindro({ r: 0.2, h: 0.35, c: 'blanco', rot: [0, 0, Math.PI / 2], en: [-0.17, 0, 0], dentro: g }); T.cilindro({ r: 0.2, h: 0.35, c: 'a', rot: [0, 0, Math.PI / 2], en: [0.17, 0, 0], dentro: g }); return g; };
+
+    // --- bacteria y virus: la bacteria vive sola; el virus, dentro de una célula ---
+    const mic = c.g.mic = T.grupo(); base(mic);
+    c.bac = bacteria(mic, [-2.5, 1.2, 0], 2.2);
+    c.bac.userData.etq = T.etiqueta('bacteria', { obj: c.bac, off: [0, 1.2, 0] });
+    const cel = T.esfera({ r: 1.5, c: 'b', opac: 0.25, en: [2.5, 1.6, 0], dentro: mic, etq: 'célula del cuerpo', etqOff: [0, 1.9, 0] });
+    c.virus = T.grupo({ dentro: mic, en: [2.6, 1.6, 0.3] });
+    T.esfera({ r: 0.3, c: 'a', dentro: c.virus });
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; T.cono({ r: 0.07, h: 0.2, c: 'a', en: [Math.cos(a) * 0.38, Math.sin(a) * 0.38, 0], rot: [0, 0, a - Math.PI / 2], dentro: c.virus }); }
+    c.virus.userData.etq = T.etiqueta('virus', { obj: c.virus, off: [0, 0.7, 0] });
+    c.pill = pastilla(mic, [0, 0.4, 2]);
+    c.pill.userData.etq = T.etiqueta('antibiótico', { obj: c.pill, off: [0, 0.6, 0] });
+    T.toca(c.pill, () => {
+      if (c.anti) return; c.anti = true;
+      T.anima(c.pill, { en: [-1.2, 1.2, 0.6] }, 800).then(() => { pinta(); T.dice('A la bacteria la detiene. Al virus, dentro de la célula, no le hace nada.'); });
+    });
+    void cel;
+
+    // --- colonia: treinta bacterias, tres resistentes ---
+    const col = c.g.col = T.grupo(); base(col);
+    T.cilindro({ r: 2.8, h: 0.15, c: 'blanco', opac: 0.35, en: [-0.8, 0.08, 0], dentro: col });   // caja de cultivo
+    c.colonia = []; for (let k = 0; k < 30; k++) { const a = az(k) * 6.283, r = 0.4 + az(k + 50) * 2.1; c.colonia.push(bacteria(col, [-0.8 + Math.cos(a) * r, 0.3, Math.sin(a) * r * 0.85], 0.7, 'c')); c.colonia[k].rotation.y = az(k + 90) * 3; }
+    c.RES = [2, 11, 23];   // las tres que ya aguantaban el remedio
+    c.pill2 = pastilla(col, [3.6, 0.4, 1.6]);
+    c.pill2.userData.etq = T.etiqueta('antibiótico', { obj: c.pill2, off: [0, 0.6, 0] });
+    T.toca(c.pill2, () => { if (c.dosis) return; c.dosis = true; pinta(); T.dice('Murieron casi todas. ¿Quiénes quedaron?'); });
+    c.lecCol = T.etiqueta('', { obj: col, off: [-0.8, 2.6, 0], cls: 'grande' });
+
+    // --- barrio de 49 personas; el enfermo está en el centro ---
+    const bar = c.g.bar = T.grupo(); base(bar);
+    const azv = k => az(k + 1250);
+    c.orden = [...Array(49).keys()].filter(i => i !== 24).sort((a, b) => azv(a) - azv(b));
+    c.gente = []; for (let i = 0; i < 49; i++) c.gente.push(persona(bar, [-3 + (i % 7), 0, -2.6 + Math.floor(i / 7) * 0.85], 0.8));
+    c.lecBar = T.etiqueta('', { obj: bar, off: [0, 2.4, -2.4], cls: 'grande' });
+
+    // --- contador de energía: un aparato que se cambia al tocarlo y su contador ---
+    const kw = c.g.kw = T.grupo(); base(kw);
+    T.caja({ t: [3, 0.2, 2], c: 'n1', en: [-1.8, 0.9, 0], dentro: kw }); [[-3, -0.8], [-3, 0.8], [-0.6, -0.8], [-0.6, 0.8]].forEach(([x, z]) => T.cilindro({ r: 0.06, h: 0.8, c: 'gris', en: [x, 0.4, z], dentro: kw }));
+    c.foco = T.grupo({ dentro: kw, en: [-1.8, 1, 0] });
+    T.cilindro({ r: 0.15, h: 0.3, c: 'gris', en: [0, 0.15, 0], dentro: c.foco }); T.esfera({ r: 0.35, c: 'oro', brillo: true, en: [0, 0.6, 0], dentro: c.foco });
+    c.plancha3 = T.grupo({ dentro: kw, en: [-1.8, 1, 0] });
+    T.caja({ t: [1.3, 0.3, 0.7], c: 'b', en: [0, 0.15, 0], dentro: c.plancha3, redondo: 0.4 }); T.caja({ t: [0.8, 0.15, 0.2], c: 'n1', en: [0, 0.55, 0], dentro: c.plancha3 });
+    const aparato = T.caja({ t: [1.8, 1.4, 1.2], c: 'blanco', opac: 0.02, en: [-1.8, 1.6, 0], dentro: kw, sombra: false });
+    T.toca(aparato, () => { c.plancha = !c.plancha; pinta(); T.dice(c.plancha ? 'Plancha: 1 000 W, es decir, 1 kW.' : 'Bombillo LED: 10 W, es decir, 0.01 kW.'); });
+    c.contador = T.caja({ t: [1.6, 1, 0.4], c: 'n', en: [2.4, 1.6, -1], dentro: kw, redondo: 0.1 });
+    c.barraK = T.caja({ t: [0.6, 1, 0.6], c: 'oro', en: [2.4, 0.5, 0.8], dentro: kw });
+    c.lecK = T.etiqueta('', { obj: c.contador, off: [0, 1, 0], cls: 'grande' });
+    c.lecAp = T.etiqueta('', { obj: c.foco, off: [0, 1.4, 0] });
+
+    // --- la Tierra con su capa de gases; la luz entra y el calor intenta salir ---
+    const inv = c.g.inv = T.grupo(); base(inv);
+    c.tierra = T.esfera({ r: 1.4, c: 'b', en: [0, 1.8, 0], dentro: inv });
+    [[0.5, 0.3, 1], [-0.6, -0.4, 1.1], [0.2, 0.9, 0.9]].forEach(p => T.esfera({ r: 0.45, c: 'c', esc: [1.3, 0.8, 0.5], en: [p[0], 1.8 + p[1], p[2] * 0.95], dentro: inv }));
+    c.capa = T.esfera({ r: 2, c: 'b1', opac: 0.1, en: [0, 1.8, 0], dentro: inv });
+    T.esfera({ r: 0.7, c: 'oro', brillo: true, en: [-4.4, 3.6, -1], dentro: inv });
+    T.flecha([-3.8, 3.3, -0.8], [-1.3, 2.3, -0.2], { c: 'oro', r: 0.06, dentro: inv });
+    c.calor = []; c.lecI = T.etiqueta('', { obj: c.tierra, off: [0, 2.6, 0], cls: 'grande' });
+
+    // --- ensayo con placebo: dos grupos de veinte (cada figura son cinco personas) ---
+    const ens = c.g.ens = T.grupo(); base(ens);
+    c.grupos = [-2.6, 2.6].map((x0, gi) => {
+      const fs = []; for (let k = 0; k < 20; k++) fs.push(persona(ens, [x0 - 1.6 + (k % 5) * 0.8, 0, -1.6 + Math.floor(k / 5) * 0.8], 0.8));
+      const frasco = T.cilindro({ r: 0.3, h: 0.7, c: gi ? 'gris' : 'a', en: [x0, 0.35, 1.9], dentro: ens });
+      const e = T.etiqueta(gi ? 'placebo' : 'remedio', { obj: frasco, off: [0, 0.8, 0] });
+      T.toca(frasco, () => { c.dado.add(gi); pinta(); T.dice(gi ? 'Pastilla sin medicina: también mejoran algunos.' : 'Con el remedio mejoran muchos.'); });
+      return { fs, frasco, e, mejoran: gi ? 9 : 14 };
+    });
+    c.lecEns = T.etiqueta('', { obj: ens, off: [0, 2.8, -1], cls: 'grande' });
+
+    // --- un pueblo de 100: 40 hacen ejercicio; el gimnasio está en una esquina ---
+    const pue = c.g.pue = T.grupo(); base(pue);
+    const celdas = []; for (let i = 0; i < 100; i++) celdas.push([-4 + (i % 10) * 0.72, -2.3 + Math.floor(i / 10) * 0.5]);
+    const gym = [3.6, -2.1];
+    const cerca = [...celdas.keys()].sort((a, b) => Math.hypot(celdas[a][0] - gym[0], celdas[a][1] - gym[1]) - Math.hypot(celdas[b][0] - gym[0], celdas[b][1] - gym[1]));
+    c.cerca10 = cerca.slice(0, 10);
+    const ej = new Set(c.cerca10.slice(0, 8)); const resto = cerca.slice(10).sort((a, b) => az(a + 400) - az(b + 400));
+    resto.slice(0, 32).forEach(i => ej.add(i));
+    c.ejercicio = ej;
+    const ejL = [...ej].sort((a, b) => az(a + 700) - az(b + 700)), noL = [...celdas.keys()].filter(i => !ej.has(i)).sort((a, b) => az(a + 900) - az(b + 900));
+    c.azar50 = [...ejL.slice(0, 20), ...noL.slice(0, 30)];
+    c.vecinos = celdas.map(([x, z], i) => T.cilindro({ r: 0.14, r2: 0.18, h: 0.7, c: ej.has(i) ? 'c' : 'n1', en: [x, 0.35, z + 0.2], dentro: pue }));   // una pieza por persona: son cien
+    c.gimnasio = T.caja({ t: [1.2, 1.1, 0.9], c: 'a', en: [4.6, 0.55, -2.1], dentro: pue, etq: 'gimnasio', etqOff: [0, 1, 0] });
+    c.urna = T.cilindro({ r: 0.4, r2: 0.3, h: 0.7, c: 'b', en: [4.6, 0.35, 1.6], dentro: pue, etq: 'al azar', etqOff: [0, 0.9, 0] });
+    T.toca(c.gimnasio, () => { c.muestras.add('gym'); c.cual = 'gym'; pinta(); });
+    T.toca(c.urna, () => { c.muestras.add('azar'); c.cual = 'azar'; pinta(); });
+    c.lecPue = T.etiqueta('', { obj: pue, off: [0, 2.2, -1.5], cls: 'grande' });
+
+    // --- el sol, un carrito de helados y la playa: dos barras que suben juntas ---
+    const cor = c.g.cor = T.grupo(); base(cor);
+    c.sol3 = T.esfera({ r: 0.6, c: 'oro', brillo: true, en: [-4, 1, -1.8], dentro: cor });
+    c.carrito = T.grupo({ dentro: cor, en: [-1.8, 0, 1] });
+    T.caja({ t: [1.2, 0.8, 0.7], c: 'blanco', en: [0, 0.7, 0], dentro: c.carrito }); [-0.4, 0.4].forEach(x => T.cilindro({ r: 0.2, h: 0.1, c: 'n1', en: [x, 0.2, 0.36], rot: [Math.PI / 2, 0, 0], dentro: c.carrito }));
+    T.cono({ r: 0.18, h: 0.5, c: 'oro', en: [0, 1.35, 0], rot: [Math.PI, 0, 0], dentro: c.carrito }); T.esfera({ r: 0.2, c: 'c1', en: [0, 1.65, 0], dentro: c.carrito });
+    T.toca(c.carrito, () => { c.probo = true; c.promo = !c.promo; pinta(); T.dice(c.promo ? 'Promoción: se venden más helados. ¿Cambiaron las quemaduras?' : 'Sin promoción.'); });
+    c.barH = T.caja({ t: [0.8, 1, 0.8], c: 'b', en: [1.6, 0.5, -0.5], dentro: cor, etq: 'helados', etqOff: [0, -0.3, 0.8] });
+    c.barQ = T.caja({ t: [0.8, 1, 0.8], c: 'a', en: [3.4, 0.5, -0.5], dentro: cor, etq: 'quemaduras', etqOff: [0, -0.3, 0.8] });
+    c.lecCor = T.etiqueta('', { obj: cor, off: [1, 3.6, 0], cls: 'grande' });
+
+    function pinta() {
+      // bacteria y virus
+      T.color(c.bac, c.anti ? 'gris' : 'c'); c.bac.scale.setScalar(c.anti ? 1.6 : 2.2);
+      // colonia: tras la dosis solo quedan las resistentes; con los días crecen y llenan la caja
+      const vivas = [3, 9, 18, 30][c.dias];
+      c.colonia.forEach((b, k) => {
+        if (!c.dosis) { T.ver(b, true); T.color(b, c.RES.includes(k) ? 'a' : 'c'); return; }
+        const orden = [...c.RES, ...[...Array(30).keys()].filter(i => !c.RES.includes(i))].indexOf(k);
+        T.ver(b, orden < vivas); T.color(b, 'a');
+      });
+      c.lecCol.texto(c.dosis ? `día ${c.dias} · ${vivas} bacterias, todas resistentes` : '30 bacterias · 3 resistentes');
+      // barrio: contagio de vecino a vecino (también en diagonal) solo entre los no vacunados
+      const vac = new Set(c.orden.slice(0, Math.round(48 * c.vac / 100))), sick = new Set([24]), q = [24];
+      while (q.length) { const i = q.shift(), x = i % 7, y = Math.floor(i / 7); for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const X = x + dx, Y = y + dy, j = Y * 7 + X; if (X < 0 || Y < 0 || X > 6 || Y > 6 || vac.has(j) || sick.has(j)) continue; sick.add(j); q.push(j); } }
+      c.enfermos = sick.size;
+      c.gente.forEach((p, i) => T.color(p, sick.has(i) ? 'bad' : vac.has(i) ? 'c' : 'n1'));
+      c.lecBar.texto(`vacunados ${c.vac} % · enfermos ${sick.size} de 49 · sin vacuna y sanos ${49 - vac.size - sick.size}`);
+      // contador de energía
+      const kW = c.plancha ? 1 : 0.01, kwh = +(kW * c.horas).toFixed(2);
+      T.ver(c.foco, !c.plancha); T.ver(c.plancha3, c.plancha);
+      c.lecAp.texto(c.plancha ? 'plancha · 1 kW' : 'bombillo LED · 0.01 kW');
+      c.barraK.scale.y = 0.05 + kwh * 0.9; c.barraK.position.y = c.barraK.scale.y / 2;
+      c.lecK.texto(`${c.horas} h · ${kwh} kWh`);
+      // efecto invernadero
+      const TEMP = [-18, 15, 16, 17, 18];
+      c.capa.traverse(x => { if (x.material) x.material.opacity = 0.08 + c.gases * 0.14; });
+      T.color(c.tierra, c.gases ? 'b' : 'blanco');
+      c.calor.forEach(f => T.quita(f)); c.calor = [];
+      c.calor.push(T.flecha([0.9, 2.9, 0.3], [2.6, 3.9, 0.6], { c: 'oro', r: 0.05, dentro: c.g.inv }));
+      if (c.gases) c.calor.push(T.flecha([2.1, 3.3, 0.5], [1.1, 2.6, 0.3], { c: 'oro', r: 0.04 + c.gases * 0.01, dentro: c.g.inv }));
+      c.lecI.texto(`gases ${['ninguno', 'natural', 'más', 'mucho más', 'muchísimo'][c.gases]} · ${TEMP[c.gases]} °C`);
+      // ensayo
+      c.grupos.forEach((g, gi) => g.fs.forEach((f, k) => T.color(f, c.dado.has(gi) && k < g.mejoran ? 'ok' : 'n1')));
+      c.lecEns.texto(`mejoraron · remedio: ${c.dado.has(0) ? '70 %' : '?'} · placebo: ${c.dado.has(1) ? '45 %' : '?'}`);
+      // muestra
+      const sel = c.cual === 'gym' ? c.cerca10 : c.cual === 'azar' ? c.azar50 : [];
+      c.vecinos.forEach((p, i) => p.scale.setScalar(sel.includes(i) ? 1.5 : 1));
+      const si = sel.filter(i => c.ejercicio.has(i)).length;
+      c.lecPue.texto(sel.length ? `${c.cual === 'gym' ? 'a la salida del gimnasio' : 'al azar'}: ${si} de ${sel.length} hacen ejercicio (${Math.round(100 * si / sel.length)} %)` : 'pueblo de 100 · ¿cuántos hacen ejercicio?');
+      // helados y quemaduras: el sol sube las dos; la promoción solo los helados
+      const h = 0.4 + c.sol * 0.8 + (c.promo ? 0.9 : 0), qu = 0.3 + c.sol * 0.8;
+      c.sol3.position.y = 1 + c.sol * 0.9; T.brillo(c.sol3, true, 'oro');
+      c.barH.scale.y = h; c.barH.position.y = h / 2; c.barQ.scale.y = qu; c.barQ.position.y = qu / 2;
+      c.lecCor.texto(['nublado', 'algo de sol', 'soleado', 'muy soleado'][c.sol] + (c.promo ? ' · con promoción' : ''));
+    }
+    c.pinta = pinta;
+    const etqs = { col: [c.lecCol], bar: [c.lecBar], kw: [c.lecK, c.lecAp], inv: [c.lecI], ens: [c.lecEns], pue: [c.lecPue], cor: [c.lecCor] };
+    c.muestra = cual => {
+      for (const [n, g] of Object.entries(c.g)) T.ver(g, n === cual);
+      for (const [n, es] of Object.entries(etqs)) es.forEach(e => e.ver(n === cual));
+    };
+    pinta();
+    return c;
+  },
+  actos: {
+    'icf-cn-cts-1': {
+      0: {
+        invita: 'A la izquierda, una bacteria; a la derecha, un virus metido en una célula. Toca la pastilla de antibiótico y mira a cuál de los dos le hace algo.',
+        pon(T, c) { c.muestra('mic'); c.anti = false; c.pill.position.set(0, 0.4, 2); c.pinta(); T.camara([0, 5, 8.5], [0, 1.4, 0], 700); },
+        meta: { cumple: c => c.anti, bien: 'El antibiótico ataca bacterias, que son células que viven solas. Contra el virus, que se copia dentro de nuestras células, no sirve.', resuelve(c) { c.anti = true; c.pinta(); } },
+      },
       7: {
-        antes: [{ elige: 'Una llave llena un tanque en 12 minutos. ¿Cuánto tardan dos llaves iguales?', opciones: [
-          no('24 minutos', 'Con más llaves entra más agua por minuto. ¿Eso alarga o acorta la espera?'),
-          si('6 minutos'),
-          no('10 minutos', 'No se resta un número fijo. Si se duplica el chorro, ¿qué le pasa al tiempo?'),
-        ], bien: 'Esa es una relación inversa. Mírala junto a una proporcional.' }],
-        despues: [{ vamos: 7, otra: 'Proporcional es como comprar empanadas: más empanadas, más plata. Inversa es como repartir una pizza: más amigos, menos para cada uno.' }],
+        invita: 'Tres de estas treinta bacterias ya aguantan el remedio. Toca la pastilla para tratar la colonia y después avanza los días. ¿Quiénes la llenan?',
+        pon(T, c) {
+          c.muestra('col'); c.dosis = false; c.dias = 0; c.pinta(); T.camara([0, 6.5, 7.5], [-0.5, 0.4, 0], 700);
+          const m = T.esfera({ r: 0.22, c: 'blanco', en: [-3, 0.3, 2.8] });
+          T.arrastra(m, { eje: 'x', de: 0, a: 3, paso: 1, valor: 0, nombre: 'Días', texto: v => `${v}`, mapa: v => -3 + v * 1.2, al: v => { c.dias = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.dosis && c.dias === 3, bien: 'El remedio mató a las sensibles y dejó el campo libre a las que ya resistían. No creó la resistencia: escogió quién quedaba, como la selección natural.', resuelve(c) { c.dosis = true; c.dias = 3; c.pinta(); } },
       },
-      9: q('Un gas ocupa 12 litros. Sin cambiar la temperatura, lo aprietas a 6 litros. ¿Qué pasa con la presión?', [
-        no('Baja a la mitad', 'Las mismas partículas en menos espacio: ¿chocan más o menos seguido con las paredes?'),
-        si('Se duplica'),
-        no('No cambia', 'Tapa una jeringa y empuja el émbolo: ¿sientes que se resiste más o igual?'),
-      ]),
-      10: { antes: [{ solo: 'cero', di: 'Boyle: presión por volumen da siempre lo mismo. Saca ese producto y luego divídelo entre la presión nueva.' }] },
-      11: { pistas: ['La presión debe multiplicarse por 4. ¿Qué le pasa al volumen?'] },
-      12: q('Un gas está a 2 atm y ocupa 9 litros. Lo aprietas hasta 6 atm. ¿Qué volumen ocupa?', [
-        no('27 litros', 'Si apretaste, el volumen no puede crecer. Revisa si multiplicaste donde era dividir.'),
-        si('3 litros'),
-        no('5 litros', 'No se resta: presión por volumen debe dar lo mismo que antes. ¿Cuánto daba?'),
-      ]),
-      13: { pistas: ['El producto del comienzo es 15 por 2.'] },
-      14: {
-        antes: [{ elige: 'Un buzo baja a 20 metros con un globo de aire. Cada 10 metros de agua suman 1 atm. ¿Qué le pasa al globo?', opciones: [
-          no('Se infla: el agua lo calienta', 'Bajo el agua hace más frío, no más calor. ¿Qué cambia al bajar?'),
-          no('Queda igual: el aire es el mismo', 'El aire es el mismo, sí, pero ahora lo aprieta más agua encima.'),
-          si('Se encoge a la tercera parte'),
-        ], bien: 'Es Boyle, bajo el agua.' }],
-        despues: [{ vamos: 14, otra: 'Piensa en una pila de colchones: el de abajo queda más aplastado porque carga a todos los de arriba. El globo hondo carga más agua.' }],
+      15: {
+        invita: 'En el centro del barrio hay un enfermo. Mueve el mando de los vacunados y mira hasta dónde llega el contagio. ¿Desde cuánto se frena?',
+        pon(T, c) {
+          c.muestra('bar'); c.vac = 0; c.pinta(); T.camara([0, 7.5, 6.5], [0, 0.4, -0.4], 700);
+          const m = T.esfera({ r: 0.22, c: 'c', en: [-3, 0.3, 2.8] });
+          T.arrastra(m, { eje: 'x', de: 0, a: 100, paso: 25, valor: 0, nombre: 'Vacunados', texto: v => `${v} %`, mapa: v => -3 + v * 0.05, al: v => { c.vac = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.vac >= 75, bien: 'Con el 75 % vacunado, el virus no encuentra a quién pasar y se queda en el primer enfermo. Hasta los que no tienen vacuna quedan protegidos.', resuelve(c) { c.vac = 75; c.pinta(); } },
       },
-      15: { pistas: ['Para quedar en la cuarta parte, la presión debe ser 4 veces la de arriba.', 'La superficie ya aporta 1 atm; ¿cuántos metros de agua faltan para 3 más?'] },
-      16: q('Pasas de 10 °C a 20 °C. ¿Se duplicó la temperatura del gas?', [
-        no('Sí: 20 es el doble de 10', 'El 0 °C no es la ausencia de calor: el hielo derretido aún tiene movimiento. ¿Desde dónde habría que contar?'),
-        si('No: hay que contar desde el cero absoluto'),
-        no('Sí, si el gas es aire', 'El tipo de gas no cambia la escala. El problema está en dónde empieza el cero.'),
-      ], 'Por eso existe otra escala.'),
-      17: { pistas: ['Para pasar a Celsius se quitan 273.'] },
-      18: q('Un globo a presión fija pasa de 200 K a 400 K. ¿Qué le pasa a su volumen?', [
-        no('Queda igual: la presión es fija', 'Fija la presión, pero las partículas van más rápido y empujan más. ¿Qué hace la goma?'),
-        si('Se duplica'),
-        no('Se cuadruplica', 'Aquí no hay cuadrados: el volumen sigue a los kelvin tal cual.'),
-      ]),
-      19: { pistas: ['Suma 273 y mira por cuánto se multiplican los kelvin.'] },
-      20: {
-        antes: [
-          { solo: 'cero', di: 'Primero todo a kelvin, sumando 273. Después busca por cuánto se multiplicaron los kelvin y multiplica el volumen por lo mismo.' },
-          { elige: 'Un émbolo libre encierra 5 litros de gas a −23 °C. ¿Qué es lo primero que haces antes de calcular?', opciones: [
-            no('Sumar los grados al volumen', 'Grados y litros miden cosas distintas: no se suman entre sí. ¿En qué escala deben ir los grados?'),
-            si('Pasar la temperatura a kelvin'),
-            no('Nada: con −23 °C se trabaja directo', 'Con Celsius negativo saldría un volumen negativo. ¿Existe un gas que ocupe menos que nada?'),
-          ], bien: 'Mira la cuenta en tres pasos.' },
-        ],
-        despues: [{ vamos: 20, otra: 'Es como una crispeta en la olla: con más calor el grano empuja más y ocupa más. A presión fija, el gas se estira hasta que el empuje de adentro iguala al de afuera.' }],
-      },
-      21: { pistas: ['De 8 L a 6 L el volumen queda en tres cuartos.', 'Los kelvin deben quedar también en tres cuartos de 400.'] },
-      22: q('Una lata de aerosol cerrada se calienta. No puede crecer. ¿Qué pasa adentro?', [
-        no('Nada, porque no se expande', 'Las partículas van más rápido aunque no tengan espacio. ¿Qué hacen contra la pared?'),
-        si('Sube la presión'),
-        no('Baja la presión', 'Calentar hace que choquen más fuerte, no más suave.'),
-      ], 'Por eso dicen «no arrojar al fuego».'),
-      24: { pistas: ['La presión sigue a los kelvin: para el doble, ¿cuántos kelvin necesitas?'] },
-      25: q('Un tanque de acero marca 3 atm a 250 K y se calienta a 300 K. ¿Qué presión marca?', [
-        no('53 atm', 'Subir 50 kelvin no suma 50 atmósferas. ¿Por cuánto se multiplicaron los kelvin?'),
-        no('3 atm: es rígido', 'Rígido quiere decir que no cambia el volumen. La presión sí puede subir.'),
-        si('3.6 atm'),
-      ]),
-      26: { antes: [{ solo: 'cero', di: 'Rígido: la presión sigue a los kelvin. Para que la presión quede en la cuarta parte, ¿cómo deben quedar los kelvin?' }] },
-      27: q('A temperatura fija mides la presión para varios volúmenes. ¿Qué forma tiene la gráfica?', [
-        no('Una recta que baja', 'Si fuera recta, al doble de volumen se restaría un número fijo. Pero la presión se va a la mitad.'),
-        si('Una curva que baja cada vez más despacio'),
-        no('Una recta que sube', 'Más volumen, menos choques. ¿La presión sube o baja?'),
-      ]),
-      29: q('Calientas un gas y ocupa más espacio. ¿Por qué?', [
-        no('Cada partícula se infla', 'Las partículas no son globos: su tamaño no cambia. Fíjate en cómo se mueven.'),
-        si('Las partículas van más rápido y se separan'),
-        no('Aparecen partículas nuevas', 'El recipiente está cerrado: nadie metió nada. ¿De dónde saldrían?'),
-      ], 'Esa y otras dos ideas engañan mucho.'),
-      31: q('Una lata cerrada está a 27 °C y 3 atm. Se calienta a 54 °C. ¿Se duplica su presión?', [
-        no('Sí: 54 es el doble de 27', 'Ese doble está en Celsius. Pasa los dos a kelvin y compáralos otra vez.'),
-        si('No: sube apenas un poco'),
-        no('No: la presión no cambia en una lata', 'La lata no crece, pero la presión sí sigue a los kelvin.'),
-      ]),
-      32: { pistas: ['De 300 mL a 75 mL, ¿cuántas veces más pequeño?'] },
     },
-    final: { elige: 'Para cerrar: dejas una llanta inflada al sol del mediodía. ¿Qué le pasa a su presión?', opciones: [
-      no('Baja, porque el aire se expande', 'La llanta casi no puede crecer. Si el aire no cabe en más espacio, ¿qué hacen sus choques?'),
-      si('Sube un poco, porque suben los kelvin'),
-      no('Se duplica si pasa de 20 °C a 40 °C', 'Ese doble está en Celsius. En kelvin, de 293 a 313 sube muy poco.'),
-    ], bien: 'Choques, kelvin y qué queda fijo: con eso lees cualquier gas.' },
-    nota: 'Se usa el gas ideal: partículas sin tamaño que no se atraen. Los gases reales se parecen mucho a eso a presiones bajas. El cero absoluto es −273.15 °C; aquí va redondeado.',
+    'icf-cn-cts-2': {
+      7: {
+        invita: 'Toca el aparato de la mesa para cambiar entre un bombillo LED y una plancha, y mueve las horas. Haz que el contador marque 3 kWh.',
+        pon(T, c) {
+          c.muestra('kw'); c.plancha = false; c.horas = 0; c.pinta(); T.camara([0, 5.5, 8.5], [0, 1.2, 0], 700);
+          const m = T.esfera({ r: 0.22, c: 'oro', en: [-3.5, 0.3, 2.8] });
+          T.arrastra(m, { eje: 'x', de: 0, a: 6, paso: 1, valor: 0, nombre: 'Horas encendido', texto: v => `${v} h`, mapa: v => -3.5 + v * 0.8, al: v => { c.horas = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.plancha && c.horas === 3, bien: 'La plancha usa 1 kW: en 3 horas, 1 × 3 = 3 kWh. El bombillo de 0.01 kW necesitaría 300 horas para gastar lo mismo.', resuelve(c) { c.plancha = true; c.horas = 3; c.pinta(); } },
+      },
+      11: {
+        invita: 'Esta Tierra no tiene gases que guarden calor. Mueve el mando de los gases y busca la temperatura que tiene hoy el planeta, unos 15 °C.',
+        pon(T, c) {
+          c.muestra('inv'); c.gases = 0; c.pinta(); T.camara([0, 4.5, 8.5], [0, 2, 0], 700);
+          const m = T.esfera({ r: 0.22, c: 'b1', en: [-2, 0.3, 2.8] });
+          T.arrastra(m, { eje: 'x', de: 0, a: 4, paso: 1, valor: 0, nombre: 'Gases de invernadero', texto: v => ['ninguno', 'natural', 'más', 'mucho más', 'muchísimo'][v], mapa: v => -2 + v, al: v => { c.gases = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.gases === 1, bien: 'Sin esos gases el planeta estaría helado, a −18 °C. Con su cantidad natural guarda parte del calor y queda a unos 15 °C; si aumentan al quemar y talar, se calienta más.', resuelve(c) { c.gases = 1; c.pinta(); } },
+      },
+    },
+    'icf-cn-cts-3': {
+      7: {
+        invita: 'Dos grupos de enfermos: uno toma el remedio y el otro una pastilla sin medicina. Toca los dos frascos y compara cuántos mejoran en cada grupo.',
+        pon(T, c) { c.muestra('ens'); c.dado.clear(); c.pinta(); T.camara([0, 6, 8], [0, 0.6, 0], 700); },
+        meta: { cumple: c => c.dado.size === 2, bien: 'Con el remedio mejoró el 70 %, pero con el placebo también el 45 %. El efecto real del remedio es la diferencia: 70 − 45 = 25 puntos.', resuelve(c) { c.dado.add(0); c.dado.add(1); c.pinta(); } },
+      },
+      11: {
+        invita: 'En este pueblo de 100, los turquesa hacen ejercicio. Toca el gimnasio para preguntar a la salida y luego toca la urna para escoger al azar. Compara.',
+        pon(T, c) { c.muestra('pue'); c.muestras.clear(); c.cual = ''; c.pinta(); T.camara([0.5, 7.5, 6.5], [0.5, 0.2, -0.4], 700); },
+        meta: { cumple: c => c.muestras.size === 2, bien: 'A la salida del gimnasio sale 80 %: una muestra sesgada. Con 50 al azar sale 40 %, el valor real del pueblo.', resuelve(c) { c.muestras.add('gym'); c.muestras.add('azar'); c.cual = 'azar'; c.pinta(); } },
+      },
+      15: {
+        invita: 'Los días que se venden más helados hay más quemaduras de sol. Toca el carrito para vender más helado y luego sube el sol con el mando. ¿Qué mueve a las dos?',
+        pon(T, c) {
+          c.muestra('cor'); c.sol = 0; c.promo = false; c.probo = false; c.pinta(); T.camara([0, 5, 8.5], [0, 1.2, 0], 700);
+          T.arrastra(c.sol3, { eje: 'y', de: 0, a: 3, paso: 1, valor: 0, nombre: 'Sol', texto: v => ['nublado', 'algo', 'soleado', 'mucho'][v], mapa: v => 1 + v * 0.9, al: v => { c.sol = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.probo && c.sol === 3, bien: 'Vender más helado no cambia las quemaduras; el sol sube las dos. Ir juntos no es causar: hay una causa común.', resuelve(c) { c.probo = true; c.sol = 3; c.pinta(); } },
+      },
+    },
+  },
+};
+;
+//#archivo js/tres-icf-cn-ecosistemas.js
+// Maqueta 3D del mundo «Ecosistemas» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Montajes armados una vez y
+// mostrados de a uno (c.muestra): una charca que se mira de cerca y de lejos, la pirámide de la energía, la cadena pasto →
+// saltamontes → sapo → culebra, el ciclo del agua, el carbono del aire, un lago con abono, tres parejas que viven pegadas,
+// presas y depredadores a lo largo de los años y un bosque con su capacidad de carga.
+TRES.escenas['icf-cn-ecosistemas'] = {
+  titulo: 'Ecosistemas en 3D: arrastra para girar, toca los seres vivos y mueve los mandos',
+  camara: { en: [0, 7.5, 9], mira: [0, 0.8, 0] },
+  orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+  monta(T) {
+    T.piso({ y: 0 });
+    const c = { g: {}, nivel: 0, paso: 0, sinSapos: false, sol: 0, co2: 400, tocados: new Set(), abono: 0, parejas: new Set(), anio: 0, anioM: 0 };
+    const az = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const base = g => T.caja({ t: [10.4, 0.3, 5.6], c: 'n', en: [0, -0.15, 0], dentro: g, redondo: 0.06, rugoso: 0.9 });
+    const miles = v => String(v).replace(/\B(?=(\d{3})+$)/g, ' ');   // 20000 → «20 000»
+    // seres sencillos, armados con piezas
+    const rana = (dentro, en, esc = 1) => { const g = T.grupo({ dentro, en, esc }); T.esfera({ r: 0.3, c: 'd', esc: [1.2, 0.7, 1], en: [0, 0.2, 0], dentro: g }); [-0.12, 0.12].forEach(z => T.esfera({ r: 0.08, c: 'blanco', en: [0.22, 0.42, z], dentro: g, sombra: false })); return g; };
+    const mata = (dentro, en, esc = 1) => { const g = T.grupo({ dentro, en, esc }); T.cono({ r: 0.3, h: 0.9, c: 'c', en: [0, 0.45, 0], dentro: g }); return g; };
+    const pez = (dentro, en, esc = 1, col = 'b') => { const g = T.grupo({ dentro, en, esc }); T.esfera({ r: 0.25, c: col, esc: [1.6, 0.7, 0.5], dentro: g }); T.cono({ r: 0.18, h: 0.3, c: col, en: [-0.45, 0, 0], rot: [0, 0, Math.PI / 2], dentro: g }); return g; };
+
+    // --- la charca: individuo, población, comunidad y ecosistema ---
+    const cha = c.g.cha = T.grupo(); base(cha);
+    c.agua = T.cilindro({ r: 3, h: 0.1, c: 'b', opac: 0.6, en: [0, 0.05, 0], dentro: cha });
+    c.capas = [T.grupo({ dentro: cha }), T.grupo({ dentro: cha }), T.grupo({ dentro: cha }), T.grupo({ dentro: cha })];
+    rana(c.capas[0], [0.6, 0.1, 0.8]);
+    for (let k = 0; k < 6; k++) rana(c.capas[1], [-2 + az(k) * 4, 0.1, -1.5 + az(k + 9) * 3], 0.8);
+    const garza = T.grupo({ dentro: c.capas[2], en: [-2.6, 0, -1] });
+    [-0.1, 0.1].forEach(z => T.cilindro({ r: 0.03, h: 1, c: 'gris', en: [0, 0.5, z], dentro: garza }));
+    T.esfera({ r: 0.35, c: 'blanco', esc: [1.4, 0.8, 0.8], en: [0, 1.2, 0], dentro: garza }); T.cilindro({ r: 0.05, h: 0.6, c: 'blanco', en: [0.4, 1.55, 0], rot: [0, 0, -0.5], dentro: garza });
+    for (let k = 0; k < 3; k++) pez(c.capas[2], [-1 + k, 0.15, 1.4 - k * 0.5], 0.8);
+    for (let k = 0; k < 5; k++) mata(c.capas[2], [-4 + k * 0.4 + (k > 2 ? 7 : 0), 0, -2 + az(k) * 4]);
+    T.esfera({ r: 0.6, c: 'oro', brillo: true, en: [3.8, 3.6, -2], dentro: c.capas[3], etq: 'luz', etqOff: [0, 0.9, 0] });
+    T.caja({ t: [10, 0.2, 1.2], c: 'n3', en: [0, 0.1, 2.3], dentro: c.capas[3], etq: 'suelo', etqOff: [3, 0.4, 0] });
+    c.lecC = T.etiqueta('', { obj: c.agua, off: [0, 3.2, 0], cls: 'grande' });
+
+    // --- pirámide de la energía: cuatro pisos que se tocan de abajo hacia arriba ---
+    const pir = c.g.pir = T.grupo(); base(pir);
+    const PISOS = [['pasto', 'd', 20000], ['saltamontes', 'c', 2000], ['sapo', 'b', 200], ['culebra', 'a', 20]];
+    c.pisos = PISOS.map(([n, col, e], k) => {
+      const p = T.caja({ t: [7 - k * 1.6, 0.8, 3.4 - k * 0.6], c: col, en: [0, 0.4 + k * 0.85, 0], dentro: pir, redondo: 0.08 });
+      const et = T.etiqueta('', { obj: p, off: [(7 - k * 1.6) / 2 + 1.2, 0, 0] });
+      T.toca(p, () => { if (k === c.paso + 1) { c.paso = k; pinta(); T.dice(`Al ${n} le llega la décima parte: ${miles(e)}.`); } });
+      return { p, et, n, e };
+    });
+    // el calor que se escapa en cada paso
+    T.particulas(18, { r: 0.07, c: 'oro', dentro: pir, mueve: (q, t, k) => {
+      const piso = k % 3; if (piso >= c.paso) return q.set(0, -50, 0);
+      const f = (t * 0.3 + az(k)) % 1; q.set(-2.8 + piso * 0.8 + az(k + 3) * 0.4, 0.9 + piso * 0.85 + f * 1.6, 1.8 - piso * 0.3);
+    } });
+
+    // --- la cadena en fila: cuatro poblaciones ---
+    const fila = c.g.fila = T.grupo(); base(fila);
+    const pob = (n, x, hace) => { const g = T.grupo({ dentro: fila, en: [x, 0, 0] }); const xs = []; for (let k = 0; k < n; k++) xs.push(hace(g, [(az(k + x * 7) - 0.5) * 1.6, 0, (az(k + x * 13) - 0.5) * 3.6])); return { g, xs }; };
+    c.pasto = pob(14, -3.9, (g, en) => mata(g, en, 0.7));
+    c.salta = pob(10, -1.3, (g, en) => { const s = T.grupo({ dentro: g, en }); T.esfera({ r: 0.16, c: 'c1', esc: [1.8, 0.7, 0.7], en: [0, 0.15, 0], dentro: s }); return s; });
+    c.sapos = pob(5, 1.3, (g, en) => rana(g, en, 0.9));
+    c.culeb = pob(2, 3.9, (g, en) => { const s = T.grupo({ dentro: g, en }); T.tubo([[-0.5, 0.1, 0], [-0.2, 0.1, 0.2], [0.1, 0.1, -0.2], [0.4, 0.1, 0.1], [0.55, 0.15, 0]], { r: 0.08, c: 'a', dentro: s }); return s; });
+    [['pasto', c.pasto], ['saltamontes', c.salta], ['sapos', c.sapos], ['culebras', c.culeb]].forEach(([n, p]) => { p.e = T.etiqueta(n, { obj: p.g, off: [0, -0.4, 2.4] }); });
+    c.flechasF = [-2.6, 0, 2.6].map(x => T.flecha([x - 0.5, 1.2, 0], [x + 0.5, 1.2, 0], { c: 'oro', r: 0.05, dentro: fila }));
+    T.toca(c.sapos.g, () => { if (c.sinSapos) return; c.sinSapos = true; pinta(); T.dice('Una enfermedad acabó con los sapos.'); });
+
+    // --- ciclo del agua: mar, montaña, sol, nube y río ---
+    const ag = c.g.ag = T.grupo(); base(ag);
+    T.caja({ t: [4, 0.4, 5], c: 'b', opac: 0.75, en: [-3, 0.2, 0], dentro: ag, etq: 'mar', etqOff: [0, 0.5, 2.6] });
+    T.cono({ r: 2, h: 2.6, c: 'n1', en: [3, 1.3, -0.6], dentro: ag });
+    T.tubo([[2.4, 0.4, 0.8], [1.2, 0.2, 1.4], [-0.6, 0.2, 1.2], [-1.3, 0.3, 0.9]], { r: 0.12, c: 'b', dentro: ag, etq: 'río', etqOff: [0, 0.5, 0] });
+    c.solE = T.esfera({ r: 0.6, c: 'oro', brillo: true, en: [-4.5, 4, -2], dentro: ag });
+    c.nube = T.grupo({ dentro: ag, en: [1.5, 3.4, -0.4] });
+    [[-0.5, 0], [0, 0.25], [0.5, 0], [0.2, -0.15]].forEach(([x, y]) => T.esfera({ r: 0.55, c: 'blanco', opac: 0.9, en: [x, y, 0], dentro: c.nube }));
+    T.particulas(24, { r: 0.06, c: 'b1', dentro: ag, mueve: (q, t, k) => {
+      const f = (t * 0.3 + az(k)) % 1;
+      if (k < 12) { if (k >= c.solV * 4) return q.set(0, -50, 0); q.set(-4 + az(k + 1) * 2.4 + f * 3, 0.4 + f * 3, (az(k + 5) - 0.5) * 2); }   // evaporación
+      else { if (c.solV < 2) return q.set(0, -50, 0); q.set(1 + az(k) * 1.6, 3 - f * 2.4, -0.4 + (az(k + 2) - 0.5)); }                   // lluvia sobre la montaña
+    } });
+    c.lecA = T.etiqueta('', { obj: c.nube, off: [0, 1.3, 0], cls: 'grande' });
+
+    // --- el carbono del aire: un árbol, una vaca y una fábrica; arriba, el CO₂ ---
+    const ca = c.g.ca = T.grupo(); base(ca);
+    c.arbol = T.grupo({ dentro: ca, en: [-3, 0, 0] });
+    T.cilindro({ r: 0.2, h: 1.6, c: 'n1', en: [0, 0.8, 0], dentro: c.arbol }); T.esfera({ r: 1, c: 'd', en: [0, 2, 0], dentro: c.arbol });
+    c.vaca = T.grupo({ dentro: ca, en: [0, 0, 0.5] });
+    T.caja({ t: [1.4, 0.7, 0.7], c: 'blanco', en: [0, 0.9, 0], dentro: c.vaca, redondo: 0.3 }); T.caja({ t: [0.45, 0.45, 0.45], c: 'blanco', en: [0.85, 1.15, 0], dentro: c.vaca });
+    [[-0.5, -0.25], [-0.5, 0.25], [0.5, -0.25], [0.5, 0.25]].forEach(([x, z]) => T.cilindro({ r: 0.07, h: 0.6, c: 'gris', en: [x, 0.3, z], dentro: c.vaca }));
+    c.fabrica = T.grupo({ dentro: ca, en: [3, 0, -0.4] });
+    T.caja({ t: [1.8, 1.2, 1.4], c: 'gris', en: [0, 0.6, 0], dentro: c.fabrica }); T.cilindro({ r: 0.2, h: 1.6, c: 'n1', en: [0.5, 2, 0], dentro: c.fabrica });
+    c.medidor = T.caja({ t: [0.6, 1, 0.6], c: 'gris', opac: 0.8, en: [0, 3, -2.3], dentro: ca });
+    [[c.arbol, 'árbol', -10, 'La fotosíntesis toma CO₂ del aire y lo guarda en azúcar.'], [c.vaca, 'vaca', 5, 'Al respirar, la vaca devuelve CO₂ al aire.'], [c.fabrica, 'fábrica', 20, 'Quemar combustible devuelve CO₂, y muy rápido.']].forEach(([o, n, d, txt]) => T.toca(o, () => {
+      c.tocados.add(n); c.co2 += d; pinta(); T.dice(txt);
+      T.flecha(d < 0 ? [o.position.x, 3.6, 0] : [o.position.x, 2.4, 0], d < 0 ? [o.position.x, 2.6, 0] : [o.position.x, 3.6, 0], { c: 'gris', r: 0.06 });   // fuera del grupo: se quita al terminar el acto
+    }));
+    c.lecCa = T.etiqueta('', { obj: c.medidor, off: [0, 1.2, 0], cls: 'grande' });
+
+    // --- un lago con peces; el abono que sobra hace crecer las algas ---
+    const la = c.g.la = T.grupo(); base(la);
+    T.caja({ t: [8, 1.6, 4.4], c: 'b', opac: 0.35, en: [0, 0.8, 0], dentro: la, redondo: 0.05 });
+    c.algas = T.caja({ t: [7.8, 0.15, 4.2], c: 'd', en: [0, 1.55, 0], dentro: la });
+    c.peces = [0, 1, 2, 3].map(k => pez(la, [-2.4 + k * 1.6, 0.6 + (k % 2) * 0.4, (k % 2 ? -0.8 : 0.8)], 1.1));
+    c.saco = T.caja({ t: [0.6, 0.8, 0.5], c: 'blanco', en: [-4.6, 0.4, 2.6], dentro: la, etq: 'abono', etqOff: [0, 0.8, 0] });
+    c.OX = [9, 7, 5, 2, 1];   // oxígeno disuelto (mg/L) según el abono
+    c.lecL = T.etiqueta('', { obj: c.algas, off: [0, 1.4, 0], cls: 'grande' });
+
+    // --- tres parejas que viven pegadas ---
+    const pa = c.g.pa = T.grupo(); base(pa);
+    const pareja = (x, arma, n, signos, txt) => {
+      const g = T.grupo({ dentro: pa, en: [x, 0, 0] }); arma(g);
+      const es = signos.map((s, k) => { const e = T.etiqueta(s, { obj: g, off: [k ? 0.9 : -0.9, 3, 0], cls: 'signo' }); e.ver(false); return e; });
+      T.toca(g, () => { c.parejas.add(n); es.forEach(e => e.ver(true)); T.dice(txt); });
+      return { g, es };
+    };
+    c.trio = [
+      pareja(-3.4, g => { T.cilindro({ r: 0.06, h: 1.4, c: 'c', en: [0, 0.7, 0], dentro: g }); T.cono({ r: 0.5, h: 0.5, c: 'b1', en: [0, 1.6, 0], rot: [Math.PI, 0, 0], dentro: g }); const ab = T.esfera({ r: 0.2, c: 'oro', esc: [1.3, 1, 1], en: [0.4, 2.1, 0], dentro: g }); T.cada(t => { ab.position.set(Math.cos(t) * 0.5, 2.1 + Math.sin(t * 2) * 0.1, Math.sin(t) * 0.5); }); }, 'mutualismo', ['+', '+'], 'La abeja come néctar y la flor queda polinizada: las dos ganan.'),
+      pareja(0, g => { T.cilindro({ r: 0.35, h: 3, c: 'n1', en: [0, 1.5, 0], dentro: g }); T.esfera({ r: 0.25, c: 'd1', en: [0.4, 2, 0], dentro: g }); T.cono({ r: 0.2, h: 0.3, c: 'b1', en: [0.5, 2.3, 0], dentro: g }); }, 'comensalismo', ['+', '0'], 'La orquídea gana un lugar alto con luz; al árbol le da igual.'),
+      pareja(3.4, g => { T.caja({ t: [1.6, 0.8, 0.8], c: 'blanco', en: [0, 0.9, 0], dentro: g, redondo: 0.3 }); T.caja({ t: [0.5, 0.5, 0.5], c: 'blanco', en: [0.95, 1.2, 0], dentro: g }); [[-0.55, -0.25], [-0.55, 0.25], [0.55, -0.25], [0.55, 0.25]].forEach(([x, z]) => T.cilindro({ r: 0.07, h: 0.6, c: 'gris', en: [x, 0.3, z], dentro: g })); T.esfera({ r: 0.12, c: 'n', en: [0.2, 1.32, 0.3], dentro: g }); }, 'parasitismo', ['+', '−'], 'La garrapata se alimenta de la sangre del animal: ella gana y él pierde, sin morir.'),
+    ];
+
+    // --- presas y depredadores a lo largo de los años ---
+    const pd = c.g.pd = T.grupo(); base(pd);
+    c.PRESAS = [40, 60, 80, 60, 40, 30, 40, 60, 80]; c.DEPRE = [10, 12, 18, 24, 20, 14, 10, 12, 18];
+    T.caja({ t: [9.4, 3.6, 0.1], c: 'n1', opac: 0.5, en: [0, 1.9, -2.4], dentro: pd });
+    c.puntos = c.PRESAS.map((p, a) => [T.esfera({ r: 0.12, c: 'b', en: [-4 + a, 0.3 + p / 25, -2.3], dentro: pd }), T.esfera({ r: 0.12, c: 'oro', en: [-4 + a, 0.3 + c.DEPRE[a] / 25 * 2, -2.3], dentro: pd })]);
+    c.liebres = []; for (let k = 0; k < 8; k++) { const s = T.esfera({ r: 0.2, c: 'blanco', esc: [1.3, 1, 1], en: [-3.5 + (k % 4) * 0.6, 0.2, -0.6 + Math.floor(k / 4) * 0.8], dentro: pd }); c.liebres.push(s); }
+    c.zorros = []; for (let k = 0; k < 6; k++) { const s = T.cono({ r: 0.2, h: 0.5, c: 'oro', en: [1.5 + (k % 3) * 0.7, 0.25, -0.6 + Math.floor(k / 3) * 0.8], dentro: pd }); c.zorros.push(s); }
+    c.lecPD = T.etiqueta('', { obj: c.puntos[4][0], off: [0, 3.2, 0], cls: 'grande' });
+    T.etiqueta('presas', { obj: c.liebres[0], off: [0.9, 0.7, 1.4] }); T.etiqueta('depredadores', { obj: c.zorros[0], off: [0.7, 0.8, 1.4] });
+
+    // --- un bosque de 20 hectáreas con monos ---
+    const bo = c.g.bo = T.grupo(); base(bo);
+    for (let i = 0; i < 20; i++) { const x = -3.6 + (i % 5) * 1.8, z = -1.8 + Math.floor(i / 5) * 1.2; T.caja({ t: [1.7, 0.1, 1.1], c: 'c3', en: [x, 0.05, z], dentro: bo }); T.cono({ r: 0.3, h: 0.9, c: 'c', en: [x - 0.5, 0.5, z - 0.2], dentro: bo }); }
+    c.MONOS = [10, 18, 30, 44, 54, 59, 60, 60];
+    T.particulas(60, { r: 0.1, c: 'oro', dentro: bo, mueve: (q, t, k) => {
+      if (k >= c.MONOS[c.anioM]) return q.set(0, -50, 0);
+      const i = k % 20, x = -3.6 + (i % 5) * 1.8, z = -1.8 + Math.floor(i / 5) * 1.2, j = Math.floor(k / 20);
+      q.set(x + (j - 1) * 0.4, 0.25 + Math.abs(Math.sin(t * 2 + k)) * 0.08, z + 0.25);
+    } });
+    c.lecBo = T.etiqueta('', { obj: bo, off: [0, 3, -1], cls: 'grande' });
+
+    function pinta() {
+      // charca
+      c.capas.forEach((g, k) => T.ver(g, k <= c.nivel));
+      c.lecC.texto(['un individuo', 'una población', 'una comunidad', 'un ecosistema'][c.nivel]);
+      // pirámide
+      c.pisos.forEach((p, k) => { p.et.texto(k <= c.paso ? `${p.n}: ${miles(p.e)}` : `${p.n}: ?`); T.brillo(p.p, k === c.paso + 1, 'blanco'); });
+      // fila de la cadena: sin sapos suben los saltamontes, baja el pasto y baja la culebra
+      const s = c.sinSapos;
+      c.sapos.xs.forEach(x => T.ver(x, !s));
+      c.salta.g.scale.setScalar(s ? 1.5 : 1);
+      c.pasto.xs.forEach((x, k) => T.ver(x, !s || k < 6));
+      c.culeb.xs.forEach((x, k) => T.ver(x, !s || k < 1));
+      c.salta.e.texto(s ? 'saltamontes ↑' : 'saltamontes'); c.pasto.e.texto(s ? 'pasto ↓' : 'pasto'); c.culeb.e.texto(s ? 'culebras ↓' : 'culebras');
+      // agua
+      c.solV = c.sol;
+      c.nube.scale.setScalar(0.6 + c.sol * 0.25);
+      c.lecA.texto(['el sol apenas calienta', 'se evapora un poco', 'se forman nubes y llueve', 'mucha evaporación y mucha lluvia'][c.sol]);
+      // carbono
+      c.medidor.scale.y = c.co2 / 200; c.medidor.position.y = 2.4 + c.medidor.scale.y / 2;
+      c.lecCa.texto(`CO₂ en el aire: ${c.co2}`);
+      // lago
+      const ox = c.OX[c.abono];
+      c.algas.scale.y = 1 + c.abono * 2; T.color(c.algas, c.abono >= 3 ? 'd3' : 'd');
+      c.peces.forEach((p, k) => { const muere = ox <= 2 && k > 0; T.color(p, muere ? 'gris' : 'b'); p.rotation.z = muere ? Math.PI : 0; });
+      c.lecL.texto(`abono ${c.abono} · oxígeno en el agua: ${ox} mg/L`);
+      // presas y depredadores
+      c.puntos.forEach((pp, a) => pp.forEach(o => T.ver(o, a <= c.anio)));
+      c.liebres.forEach((o, k) => T.ver(o, k < c.PRESAS[c.anio] / 10));
+      c.zorros.forEach((o, k) => T.ver(o, k < c.DEPRE[c.anio] / 4));
+      c.lecPD.texto(`año ${c.anio} · presas ${c.PRESAS[c.anio]} · depredadores ${c.DEPRE[c.anio]}`);
+      // bosque
+      c.lecBo.texto(`año ${c.anioM} · monos: ${c.MONOS[c.anioM]}`);
+    }
+    c.pinta = pinta;
+    const etqs = { cha: [c.lecC], ag: [c.lecA], ca: [c.lecCa], la: [c.lecL], pd: [c.lecPD], bo: [c.lecBo] };
+    c.muestra = cual => {
+      for (const [n, g] of Object.entries(c.g)) T.ver(g, n === cual);
+      for (const [n, es] of Object.entries(etqs)) es.forEach(e => e.ver(n === cual));
+    };
+    pinta();
+    return c;
+  },
+  actos: {
+    'icf-cn-ecosistemas-1': {
+      0: {
+        invita: 'Mira esta rana en su charca. Arrastra el mando para alejar la mirada, paso a paso, y fíjate en qué se suma cada vez.',
+        pon(T, c) {
+          c.muestra('cha'); c.nivel = 0; c.pinta(); T.camara([0.6, 2.6, 3.4], [0.6, 0.3, 0.8], 700);
+          const m = T.esfera({ r: 0.22, c: 'blanco', en: [-2, 0.3, 2.9] });
+          const vistas = [[[0.6, 2.6, 3.4], [0.6, 0.3, 0.8]], [[0, 5, 6.5], [0, 0.3, 0]], [[0, 6.5, 8], [0, 0.6, 0]], [[0, 7.5, 9.5], [0, 1, 0]]];
+          T.arrastra(m, { eje: 'x', de: 0, a: 3, paso: 1, valor: 0, nombre: 'Alejar', texto: v => ['individuo', 'población', 'comunidad', 'ecosistema'][v], mapa: v => -2 + v * 1.2, al: (v, desde) => { c.nivel = v; c.pinta(); if (desde !== 'ini') T.camara(vistas[v][0], vistas[v][1], 600); } });
+        },
+        meta: { cumple: c => c.nivel === 3, bien: 'Una rana es un individuo; todas las ranas, la población; con garzas, peces y matas, la comunidad; y con agua, luz y suelo, el ecosistema.', resuelve(c) { c.nivel = 3; c.pinta(); } },
+      },
+      13: {
+        invita: 'El pasto guarda 20 000 unidades de energía. Toca cada piso de la pirámide, de abajo hacia arriba, para pasarle la energía y lee cuánto llega arriba.',
+        pon(T, c) { c.muestra('pir'); c.paso = 0; c.pinta(); T.camara([3, 6, 8.5], [0, 1.6, 0], 700); },
+        meta: { cumple: c => c.paso === 3, bien: 'En cada paso llega cerca de la décima parte: 20 000, 2 000, 200 y solo 20 arriba. Lo demás se va como calor; por eso arriba hay pocos.', resuelve(c) { c.paso = 3; c.pinta(); } },
+      },
+      21: {
+        invita: 'Esta es la cadena: pasto, saltamontes, sapos y culebras. Una enfermedad llega a los sapos: tócalos y mira qué les pasa a los demás.',
+        pon(T, c) { c.muestra('fila'); c.sinSapos = false; c.pinta(); T.camara([0, 6.5, 8.5], [0, 0.6, 0], 700); },
+        meta: { cumple: c => c.sinSapos, bien: 'Sin sapos que los coman, suben los saltamontes; comen más y el pasto baja. Y la culebra pierde su comida: también baja.', resuelve(c) { c.sinSapos = true; c.pinta(); } },
+      },
+    },
+    'icf-cn-ecosistemas-2': {
+      3: {
+        invita: 'Sube el calor del sol con el mando y sigue el agua del mar: ¿a dónde va, qué forma arriba y cómo vuelve?',
+        pon(T, c) {
+          c.muestra('ag'); c.sol = 0; c.pinta(); T.camara([0, 6, 9], [0, 1.6, 0], 700);
+          T.arrastra(T.esfera({ r: 0.22, c: 'oro', en: [-4.5, 0.3, 2.8] }), { eje: 'x', de: 0, a: 3, paso: 1, valor: 0, nombre: 'Calor del sol', texto: v => ['poco', 'medio', 'alto', 'muy alto'][v], mapa: v => -4.5 + v * 0.9, al: v => { c.sol = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.sol === 3, bien: 'El sol evapora el agua del mar; arriba se enfría y forma nubes; llueve y los ríos la devuelven al mar. La materia no se gasta: da vueltas.', resuelve(c) { c.sol = 3; c.pinta(); } },
+      },
+      7: {
+        invita: 'Arriba se mide el CO₂ del aire. Toca el árbol, la vaca y la fábrica y mira cuáles lo sacan del aire y cuáles lo devuelven.',
+        pon(T, c) { c.muestra('ca'); c.co2 = 400; c.tocados.clear(); c.pinta(); T.camara([0, 6, 9], [0, 1.8, 0], 700); },
+        meta: { cumple: c => c.tocados.size === 3, bien: 'La fotosíntesis saca CO₂ del aire; respirar y quemar lo devuelven, y quemar lo hace muy rápido.', resuelve(c) { ['árbol', 'vaca', 'fábrica'].forEach(n => c.tocados.add(n)); } },
+      },
+      20: {
+        invita: 'A este lago le llega el abono que sobra de los cultivos. Arrastra el saco para echar más abono y mira las algas, el oxígeno y los peces.',
+        pon(T, c) {
+          c.muestra('la'); c.abono = 0; c.pinta(); T.camara([0, 6, 8.5], [0, 1, 0], 700);
+          T.arrastra(c.saco, { eje: 'x', de: 0, a: 4, paso: 1, valor: 0, nombre: 'Abono', texto: v => `${v}`, mapa: v => -4.6 + v * 0.5, al: v => { c.abono = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.abono >= 3, bien: 'Con tanto abono las algas se disparan, mueren y las bacterias que las descomponen gastan el oxígeno. Los peces no mueren por el abono: les falta oxígeno.', resuelve(c) { c.abono = 3; c.pinta(); } },
+      },
+    },
+    'icf-cn-ecosistemas-3': {
+      7: {
+        invita: 'Aquí hay tres parejas que viven pegadas. Toca cada una y mira qué gana o pierde cada ser: más, menos o cero.',
+        pon(T, c) { c.muestra('pa'); c.parejas.clear(); c.trio.forEach(p => p.es.forEach(e => e.ver(false))); T.camara([0, 5.5, 8.5], [0, 1.4, 0], 700); },
+        meta: { cumple: c => c.parejas.size === 3, bien: 'Mutualismo: los dos ganan (+ +). Comensalismo: uno gana y al otro le da igual (+ 0). Parasitismo: uno gana y el otro pierde, sin morir (+ −).', resuelve(c) { ['mutualismo', 'comensalismo', 'parasitismo'].forEach(n => c.parejas.add(n)); } },
+      },
+      12: {
+        invita: 'Liebres y zorros en el mismo bosque. Avanza los años con el mando y busca el año con más zorros. ¿Llega antes o después del máximo de liebres?',
+        pon(T, c) {
+          c.muestra('pd'); c.anio = 0; c.pinta(); T.camara([0, 5, 9], [0, 1.6, -0.6], 700);
+          const m = T.esfera({ r: 0.22, c: 'blanco', en: [-4, 0.3, 2.8] });
+          T.arrastra(m, { eje: 'x', de: 0, a: 8, paso: 1, valor: 0, nombre: 'Año', texto: v => `${v}`, mapa: v => -4 + v, al: v => { c.anio = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.anio === 3, bien: 'Las liebres llegan a su máximo en el año 2 y los zorros en el año 3: primero sube la comida y después quien se la come. Luego bajan las dos.', resuelve(c) { c.anio = 3; c.pinta(); } },
+      },
+      17: {
+        invita: 'Diez monos llegan a un bosque de 20 hectáreas. Avanza los años y mira cómo crece la manada. ¿Crece para siempre?',
+        pon(T, c) {
+          c.muestra('bo'); c.anioM = 0; c.pinta(); T.camara([0, 7, 8], [0, 0.4, 0], 700);
+          const m = T.esfera({ r: 0.22, c: 'blanco', en: [-3.5, 0.3, 2.8] });
+          T.arrastra(m, { eje: 'x', de: 0, a: 7, paso: 1, valor: 0, nombre: 'Años', texto: v => `${v}`, mapa: v => -3.5 + v, al: v => { c.anioM = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.anioM >= 6, bien: 'Crece rápido y luego se frena en 60: el bosque sostiene tres monos por hectárea, 3 × 20 = 60. Esa es su capacidad de carga.', resuelve(c) { c.anioM = 6; c.pinta(); } },
+      },
+    },
+  },
+};
+;
+//#archivo js/tres-icf-cn-energia.js
+// Maqueta 3D del mundo «Energía y Calor» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Montajes sobre la mesa:
+// una rampa de 10 m con un carro de 2 kg y tres barras de energía (potencial, cinética y calor, 200 J en total), un vaso de
+// agua con sus partículas que se agitan según la temperatura, dos bloques que se juntan y se pasan calor, y una mezcla de
+// vasos de agua caliente y fría. Cada acto va antes de un paso de la explicación y muestra un solo montaje.
+TRES.escenas['icf-cn-energia'] = {
+  titulo: 'Rampa con barras de energía y vasos de agua en 3D: arrastra para girar, toca y mueve los mandos',
+  camara: { en: [0, 6.5, 9.5], mira: [0, 1, 0] },
+  orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+  monta(T) {
+    T.piso({ y: 0 });
+    const c = { modo: 'rampa', h: 10, roce: 0, v: 2, Tv: 20, T1: 90, T2: 30, juntos: false, frios: 1 };
+    const ancla = (g, en) => T.grupo({ en, dentro: g });
+    const mesa = g => T.caja({ t: [10.4, 0.3, 5], c: 'n', en: [0, -0.15, 0], dentro: g, redondo: 0.06, rugoso: 0.9 });
+
+    // --- rampa: altura h (0 a 10 m) → y = 0.3·h; la bajada mide 20 m de pista ---
+    const rampa = c.rampa = T.grupo();
+    mesa(rampa);
+    const ang = Math.atan2(3, 3.7);
+    T.caja({ t: [4.9, 0.14, 1.2], c: 'n1', en: [-2.35, 1.45, 0], rot: [0, 0, -ang], dentro: rampa, redondo: 0.3 });
+    T.caja({ t: [5.2, 0.14, 1.2], c: 'n1', en: [2.0, -0.05, 0], dentro: rampa, redondo: 0.3 });
+    T.caja({ t: [0.3, 3, 0.3], c: 'gris', en: [-4.2, 1.5, -0.5], dentro: rampa });
+    [0, 5, 10].forEach(h => T.etiqueta(`${h} m`, { obj: ancla(rampa, [-4.7, 0.3 * h, -0.5]), cls: 'num' }));
+    c.carro = T.grupo({ dentro: rampa });
+    T.caja({ t: [0.8, 0.34, 0.6], c: 'a', en: [0, 0.38, 0], dentro: c.carro, redondo: 0.25 });
+    [[-0.25, -0.32], [0.25, -0.32], [-0.25, 0.32], [0.25, 0.32]].forEach(([x, z]) => T.cilindro({ r: 0.13, h: 0.08, c: 'n', en: [x, 0.14, z], rot: [Math.PI / 2, 0, 0], dentro: c.carro }));
+    T.etiqueta('2 kg', { obj: c.carro, off: [0, 0.9, 0], cls: 'num' });
+    // tres barras: potencial, cinética y calor (1 J = 0.014 de alto); una raya marca el total
+    c.barras = ['a', 'b', 'oro'].map((col, k) => T.caja({ t: [0.5, 1, 0.5], c: col, en: [2.6 + k * 0.8, 0.5, -1.8], dentro: rampa, redondo: 0.1 }));
+    c.eBar = ['potencial', 'cinética', 'calor'].map((n, k) => { T.etiqueta(n, { obj: ancla(rampa, [2.6 + k * 0.8, -0.1, -1.1]), cls: 'eje' }); return T.etiqueta('', { obj: c.barras[k], off: [0, 0.75, 0], cls: 'num' }); });
+    c.raya = T.caja({ t: [2.4, 0.03, 0.04], c: 'blanco', en: [3.4, 2.8, -1.55], dentro: rampa, sombra: false });
+    c.eTotal = T.etiqueta('total 200 J', { obj: c.raya, off: [1.6, 0, 0], cls: 'num' });
+    c.lee = T.etiqueta('', { obj: ancla(rampa, [0, 4.3, 0]), cls: 'grande' });
+
+    // --- vaso: el agua con sus partículas; se agitan más con más temperatura ---
+    const vaso = c.vaso = T.grupo();
+    mesa(vaso);
+    T.cilindro({ r: 1.3, h: 2.8, c: 'b1', opac: 0.18, en: [-0.8, 1.4, 0], dentro: vaso, sombra: false });
+    T.cilindro({ r: 1.25, h: 2.2, c: 'b', opac: 0.22, en: [-0.8, 1.15, 0], dentro: vaso, sombra: false });
+    const base = k => [-0.8 + Math.sin(k * 2.39) * 0.9 * ((k % 5) / 5 + 0.15), 0.35 + ((k * 0.618) % 1) * 1.6, Math.cos(k * 2.39) * 0.9 * ((k % 7) / 7 + 0.1)];
+    T.particulas(36, { r: 0.08, c: 'b1', brillo: true, dentro: vaso, ini: base, mueve: (q, t, k) => {
+      const [x, y, z] = base(k), A = 0.02 + c.Tv / 90 * 0.16, w = 2 + c.Tv / 12;
+      q.set(x + Math.sin(t * w + k) * A, y + Math.sin(t * w * 1.3 + k * 2) * A, z + Math.cos(t * w * 0.9 + k) * A);
+    } });
+    T.cilindro({ r: 0.12, h: 3.2, c: 'blanco', opac: 0.35, en: [1.6, 1.6, 0], dentro: vaso, sombra: false });
+    c.colTerm = T.cilindro({ r: 0.08, h: 1, c: 'oro', en: [1.6, 0.5, 0], dentro: vaso });
+    c.eTv = T.etiqueta('', { obj: ancla(vaso, [2.5, 1.8, 0]), cls: 'grande' });
+
+    // --- bloques: dos bloques iguales que se juntan y se pasan calor ---
+    const blq = c.blq = T.grupo();
+    mesa(blq);
+    c.b1 = T.caja({ t: [1.4, 1.4, 1.4], c: 'oro', en: [-2.2, 0.7, 0], dentro: blq, redondo: 0.12 });
+    c.b2 = T.caja({ t: [1.4, 1.4, 1.4], c: 'b', en: [2.2, 0.7, 0], dentro: blq, redondo: 0.12 });
+    c.eB = [T.etiqueta('', { obj: c.b1, off: [0, 1.2, 0], cls: 'grande' }), T.etiqueta('', { obj: c.b2, off: [0, 1.2, 0], cls: 'grande' })];
+    c.flCalor = null;
+
+    // --- mezcla: 1 vaso de agua a 70 °C y varios a 10 °C (1 kg cada uno) que caen en una olla ---
+    const mez = c.mez = T.grupo();
+    mesa(mez);
+    T.cilindro({ r: 0.45, h: 1.1, c: 'oro', opac: 0.75, en: [-3.8, 0.55, 0], dentro: mez, etq: '70 °C', etqOff: [0, 0.95, 0] });
+    c.frioV = [0, 1, 2, 3].map(k => T.cilindro({ r: 0.45, h: 1.1, c: 'b', opac: 0.75, en: [-2.6 + k * 1.05, 0.55, 0], dentro: mez }));
+    T.etiqueta('10 °C cada uno', { obj: ancla(mez, [-1, 1.5, 0]), cls: 'num' });
+    c.olla = T.cilindro({ r: 1.1, h: 1.4, c: 'gris', opac: 0.5, en: [3.4, 0.7, 0], dentro: mez });
+    c.agua = T.cilindro({ r: 1.02, h: 1, c: 'c', opac: 0.8, en: [3.4, 0.5, 0], dentro: mez });
+    c.eMez = T.etiqueta('', { obj: c.olla, off: [0, 1.4, 0], cls: 'grande' });
+
+    // Cuentas de la rampa: arriba hay 2 · 10 · 10 = 200 J; el roce actúa en la parte de pista que ya se bajó.
+    c.Ep = () => 20 * c.h;
+    c.Q = () => c.roce * (10 - c.h) * 2;
+    c.Ec = () => (c.modo === 'plano' ? c.v * c.v : Math.max(0, 200 - c.Ep() - c.Q()));
+    c.Tmez = () => (70 + 10 * c.frios) / (1 + c.frios);
+
+    function pinta() {
+      // rampa: el carro sobre la rampa (inclinado) o en el plano
+      const enPlano = c.modo === 'plano' || c.h === 0;
+      if (c.modo === 'rampa') { c.carro.position.set(c.h ? -0.5 - c.h / 10 * 3.7 : 0.4, 0.3 * c.h + 0.08, 0); c.carro.rotation.z = enPlano ? 0 : -ang; }
+      const valores = c.modo === 'plano' ? [0, c.Ec(), 0] : [c.Ep(), c.Ec(), c.Q()];
+      const esc = c.modo === 'plano' ? 0.04 : 0.014;
+      c.barras.forEach((b, k) => { const alto = Math.max(0.02, valores[k] * esc); b.scale.y = alto; b.position.y = alto / 2; c.eBar[k].texto(`${+valores[k].toFixed(1)} J`); });
+      T.ver(c.raya, c.modo !== 'plano');
+      c.lee.texto(c.modo === 'plano' ? `$v = ${c.v}$ m/s · cinética $= \\tfrac12 \\cdot 2 \\cdot ${c.v} \\cdot ${c.v} = ${c.Ec()}$ J`
+        : `altura ${c.h} m · ${c.Ep()} + ${c.Ec()}${c.roce ? ` + ${c.Q()}` : ''} = 200 J`);
+      // vaso
+      c.colTerm.scale.y = 0.2 + c.Tv / 100 * 2.6; c.colTerm.position.y = 0.1 + c.colTerm.scale.y / 2;
+      c.eTv.texto(`${c.Tv} °C`);
+      // bloques
+      c.eB[0].texto(`${Math.round(c.T1)} °C`); c.eB[1].texto(`${Math.round(c.T2)} °C`);
+      // mezcla
+      c.frioV.forEach((v, k) => T.ver(v, k < c.frios));
+      c.eMez.texto(`$\\dfrac{70 + ${c.frios} \\cdot 10}{${1 + c.frios}} = ${+c.Tmez().toFixed(1)}$ °C`);
+    }
+    c.pinta = pinta;
+    c.muestra = cual => ['rampa', 'vaso', 'blq', 'mez'].forEach(n => T.ver(c[n], n === cual));
+    c.junta = () => {
+      if (c.juntos) return;
+      c.juntos = true;
+      T.anima(c.b1, { en: [-0.72, 0.7, 0] }, 900); T.anima(c.b2, { en: [0.72, 0.7, 0] }, 900);
+      c.flCalor = T.flecha([-0.6, 1.9, 0], [0.6, 1.9, 0], { c: 'oro', r: 0.08, dentro: c.blq });
+      T.dice('Se tocan: el calor empieza a pasar.');
+    };
+
+    // Movimiento: el carro rueda por el plano según su rapidez; los bloques juntos se van igualando.
+    let antes = 0, x = 0;
+    T.cada(t => {
+      const dt = Math.min(0.05, t - antes || 0); antes = t;
+      if (c.modo === 'plano') { x = (x + dt * c.v * 0.35) % 4.4; c.carro.position.set(-0.3 + x, 0.08, 0); c.carro.rotation.z = 0; }
+      if (c.juntos && c.T1 - c.T2 > 0.05) {
+        const d = (c.T1 - c.T2) * dt * 0.35;
+        c.T1 -= d; c.T2 += d; pinta();
+        if (c.T1 - c.T2 <= 0.05) { c.T1 = c.T2 = 60; pinta(); if (c.flCalor) { T.quita(c.flCalor); c.flCalor = null; } T.dice('Las dos a 60 °C: ya no pasa calor.'); }
+      }
+    });
+    pinta();
+    return c;
+  },
+  actos: {
+    'icf-cn-energia-1': {
+      5: {
+        invita: 'El carro de 2 kg está quieto arriba, a 10 m: tiene 200 J. Bájalo con el mando y mira las barras. Déjalo a la altura donde la potencial es 60 J.',
+        pon(T, c) {
+          c.muestra('rampa'); Object.assign(c, { modo: 'rampa', h: 10, roce: 0 }); c.pinta();
+          T.camara([0, 5.5, 9.5], [0, 1.3, 0], 700);
+          const perilla = T.esfera({ r: 0.2, c: 'blanco', en: [-4.7, 3, 0.9] });
+          T.arrastra(perilla, { eje: 'y', de: 0, a: 10, paso: 1, valor: 10, nombre: 'Altura del carro', texto: v => `${v} m`, mapa: v => 0.3 * v, al: v => { c.h = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.modo === 'rampa' && c.h === 3 && !c.roce, bien: 'A 3 m le quedan 60 J de potencial y ya lleva 140 J de cinética: $60 + 140 = 200$. Sin roce, lo que pierde una lo gana la otra.', resuelve(c) { c.h = 3; c.pinta(); } },
+      },
+      13: {
+        invita: 'Ahora el carro ya bajó toda la pista, de 20 m. Sube el roce con el mando y mira la barra del calor: déjala en 40 J.',
+        pon(T, c) {
+          c.muestra('rampa'); Object.assign(c, { modo: 'rampa', h: 0, roce: 0 }); c.pinta();
+          T.camara([1.5, 5, 8.5], [1.5, 1.2, 0], 700);
+          const perilla = T.esfera({ r: 0.2, c: 'blanco', en: [0, 0.3, 1.2] });
+          T.arrastra(perilla, { eje: 'x', de: 0, a: 5, paso: 1, valor: 0, nombre: 'Roce de la pista', texto: v => `${v} N`, mapa: v => v * 0.6, al: v => { c.roce = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.modo === 'rampa' && c.roce === 2, bien: 'Con 2 N de roce en 20 m, 40 J pasan a calor y llegan 160 J de cinética: $160 + 40 = 200$. Nada desapareció, cambió de forma.', resuelve(c) { c.roce = 2; c.pinta(); } },
+      },
+      17: {
+        invita: 'En el plano, el carro de 2 kg va a 2 m/s. Sube su rapidez al doble con el mando y compara cuánto crece la barra de la cinética.',
+        pon(T, c) {
+          c.muestra('rampa'); Object.assign(c, { modo: 'plano', v: 2, h: 0, roce: 0 }); c.pinta();
+          T.camara([2, 5, 8], [2, 1, 0], 700);
+          const perilla = T.esfera({ r: 0.2, c: 'blanco', en: [0, 0.3, 1.3] });
+          T.arrastra(perilla, { eje: 'x', de: 1, a: 8, paso: 1, valor: 2, nombre: 'Rapidez', texto: v => `${v} m/s`, mapa: v => (v - 1) * 0.6, al: v => { c.v = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.modo === 'plano' && c.v === 4, bien: 'De 4 J pasó a 16 J: con el doble de rapidez, cuatro veces la energía, porque la rapidez entra dos veces, al cuadrado.', resuelve(c) { c.v = 4; c.pinta(); } },
+      },
+    },
+    'icf-cn-energia-2': {
+      0: {
+        invita: 'Este vaso tiene agua a 20 °C y ves sus partículas. Sube la temperatura con el mando hasta 80 °C y mira cómo se mueven.',
+        pon(T, c) {
+          c.muestra('vaso'); c.Tv = 20; c.pinta();
+          T.camara([0, 4.5, 8], [0, 1.4, 0], 700);
+          const perilla = T.esfera({ r: 0.2, c: 'blanco', en: [2.4, 0.3, 1.2] });
+          T.arrastra(perilla, { eje: 'y', de: 10, a: 90, paso: 10, valor: 20, nombre: 'Temperatura', texto: v => `${v} °C`, mapa: v => 0.2 + v / 100 * 2.6, al: v => { c.Tv = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.Tv === 80, bien: 'A 80 °C las partículas se agitan mucho más. Eso mide el termómetro: qué tan agitadas están. El calor es la energía que pasa.', resuelve(c) { c.Tv = 80; c.pinta(); } },
+      },
+      5: {
+        invita: 'Dos bloques iguales, uno a 90 °C y otro a 30 °C. Toca cualquiera para juntarlos y mira hacia dónde va la flecha del calor y dónde se detienen.',
+        pon(T, c) {
+          c.muestra('blq'); Object.assign(c, { T1: 90, T2: 30, juntos: false });
+          if (c.flCalor) { T.quita(c.flCalor); c.flCalor = null; }
+          c.b1.position.x = -2.2; c.b2.position.x = 2.2; c.pinta();
+          T.camara([0, 5, 8], [0, 1, 0], 700);
+          T.toca(c.b1, () => c.junta()); T.toca(c.b2, () => c.junta());
+        },
+        meta: { cumple: c => c.juntos, bien: 'El calor pasa del bloque caliente al frío hasta que los dos quedan en 60 °C, el punto medio. Ese final es el equilibrio térmico.', resuelve(c) { c.juntos = true; c.T1 = c.T2 = 60; c.pinta(); } },
+      },
+      21: {
+        invita: 'Mezclas 1 kg de agua a 70 °C con agua a 10 °C. Cambia con el mando los kilos de agua fría y busca la mezcla que queda a 25 °C.',
+        pon(T, c) {
+          c.muestra('mez'); c.frios = 1; c.pinta();
+          T.camara([0, 5, 8.5], [0, 0.8, 0], 700);
+          const perilla = T.esfera({ r: 0.2, c: 'blanco', en: [-2.6, 0.3, 1.3] });
+          T.arrastra(perilla, { eje: 'x', de: 1, a: 4, paso: 1, valor: 1, nombre: 'Agua fría', texto: v => `${v} kg`, mapa: v => -2.6 + (v - 1) * 1.05, al: v => { c.frios = v; c.pinta(); } });
+        },
+        meta: { cumple: c => c.frios === 3, bien: '$(70 + 3 \\cdot 10) \\div 4 = 25$ °C. El final no es el promedio simple: queda más cerca de la temperatura de la mayor cantidad.', resuelve(c) { c.frios = 3; c.pinta(); } },
+      },
+    },
+  },
+};
+;
+//#archivo js/tres-icf-cn-gases.js
+// Maqueta 3D del mundo «Gases y Disoluciones» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Gases como
+// partículas que vuelan y chocan dentro de recipientes que se manipulan: un balón con su inflador, un cilindro cuyo émbolo se
+// arrastra (Boyle), un globo que baja bajo el agua, otro que se calienta (Charles) y una lata rígida (Gay-Lussac). Y jarras de
+// disolución donde cada punto es un gramo de soluto: se agrega soluto o agua, se reparte y se mezcla.
+TRES.escenas['icf-cn-gases'] = (() => {
+  const rnd = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const tri = u => { const f = u - Math.floor(u); return f < 0.5 ? f * 2 : 2 - f * 2; };
+  const rebota = (o, k, u, b) => o.position.set(b[0] + (b[1] - b[0]) * tri(u * (0.08 + 0.07 * rnd(k, 1)) + rnd(k, 2)),
+    b[2] + (b[3] - b[2]) * tri(u * (0.07 + 0.06 * rnd(k, 3)) + rnd(k, 4)), b[4] + (b[5] - b[4]) * tri(u * (0.06 + 0.05 * rnd(k, 5)) + rnd(k, 6)));
+  const num = v => String(+v.toFixed(2));
+
+  // Herramientas comunes: piezas que se redibujan (c.dib), movimiento de cada cuadro (c.mueve) y mandos sobre un riel.
+  function base(T) {
+    T.piso({ y: 0 });
+    T.caja({ t: [10.6, 0.24, 6.6], c: 'n', en: [0, -0.12, 0], redondo: 0.05, rugoso: 0.9 });
+    const c = { g: T.grupo(), dyn: [], etqs: [], mueve: null, dib: null };
+    c.pz = (tipo, op = {}) => { const o = T[tipo]({ dentro: c.g, ...op }); c.dyn.push(o); return o; };
+    c.tz = (tipo, pts, op = {}) => { const o = T[tipo](pts, { dentro: c.g, ...op }); c.dyn.push(o); return o; };
+    c.fl = (de, a, op = {}) => { const o = T.flecha(de, a, { dentro: c.g, ...op }); c.dyn.push(o); return o; };
+    c.et = (t, op = {}) => { const e = T.etiqueta(t, op); c.etqs.push(e); return e; };
+    c.limpia = () => { c.mueve = null; c.dyn.forEach(o => T.quita(o)); c.etqs.forEach(e => e.quita()); c.dyn = []; c.etqs = []; };
+    c.redib = () => { c.limpia(); if (c.dib) c.dib(); };
+    c.escena = dib => { c.dib = dib; c.redib(); };
+    let antes = null;
+    T.cada(t => { const dt = antes == null ? 0 : Math.min(0.05, t - antes); antes = t; if (c.mueve) c.mueve(t, dt); });
+    c.mando = op => {
+      const [x0, x1] = op.x || [-4.4, -0.8], z = op.z ?? 3.5;
+      T.caja({ t: [x1 - x0 + 0.5, 0.08, 0.2], c: 'gris', en: [(x0 + x1) / 2, 0.06, z], redondo: 0.45 });
+      const bola = T.esfera({ r: 0.25, c: op.c || 'b', en: [x0, 0.32, z] });
+      T.etiqueta(op.nombre, { en: [(x0 + x1) / 2, 0.85, z], cls: 'eje' });
+      return T.arrastra(bola, { eje: 'x', de: op.de, a: op.a, paso: op.paso || 1, valor: op.valor, nombre: op.nombre, texto: op.texto || (v => String(v)),
+        mapa: v => x0 + (v - op.de) / (op.a - op.de) * (x1 - x0), al: v => { op.al(v); c.redib(); } });
+    };
+    return c;
+  }
+  // Partículas de gas que rebotan en una caja; `caja()` da los límites del momento y `rapidez()` cuánto corren.
+  function gas(c, n, caja, rapidez, col = 'b') {
+    const ps = Array.from({ length: n }, () => c.pz('esfera', { r: 0.11, c: col, brillo: true, sombra: false, en: [0, 1, 0] }));
+    let reloj = 0;
+    return (t, dt) => { reloj += dt * rapidez(); const b = caja(); ps.forEach((o, k) => rebota(o, k, reloj * 3, b)); };
+  }
+  // Una jarra de disolución: cada punto es un gramo de soluto; el color se carga con la concentración.
+  function jarra(c, x, litros, gramos, op = {}) {
+    const alto = 0.6 * litros, r = op.r || 0.85, y0 = op.y0 || 0.05;
+    c.pz('cilindro', { r: r + 0.05, h: op.vaso || alto + 0.4, c: 'b1', opac: 0.12, en: [x, y0 + (op.vaso || alto + 0.4) / 2, 0], sombra: false });
+    const conc = litros ? gramos / litros : 0;
+    if (litros) c.pz('cilindro', { r, h: alto, c: 'c', opac: 0.12 + Math.min(0.5, conc * 0.035), en: [x, y0 + alto / 2, 0], sombra: false });
+    const ps = Array.from({ length: Math.round(gramos) }, () => c.pz('esfera', { r: 0.07, c: 'c3', sombra: false, en: [x, y0 + 0.3, 0] }));
+    let reloj = 0;
+    return (t, dt) => { reloj += dt; ps.forEach((o, k) => rebota(o, k, reloj * 0.8, [x - r * 0.75, x + r * 0.75, y0 + 0.1, y0 + alto - 0.08, -r * 0.75, r * 0.75])); };
+  }
+  const junta = (...fs) => (t, dt) => fs.forEach(f => f && f(t, dt));
+
+  return {
+    titulo: 'Gases y disoluciones en 3D: arrastra para girar, toca los aparatos y mueve los mandos',
+    camara: { en: [0, 7.5, 9], mira: [0, 1.2, 0] },
+    orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
+    monta(T) {
+      const c = base(T);
+      c.escena(() => {
+        c.pz('esfera', { r: 1.8, c: 'b1', opac: 0.12, en: [0, 2, 0], sombra: false });
+        c.mueve = gas(c, 12, () => [-1.1, 1.1, 0.9, 3.1, -1.1, 1.1], () => 1);
+      });
+      return c;
+    },
+    actos: {
+      'icf-cn-gases-1': {
+        3: {
+          invita: 'Este balón tiene aire: partículas que vuelan y chocan con la pared. Toca el inflador para meter más partículas y mira la presión. Haz que llegue al doble.',
+          pon(T, c) {
+            c.n = 12;
+            const inf = T.grupo({ en: [-3.8, 0, 0.5] });
+            T.cilindro({ r: 0.35, h: 2.2, c: 'a', en: [0, 1.1, 0], dentro: inf }); T.cilindro({ r: 0.06, h: 0.8, c: 'gris', en: [0, 2.5, 0], dentro: inf });
+            const mango = T.caja({ t: [0.9, 0.12, 0.2], c: 'gris', en: [0, 2.9, 0], dentro: inf });
+            T.linea([[-3.4, 0.4, 0.5], [-2.4, 0.4, 0.5], [-1.5, 1.2, 0.3]], { r: 0.05, c: 'gris' });
+            T.etiqueta('inflador', { obj: inf, off: [0, 3.4, 0], cls: 'eje' });
+            c.dib = () => {
+              c.pz('esfera', { r: 1.8, c: 'b1', opac: 0.12, en: [0, 2, 0], sombra: false });
+              c.mueve = gas(c, c.n, () => [-1.1, 1.1, 0.9, 3.1, -1.1, 1.1], () => 1);
+              c.et(`${c.n} partículas · ${num(c.n / 12)} atm`, { en: [0, 4.3, 0], cls: 'grande' });
+              c.et(c.n === 12 ? 'presión de partida' : `${num(c.n / 12)} veces los choques de antes`, { en: [0, 3.85, 0] });
+            };
+            T.toca(inf, () => {
+              if (c.n >= 36) { T.dice('Ya está muy lleno: así basta.'); return; }
+              c.n += 4; c.redib();
+              T.anima(mango, { en: [0, 2.5, 0] }, 200).then(() => T.anima(mango, { en: [0, 2.9, 0] }, 300));
+              T.dice('Entraron 4 partículas más: hay más choques contra la pared.');
+            });
+            c.redib(); T.camara([0, 5.5, 8.5], [0, 2, 0], 700);
+          },
+          meta: { cumple: c => c.n >= 24, bien: 'El doble de partículas choca el doble de veces contra la pared: la presión se duplicó. La presión es el empuje de todos esos choques.', resuelve(c) { c.n = 24; c.redib(); } },
+        },
+        9: {
+          invita: 'El gas ocupa 12 litros a 1 atm. Arrastra el émbolo hacia abajo y mira la presión. Llévalo hasta que la presión sea 4 atm. ¿Qué volumen quedó?',
+          pon(T, c) {
+            c.V = 12;
+            const alto = v => 0.3 + v * 0.28;
+            T.cilindro({ r: 1.3, h: 3.8, c: 'b1', opac: 0.12, en: [0, 2.0, 0], sombra: false });
+            const emb = T.grupo({ en: [0, alto(12), 0] });
+            T.cilindro({ r: 1.25, h: 0.22, c: 'gris', metal: 0.5, dentro: emb }); T.cilindro({ r: 0.1, h: 1.2, c: 'gris', en: [0, 0.7, 0], dentro: emb });
+            T.caja({ t: [0.9, 0.18, 0.3], c: 'a', en: [0, 1.35, 0], dentro: emb, redondo: 0.4 });
+            c.dib = () => {
+              const P = 12 / c.V;
+              c.mueve = gas(c, 14, () => [-0.95, 0.95, 0.4, alto(c.V) - 0.2, -0.95, 0.95], () => 1);
+              c.et(`${c.V} L · ${num(P)} atm`, { en: [2.8, 3.4, 0], cls: 'grande' });
+              c.et(`presión × volumen = ${num(P)} × ${c.V} = 12`, { en: [2.8, 2.85, 0] });
+              // los puntos medidos en una gráfica P contra V
+              c.tz('linea', [[-4.8, 0.4, -1.5], [-1.9, 0.4, -1.5]], { r: 0.02, c: 'gris' });
+              c.tz('linea', [[-4.8, 0.4, -1.5], [-4.8, 3.6, -1.5]], { r: 0.02, c: 'gris' });
+              c.tz('tubo', [2, 3, 4, 6, 8, 10, 12].map(v => [-4.8 + v * 0.24, 0.4 + 12 / v * 0.5, -1.5]), { r: 0.025, c: 'gris', opac: 0.5 });
+              c.pz('esfera', { r: 0.12, c: 'd', brillo: true, en: [-4.8 + c.V * 0.24, 0.4 + P * 0.5, -1.5] });
+              c.et('P', { en: [-4.8, 3.9, -1.5], cls: 'eje' }); c.et('V', { en: [-1.6, 0.4, -1.5], cls: 'eje' });
+            };
+            T.arrastra(emb, { eje: 'y', de: 2, a: 12, paso: 1, valor: 12, nombre: 'Volumen', texto: v => `${v} L`, mapa: alto, al: v => { c.V = v; c.redib(); } });
+            c.redib(); T.camara([-0.8, 5, 9], [-0.8, 1.9, 0], 700);
+          },
+          meta: { cumple: c => c.V === 3, bien: 'A la cuarta parte del volumen, 3 L, las partículas chocan cuatro veces más seguido: 4 atm. Y 3 × 4 = 12, el mismo producto. Menos volumen, más presión.', resuelve(c) { c.V = 3; c.redib(); } },
+        },
+        14: {
+          invita: 'Un globo con aire baja con un buzo. Mueve el mando de la profundidad y mira la presión y el tamaño del globo. Bájalo hasta que quede en la tercera parte.',
+          pon(T, c) {
+            c.prof = 0; c.y = 3.3;
+            T.caja({ t: [4, 4, 2.6], c: 'b', opac: 0.18, en: [0, 2, 0], sombra: false });
+            const globo = T.esfera({ r: 0.9, c: 'd', opac: 0.75, en: [0, 3.3, 0] });
+            T.cada(() => { globo.position.y += (c.y - globo.position.y) * 0.06; const s = Math.cbrt(24 / (1 + c.prof / 10) / 24); globo.scale.x += (s - globo.scale.x) * 0.08; globo.scale.y = globo.scale.z = globo.scale.x; });
+            c.dib = () => {
+              const P = 1 + c.prof / 10, V = 24 / P;
+              c.y = 3.3 - c.prof * 0.08;
+              [0, 10, 20, 30].forEach(m => c.pz('caja', { t: [0.3, 0.03, 0.03], c: 'gris', en: [-2.15, 3.3 - m * 0.08, 1.3] }));
+              c.et(`${c.prof} m de profundidad`, { en: [-3.6, c.y, 1.3], cls: 'num' });
+              c.et(`presión: 1 del aire + ${c.prof / 10} del agua = ${num(P)} atm`, { en: [0, 4.6, 0], cls: 'grande' });
+              c.et(`globo: 24 ÷ ${num(P)} = ${num(V)} L`, { en: [0, 4.15, 0] });
+            };
+            c.mando({ nombre: 'Profundidad', de: 0, a: 30, paso: 10, valor: 0, x: [-3, 3], c: 'b', texto: v => `${v} m`, al: v => { c.prof = v; } });
+            c.redib(); T.camara([0, 4.5, 9], [0, 2.2, 0], 700);
+          },
+          meta: { cumple: c => c.prof === 20, bien: 'A 20 m hay 3 atm, una del aire y dos del agua: el globo queda en la tercera parte, 8 L. Presión por volumen sigue dando 24. Al subir pasa al revés: el aire se expande.', resuelve(c) { c.prof = 20; c.redib(); } },
+        },
+        18: {
+          invita: 'El globo tiene 4 litros a 200 K. Mueve el mando de la temperatura y mira el volumen. Haz que el globo llegue a 6 litros.',
+          pon(T, c) {
+            c.K = 200;
+            T.caja({ t: [2.4, 0.4, 2.4], c: 'gris', en: [0, 0.2, 0], redondo: 0.2 });
+            T.cono({ r: 0.4, h: 0.6, c: 'oro', brillo: true, en: [0, 0.7, 0] });
+            c.dib = () => {
+              const V = c.K / 50, r = 1.0 * Math.cbrt(V / 4);
+              c.pz('esfera', { r, c: 'd', opac: 0.3, en: [0, 1.3 + r, 0], sombra: false });
+              const lado = r * 0.6;
+              c.mueve = gas(c, 12, () => [-lado, lado, 1.3 + r - lado, 1.3 + r + lado, -lado, lado], () => c.K / 200);
+              c.et(`${c.K} K = ${c.K - 273} °C`, { en: [-3, 3.6, 0], cls: 'grande' });
+              c.et(`${num(V)} L`, { en: [3, 3.6, 0], cls: 'grande' });
+              c.et(`volumen ÷ kelvin = ${num(V)} ÷ ${c.K} = 0.02`, { en: [0, 4.4, 0] });
+            };
+            c.mando({ nombre: 'Temperatura', de: 100, a: 400, paso: 50, valor: 200, x: [-3, 3], c: 'oro', texto: v => `${v} K`, al: v => { c.K = v; } });
+            c.redib(); T.camara([0, 5, 8.5], [0, 2, 0], 700);
+          },
+          meta: { cumple: c => c.K === 300, bien: 'A 300 K el globo tiene 6 L: 4/200 = 6/300. Volumen y kelvin crecen en proporción. En Celsius no sirve: 300 K son apenas 27 °C.', resuelve(c) { c.K = 300; c.redib(); } },
+        },
+        22: {
+          invita: 'Esta lata cerrada no puede crecer. Está a 2 atm y 300 K. Calienta con el mando y mira el medidor. Lleva la presión hasta 3 atm.',
+          pon(T, c) {
+            c.K = 300;
+            T.cono({ r: 0.5, h: 0.6, c: 'oro', brillo: true, en: [0, 0.3, 0] });
+            T.cilindro({ r: 1.1, h: 2.4, c: 'gris', metal: 0.6, opac: 0.35, en: [0, 1.85, 0], sombra: false });
+            const reloj = T.cilindro({ r: 0.55, h: 0.12, c: 'blanco', en: [2.2, 2.6, 0], rot: [Math.PI / 2, 0, 0] });
+            const aguja = T.caja({ t: [0.06, 0.45, 0.04], c: 'n', en: [2.2, 2.6, 0.08] });
+            T.etiqueta('medidor', { obj: reloj, off: [0, 0.85, 0], cls: 'eje' });
+            T.cada(() => { const meta = -((2 * c.K / 300) - 2) * 1.2 + 0.6; aguja.rotation.z += (meta - aguja.rotation.z) * 0.1; });
+            c.dib = () => {
+              const P = 2 * c.K / 300;
+              c.mueve = gas(c, 14, () => [-0.75, 0.75, 0.85, 2.85, -0.75, 0.75], () => Math.sqrt(c.K / 300) * 1.3);
+              c.et(`${c.K} K · ${num(P)} atm`, { en: [0, 3.9, 0], cls: 'grande' });
+              c.et(`los kelvin se multiplicaron por ${num(c.K / 300)}; la presión, también`, { en: [0, 3.4, 0] });
+            };
+            c.mando({ nombre: 'Temperatura', de: 200, a: 450, paso: 50, valor: 300, x: [-3, 3], c: 'oro', texto: v => `${v} K`, al: v => { c.K = v; } });
+            c.redib(); T.camara([0.6, 5, 8], [0.6, 1.8, 0], 700);
+          },
+          meta: { cumple: c => c.K === 450, bien: 'A 450 K los kelvin son 1.5 veces los de antes, y la presión también: 2 × 1.5 = 3 atm. Con el volumen fijo, la presión sigue a los kelvin. Por eso una lata no se arroja al fuego.', resuelve(c) { c.K = 450; c.redib(); } },
+        },
+      },
+      'icf-cn-gases-2': {
+        5: {
+          invita: 'La jarra tiene 3 litros de bebida y cada punto es un gramo de panela. Echa panela con el mando y mira cuánto le toca a cada litro. Busca que a cada litro le toquen 7 gramos.',
+          pon(T, c) {
+            c.gr = 0;
+            c.dib = () => {
+              const fs = [jarra(c, -2.6, 3, c.gr)];
+              [0.6, 2.4, 4.2].forEach(x => fs.push(jarra(c, x, 1, c.gr / 3, { r: 0.65 })));
+              c.mueve = junta(...fs);
+              c.et(`${c.gr} g en 3 L`, { en: [-2.6, 2.8, 0], cls: 'grande' });
+              c.et(`a cada litro: ${c.gr} ÷ 3 = ${num(c.gr / 3)} g/L`, { en: [2.4, 1.6, 0], cls: 'grande' });
+            };
+            c.mando({ nombre: 'Panela', de: 0, a: 30, paso: 3, valor: 0, x: [-3, 3], c: 'c', texto: v => `${v} g`, al: v => { c.gr = v; } });
+            c.redib(); T.camara([0, 5, 8.5], [0, 1.2, 0], 700);
+          },
+          meta: { cumple: c => c.gr === 21, bien: '21 g en 3 L: a cada litro le tocan 21 ÷ 3 = 7 g. Eso es la concentración: 7 g/L, gramos por cada litro.', resuelve(c) { c.gr = 21; c.redib(); } },
+        },
+        9: {
+          invita: 'En la jarra hay 16 g de soluto. Mueve el mando del agua para cambiar los litros de disolución y mira cómo se separan los puntos. Déjala a 4 g/L.',
+          pon(T, c) {
+            c.L = 2;
+            c.dib = () => {
+              c.mueve = jarra(c, 0, c.L, 16, { r: 1.1, vaso: 2.8 });
+              c.et(`16 g ÷ ${c.L} L = ${num(16 / c.L)} g/L`, { en: [0, 3.5, 0], cls: 'grande' });
+              c.et('los gramos de soluto no cambian', { en: [0, 3.05, 0] });
+            };
+            c.mando({ nombre: 'Litros de disolución', de: 1, a: 4, paso: 1, valor: 2, x: [-3, 3], c: 'b', texto: v => `${v} L`, al: v => { c.L = v; } });
+            c.redib(); T.camara([0, 4.8, 7.5], [0, 1.4, 0], 700);
+          },
+          meta: { cumple: c => c.L === 4, bien: '16 g en 4 L dan 4 g/L: el soluto es el mismo, pero repartido en más litros. Mucho soluto no es lo mismo que concentrado.', resuelve(c) { c.L = 4; c.redib(); } },
+        },
+        15: {
+          invita: 'Este litro tiene 12 g/L. Agrega agua con el mando hasta bajarlo a 4 g/L. Fíjate cuánta agua agregaste y cuántos litros quedaron.',
+          pon(T, c) {
+            c.a = 0;
+            c.dib = () => {
+              const V = 1 + c.a;
+              c.mueve = jarra(c, 0, V, 12, { r: 1.05, vaso: 3.3 });
+              c.et(`agregaste ${num(c.a)} L · ahora hay ${num(V)} L`, { en: [0, 3.9, 0], cls: 'grande' });
+              c.et(`12 g ÷ ${num(V)} L = ${num(12 / V)} g/L`, { en: [0, 3.45, 0] });
+            };
+            c.mando({ nombre: 'Agua agregada', de: 0, a: 4, paso: 0.5, valor: 0, x: [-3, 3], c: 'b', texto: v => `${v} L`, al: v => { c.a = v; } });
+            c.redib(); T.camara([0, 5, 7.5], [0, 1.6, 0], 700);
+          },
+          meta: { cumple: c => c.a === 2, bien: 'Los 12 g llenan 3 L a 4 g/L. Como ya había 1 L, agregaste 2 L, no 3. El soluto no se gasta: solo se reparte en más volumen.', resuelve(c) { c.a = 2; c.redib(); } },
+        },
+        24: {
+          invita: 'Un litro a 10 g/L y otro a 4 g/L. Toca las dos jarras para verterlas en la del medio. Antes de tocar, piensa: ¿la mezcla quedará más concentrada que las dos o entre ellas?',
+          pon(T, c) {
+            c.v = [false, false];
+            [-3.2, 3.2].forEach((x, k) => {
+              const z = T.cilindro({ r: 0.95, h: 1.4, c: 'blanco', opac: 0.04, en: [x, 0.7, 0], sombra: false });
+              T.toca(z, () => { if (c.v[k]) return; c.v[k] = true; c.redib(); T.dice(k ? 'Vertiste 1 L con 4 g.' : 'Vertiste 1 L con 10 g.'); });
+            });
+            c.dib = () => {
+              const g = (c.v[0] ? 10 : 0) + (c.v[1] ? 4 : 0), L = c.v.filter(Boolean).length;
+              c.mueve = junta(jarra(c, -3.2, c.v[0] ? 0 : 1, c.v[0] ? 0 : 10, { vaso: 1 }), jarra(c, 3.2, c.v[1] ? 0 : 1, c.v[1] ? 0 : 4, { vaso: 1 }), jarra(c, 0, L, g, { r: 1.05, vaso: 1.6 }));
+              if (!c.v[0]) c.et('10 g/L', { en: [-3.2, 1.6, 0], cls: 'num' });
+              if (!c.v[1]) c.et('4 g/L', { en: [3.2, 1.6, 0], cls: 'num' });
+              c.et(L ? `${g} g en ${L} L = ${num(g / L)} g/L` : 'jarra vacía', { en: [0, 2.4, 0], cls: 'grande' });
+            };
+            c.redib(); T.camara([0, 5, 8], [0, 0.9, 0], 700);
+          },
+          meta: { cumple: c => c.v[0] && c.v[1], bien: '10 + 4 = 14 g en 1 + 1 = 2 L: 7 g/L, entre las dos. Al mezclar se suman gramos con gramos y litros con litros; nunca se suman las concentraciones.', resuelve(c) { c.v = [true, true]; c.redib(); } },
+        },
+      },
+    },
   };
 })();
