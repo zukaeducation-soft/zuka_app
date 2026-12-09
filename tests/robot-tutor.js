@@ -18,7 +18,8 @@ window.__tutor = {
     if (o.nivel) { S.tutorNivel = o.nivel; S.tutorNombre = o.nombre ?? 'Ana'; } else { delete S.tutorNivel; delete S.tutorNombre; }
     S.tutor = true; delete XP_MEM[id];
     const quieto = window.matchMedia;   // `rapido`: como con «reducir movimiento» (sin animaciones ni esperas), para recorrer muchas lecciones
-    if (o.rapido) window.matchMedia = q => (/reduced-motion: reduce/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : quieto.call(window, q));
+    const parcha = o.rapido && !window.matchMedia.robot;
+    if (parcha) window.matchMedia = Object.assign(q => (/reduced-motion: reduce/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : quieto.call(window, q)), { robot: true });
     let fin = false;
     const p = tutorPlayer(caja.firstChild, { id, clip: {} }, curso, { onEnd: () => { fin = true; } });
     if (!p) return { error: 'sin clase con tutor' };
@@ -72,13 +73,15 @@ window.__tutor = {
       texCrudo: [...caja.querySelectorAll('.tu-b')].filter(b => /\$|\*\*/.test(b.textContent)).length,
       desbordes: [...desbordes], errores };
     removeEventListener('error', oye); removeEventListener('unhandledrejection', oye);
-    window.matchMedia = quieto;
+    if (parcha) window.matchMedia = quieto;
     if (!o.deja) { p.destroy(); caja.remove(); }
     return out;
   },
   async todas(prefijo = 'icf-', o = {}) {
-    const malas = {}, ids = Object.keys(TUTOR).filter(id => id.startsWith(prefijo)), cola = [...ids];
+    const malas = this.malas = {}, ids = o.ids || Object.keys(TUTOR).filter(id => id.startsWith(prefijo) && !(o.desde && o.desde.includes(id))), cola = [...ids];
     this.hechas = 0;
+    const real = window.matchMedia;   // un solo parche para todas: si cada lección lo quitara al terminar, las demás volverían a animar
+    window.matchMedia = Object.assign(q => (/reduced-motion: reduce/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : real.call(window, q)), { robot: true });
     const obrero = async w => {
       for (let id; (id = cola.shift());) {
         let r; try { r = await this.run(id, { rapido: true, falla: true, nivel: 'cero', ancho: 360, alto: 680, plazo: 300000, ...o, caja: `robot-tutor-${w}` }); } catch (e) { r = { error: String(e.message || e) }; }
@@ -86,7 +89,7 @@ window.__tutor = {
         this.hechas++;
       }
     };
-    await Promise.all(Array.from({ length: o.obreros || 6 }, (_, w) => obrero(w)));
+    try { await Promise.all(Array.from({ length: o.obreros || 6 }, (_, w) => obrero(w))); } finally { window.matchMedia = real; }
     return { revisadas: ids.length, malas };
   },
 };
