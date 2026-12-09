@@ -7268,3 +7268,2334 @@ xpSuma('icf-sc-mundo-2', {
       'A: $12 \\div 50 \\cdot 100 = 24$; la mitad, 12 por cada 100: en 200 personas, 24 casos.'), conecta: 'icf-cn-cts-1' },
   });
 }
+;
+//#archivo js/tutor.js
+// Clase con tutor (spec 2026-12-09-clase-con-tutor): la explicación de una lección como conversación socrática.
+// Arriba, la figura (las mismas escenas de Explora: XPD); abajo, un tutor que escribe, pregunta antes de explicar, deja
+// comprobar con las manos y solo entonces nombra la idea. Se detiene solo cuando el estudiante tiene que hacer algo.
+//
+//   TUTOR['<id de lección>'] = {
+//     saludo: 'frase con que abre la clase',
+//     pasos: { <índice del paso de Explora>: { antes: [actos], despues: [actos] } },
+//     salta: { repaso: [índices que no ve quien viene a repasar] },
+//     final: { elige, opciones, bien },        // la pregunta que conecta todo
+//     nota: 'qué está simplificado',
+//   }
+//   Actos:  { di: 'texto' }
+//           { elige: 'pregunta', opciones: [{ t, ok: true } | { t, pista }], bien: 'lo que añade al acertar' }
+//           { vamos: <índice de un paso «muestra»> }      «¿cómo vamos?»: deja verla otra vez
+//   Un acto con `solo: 'cero' | 'medio' | 'repaso'` sale solo para ese nivel.
+// Va después de explora.js y antes de player.js (makePlayer prueba primero tutorPlayer). Sin guion, la lección sigue con Explora.
+
+const TUTOR = {};
+const TUTOR_NIVELES = [['cero', 'Empiezo de cero'], ['medio', 'Algo recuerdo'], ['repaso', 'Vengo a repasar']];
+
+// ---- lo puro ----
+const tuPlano = t => String(t ?? '').replace(/\\[a-zA-Z]+/g, ' ').replace(/[$*{}¿?¡!.,;:()«»]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const tuActo = a => ({ ...a, tipo: a.elige ? 'elige' : a.vamos != null ? 'vamos' : 'di' });
+
+// Los actos de los pasos lo…hi para un nivel: lo que el guion pone antes y después de cada paso de Explora, y el paso mismo.
+function tutorActos(def, guion, nivel, lo, hi) {
+  const va = a => !a.solo || a.solo === nivel, salta = new Set(guion.salta?.[nivel] || []), out = [];
+  const ultimo = def.pasos.length - 1, conFinal = hi === ultimo && guion.final;
+  for (let k = lo; k <= hi; k++) {
+    if (conFinal && k === ultimo) out.push({ ...tuActo(guion.final), final: true });   // la pregunta que conecta todo, antes del resumen
+    if (salta.has(k)) { out.push({ tipo: 'salta', k }); continue; }
+    const g = guion.pasos?.[k] || {};
+    let q = 0;   // las preguntas de `antes` se numeran sin contar el nivel: la clave del diario no cambia si cambia el nivel
+    (g.antes || []).forEach(a => { const c = a.elige ? tutorClave(k, q++) : null; if (va(a)) out.push(c ? { ...tuActo(a), clave: c } : tuActo(a)); });
+    out.push({ tipo: 'paso', k });
+    (g.despues || []).filter(va).forEach(a => out.push(tuActo(a)));
+  }
+  return out;
+}
+
+const tutorResponde = (acto, i) => { const o = acto.opciones[i]; return o.ok ? { ok: true } : { ok: false, pista: o.pista }; };
+
+// El ánimo cambia: no es lo mismo acertar de una que corregirse. De vez en cuando lleva el nombre.
+const TU_ANIMO = {
+  primera: ['Eso es, a la primera.', 'Exacto. Lo viste rápido.', 'Así es. Buen ojo.', 'Justo eso.'],
+  tras: ['Ahora sí. Y lo corregiste tú, que es lo que cuenta.', 'Eso. Equivocarse y ajustar también es aprender.', 'Ya lo tienes. Ese cambio de idea vale mucho.', 'Bien resuelto. Te costó y lo sacaste.'],
+};
+function tutorAnimo(aLaPrimera, n, nombre, racha = 0) {
+  const l = TU_ANIMO[aLaPrimera ? 'primera' : 'tras'], t = l[n % l.length];
+  const base = nombre && n % 3 === 0 ? `${nombre}, ${t[0].toLowerCase()}${t.slice(1)}` : t;
+  return aLaPrimera && racha >= 3 && racha % 3 === 0 ? `${base} Llevas ${racha} seguidas a la primera.` : base;
+}
+
+// Pistas que crecen: cada vez que se pide una, sale la siguiente (un empujón algo mayor); nunca la respuesta. Son las del
+// guion (`pistas` del paso). Sin ellas, la `pista` del paso de Explora, salvo si es la reacción a un error («Esa…», «Eso…»):
+// en Explora sale después de una elección equivocada y, pedida antes de intentar, no tendría sentido. Se acaban: la última
+// avisa que ya no hay más.
+function tutorPistas(guion, def, k) {
+  const g = guion.pasos?.[k]?.pistas || [], p = def.pasos[k]?.pista;
+  if (g.length) return [...g];
+  return p && !/^((es[aeo]s?|aquel\w*)\b|así no|no:)/i.test(p.trim()) ? [p] : [];
+}
+const tutorPista = (lista, n) => (n < lista.length ? lista[n] : 'Ya te di todas las pistas que tengo. Prueba en la figura: mover y mirar también es pensar.');
+
+// Diario de errores: las preguntas del guion que se fallaron (clave «paso:orden»). Al empezar una parte posterior, hasta dos
+// vuelven como calentamiento; la que se acierta a la primera sale del diario.
+const tutorClave = (k, j) => `${k}:${j}`;
+
+// Ritmo de la conversación (pedido del 2026-12-09: «las explicaciones pasan muy rápido»). El tutor escribe palabra a palabra a
+// TU_PALABRA ms y después deja leer: 0.6 s más 0.15 s por palabra, hasta 4.5 s. Un toque en la conversación adelanta.
+const TU_PALABRA = 70;
+const tutorLectura = txt => Math.min(4500, 600 + 150 * String(txt).split(/\s+/).filter(Boolean).length);
+function tutorRepaso(guion, errores, lo, max = 2) {
+  const out = [];
+  for (const c of errores || []) {
+    const [k, j] = c.split(':').map(Number), a = (guion.pasos?.[k]?.antes || []).filter(x => x.elige)[j];
+    if (a && k < lo && out.length < max) out.push({ ...tuActo(a), repaso: c, bien: '' });
+  }
+  return out;
+}
+
+// Los problemas de un guion (lista vacía = bien). Es lo que hace cumplir el enfoque: una sola correcta, una pista propia y
+// distinta para cada error, ninguna pista trae la respuesta, se pregunta antes de explicar y nada es un párrafo.
+function tutorRevisa(id, guion, def) {
+  const mal = [], n = def.pasos.length, emoji = /\p{Extended_Pictographic}/u;
+  const texto = (t, donde) => {
+    if (!t || typeof t !== 'string') return mal.push(`${donde}: sin texto`);
+    if (emoji.test(t)) mal.push(`${donde}: lleva emoji`);
+    if (t.replace(/[$*\\]/g, '').length > 220) mal.push(`${donde}: muy largo`);
+  };
+  const pregunta = (a, donde) => {
+    texto(a.elige, donde);
+    const ops = a.opciones || [], buenas = ops.filter(o => o.ok), malas = ops.filter(o => !o.ok);
+    if (buenas.length !== 1) mal.push(`${donde}: debe tener una sola correcta`);
+    if (malas.length < 2) mal.push(`${donde}: al menos dos errores típicos`);
+    const clave = tuPlano(buenas[0]?.t), vistas = new Set();
+    for (const o of ops) {
+      texto(o.t, `${donde} «${o.t}»`);
+      if (o.ok) continue;
+      if (!o.pista || o.pista.length < 20) { mal.push(`${donde} «${o.t}»: sin pista propia`); continue; }
+      texto(o.pista, `${donde} «${o.t}»`);
+      if (vistas.has(tuPlano(o.pista))) mal.push(`${donde} «${o.t}»: pista repetida`);
+      vistas.add(tuPlano(o.pista));
+      if (clave.length >= 3 && ` ${tuPlano(o.pista)} `.includes(` ${clave} `)) mal.push(`${donde} «${o.t}»: la pista delata la respuesta`);
+    }
+    if (a.bien) texto(a.bien, donde);
+  };
+  const acto = (a, donde) => {
+    if (a.solo && !TUTOR_NIVELES.some(([v]) => v === a.solo)) mal.push(`${donde}: nivel «${a.solo}» no existe`);
+    if (a.elige) return pregunta(a, donde);
+    if (a.vamos != null) { if (def.pasos[a.vamos]?.tipo !== 'muestra') mal.push(`${donde}: «¿cómo vamos?» debe apuntar a una explicación`); if (a.otra) texto(a.otra, donde); else mal.push(`${donde}: «¿cómo vamos?» necesita otra forma de explicarlo (otra)`); return; }
+    texto(a.di, donde);
+  };
+  texto(guion.saludo, 'saludo');
+  for (const [k, g] of Object.entries(guion.pasos || {})) {
+    if (!(+k >= 0 && +k < n)) { mal.push(`paso ${k}: no existe en la explicación`); continue; }
+    (g.antes || []).forEach((a, j) => acto(a, `paso ${k}, antes ${j + 1}`));
+    (g.despues || []).forEach((a, j) => acto(a, `paso ${k}, después ${j + 1}`));
+    (g.pistas || []).forEach((t, j) => texto(t, `paso ${k}, pista ${j + 1}`));
+    if (g.pistas && def.pasos[k].tipo === 'muestra') mal.push(`paso ${k}: las pistas son para un «tu turno»`);
+  }
+  for (const [nivel, l] of Object.entries(guion.salta || {})) {
+    if (nivel === 'cero') mal.push('quien empieza de cero no se salta nada');
+    for (const k of l) if (!def.pasos[k] || def.pasos[k].tipo === 'cierre') mal.push(`salta ${k}: no se puede saltar`);
+  }
+  def.pasos.forEach((p, k) => { if (p.tipo === 'muestra' && !(guion.pasos?.[k]?.antes || []).some(x => x.elige)) mal.push(`paso ${k}: explicación sin pregunta antes`); });
+  const todos = Object.values(guion.pasos || {}).flatMap(g => [...(g.antes || []), ...(g.despues || [])]);
+  if (!todos.some(x => x.solo === 'cero')) mal.push('nada solo para quien empieza de cero');
+  if (!(guion.salta?.repaso || []).length) mal.push('quien repasa no se salta nada');
+  if (todos.filter(x => x.vamos != null).length < 2) mal.push('al menos dos pausas «¿cómo vamos?»');
+  if (!guion.final?.elige) mal.push('falta la pregunta final que conecta todo');
+  else pregunta(guion.final, 'final');
+  if (guion.nota) texto(guion.nota, 'nota');
+  return mal;
+}
+
+// ---- la pantalla ----
+function tutorPlayer(host, lesson, course, opts) {
+  const def = EXPLORA[lesson.id], guion = TUTOR[lesson.id];
+  const tramo = (opts.clip || lesson.clip).xp;
+  if (!def || !guion || opts.feed || (typeof S !== 'undefined' && S.tutor === false)) return null;
+  if (opts.clip && opts.clip !== lesson.clip && tramo == null) return null;
+  if (def.pasos.some(p => !XP[p.tipo] || !XPD[p.tipo])) return null;
+  const [lo, hi] = xpTramo(def, tramo);
+  const mem = XP_MEM[lesson.id] ||= { memo: {}, estados: [], hechos: [], i: 0 };
+  const { memo, estados, hechos } = mem;
+  const st = typeof S !== 'undefined' ? S : {};
+  const guarda = () => { if (typeof save === 'function') save(); };
+  const ALTO = {};
+  let run = 0, muerto = false, clean = null, i = lo, otro = null, soltar = null, animos = 0, racha = 0, timers = [], ahora = null;   // ahora: lo que se espera del estudiante (para el robot)
+
+  const lesEl = host.closest('.lesson');
+  lesEl?.classList.add('has-explora');
+  const keys = e => {
+    if (!['Enter', ' ', 'ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
+    e.stopPropagation();   // la lección no avanza con estas teclas; la escena sí las recibe
+    if (e.target.closest?.('.xp-stage') && e.target.onkeydown) e.target.onkeydown(e);
+  };
+  document.addEventListener('keydown', keys, true);
+  const suelta = () => { document.removeEventListener('keydown', keys, true); lesEl?.classList.remove('has-explora'); };
+
+  host.innerHTML = `<div class="explora tutor">
+    <header class="xp-top">
+      <div class="xp-segs">${def.caps.map(() => '<i><b></b></i>').join('')}</div>
+      <div class="xp-meta tu-barra"><span class="tu-av" aria-hidden="true"><img src="brand/robot/hola.webp" alt=""></span>
+        <span class="tu-quien"><b>Tu tutor</b><span class="xp-cap"></span></span>
+        <button type="button" class="tu-btn tu-otra" aria-label="Empezar de nuevo esta parte" title="Empezar de nuevo esta parte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button></div>
+    </header>
+    <div class="tu-cuerpo">
+      <section class="tu-fig" aria-label="Figura de la clase"><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p></section>
+      <section class="tu-chat" aria-label="Conversación con el tutor"><div class="tu-ajustes"><button type="button" class="tu-btn tu-nivel" hidden></button><button type="button" class="tu-btn tu-clasica">Ver la explicación clásica</button></div><div class="tu-msgs" role="log" aria-live="polite"></div></section>
+    </div>
+    <footer class="xp-foot"><button type="button" class="btn xp-next" hidden></button></footer>
+  </div>`;
+  const $x = q => host.querySelector(q);
+  const root = $x('.tutor'), stage = $x('.xp-stage'), read = $x('.xp-read'), nota = $x('.xp-nota'), chat = $x('.tu-chat'), msgs = $x('.tu-msgs'), next = $x('.xp-next');
+  root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+  if (typeof ATM !== 'undefined') ATM.pon(root, lesson.id);
+
+  // El robot acompaña con el gesto: piensa mientras pregunta, duda con un error y celebra un acierto.
+  const gesto = pose => { const im = $x('.tu-av img'); if (im && !im.src.endsWith(`${pose}.webp`)) im.src = `brand/robot/${pose}.webp`; };
+  const diario = () => ((st.tutorErr ||= {})[lesson.id] ||= []);
+  const ideas = () => def.pasos.filter((p, k) => hechos[k] && p.tipo === 'muestra').map(p => p.idea);
+  function chrome() {
+    const p = def.pasos[i];
+    host.querySelectorAll('.xp-segs i').forEach((seg, c) => {
+      const mine = def.pasos.map((q, k) => (q.cap === c ? k : -1)).filter(k => k >= 0);
+      seg.firstChild.style.width = mine.filter(k => hechos[k]).length / mine.length * 100 + '%';
+      seg.classList.toggle('now', c === p.cap);
+    });
+    $x('.xp-cap').textContent = def.caps[p.cap];
+    const niv = TUTOR_NIVELES.find(([v]) => v === st.tutorNivel), b = $x('.tu-nivel');
+    b.hidden = !niv; if (niv) b.textContent = `Nivel: ${niv[1]} · cambiar`;
+  }
+
+  // --- conversación ---
+  const baja = () => { chat.scrollTo({ top: chat.scrollHeight, behavior: xpStill() ? 'auto' : 'smooth' }); };
+  function burbuja(quien, html, cls = '') {
+    const d = document.createElement('div');
+    d.className = `tu-b tu-${quien}${cls ? ' ' + cls : ''}`;
+    d.innerHTML = html;
+    msgs.appendChild(d); baja();
+    return d;
+  }
+  const chk = r => { if (r !== run || muerto) throw ALTO; };
+  // Espera que se puede adelantar con un toque en la conversación.
+  const espera = (ms, r) => new Promise(res => {
+    if (ms <= 0) return res();
+    const fin = () => { clearTimeout(id); soltar = null; res(); }, id = setTimeout(fin, ms);
+    timers.push(id); soltar = fin;
+  }).then(() => chk(r));
+  chat.addEventListener('click', e => { if (!e.target.closest('button, input, a')) { root.classList.add('tu-prisa'); soltar?.(); } });
+  // El tutor escribe: primero los tres puntos, después el texto palabra a palabra.
+  async function di(txt, r, cls = '', lee = true) {   // lee: deja tiempo de lectura (sin él, cuando después viene «Sigue»)
+    chk(r); txt = String(txt ?? '');
+    const still = xpStill(), b = burbuja('t', '<span class="tu-dots" aria-label="Escribiendo"><i></i><i></i><i></i></span>', cls);
+    root.classList.remove('tu-prisa');
+    await espera(still ? 0 : Math.min(1200, 380 + txt.length * 6), r);
+    b.innerHTML = xpPalabras(txt, TU_PALABRA); baja();
+    await espera(still ? 0 : b.querySelectorAll('.xp-w').length * TU_PALABRA + (lee ? tutorLectura(txt) : 300), r);
+    b.classList.add('tu-ya'); baja();
+    return b;
+  }
+  const yo = txt => burbuja('yo', tex(txt));
+  // «Sigue»: el estudiante decide cuándo pasar a lo siguiente (cada momento de una explicación y después de cada idea).
+  let pendiente = null;
+  const sigue = (r, t = 'Sigue') => new Promise((res, rej) => {
+    chk(r);
+    const caja = burbuja('ops', `<button type="button" class="tu-op tu-sigue">${t}</button>`, 'tu-ayuda tu-avanza');
+    const b = caja.firstChild;
+    pendiente = () => { caja.remove(); pendiente = null; rej(ALTO); };
+    b.onclick = () => { xpTick(); caja.remove(); pendiente = null; if (r !== run || muerto) return rej(ALTO); res(); };
+    foco(caja);
+  });
+  // El foco sigue a lo que hay que responder (teclado y lector de pantalla); en pantallas táctiles no se abre el teclado solo.
+  const foco = caja => { const fino = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches; (fino && caja.querySelector('input') || caja.querySelector('.tu-op:not(:disabled)'))?.focus({ preventScroll: true }); };
+  // Pregunta con opciones: la equivocada recibe su pista y se vuelve a intentar; nunca se muestra la respuesta.
+  async function elige(a, r) {
+    await di(a.elige, r, a.final ? 'tu-final' : '');
+    const caja = burbuja('ops', a.opciones.map((o, k) => `<button type="button" class="tu-op" data-k="${k}">${tex(o.t)}</button>`).join(''));
+    caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Elige una respuesta'); foco(caja);
+    let fallos = 0;
+    ahora = { pregunta: a }; gesto('think');
+    for (;;) {
+      const k = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op:not(:disabled)'); if (b) res(+b.dataset.k); }; });
+      chk(r); xpTick();
+      caja.onclick = null;
+      const resp = tutorResponde(a, k);
+      yo(a.opciones[k].t);
+      if (resp.ok) {
+        XS.idea(); caja.remove(); ahora = null; gesto(fallos ? 'bien' : 'cheer');
+        racha = fallos ? 0 : racha + 1;
+        const c = a.repaso || a.clave, d = diario(), ya = d.indexOf(c);
+        if (c && fallos && ya < 0) d.push(c);                 // lo que costó vuelve después como calentamiento
+        if (a.repaso && !fallos && ya >= 0) d.splice(ya, 1);  // y sale del diario cuando ya sale a la primera
+        if (c) guarda();
+        await di(`${tutorAnimo(!fallos, animos++, st.tutorNombre, racha)}${a.bien ? ' ' + a.bien : ''}`, r);
+        return;
+      }
+      fallos++; XS.nope(); gesto('duda');
+      const b = caja.querySelector(`[data-k="${k}"]`); b.disabled = true; b.classList.add('no');
+      caja.classList.add('tu-espera');
+      await di(resp.pista, r, 'tu-pista');
+      caja.classList.remove('tu-espera'); msgs.appendChild(caja); baja(); foco(caja);   // las opciones quedan de últimas, para intentar otra vez
+    }
+  }
+  // Un paso de Explora dentro de la conversación: la escena arriba, el tutor lo plantea y espera a que se cumpla.
+  async function paso(k, r) {
+    chk(r);
+    const p = def.pasos[k], t = XP[p.tipo], sola = p.tipo === 'muestra';
+    clean?.(); clean = null;
+    i = mem.i = k; chrome();
+    if (typeof ATM !== 'undefined') ATM.mueve(root, k);
+    let s = estados[k] ?? t.ini(p), fallos = 0, dicho = null, hecho;
+    const fin = new Promise(res => { hecho = res; });
+    const leer = () => {
+      read.innerHTML = tex(t.lee(s, p));
+      const d = t.dice?.(s, p) || '';
+      nota.classList.remove('aviso');
+      if (!sola) nota.innerHTML = tex(d);   // en una explicación, cada momento lo dice el tutor (decir) y espera «Sigue»
+    };
+    const api = {
+      memo, ideas,
+      // La explicación le pide al tutor que diga cada frase; el momento siguiente no empieza hasta que el estudiante toca «Sigue».
+      decir(txt, listo) {
+        if (!sola || r !== run || k !== i || hechos[k]) return false;
+        if (txt === p.texto) { timers.push(setTimeout(() => listo(true), 0)); return true; }   // la frase de entrada ya la dijo el tutor
+        if (txt === dicho) return false;
+        dicho = txt;
+        (async () => { await di(txt, r, 'tu-mom', false); await sigue(r); listo(true); })().catch(x => { if (x !== ALTO) throw x; });
+        return true;
+      },
+      nota: m => { if (r !== run || k !== i) return; if (!m) return leer(); fallos++; nota.classList.add('aviso'); nota.textContent = m; },
+      set(ns, vivo) { if (r !== run || k !== i || (sola && hechos[k])) return; s = estados[k] = ns; leer(); if (!vivo && !hechos[k] && t.ok(s, p)) { hechos[k] = true; chrome(); hecho(); } },
+    };
+    const monta = () => {
+      stage.onclick = null; stage.className = `xp-stage t-${p.tipo}`; nota.textContent = ''; read.innerHTML = '';
+      root.classList.toggle('tu-mira', sola);
+      clean = XPD[p.tipo](stage, p, s, api) || null;
+      if (!sola) leer();
+      XS.whoosh(1);
+    };
+    if (sola) { await di(p.texto, r); monta(); }   // primero la frase, después corre la figura
+    else { monta(); const b = await di(p.texto, r, p.tipo === 'cierre' ? '' : 'tu-turno'); if (p.tipo !== 'cierre') b.insertAdjacentHTML('afterbegin', '<small>Tu turno, arriba en la figura</small>'); }
+    if (p.tipo === 'cierre') { hechos[k] = true; chrome(); return; }
+    let ayuda = null;
+    if (!hechos[k] && !sola) {
+      const lista = tutorPistas(guion, def, k); let n = 0;
+      if (lista.length) {
+        ayuda = burbuja('ops', '<button type="button" class="tu-op tu-pide">Dame una pista</button>', 'tu-ayuda');
+        ayuda.onclick = async e => {
+          if (!e.target.closest('.tu-pide') || ayuda.classList.contains('tu-espera')) return;
+          fallos++; ayuda.classList.add('tu-espera'); gesto('think');
+          try { await di(tutorPista(lista, n++), r, 'tu-pista'); } catch (x) { if (x !== ALTO) throw x; return; }
+          if (!ayuda.isConnected) return;
+          if (n > lista.length) return ayuda.remove();
+          ayuda.querySelector('.tu-pide').textContent = n < lista.length ? 'Otra pista, un poco más' : 'Sigo sin verlo';
+          ayuda.classList.remove('tu-espera'); msgs.appendChild(ayuda); baja();
+        };
+      }
+    }
+    if (!hechos[k]) { ahora = { paso: k, sola, resuelve: () => api.set(t.sol(p)), falla: () => api.nota('…'), pista: () => ayuda?.querySelector('.tu-pide')?.click() }; gesto(sola ? 'hola' : 'think'); await fin; }
+    ahora = null; ayuda?.remove(); pendiente?.(); chk(r);
+    if (!sola) {
+      XS.idea(); xpChispas(stage); gesto(fallos ? 'bien' : 'cheer');
+      racha = fallos ? 0 : racha + 1;
+      if (p.tipo !== 'apuesta') await di(tutorAnimo(!fallos, animos++, st.tutorNombre, racha), r);
+    } else await espera(xpStill() ? 0 : 500, r);
+    if (p.idea && p.tipo !== 'apuesta') {
+      burbuja('t', `<span>Idea</span><p>${tex(p.idea)}</p>`, 'tu-idea');
+      if (sola) await espera(xpStill() ? 0 : tutorLectura(p.idea), r);
+      else await sigue(r);   // tras construir algo, la idea queda a la vista hasta que el estudiante quiera seguir
+    }
+  }
+  // «¿Cómo vamos?»: una pausa para respirar. Quien no lo tiene claro ve otra vez la explicación.
+  async function vamos(a, r) {
+    await di('¿Cómo vamos hasta aquí?', r);
+    const caja = burbuja('ops', '<button type="button" class="tu-op" data-k="1">Voy bien, sigamos</button><button type="button" class="tu-op" data-k="0">Muéstramelo otra vez</button>');
+    foco(caja);
+    const k = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op'); if (b) res(+b.dataset.k); }; });
+    chk(r); caja.remove();
+    yo(k ? 'Voy bien, sigamos' : 'Muéstramelo otra vez');
+    if (k) return;
+    if (a.otra) await di(`Te lo digo de otra manera. ${a.otra}`, r);   // otro ángulo, no la misma frase
+    await di(a.otra ? 'Ahora míralo de nuevo en la figura, sin afán.' : 'Claro. Míralo de nuevo, sin afán.', r);
+    estados[a.vamos] = undefined; hechos[a.vamos] = false;
+    await paso(a.vamos, r);
+  }
+  // Nombre (opcional) y nivel: se preguntan una vez y quedan en el dispositivo.
+  async function presenta(r) {
+    await di('Hola. Voy a acompañarte en esta clase. ¿Cómo te llamo?', r);
+    const f = burbuja('ops', `<form class="tu-nombre"><input type="text" maxlength="18" autocomplete="given-name" aria-label="Tu nombre" placeholder="Tu nombre"><button type="submit" class="tu-op">Listo</button><button type="button" class="tu-op" data-sin>Prefiero no decirlo</button></form>`);
+    foco(f);
+    const nombre = await new Promise(res => {
+      f.querySelector('form').onsubmit = e => { e.preventDefault(); res(f.querySelector('input').value.trim().replace(/[<>&"']/g, '').slice(0, 18)); };
+      f.querySelector('[data-sin]').onclick = () => res('');
+    });
+    chk(r); f.remove();
+    st.tutorNombre = nombre;
+    if (nombre) yo(nombre);
+    await di(`${nombre ? `Mucho gusto, ${nombre}. ` : 'Listo, sin nombre. '}¿Cómo llegas a este tema?`, r);
+    const caja = burbuja('ops', TUTOR_NIVELES.map(([v, l]) => `<button type="button" class="tu-op" data-v="${v}">${l}</button>`).join(''));
+    foco(caja);
+    const nivel = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op'); if (b) res(b.dataset.v); }; });
+    chk(r); caja.remove();
+    st.tutorNivel = nivel; guarda(); chrome();
+    yo(TUTOR_NIVELES.find(([v]) => v === nivel)[1]);
+    await di(nivel === 'cero' ? 'Perfecto, vamos desde el principio y sin afán.' : nivel === 'repaso' ? 'Bien. Entonces me salto el calentamiento y voy a lo que importa.' : 'Bien. Lo vamos armando y tú me dices si algo no cuadra.', r);
+  }
+  const fin = () => {
+    next.textContent = hi !== def.pasos.length - 1 ? 'A practicar' : opts.clip?.fin ? 'Terminar' : 'A practicar';
+    next.hidden = false;
+    if (!xpStill()) next.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  };
+  async function clase(r, preguntaNivel) {
+    try {
+      msgs.innerHTML = ''; next.hidden = true; chrome();
+      if (!stage.firstChild) { stage.className = 'xp-stage'; stage.innerHTML = `<div class="tu-portada"><img src="brand/robot/think.webp" alt=""><b>${esc(lesson.title || '')}</b><span>Aquí arriba va la figura. Abajo conversamos.</span></div>`; }
+      if (preguntaNivel || !st.tutorNivel) await presenta(r);
+      if (lo === 0) await di(guion.saludo, r);
+      const repaso = tutorRepaso(guion, diario(), lo);
+      if (repaso.length) {
+        await di(repaso.length > 1 ? 'Antes de seguir, dos rápidas de lo que ya vimos. Es solo para calentar.' : 'Antes de seguir, una rápida de lo que ya vimos. Es solo para calentar.', r);
+        for (const a of repaso) await elige(a, r);
+      }
+      const actos = tutorActos(def, guion, st.tutorNivel, lo, hi);
+      let saltado = false;
+      for (const a of actos) {
+        chk(r);
+        if (a.tipo === 'salta') { hechos[a.k] = true; if (!saltado) { saltado = true; await di('Esto ya lo conoces, así que lo paso de largo.', r); } continue; }
+        saltado = false;
+        if (a.tipo === 'paso') await paso(a.k, r);
+        else if (a.tipo === 'elige') await elige(a, r);
+        else if (a.tipo === 'vamos') await vamos(a, r);
+        else await di(a.di, r);
+      }
+      chk(r);
+      if (hi === def.pasos.length - 1 && guion.nota) burbuja('t', tex(guion.nota), 'tu-honesto');
+      chrome(); fin();
+    } catch (e) { if (e !== ALTO) throw e; }
+  }
+  const para = () => { run++; pendiente?.(); timers.forEach(clearTimeout); timers = []; soltar = null; clean?.(); clean = null; };
+  function reinicia(preguntaNivel) {
+    para();
+    for (let k = lo; k <= hi; k++) { estados[k] = undefined; hechos[k] = false; }
+    racha = 0;
+    stage.innerHTML = ''; read.innerHTML = ''; nota.textContent = '';
+    clase(run, preguntaNivel);
+  }
+  $x('.tu-otra').onclick = () => { XS.pop(); reinicia(false); };
+  $x('.tu-nivel').onclick = () => { XS.pop(); reinicia(true); };
+  next.onclick = () => opts.onEnd?.();
+  // Volver a la explicación de siempre: Explora toma el mismo lugar, con la misma memoria de lo ya hecho.
+  $x('.tu-clasica').onclick = () => {
+    para(); suelta(); st.tutor = false; guarda();
+    host.innerHTML = '';
+    otro = exploraPlayer(host, lesson, course, opts);
+    otro?.play();
+    if (typeof toast === 'function') toast('Puedes volver a la clase con tutor en Ajustes.');
+  };
+
+  return {
+    play() {
+      if (otro) return otro.play();
+      const listo = st.tutorNivel && def.pasos.slice(lo, hi + 1).every((_, k) => hechos[lo + k]);
+      if (!listo) { for (let k = lo; k <= hi; k++) { estados[k] = undefined; hechos[k] = false; } return clase(run, false); }
+      // Esta parte ya se hizo (se volvió desde un ejercicio): queda su última figura y se puede seguir o repasar.
+      i = hi; chrome();
+      const p = def.pasos[hi];
+      stage.className = `xp-stage t-${p.tipo}`;
+      clean = XPD[p.tipo](stage, p, estados[hi] ?? XP[p.tipo].sol(p), { memo, ideas, decir: () => false, nota() {}, set() {} }) || null;
+      burbuja('t', xpPalabras('Esta parte ya la hicimos. Puedes seguir o repasarla desde el comienzo con la flecha de arriba.'), 'tu-ya');
+      fin();
+    },
+    peek: () => ({ i, ahora, fin: !next.hidden, hechos: hechos.slice(lo, hi + 1) }),
+    destroy() { muerto = true; para(); suelta(); otro?.destroy(); host.innerHTML = ''; },
+  };
+}
+;
+//#archivo js/tutor-icf-ma-lineal-1.js
+// Clase con tutor de icf-ma-lineal-1 (la pendiente). Guion socrático sobre los pasos de la explicación de Explora:
+// antes de cada explicación va una predicción; las ayudas `solo: 'cero'` son para quien empieza; quien repasa se salta el plano.
+TUTOR['icf-ma-lineal-1'] = {
+  saludo: 'Hoy vamos a entender qué dice la **inclinación** de una recta. Yo pregunto, tú pruebas en la figura y al final le ponemos nombre.',
+  salta: { repaso: [0, 1, 2] },
+  pasos: {
+    0: { antes: [
+      { solo: 'cero', di: 'Una idea antes de empezar: una gráfica es solo una forma de guardar **parejas de datos**, como «minuto 2, 10 litros».' },
+      { elige: 'Un tanque tiene 10 litros a los 2 minutos. Para guardar ese dato en una gráfica, ¿cuántos números necesita el punto?', opciones: [
+        { t: 'Uno: los 10 litros', pista: 'Con solo los litros no sabrías en qué momento los había. ¿Qué otro dato trae la frase?' },
+        { t: 'Dos: el minuto y los litros', ok: true },
+        { t: 'Tres: minuto, litros y tanque', pista: 'El tanque es de qué hablamos, no una medida. Cuenta solo las cantidades que cambian.' },
+      ], bien: 'Mira cómo los junta el plano.' },
+    ] },
+    3: {
+      antes: [
+        { elige: 'Un tanque pasa de 6 a 10 litros entre el minuto 1 y el 3. Antes de mostrártelo: ¿cuánto crees que sube **por cada minuto**?', opciones: [
+          { t: '4 litros', pista: 'Eso es lo que subió en todo el tramo. ¿En cuántos minutos se repartió esa subida?' },
+          { t: '10 litros', pista: 'Ese es el nivel al final, no lo que cambió. Fíjate en la diferencia entre el antes y el después.' },
+          { t: '2 litros', ok: true },
+          { t: '3 litros', pista: 'Ese número viene del reloj, no del agua. Separa lo que avanza el tiempo de lo que sube el nivel.' },
+        ], bien: 'Ahora míralo en la gráfica, a ver si coincide.' },
+      ],
+      despues: [{ vamos: 3, otra: 'Piensa en una escalera: la pendiente es cuánto sube cada escalón. Si todos los escalones son iguales, da lo mismo en cuál la midas.' }],
+    },
+    4: { pistas: ['Mira cuánto creció la planta entre los dos puntos y cuántas semanas pasaron.', 'Reparte ese crecimiento en partes iguales, una por semana: eso sube cada escalón.'], antes: [{ solo: 'cero', di: 'Una pista para lo que viene: primero mira cuánto creció **en total** y entre cuántas semanas se reparte.' }] },
+    5: { antes: [
+      { elige: 'La batería de un celular se va gastando. Si dibujas su carga contra las horas, ¿cómo va la recta hacia la derecha?', opciones: [
+        { t: 'Sube', pista: 'Subir sería tener más carga cada hora. ¿Eso le pasa a una batería mientras la usas?' },
+        { t: 'Baja', ok: true },
+        { t: 'Queda horizontal', pista: 'Horizontal quiere decir que nada cambia con las horas. ¿La carga se queda quieta?' },
+      ], bien: 'Y eso se nota en el **signo** de la pendiente. Mira.' },
+    ] },
+    6: { antes: [{ solo: 'cero', di: 'Pista: si pierde 2 en cada paso, en varios pasos pierde varias veces 2. Cuenta los pasos hasta el 8.' }] },
+    7: { antes: [
+      { elige: 'Un carro recorre 180 kilómetros en 3 horas. Si divides 180 entre 3, ¿qué significa el 60 que sale?', opciones: [
+        { t: '60 kilómetros en total', pista: 'El total ya lo tenías: eran 180. Al dividir entre las horas, ¿qué le toca a cada una?' },
+        { t: '60 horas de viaje', pista: 'Las horas eran 3 y no cambiaron. Piensa cuál fue la cantidad que repartiste.' },
+        { t: '60 kilómetros por cada hora', ok: true },
+      ], bien: 'Dos unidades juntas: lo que cambia y por cada cuánto.' },
+    ] },
+    9: {
+      antes: [
+        { elige: 'Dos rectas se ven igual de inclinadas y sus ejes horizontales van de 0 a 8. En una, el eje vertical llega a 24; en la otra, a 240. ¿Tienen la misma pendiente?', opciones: [
+          { t: 'Sí, porque se ven iguales', pista: 'Verse igual depende de cómo se dibujó el eje. ¿Cuánto sube de verdad cada una según sus números?' },
+          { t: 'No: la del eje hasta 240 sube mucho más', ok: true },
+          { t: 'No se puede saber', pista: 'Sí se puede: los ejes traen números. Con ellos se mide cuánto sube cada recta.' },
+        ], bien: 'Lo empinado engaña. Compruébalo.' },
+      ],
+      despues: [{ vamos: 9, otra: 'Es como un mapa: dos ciudades pueden verse a un dedo de distancia en dos mapas distintos. Los kilómetros los dice la escala, no el dedo.' }],
+    },
+    11: { antes: [
+      { elige: 'Un tanque tiene 50 litros y pierde 5 por minuto. Antes de ver las tablas: ¿qué debe decir la tabla en el minuto 2?', opciones: [
+        { t: '55 litros', pista: 'Eso sería ganar agua. La frase dice que pierde: ¿hacia dónde van los números?' },
+        { t: '45 litros', pista: 'Eso es después de un solo minuto. ¿Cuántos minutos han pasado en el minuto 2?' },
+        { t: '40 litros', ok: true },
+      ], bien: 'Con eso en mente, mira cómo se descartan las tablas una por una.' },
+    ] },
+    13: { antes: [{ solo: 'cero', di: 'Ve por partes: con los dos datos saca cuánto baja **por hora**. Después úsalo para devolverte y para avanzar.' }] },
+  },
+  final: { elige: 'Para cerrar, júntalo todo: una recta pasa por (1, 30) y por (3, 20). ¿Qué te dice su pendiente?', opciones: [
+    { t: 'Sube 5 por cada 1', pista: 'Mira los valores de izquierda a derecha: pasan de 30 a 20. ¿Eso es crecer?' },
+    { t: 'Baja 10 por cada 1', pista: 'Diez es todo lo que cambió. ¿Entre cuántos pasos se reparte ese cambio?' },
+    { t: 'Baja 5 por cada 1', ok: true },
+    { t: 'Baja 2 por cada 1', pista: 'Dos es lo que avanzó hacia la derecha, no lo que cambió la altura. El cambio de altura va arriba en la división.' },
+  ], bien: 'Signo, reparto y unidades: ya lees una pendiente completa.' },
+  nota: 'Los datos de esta clase son inventados para practicar. Cada gráfica está a escala con los números de sus ejes.',
+};
+;
+//#archivo js/tutor-icf-cn-electrico-1.js
+// Clase con tutor de icf-cn-electrico-1 (circuitos, ley de Ohm, serie y paralelo, potencia). Antes de cada explicación va una
+// predicción sacada de la vida diaria (mangueras, luces de Navidad, el recibo de la luz); quien repasa se salta el «desde cero».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-electrico-1'] = {
+    saludo: 'Hoy vas a entender por qué prende un bombillo y por qué en casa «se va la luz» cuando conectas todo a la vez. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Una bomba empuja agua por una tubería cerrada. Si aprietas la manguera en un punto, ¿qué pasa con el agua que pasa cada segundo?', [
+        no('Pasa más', 'Piensa en un pasillo que se angosta: ¿cabe más gente o menos por segundo?'),
+        si('Pasa menos'),
+        no('Pasa igual', 'Si nada cambiara, pisar una manguera no haría nada. ¿Qué notas cuando la pisas?'),
+      ], 'Ese estorbo tiene nombre en electricidad. Mira.'),
+      3: q('Tienes una pila, un bombillo y un solo cable que va de la pila al bombillo. ¿Prende?', [
+        no('Sí, la pila ya le manda energía', 'Lo que entra al bombillo tiene que poder salir y seguir. ¿Por dónde volvería a la pila?'),
+        no('Sí, pero muy poquito', 'No es cuestión de cantidad. Mira si las cargas tienen por dónde dar la vuelta completa.'),
+        si('No, falta el camino de regreso'),
+      ], 'Sin vuelta completa no pasa nada. Mira.'),
+      5: q('Un cable es cobre por dentro y plástico por fuera. ¿Para qué crees que sirve el plástico?', [
+        no('Para que la corriente pase más rápido', 'Si el plástico ayudara a pasar la carga, el cable entero sería de plástico. ¿Por qué va solo por fuera?'),
+        si('Para que la carga no pase a quien lo toca'),
+        no('Solo para que se vea bien', 'Un cable pelado funciona igual, pero nadie quiere tocarlo. ¿Qué cambia al quitarle el forro?'),
+      ], 'Hay materiales que dejan pasar la carga y otros que no.'),
+      7: q('Una pila empuja carga por una resistencia. Si la cambias por una del doble, con la misma pila, ¿qué pasa con la corriente?', [
+        no('Se duplica', 'Más resistencia es más estorbo. ¿Con más estorbo pasa más o pasa menos?'),
+        no('Queda igual', 'La pila empuja igual, sí, pero el camino cambió. Recuerda la manguera apretada.'),
+        si('Baja a la mitad'),
+      ], 'Eso mismo lo dice una ley con nombre propio.'),
+      8: { antes: [{ solo: 'cero', di: 'Un truco: mira cuál dato falta. Si falta la corriente o la resistencia, se **divide**; si falta el voltaje, se **multiplica**.' }] },
+      9: {
+        antes: [{ elige: 'Una pila de 9 voltios empuja carga por una resistencia de 3 ohmios. ¿Cuántos amperios crees que pasan?', opciones: [
+          no('27 amperios', 'Multiplicar haría que más estorbo diera más corriente. ¿El estorbo ayuda o frena?'),
+          no('12 amperios', 'Sumar mezcla voltios con ohmios, que miden cosas distintas. Aquí el empuje se reparte entre el estorbo.'),
+          si('3 amperios'),
+          no('6 amperios', 'Restar tampoco sirve. Prueba cuántas veces cabe el estorbo en el empuje.'),
+        ], bien: 'Míralo en el circuito.' }],
+        despues: [{ vamos: 9, otra: 'Piensa en un tobogán de agua: el voltaje es qué tan alto está, la resistencia qué tan angosto es el tubo y la corriente cuánta agua baja cada segundo.' }],
+      },
+      11: { pistas: ['Fíjate en la cuenta que se escribe sola mientras mueves la resistencia.', 'Con 6 voltios, ¿entre qué número hay que repartir para que salga lo que te piden?'] },
+      13: q('Dos alambres del mismo metal y el mismo grosor. Uno mide el doble de largo. ¿Cuál resiste más?', [
+        no('El corto', 'Piensa en un pasillo lleno de gente: ¿chocas más veces si tiene pocos pasos o si tiene muchos?'),
+        si('El largo'),
+        no('Resisten igual', 'Mismo metal no basta. Los electrones chocan a lo largo de todo el camino: ¿da igual cuánto camino hay?'),
+      ]),
+      15: q('Dos bombillos van uno tras otro en un solo camino. La corriente del primero, comparada con la del segundo, es…', [
+        no('Mayor: el primero la recibe antes', 'La carga no se queda en el bombillo: sigue. ¿A dónde más podría irse si hay un solo camino?'),
+        si('Igual'),
+        no('Menor: al segundo le llega lo acumulado', 'Nada se acumula en el cable. Piensa en una fila de carros en una vía de un solo carril.'),
+      ], 'Ahora mira qué cambia si cada bombillo tiene su propio camino.'),
+      17: q('Luces de Navidad antiguas: se daña un bombillito y se apaga toda la tira. ¿Cómo crees que estaban conectados?', [
+        no('Cada uno con su propio camino', 'Con caminos propios, uno dañado no afectaría a los demás. ¿Qué tuvo que cortarse para apagarlos a todos?'),
+        si('Todos en un mismo camino'),
+        no('No importa: siempre se apagan todos', 'En tu casa se funde un bombillo y los demás siguen. Entonces la conexión sí importa.'),
+      ]),
+      19: q('Dos resistencias en serie, de 3 y 7 ohmios. Para la pila, ¿cuánto estorba el camino completo?', [
+        no('3 ohmios: manda la menor', 'La carga tiene que cruzar las dos, no escoge. ¿Dos tramos estrechos seguidos estorban como uno solo?'),
+        no('7 ohmios: manda la mayor', 'La mayor estorba mucho, pero después todavía falta cruzar la otra.'),
+        si('10 ohmios'),
+      ], 'Y con ese total sale la corriente. Mira cómo se reparte el voltaje.'),
+      20: {
+        antes: [{ solo: 'cero', di: 'Ve por partes: suma las resistencias, saca la corriente y al final multiplícala por la resistencia del bombillo 2.' }],
+        pistas: ['Los 12 voltios se reparten según cuánto estorba cada bombillo.', 'Para llevarse tres cuartas partes del voltaje, el bombillo 2 tiene que estorbar el triple que el 1.'],
+      },
+      21: {
+        antes: [{ elige: 'Una pila de 20 voltios alimenta dos ramas en paralelo. Cada rama va directo de un polo al otro. ¿Qué voltaje recibe cada rama?', opciones: [
+          no('10 voltios: se reparte', 'Repartirse pasa cuando van una tras otra. Aquí cada rama toca los dos polos de la pila por su cuenta.'),
+          si('20 voltios cada una'),
+          no('40 voltios entre las dos', 'La pila no fabrica más empuje por tener más ramas. Mira a qué está conectada cada una.'),
+        ], bien: 'Y cada rama se calcula sola.' }],
+        despues: [{ vamos: 21, otra: 'Imagina dos cajas de supermercado abiertas a la vez: cada fila avanza por su cuenta y la tienda atiende la suma de las dos.' }],
+      },
+      23: q('Dos bombillos en paralelo. Desenroscas uno. ¿Qué le pasa al otro?', [
+        no('Se apaga', 'Eso pasaría si compartieran camino. Aquí, ¿el camino del otro quedó abierto o sigue cerrado?'),
+        no('Brilla más: recibe lo del otro', 'Cada rama recibe el voltaje de la pila, no lo que le sobra a la vecina. ¿Cambió el voltaje de la pila?'),
+        si('Sigue igual'),
+      ], 'Así funciona tu casa. Mira por qué.'),
+      25: q('Una nevera queda prendida todo el día y una estufa se usa una hora. ¿De qué depende cuál gasta más energía?', [
+        no('Solo de cuál es más potente', 'Un aparato potente que casi no se usa gasta poco. ¿Qué otro dato falta?'),
+        no('Solo del tiempo encendido', 'Un cargador conectado todo el día gasta poco. ¿Qué tiene el aparato que también cuenta?'),
+        si('De la potencia y del tiempo, juntos'),
+      ], 'Eso es lo que cobra el recibo.'),
+      27: q('Un horno de 1 000 vatios funciona 2 horas. ¿Cuánta energía gasta?', [
+        no('500 vatios hora', 'Dividir diría que entre más tiempo, menos gasto. ¿Cuadra eso con el recibo de la luz?'),
+        si('2 000 vatios hora'),
+        no('1 002 vatios hora', 'Sumar mezcla vatios con horas. Piensa cuánto gasta en una hora y cuántas horas van.'),
+      ]),
+      30: q('A un bombillo con su pila le agregas otro igual en serie. ¿Cómo brillan ahora?', [
+        no('Igual que antes', 'Ahora el camino tiene el doble de estorbo. ¿Pasa la misma corriente?'),
+        no('Más, porque son dos', 'Dos bombillos no traen más empuje: la pila es la misma. ¿Qué le pasa a la corriente con más resistencia?'),
+        si('Menos cada uno'),
+      ], 'Y en paralelo la historia es otra. Mira.'),
+      32: q('Enchufas plancha, horno y secador a la vez y «se va la luz» en ese cuarto. ¿Qué crees que pasó?', [
+        no('Se acabó la electricidad de la casa', 'El resto de la casa sigue con luz. Algo cortó solo ese circuito: ¿para proteger qué?'),
+        no('Un aparato dañó a los otros', 'Al subir el interruptor, todos funcionan otra vez. No se dañaron: ¿qué se sumó al conectarlos juntos?'),
+        si('Pasó demasiada corriente y un interruptor cortó'),
+      ], 'Ese corte te cuida el cable. Mira cómo.'),
+      34: q('La corriente sale de la pila, pasa por el bombillo y regresa. ¿Cuánta corriente vuelve a la pila?', [
+        no('Menos: el bombillo gasta una parte', 'El bombillo gasta algo, sí, pero ¿qué? El agua que mueve un molino, ¿sale en menor cantidad?'),
+        no('Nada: se consume toda', 'Si no volviera nada, el camino no sería cerrado. ¿Qué necesitaba un circuito para funcionar?'),
+        si('La misma'),
+      ], 'Es una de las ideas que más engañan. Hay otras dos.'),
+      36: q('En un problema de dos bombillos, antes de mirar las opciones, ¿qué es lo primero que conviene identificar?', [
+        no('Cuál bombillo es más grande', 'El tamaño no dice por dónde pasa la carga. ¿Qué decide si lo que le pasa a uno afecta al otro?'),
+        si('Si están en serie o en paralelo'),
+        no('Cuántos voltios tiene la pila', 'El voltaje importa después. Antes hay que saber cuántos caminos tiene la carga.'),
+      ], 'Con eso se caen casi todas las opciones falsas.'),
+    },
+    final: { elige: 'Para cerrar: en casa hay un televisor y una lámpara enchufados. Apagas la lámpara y el televisor sigue igual. ¿Qué te dice eso del circuito?', opciones: [
+      no('Que están en serie', 'En serie, apagar uno corta el único camino. ¿Eso fue lo que le pasó al televisor?'),
+      no('Que el televisor trae su propia pila', 'Los dos toman de la misma toma. Piensa cuántos caminos cerrados hay hacia ella.'),
+      si('Que están en paralelo: cada uno con su camino'),
+    ], bien: 'Camino cerrado, ley de Ohm, serie y paralelo: ya lees un circuito.' },
+    nota: 'El agua en la tubería es una comparación: ayuda a pensar, pero los electrones no son agua. Los circuitos de las figuras son ideales: cables sin resistencia y pilas que no se gastan.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-atomo-1.js
+// Clase con tutor de icf-cn-atomo-1 (partículas del átomo, modelos, capas, niveles y luz, isótopos e iones, octeto,
+// tabla periódica). Los errores son ideas previas reales: «el átomo es una bolita maciza», «el ion es otro elemento».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-atomo-1'] = {
+    saludo: 'Hoy vas a mirar dentro del átomo: qué lo hace ser carbono o hierro, por qué casi todo es vacío y de dónde sale el color de los fuegos artificiales. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('El núcleo del átomo es positivo y alrededor giran unas partículas. ¿Qué carga tienen esas de afuera?', [
+        no('Positiva, como el núcleo', 'Las cargas iguales se rechazan. Si fueran positivas, ¿se quedarían cerca del núcleo?'),
+        si('Negativa'),
+        no('Ninguna: son neutras', 'Algo tiene que mantenerlas amarradas al núcleo. Piensa en un imán: ¿qué se atrae?'),
+      ], 'Mira de qué está hecho todo.'),
+      3: q('Si un átomo fuera del tamaño de un estadio de fútbol, ¿qué tan grande sería su núcleo?', [
+        no('Como medio estadio', 'Casi todo el átomo es vacío. ¿Cabría eso con un núcleo tan gordo?'),
+        no('Como la cancha completa', 'Si el núcleo llenara la cancha, no habría espacio para que los electrones anden lejos.'),
+        si('Como una canica en el centro'),
+      ], 'Mira cuánto hay que partir el milímetro.'),
+      4: { pistas: ['Ubica las dos líneas entre las que cae el 100.'] },
+      5: q('Un átomo tiene 6 protones. Si le agregas un protón más, ¿qué pasa?', [
+        no('Sigue siendo el mismo, solo más pesado', 'Más pesado sí, pero los protones dicen algo más importante. ¿Qué identifican?'),
+        si('Se vuelve otro elemento'),
+        no('Queda con carga, como un ion', 'Los iones cambian sus electrones, no su núcleo. Aquí cambió algo dentro del núcleo.'),
+      ], 'Mira qué decide cada partícula.'),
+      6: { pistas: ['La masa cuenta protones y neutrones juntos.', 'Neutro quiere decir tantas cargas negativas como positivas.'] },
+      7: { antes: [{ solo: 'cero', di: 'Tres preguntas en orden: ¿cuántos protones tiene el carbono? ¿Cuántos neutrones faltan para llegar a 14? ¿Cuántos electrones lo dejan neutro?' }] },
+      8: {
+        antes: [{ elige: 'Disparas balas diminutas contra una lámina de oro muy delgada. ¿Qué crees que pasa con casi todas?', opciones: [
+          no('Rebotan, porque el oro es macizo', 'Si los átomos fueran bolitas macizas pegadas, rebotarían. Pero el experimento mostró otra cosa.'),
+          si('Pasan derecho'),
+          no('Se quedan pegadas en el oro', 'Van muy rápido. ¿Qué tendría que haber adentro para atraparlas a todas?'),
+        ], bien: 'Mira cómo cambió la idea del átomo.' }],
+        despues: [{ vamos: 8, otra: 'Es como armar un rompecabezas sin ver la caja: cada pieza nueva obliga a corregir el dibujo, sin que el anterior fuera tonto.' }],
+      },
+      9: { pistas: ['Busca en los dibujos un punto pequeño en el centro.'] },
+      10: q('El litio tiene 3 electrones. La primera capa se llena con 2. ¿Dónde va el tercero?', [
+        no('En la primera capa, apretado', 'Si cupiera, la capa no se llenaría con 2. ¿Qué pasa cuando un bus se llena?'),
+        si('En una segunda capa'),
+        no('En el núcleo', 'En el núcleo viven protones y neutrones. Los electrones andan afuera.'),
+      ], 'Mira cómo se acomodan.'),
+      11: { antes: [{ solo: 'cero', di: 'Las capas de adentro se llenan primero: 2 en la primera y 8 en la segunda. Lo que sobre va en la tercera.' }] },
+      12: {
+        antes: [{ elige: 'Un electrón recibe calor y salta a un nivel más alto. ¿Qué pasa cuando vuelve a bajar?', opciones: [
+          no('Absorbe más energía', 'Para subir necesitó energía. Al bajar ya no la necesita: ¿qué hace con ella?'),
+          si('Suelta la energía como luz'),
+          no('Nada: solo cambia de lugar', 'Si no soltara nada, la energía que recibió desaparecería. ¿Puede?'),
+        ], bien: 'Mira de dónde sale la luz.' }],
+        despues: [{ vamos: 12, otra: 'Piensa en una pelota que subes por una escalera: al soltarla rebota escalón por escalón y en cada golpe suelta lo que le diste. Cada escalón suena distinto.' }],
+      },
+      13: { pistas: ['Para soltar luz el electrón tiene que bajar.', 'El salto más grande va del nivel más alto al más bajo.'] },
+      14: q('Un átomo de litio pierde un electrón. ¿Sigue siendo litio?', [
+        no('No: ahora es otro elemento', 'El elemento lo deciden los protones. ¿Perdió alguno?'),
+        si('Sí, pero con carga'),
+        no('Sí, y sigue neutro', 'Perdió una carga negativa. ¿Las cargas quedaron iguales?'),
+      ], 'Dos maneras de cambiar sin dejar de ser litio.'),
+      16: { pistas: ['Para que siga siendo oxígeno, los protones no se tocan.', 'Carga negativa quiere decir que sobran electrones.'] },
+      17: q('El sodio tiene un solo electrón en su última capa. ¿Qué le resulta más fácil para quedar como un gas noble?', [
+        no('Ganar siete electrones', 'Le faltan muchísimos. ¿Hay un camino más corto?'),
+        si('Perder ese electrón'),
+        no('Quedarse como está', 'Con un solo electrón afuera, no está completo como un gas noble.'),
+      ], 'Mira la regla del octeto.'),
+      18: { antes: [{ solo: 'cero', di: 'Cuenta sus electrones externos: si son pocos, los suelta; si le faltan pocos para ocho, los gana; si ya tiene ocho, se queda.' }] },
+      21: q('Litio, sodio y potasio están en la misma columna, de arriba abajo. ¿Qué tienen en común?', [
+        no('La misma masa', 'Al bajar, cada uno tiene más partículas. ¿Pueden pesar igual?'),
+        si('Los mismos electrones externos'),
+        no('El mismo número de capas', 'Al bajar en la columna se agrega una capa. Lo que se repite es otra cosa.'),
+      ], 'La tabla los ordena así.'),
+      23: q('El sodio está a la izquierda de la tabla y el cloro a la derecha. ¿Qué tiende a hacer cada uno?', [
+        no('Los dos ganan electrones', 'El sodio tiene muy pocos afuera. ¿Le conviene conseguir siete más?'),
+        si('El sodio pierde y el cloro gana'),
+        no('El sodio gana y el cloro pierde', 'Al cloro le falta uno para ocho. ¿Le conviene soltar siete?'),
+      ], 'Mira las tres zonas de la tabla.'),
+      24: { pistas: ['Si gana 2 para llegar a 8, ¿cuántos tenía antes?'] },
+      25: q('Una casilla dice: K, número atómico 19, masa 39. ¿Cuántos neutrones tiene?', [
+        no('19', 'Ese número son los protones. La masa los suma con otra partícula.'),
+        no('39', 'Esa es la masa: protones y neutrones juntos. Hay que quitar una parte.'),
+        si('20'),
+      ], 'Cada número dice algo distinto.'),
+      26: { pistas: ['Primero la masa menos los protones.', 'Carga 2+ quiere decir que se fueron dos electrones.'] },
+      27: {
+        antes: [{ elige: 'La casilla del cloro dice masa 35.5. ¿Hay átomos de cloro con esa masa?', opciones: [
+          no('Sí, todos pesan 35.5', 'Protones y neutrones se cuentan enteros. ¿Se puede tener medio neutrón?'),
+          si('No: es un promedio de varios'),
+          no('Sí, la mitad de ellos', 'Ningún átomo tiene medio neutrón. Ese decimal sale de mezclar átomos distintos.'),
+        ], bien: 'Mira de dónde sale el decimal.' }],
+        despues: [{ vamos: 27, otra: 'Como la nota de un curso: nadie sacó 3.7 en un examen, pero el promedio de todos da 3.7.' }],
+      },
+      28: { pistas: ['10.8 queda mucho más cerca de 11.', 'Prueba con cuántos de cada 10 pesan 11 y haz el promedio.'] },
+      29: q('Un átomo gana un electrón. ¿Qué carga queda?', [
+        no('Positiva: ganó algo', 'Ganar suena a sumar, pero lo que ganó es negativo. ¿Qué carga tiene un electrón?'),
+        si('Negativa'),
+        no('Ninguna: sigue neutro', 'Antes tenía cargas iguales. Ahora hay una partícula más afuera: ¿siguen parejas?'),
+      ], 'Hay cuatro errores muy comunes. Mira.'),
+      30: { pistas: ['La carga es protones menos electrones.', 'Los neutrones salen de restar los protones a la masa.'] },
+      31: q('W tiene 10 protones y 10 neutrones, X tiene 10 y 12, Y tiene 11 y 11. ¿Cuáles son del mismo elemento?', [
+        no('W y Y, porque tienen iguales protones y neutrones', 'Que cada uno tenga sus números parejos no dice nada. ¿Qué número decide el elemento?'),
+        no('X y Y, porque pesan 22', 'Misma masa no es mismo elemento. Compara el dato que identifica.'),
+        si('W y X'),
+      ], 'Mira cómo se caen las trampas.'),
+      32: { pistas: ['Compara protones y electrones.', 'Pregúntate qué partícula cambió de verdad y cuál no.'] },
+    },
+    final: { elige: 'Para cerrar: un átomo tiene 12 protones, 12 neutrones y 10 electrones. ¿Qué es?', opciones: [
+      no('Un átomo neutro de otro elemento', 'Compara protones y electrones: ¿son iguales?'),
+      no('Un isótopo, porque cambió algo', 'Un isótopo cambia neutrones. Aquí lo que no cuadra son otras partículas.'),
+      si('Un ion positivo del mismo elemento de 12 protones'),
+    ], bien: 'Protones para el elemento, neutrones para la masa y electrones para la carga: ya lees un átomo.' },
+    nota: 'El dibujo de capas es el modelo de Bohr: ayuda mucho, pero los electrones no giran en órbitas como planetas. La regla del octeto tiene excepciones.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-atomo-2.js
+// Clase con tutor de icf-cn-atomo-2 (enlaces iónico, covalente y metálico; electronegatividad; pruebas de fundir,
+// disolver y conducir; cargas que suman cero). Errores previos reales: «todo lo que se disuelve conduce», «la sal sólida no tiene iones».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-atomo-2'] = {
+    saludo: 'Hoy vas a entender por qué la sal se parte, el cobre se dobla y el agua con azúcar no prende un bombillo. Todo depende de cómo se pegan los átomos. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6] },
+    pasos: {
+      0: q('Dos átomos de hidrógeno y uno de oxígeno forman agua. ¿Qué crees que hacen con sus electrones para quedar unidos?', [
+        no('Nada: se pegan como con goma', 'Los átomos no traen pegante. Lo único que pueden mover entre ellos son sus electrones.'),
+        si('Los comparten'),
+        no('El oxígeno se los roba del todo', 'Si se los robara, quedarían iones sueltos y el agua pura conduciría muy bien. ¿Lo hace?'),
+      ], 'Hay tres maneras de unirse. Mira.'),
+      3: q('Le acercas un bombillo con pila a un poco de sal en grano. ¿Prende?', [
+        no('Sí, la sal tiene cargas', 'Tener cargas no basta: tienen que poder moverse. ¿Se mueven en un grano duro?'),
+        si('No prende'),
+        no('Sí, pero muy poquito', 'No es cuestión de cantidad: pregúntate si algo puede correr dentro del grano.'),
+      ], 'Tres pruebas delatan el enlace.'),
+      4: { pistas: ['Mira los tres puntos de fusión.', 'Busca una temperatura que pase dos de ellos y no el tercero.'] },
+      5: q('El cloro tiene 7 electrones externos. ¿Qué le resulta más fácil para llegar a ocho?', [
+        no('Soltar los siete', 'Quedaría con la capa de abajo, sí, pero son siete. ¿Hay un camino más corto?'),
+        si('Conseguir uno'),
+        no('Quedarse así: siete ya es estable', 'La regla pide ocho en la última capa. Con siete, ¿está completo?'),
+      ], 'Ninguno lo logra solo.'),
+      7: q('El sodio le entrega un electrón al cloro. ¿Qué los mantiene juntos después?', [
+        no('Que comparten el electrón', 'Aquí el electrón pasó del todo al cloro. Ya no es de los dos.'),
+        si('Que quedan con cargas opuestas y se atraen'),
+        no('Nada: se separan', 'Uno quedó positivo y el otro negativo. ¿Qué pasa con cargas opuestas?'),
+      ], 'Mira cómo forman una red.'),
+      9: q('Dos átomos de cloro comparten un par de electrones. ¿Dónde queda el par?', [
+        no('Más cerca de uno de los dos', 'Son el mismo átomo: jalan con la misma fuerza. ¿Por qué ganaría uno?'),
+        si('Justo en el medio'),
+        no('Se va con uno de ellos', 'Eso pasaría si uno jalara muchísimo más. Aquí son iguales.'),
+      ], 'Y si uno jala más, cambia la historia.'),
+      11: {
+        antes: [{ elige: 'El cloro jala los electrones con 3.2 y el sodio con 0.9. ¿Qué pasa con el electrón que los une?', opciones: [
+          no('Queda en el medio', 'El medio es para quienes jalan igual. Aquí la diferencia es enorme.'),
+          no('Se corre un poco hacia el cloro', 'Eso pasa con una diferencia mediana, como hidrógeno y cloro. Esta es mucho mayor.'),
+          si('Pasa completo al cloro'),
+        ], bien: 'Mira las tres parejas.' }],
+        despues: [{ vamos: 11, otra: 'Es como jugar a la cuerda: entre iguales queda en el centro; si uno es más fuerte, se corre hacia él; y si es mucho más fuerte, se la lleva.' }],
+      },
+      12: { antes: [{ solo: 'cero', di: 'Compara los dos números de electronegatividad: no son iguales, pero tampoco tan distintos como sodio y cloro.' }] },
+      14: q('Un cable de cobre conduce aunque esté sólido. ¿Qué crees que lleva la corriente adentro?', [
+        no('Iones que se mueven por el cable', 'Los átomos del metal están fijos en su lugar. Algo más pequeño es lo que corre.'),
+        si('Electrones sueltos'),
+        no('El cobre derretido por dentro', 'El cable está frío y sólido, y aun así conduce. Algo corre sin fundirlo.'),
+      ], 'Por eso también se dobla.'),
+      16: q('Agua con azúcar: el azúcar se disolvió del todo. ¿Prende el bombillo?', [
+        no('Sí, todo lo disuelto conduce', 'Disolverse es repartirse. Pero ¿las partículas del azúcar tienen carga?'),
+        si('No'),
+        no('Sí, porque el agua siempre conduce', 'El agua pura casi no conduce. Lo que hace la diferencia es lo que tiene disuelto.'),
+      ], 'Mira los tres por dentro.'),
+      18: { pistas: ['Disolverse no basta: hace falta que haya cargas.', 'Busca lo que se disuelve en moléculas sin carga.'] },
+      20: q('Una sustancia funde a 900 °C. ¿Con eso ya sabes su enlace?', [
+        no('Sí: es iónica', 'Muchas iónicas funden alto, pero ¿solo ellas?'),
+        si('No: hace falta otra pista'),
+        no('Sí: es metálica', 'Algunos metales funden alto, pero no son los únicos.'),
+      ], 'Mira cómo se combinan las pistas.'),
+      21: { antes: [{ solo: 'cero', di: 'Recuerda el bombillo: el metal conduce sólido, lo iónico solo cuando sus iones se sueltan y lo covalente casi nunca.' }] },
+      22: {
+        antes: [{ elige: 'Una planta pasa de 20 a 30 cm y luego de 30 a 42. ¿En qué tramo creció más en porcentaje?', opciones: [
+          no('En el segundo: creció 12', 'Doce es más centímetros, sí. Pero 12 frente a 30, ¿es más que 10 frente a 20?'),
+          si('En el primero'),
+          no('Igual en los dos', 'Compara lo que creció con lo que medía al empezar cada tramo. ¿Da lo mismo?'),
+        ], bien: 'Hazlo paso a paso.' }],
+        despues: [{ vamos: 22, otra: 'Es como subir el precio de un dulce y el de un carro en mil pesos: es lo mismo en plata, pero para el dulce es muchísimo.' }],
+      },
+      23: { pistas: ['El 10 % de 25 es 2.5.', 'Repítelo cuatro veces y súmalo a la barra.'] },
+      24: q('El bario queda con carga 2+ y cada yodo con 1−. ¿Cuántos yodos hacen falta?', [
+        no('Uno', 'Con un yodo, la cuenta queda en 2 − 1. ¿Da cero?'),
+        si('Dos'),
+        no('Tres', 'Con tres, sobran cargas negativas. ¿Cuántos reciben justo lo que el bario entrega?'),
+      ], 'Mira cómo se cuadran las cargas.'),
+      25: { pistas: ['El oxígeno necesita dos electrones y cada sodio da uno.'] },
+      26: q('La sal disuelta en agua prende el bombillo. ¿Qué lleva la corriente ahí?', [
+        no('Electrones libres, como en un metal', 'Los electrones libres son de los metales. En la sal, ¿qué partículas quedaron sueltas?'),
+        si('Iones sueltos'),
+        no('El agua misma', 'El agua pura casi no conduce. Algo de la sal es lo que se mueve.'),
+      ], 'Hay cuatro errores muy comunes. Mira.'),
+      27: { pistas: ['En cada frase busca si hay cargas.', 'Y luego si esas cargas se pueden mover.'] },
+      28: q('Agua con bicarbonato prende el bombillo; agua con alcohol y aceite no. ¿Qué se puede concluir con esos datos?', [
+        no('Que el bicarbonato es un metal', 'Conducir disuelto no es ser metal. ¿Un metal se disuelve así en agua?'),
+        si('Que el bicarbonato suelta iones en el agua'),
+        no('Que el agua sola conduce', 'Nadie probó el agua sola. Una conclusión solo puede salir de lo que se midió.'),
+      ], 'Mira cómo caen las demás.'),
+      29: { pistas: ['El color no dice nada del enlace.', 'Mira quién conduce sólido y quién se parte.'] },
+    },
+    final: { elige: 'Para cerrar: un sólido blanco no conduce, pero fundido sí. ¿Qué tipo de enlace tiene?', opciones: [
+      no('Metálico', 'Un metal conduce también sólido. ¿Qué pasó aquí con el sólido?'),
+      no('Covalente', 'Lo covalente casi nunca conduce, ni sólido ni fundido. Aquí fundido sí conduce.'),
+      si('Iónico'),
+    ], bien: 'Entregar, compartir o soltar electrones, y preguntar si hay cargas que se mueven: ya deduces un enlace.' },
+    nota: 'Los límites entre polar e iónico no son tajantes: son una escala. Las cifras de electronegatividad están redondeadas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-celula-1.js
+// Clase con tutor de icf-cn-celula-1 (la célula, la membrana, difusión, ósmosis y transporte activo). Las preguntas parten de
+// ideas previas reales: «la sal entra y la infla», «en equilibrio el agua se queda quieta», «la célula chupa el agua gastando».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-celula-1'] = {
+    saludo: 'Hoy vas a entender por qué la lechuga con sal se marchita y por qué los dedos se arrugan en la piscina. Todo pasa en una capa finísima: la membrana.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('¿Cuál de estas cosas crees que está hecha de células?', [
+        no('Una piedra de río', 'Una piedra no crece, no se alimenta ni se reproduce. ¿Está viva?'),
+        si('Una hoja de mata'),
+        no('Un vaso de agua', 'El agua es necesaria para la vida, pero ¿el agua sola crece o se reproduce?'),
+      ], 'Lo vivo comparte algo. Míralo.'),
+      2: { pistas: ['Primero: ¿está viva? Después: ¿se ve a simple vista o hace falta microscopio?'] },
+      3: q('La célula tiene una bolsa fina que la envuelve. ¿Qué crees que hace esa bolsa?', [
+        no('Deja pasar todo, como una malla rota', 'Si dejara pasar todo, la célula se vaciaría. ¿Cómo guardaría lo suyo?'),
+        no('No deja pasar nada', 'Una célula sellada no podría recibir comida ni oxígeno. ¿Cómo viviría?'),
+        si('Escoge qué entra y qué sale'),
+      ]),
+      5: q('Una bacteria no tiene núcleo. ¿Dónde crees que están sus instrucciones, su ADN?', [
+        no('No tiene ADN', 'Sin instrucciones no podría hacer copias de sí misma. ¿Las bacterias se reproducen?'),
+        si('Sueltas en el interior'),
+        no('En la pared de afuera', 'La pared es protección, como una caja. Las instrucciones van adentro.'),
+      ], 'Esa diferencia separa dos grandes grupos. Mira.'),
+      6: { pistas: ['Mira dos cosas: ¿tiene núcleo? ¿tiene pared?'] },
+      7: {
+        antes: [{ elige: 'La membrana está hecha de capas de grasa. ¿Qué crees que la cruza más fácil?', opciones: [
+          no('La sal, porque se disuelve fácil', 'Disolverse en agua no es lo mismo que cruzar grasa. ¿La sal se mezcla con el aceite?'),
+          si('Una molécula pequeñita como el oxígeno'),
+          no('Una proteína grande', 'Piensa en un colador: ¿qué pasa primero, un grano de arena o una piedra?'),
+        ], bien: 'Mira cómo escoge.' }],
+        despues: [{ vamos: 7, otra: 'Es como la portería de un edificio: los visitantes pequeños entran sin anunciarse, los que traen carga pasan por un torniquete, y un camión no entra.' }],
+      },
+      8: { pistas: ['Fíjate en el tamaño y en si tiene carga eléctrica.'] },
+      9: q('Dos vasos con la misma cucharada de sal: uno con un litro de agua y otro con medio litro. ¿Cuál sabe más salado?', [
+        no('Los dos igual: tienen la misma sal', 'La sal es igual, pero ¿en cuánta agua se reparte? Piensa en un jugo con más o menos agua.'),
+        si('El de medio litro'),
+        no('El de un litro: tiene más líquido', 'Más agua diluye. ¿Un jugo con mucha agua sabe más o menos?'),
+      ]),
+      10: { pistas: ['Compara cuánta sal le toca a cada porción de agua, no el total.'] },
+      11: {
+        antes: [{ elige: 'Echas una gota de tinta en un vaso de agua quieta. ¿Qué crees que pasa?', opciones: [
+          no('Se queda en su sitio si nadie revuelve', 'Las partículas nunca están quietas. ¿El olor de una arepa se queda en la cocina?'),
+          si('Se riega sola hasta teñir todo igual'),
+          no('Se va al fondo y se queda ahí', 'Algo puede bajar, pero la tinta termina coloreando todo. ¿Por qué se mueve a donde no hay?'),
+        ], bien: 'Mira por qué.' }],
+        despues: [{ vamos: 11, otra: 'Piensa en un salón lleno y otro vacío con la puerta abierta: la gente camina sin rumbo y, solo por azar, más pasan hacia el vacío.' }],
+      },
+      12: { pistas: ['Al final, ¿a cada lado le quedan las mismas partículas?'] },
+      13: q('Una célula tiene más sal adentro que afuera. La membrana deja pasar el agua, no la sal. ¿Qué crees que hace el agua?', [
+        no('Sale, para llevarse la sal', 'La sal casi no cruza. Lo que se mueve es el agua. ¿Hacia dónde?'),
+        si('Entra'),
+        no('No se mueve', 'Hay una diferencia entre adentro y afuera. ¿Algo tiende a igualarla?'),
+      ], 'El agua busca lo salado. Mira.'),
+      14: { pistas: ['Busca los casos en que adentro hay más soluto que afuera.'] },
+      15: { pistas: ['La célula deja de hincharse cuando afuera y adentro quedan igual de salados.'] },
+      16: { antes: [{ solo: 'cero', di: 'Antes de mover: si afuera queda más salado que adentro, ¿hacia dónde irá el agua?' }] },
+      17: q('El agua destilada no tiene nada disuelto. ¿Crees que es más o menos concentrada que el interior de una célula?', [
+        no('Más concentrada, porque es agua pura', 'Concentración es cuánto soluto hay. ¿Cuánto tiene el agua destilada?'),
+        si('Menos concentrada'),
+        no('Igual de concentrada', 'Adentro la célula lleva sales. ¿El agua destilada también?'),
+      ]),
+      18: { pistas: ['Con 0 afuera y 5 adentro, ¿dónde hay más soluto? Hacia allá va el agua.'] },
+      19: q('Llevar una sustancia de donde hay poca a donde ya hay mucha. ¿Crees que eso le cuesta a la célula?', [
+        no('No, todo movimiento es gratis', 'Subir agua a un tanque en la azotea, ¿es gratis?'),
+        si('Sí, gasta energía'),
+        no('Solo si la sustancia es grande', 'El tamaño no es lo que cobra aquí. Fíjate en la dirección: ¿a favor o en contra?'),
+      ]),
+      20: { pistas: ['Busca el caso que va de menos a más.'] },
+      21: {
+        antes: [{ elige: 'La célula necesita mucho potasio adentro, más que afuera. Si apagas su energía, ¿qué crees que pasa?', opciones: [
+          no('Lo conserva igual', 'Sin nada que lo sostenga, ¿qué hace la difusión con las diferencias?'),
+          si('El potasio se reparte hasta quedar igual'),
+          no('Entra todavía más', 'Meter más donde ya hay mucho va en contra. ¿Puede pasar sin energía?'),
+        ], bien: 'Por eso hay una bomba. Mira.' }],
+        despues: [{ vamos: 21, otra: 'Es como sacar agua de un bote que tiene un hueco: mientras echas baldes, el bote se sostiene; si paras, el agua vuelve a igualarse.' }],
+      },
+      22: { antes: [{ solo: 'cero', di: 'Recuerda: acumular donde ya hay más es ir en contra. Necesitas más energía mientras más diferencia quieras.' }] },
+      23: q('Un glóbulo rojo y una célula de tomate se meten en agua pura. Entra agua a los dos. ¿Cuál crees que puede reventar?', [
+        no('El de tomate, porque es más grande', 'El tamaño no lo decide. ¿Cuál tiene una caja dura por fuera?'),
+        si('El glóbulo rojo'),
+        no('Ninguno: el agua no rompe nada', 'Infla un globo con agua sin parar. ¿Qué pasa al final?'),
+      ]),
+      24: { pistas: ['¿Cuál de las dos tiene pared?'] },
+      25: q('Una célula está en un líquido igual de concentrado que su interior. ¿Qué crees que hace el agua?', [
+        no('Se queda quieta: no cruza', 'Las moléculas de agua nunca paran de moverse. ¿Dejan de chocar con la membrana?'),
+        si('Entra tanta como sale'),
+        no('Entra, porque la célula la necesita', 'La célula no chupa el agua. Mira si hay diferencia de concentración.'),
+      ], 'Esa es una idea que engaña mucho. Mira.'),
+      26: { pistas: ['¿Dónde quedó más soluto: dentro de la fresa o en el azúcar de afuera?'] },
+      27: q('Una rodaja de pepino pasa de 20 a 23 gramos. ¿Qué crees que es su cambio en porcentaje?', [
+        no('3 %', 'Ganó 3 gramos, sí, pero ¿3 de cuántos? Compara con lo que pesaba al comienzo.'),
+        si('15 %'),
+        no('23 %', 'Eso es lo que pesa ahora, no lo que cambió. Primero resta.'),
+      ]),
+      28: {
+        antes: [{ solo: 'cero', di: 'El truco: resta para saber cuánto cambió y divide entre la masa del comienzo, no la del final.' }],
+        pistas: ['Perdió 50 − 44 gramos.', 'Ahora divide eso entre 50 y pásalo a porcentaje.'],
+      },
+      29: q('Le echas sal a una tajada de berenjena y se ablanda. ¿Qué crees que pasó?', [
+        no('La sal entró a las células y las infló', 'Si se inflaran, se pondría firme, no blanda. ¿La sal cruza fácil la membrana?'),
+        si('Salió agua de sus células'),
+        no('La sal gastó energía de la berenjena', 'La ósmosis no cobra energía. Mira hacia dónde quedó más soluto.'),
+      ], 'Es el primer error de la lista. Hay otros dos.'),
+      30: { pistas: ['Revisa qué cruza la membrana, si el agua se detiene alguna vez y si la ósmosis cuesta.'] },
+      31: q('Alguien dice que una tajada de zanahoria en agua muy salada gana masa. ¿Qué decides tú primero?', [
+        no('Gana masa: la sal pesa', 'La sal casi no cruza. ¿Hacia dónde va el agua si afuera está más salado?'),
+        si('Pierde masa: el agua sale'),
+        no('No cambia: la zanahoria es dura', 'La pared aguanta, pero el agua sí cruza. Mira dónde hay más soluto.'),
+      ], 'Decidido eso, solo queda revisar el «porque».'),
+      32: { pistas: ['El mango seco está muy concentrado por dentro.', 'Revisa también que la razón no diga algo falso, como que gasta energía.'] },
+      34: { antes: [{ solo: 'cero', di: 'Escoge la respuesta que va en contra del cambio: si sube la temperatura, lo que la baje.' }] },
+    },
+    final: { elige: 'Para cerrar: después de un rato en la piscina, tus dedos se arrugan. Tu piel guarda más sales que el agua de la piscina. ¿Qué crees que pasó?', opciones: [
+      no('Salió agua de la piel', 'Afuera hay menos soluto que adentro. ¿Hacia dónde va el agua?'),
+      no('Entró cloro y gastó energía', 'La ósmosis es pasiva, sin gasto. Mira solo dónde hay más soluto.'),
+      si('Entró agua a la piel'),
+    ], bien: 'Membrana que escoge, agua que va a lo más concentrado y energía solo para ir en contra.' },
+    nota: 'Lo de los dedos es una forma sencilla de verlo: también influye el sistema nervioso. La membrana real tiene muchas más puertas que las dibujadas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-celula-2.js
+// Clase con tutor de icf-cn-celula-2 (niveles de organización, sistemas, homeostasis, insulina, CO₂ y riñón). Las preguntas
+// parten de ideas previas reales: «homeostasis es que nada cambie», «la insulina sube el azúcar», «el CO₂ es aire que sobró».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-celula-2'] = {
+    saludo: 'Hoy vas a entender cómo tu cuerpo se mantiene a 37 grados aunque afuera haga frío o calor, y cómo baja el azúcar después del almuerzo.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Muchas células de músculo juntas, todas parecidas. ¿Qué crees que forman?', [
+        no('Un órgano', 'Un órgano junta varias clases de tejido, como el corazón. ¿Aquí hay varias clases o una sola?'),
+        si('Un tejido'),
+        no('Un sistema', 'Un sistema es un equipo de órganos. Estamos todavía en un nivel más pequeño.'),
+      ], 'Mira cómo se arman los niveles.'),
+      2: { pistas: ['Pregunta de cada cosa: ¿es una capa de células, una pieza o un equipo de piezas?'] },
+      3: q('¿A qué sistema crees que pertenecen los riñones?', [
+        no('Al digestivo, porque tienen que ver con la orina', 'El digestivo rompe la comida. Los riñones trabajan con la sangre. ¿Qué le hacen?'),
+        si('Al excretor: filtran la sangre'),
+        no('Al circulatorio, porque reciben sangre', 'Casi todo órgano recibe sangre. Piensa en su tarea propia.'),
+      ]),
+      4: { pistas: ['Piensa qué hace cada órgano: romper comida, filtrar sangre o tomar aire.'] },
+      5: q('Comes una arepa. ¿Cómo crees que llega a tus células el azúcar que trae?', [
+        no('La arepa entera pasa a la sangre', 'Una arepa no cabe por un vaso sanguíneo. ¿Qué tiene que pasarle antes?'),
+        si('Se corta en glucosas que la sangre reparte'),
+        no('Se queda en el estómago y desde ahí da energía', 'El estómago no alimenta directamente a tus pies. ¿Quién lleva las cosas a todo el cuerpo?'),
+      ]),
+      6: { pistas: ['Recuerda de dónde viene la glucosa y quién la lleva por el cuerpo.'] },
+      7: q('Después de almorzar, tu azúcar en la sangre sube. ¿Crees que eso es un problema?', [
+        no('Sí: el cuerpo debe mantenerlo siempre igual', 'Ni respirando lo mantienes todo quieto. ¿Qué importa más: que no suba o que vuelva?'),
+        si('No, si después vuelve a su valor'),
+        no('No: el azúcar puede quedarse alto sin pasar nada', 'Demasiada glucosa por mucho tiempo daña vasos y nervios. Algo tiene que regresarla.'),
+      ], 'Esa es la clave de esta lección.'),
+      8: { pistas: ['Busca la persona cuya temperatura de una hora después no es la del comienzo.'] },
+      9: {
+        antes: [{ elige: 'Abres la nevera y entra calor. ¿Qué crees que hace el termostato?', opciones: [
+          no('Calienta más, para seguir el cambio', 'Si siguiera el cambio, la nevera se calentaría sin parar. ¿Para qué tendría motor?'),
+          si('Enciende el motor hasta volver a la meta'),
+          no('Nada, espera a que se enfríe sola', 'Con la puerta abierta muchas veces, ¿se enfriaría sola? Algo tiene que responder.'),
+        ], bien: 'Tu cuerpo funciona igual.' }],
+        despues: [{ vamos: 9, otra: 'Piensa en un conductor en una carretera: si el carro se va a la derecha, gira a la izquierda; cuando vuelve al centro, deja el timón quieto.' }],
+      },
+      10: { pistas: ['La respuesta que corrige va en contra del cambio. Subió: ¿qué lo baja?'] },
+      11: q('Hace frío y empiezas a tiritar. ¿Qué crees que es el tiritar?', [
+        no('El cambio que causa el frío', 'El cambio fue la temperatura que bajó. Tiritar vino después. ¿Qué papel cumple?'),
+        si('La respuesta del cuerpo'),
+        no('La señal de que algo está dañado', 'Tiritar es útil: los músculos que tiemblan producen calor. ¿Para qué lo haría?'),
+      ]),
+      12: { pistas: ['Ordénalo: algo detecta, algo actúa y algo corrige.'] },
+      13: {
+        antes: [{ elige: 'Una hormona viaja por la sangre a todo el cuerpo. ¿Qué células crees que le responden?', opciones: [
+          no('Todas, porque les llega a todas', 'Una carta pasa por todo el barrio, pero ¿quién la abre?'),
+          si('Solo las que tienen su receptor'),
+          no('Solo las de la glándula que la hizo', 'La glándula la suelta para que viaje lejos. ¿Para qué la mandaría por la sangre?'),
+        ], bien: 'Mira el recorrido.' }],
+        despues: [{ vamos: 13, otra: 'Es como una emisora de radio: todos los hogares reciben la señal, pero solo la escucha quien tiene el radio encendido en esa estación.' }],
+      },
+      14: { pistas: ['Empieza en el órgano que la suelta y termina en la cerradura de la célula.'] },
+      15: {
+        antes: [{ elige: 'Comes y la glucosa sube. El páncreas suelta insulina. ¿Qué crees que hace la insulina?', opciones: [
+          no('Sube todavía más la glucosa', 'Se oye junto a la diabetes, pero piensa en el termostato: ¿la respuesta sigue el cambio o va en contra?'),
+          si('Hace que las células tomen la glucosa'),
+          no('Destruye la glucosa en la sangre', 'La glucosa es combustible: botarla sería un desperdicio. ¿A dónde le conviene llevarla?'),
+        ], bien: 'Mira el ciclo completo.' }],
+        despues: [{ vamos: 15, otra: 'Piensa en un portero: cuando llega mucha gente a la calle, abre las puertas del edificio. Cuando la calle se vacía, las cierra.' }],
+      },
+      16: { pistas: ['Avanza con calma: mira cuándo la curva vuelve cerca de su valor de ayunas.'] },
+      17: { antes: [{ solo: 'cero', di: 'Antes de mover: si la llave que abre las células no está, ¿qué le pasa a la glucosa que queda en la sangre?' }] },
+      18: q('Los pulmones toman oxígeno del aire. ¿Cómo crees que llega a un músculo de tu pierna?', [
+        no('Baja solo por dentro del cuerpo', 'El aire no se cuela entre los músculos. ¿Qué viaja por todo el cuerpo?'),
+        si('Lo lleva la sangre'),
+        no('Por el sistema digestivo', 'El digestivo maneja comida, no aire. ¿Qué sistema reparte?'),
+      ]),
+      19: { pistas: ['Uno toma el oxígeno del aire; ¿quién lo lleva al resto?'] },
+      20: {
+        antes: [{ elige: 'Empiezas a trotar y respiras más rápido. ¿Por qué crees que pasa?', opciones: [
+          no('Porque el CO₂ es aire que no alcanzaste a usar', 'El CO₂ no es aire sobrante: lo fabrican tus células. ¿Qué hacen más cuando corres?'),
+          si('Porque tus células producen más CO₂ y hay que sacarlo'),
+          no('Porque los pulmones se cansan', 'Un pulmón cansado respiraría más lento, no más rápido. Busca qué cambió en las células.'),
+        ], bien: 'Mira de dónde sale.' }],
+        despues: [{ vamos: 20, otra: 'Es como una cocina: entre más ollas se prenden, más humo sale y más rápido hay que encender el extractor.' }],
+      },
+      21: { pistas: ['Cada respiración saca una cantidad fija. ¿Cuántas hacen falta para sacar 4 porciones?'] },
+      22: q('Pasas un día de calor sin beber. ¿Cómo crees que sale tu orina?', [
+        no('Abundante, para limpiar más', 'Si tu sangre perdió agua, ¿conviene botar mucha más?'),
+        si('Poca y oscura'),
+        no('Igual que siempre', 'El riñón no es un tubo fijo: responde. Recuerda el termostato.'),
+      ]),
+      23: { pistas: ['Al sudar, la sangre perdió agua. ¿Conviene soltar más o guardar?'] },
+      24: q('El corazón pasa de 80 a 100 latidos por minuto. ¿En qué porcentaje crees que subió?', [
+        no('20 %', 'Subió 20, pero ¿20 de cuántos? El porcentaje compara con el valor de antes.'),
+        si('25 %'),
+        no('80 %', 'Eso era el valor de antes, no lo que cambió. Primero resta.'),
+      ]),
+      25: {
+        antes: [{ solo: 'cero', di: 'Resta para saber cuánto subió y divide entre el valor de antes, 80, no entre el de después.' }],
+        pistas: ['Subió 104 − 80.', 'Ahora divide eso entre 80 y pásalo a porcentaje.'],
+      },
+      26: q('Una amiga dice: «homeostasis es que nada cambie dentro del cuerpo». ¿Qué le responderías?', [
+        no('Tiene razón: todo se mantiene fijo', 'Recuerda la glucosa después del almuerzo: subió. ¿Eso rompió la homeostasis?'),
+        si('Los valores cambian, pero el cuerpo los devuelve'),
+        no('Tiene razón, salvo cuando hay fiebre', 'No es solo la fiebre: cada comida y cada carrera mueven algo. Piensa en lo que importa.'),
+      ], 'Es la primera confusión. Mira las otras dos.'),
+      27: { pistas: ['Revisa qué hace la insulina, de dónde sale el CO₂ y por dónde viaja una hormona.'] },
+      28: q('Una persona pasa de un cuarto frío a uno caliente. ¿Cómo crees que se ve en su temperatura que mantiene el equilibrio?', [
+        no('Sube y baja igual que la del cuarto', 'Eso sería seguir al ambiente, como un termómetro de pared. ¿Para qué regularía?'),
+        si('Cambia muy poco, cerca de su valor'),
+        no('Se queda en un valor nuevo más alto', 'Si sube y no vuelve, ¿se corrigió el cambio?'),
+      ]),
+      29: { pistas: ['¿Cuál de los dos animales se mantiene estable aunque cambie el sol?'] },
+      30: { antes: [{ solo: 'cero', di: 'En la montaña cada vuelta de sangre trae menos oxígeno. Piensa qué se gana si da más vueltas.' }] },
+      31: { pistas: ['Las células producen 3 porciones por cada 12 respiraciones que sacan 1.'] },
+    },
+    final: { elige: 'Para cerrar: un niño corre mucho al sol. Suda, respira rápido y orina poco. ¿Qué tienen en común esas tres cosas?', opciones: [
+      no('Son señales de que está enfermo', 'Son respuestas normales y útiles. ¿Hacia dónde llevan su cuerpo?'),
+      si('Son respuestas que devuelven su interior a la meta'),
+      no('Las hace el sistema digestivo', 'Las hacen la piel, los pulmones y el riñón. Lo común no es el órgano: es para qué sirven.'),
+    ], bien: 'Niveles, sistemas en equipo y un cuerpo que corrige cada cambio: eso es homeostasis.' },
+    nota: 'Los números de glucosa, latidos y respiraciones son ejemplos redondos. La regulación real usa varias hormonas y nervios a la vez.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-celula-3.js
+// Clase con tutor de icf-cn-celula-3 (ADN, transcripción, código genético y mutaciones). Las preguntas parten de ideas
+// previas reales: «el ADN sale al ribosoma», «toda mutación daña», «cada letra es un aminoácido», «cada célula tiene otro ADN».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-celula-3'] = {
+    saludo: 'Hoy vas a ver cómo cuatro letras guardadas en el núcleo terminan siendo tu pelo, tu sangre y tus enzimas. Yo pregunto y tú predices.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Una proteína es una cadena de aminoácidos. ¿Qué crees que decide el trabajo que hace?', [
+        no('Su tamaño: las grandes hacen más', 'Una llave enorme no abre una puerta si sus dientes no encajan. ¿Qué importa más que el tamaño?'),
+        si('Su forma, que sale del orden de la cadena'),
+        no('El color que tiene', 'Las proteínas no trabajan por su color. Piensa en por qué una llave abre una cerradura y otra no.'),
+      ], 'Mira la cadena.'),
+      2: { pistas: ['Piensa en una llave: primero cómo quedó hecha, después qué abre.'] },
+      3: q('Tu ADN está escrito con letras. ¿Cuántas letras distintas crees que usa?', [
+        no('Las 27 del alfabeto', 'Es un código mucho más sencillo que el idioma. ¿Te sorprendería que fueran muy pocas?'),
+        si('Solo cuatro'),
+        no('Veinte, una por aminoácido', 'Veinte son los aminoácidos, pero el ADN los escribe combinando unas pocas letras.'),
+      ]),
+      4: { pistas: ['La A siempre va con la T. ¿Cuál queda para la G?'] },
+      5: q('Una tira del ADN tiene una G en un punto. ¿Qué crees que hay enfrente, en la otra tira?', [
+        no('Otra G', 'Los peldaños son parejas que encajan como piezas distintas. ¿Dos piezas iguales encajan?'),
+        si('Una C'),
+        no('Cualquier letra', 'Si fuera cualquiera, no se podría copiar el ADN sin errores. Las parejas son fijas.'),
+      ], 'Por eso una tira dice cómo es la otra.'),
+      6: { pistas: ['Ve de a una letra: ¿qué va frente a C? ¿y frente a A?'] },
+      7: {
+        antes: [{ elige: 'El ADN está en el núcleo y las proteínas se fabrican afuera. ¿Qué crees que sale del núcleo?', opciones: [
+          no('El ADN entero', 'Sacar el recetario original lo expone a dañarse. ¿Qué harías con un libro valioso de la biblioteca?'),
+          si('Una copia de una receta'),
+          no('La proteína ya hecha', 'El núcleo guarda instrucciones; no es una fábrica de proteínas. ¿Quién lleva la instrucción afuera?'),
+        ], bien: 'Mira cómo se copia.' }],
+        despues: [{ vamos: 7, otra: 'Es como fotocopiar una página de un libro que no se presta: el libro se queda y tú te llevas la hoja a la cocina.' }],
+      },
+      8: { pistas: ['Ojo: la A del ADN no se copia como T.'] },
+      9: q('El ADN dice A. ¿Qué letra crees que pone el ARN enfrente?', [
+        no('T, como en el ADN', 'El ARN tiene una diferencia en sus letras. Una de las cuatro la cambia por otra.'),
+        si('U'),
+        no('A, la misma', 'La copia no repite la letra: pone su pareja. ¿Cuál es la pareja de la A en el ARN?'),
+      ]),
+      10: { antes: [{ solo: 'cero', di: 'Ve letra por letra: C da G, A da U, T da A y G da C. En el ARN nunca queda una T.' }] },
+      11: q('El ribosoma lee la copia y arma la proteína. ¿Quién crees que le trae los aminoácidos?', [
+        no('El ADN', 'El ADN se quedó en el núcleo. ¿Puede estar en dos sitios a la vez?'),
+        si('Otro ARN, el de transferencia'),
+        no('Llegan solos y se pegan', 'Si llegaran al azar, la proteína saldría revuelta. Alguien tiene que reconocer cada trío.'),
+      ]),
+      12: { pistas: ['Uno es la copia, otro la máquina y otro el que trae piezas.'] },
+      13: {
+        antes: [{ elige: 'Un ARN tiene 9 letras. ¿Cuántos aminoácidos crees que indica?', opciones: [
+          no('9: uno por letra', 'Con 4 letras solo saldrían 4 aminoácidos distintos, y hay 20. ¿Cómo se forman más?'),
+          si('3'),
+          no('4: uno por tipo de letra', 'El tipo de letra no cuenta: se cuentan grupos. ¿De a cuántas letras?'),
+        ], bien: 'Mira la lectura.' }],
+        despues: [{ vamos: 13, otra: 'Piensa en un mensaje donde cada palabra tiene tres letras exactas: «SOL ARO PAN». Lees palabra por palabra, no letra por letra.' }],
+      },
+      14: { pistas: ['Divide las letras entre 3.'] },
+      15: q('Hay 64 codones y solo 20 aminoácidos. ¿Qué crees que pasa?', [
+        no('Sobran codones que no sirven', 'Casi ninguno sobra. Si hay más palabras que cosas, ¿qué puede pasar con algunas palabras?'),
+        si('Varios codones indican el mismo aminoácido'),
+        no('Cada codón da un aminoácido distinto', 'Con 64 codones y 20 aminoácidos no alcanza para uno distinto cada uno.'),
+      ], 'Y algunos tienen otro oficio.'),
+      16: { pistas: ['Prueba cambiando la letra del medio.'] },
+      17: { pistas: ['Cambia solo la tercera y mira el nombre que aparece.'] },
+      18: q('En un gen, el codón GAA cambia a GAG, que indica el mismo aminoácido. ¿Qué le pasa a la proteína?', [
+        no('Se daña: toda mutación daña', 'Si el aminoácido es el mismo, ¿cambió algo en la cadena?'),
+        si('Queda igual'),
+        no('Se corta en ese punto', 'Cortarse pasa con una señal de pare. ¿GAG lo es?'),
+      ]),
+      19: { pistas: ['Un cambio afecta un solo codón; el otro corre todos los que siguen.'] },
+      20: {
+        antes: [{ elige: 'En un mensaje se quita la cuarta letra. ¿Qué crees que pasa con los aminoácidos?', opciones: [
+          no('Cambia solo uno', 'Si quitas una letra, ¿cómo quedan armados los grupos de tres que siguen?'),
+          si('Cambian todos desde ese punto'),
+          no('Nada: falta una letra, no importa', 'Lee «SOL ARO PAN» quitando la O: «SLA ROP AN». ¿Dice lo mismo?'),
+        ], bien: 'Míralo en el mensaje.' }],
+        despues: [{ vamos: 20, otra: 'Es como abotonar una camisa: si te saltas un ojal arriba, todos los botones de abajo quedan corridos.' }],
+      },
+      21: { pistas: ['Cuenta los aminoácidos distintos desde la letra 4 hasta el final.'] },
+      22: q('En la anemia falciforme cambia una sola letra del gen de la hemoglobina. ¿Qué crees que pasa?', [
+        no('Nada, una letra es muy poco', 'A veces una letra sí basta: depende del codón nuevo. ¿Indica el mismo aminoácido?'),
+        si('Cambia un aminoácido y el glóbulo se deforma'),
+        no('Desaparece toda la sangre', 'Los glóbulos siguen ahí, pero con algo distinto. Piensa en la forma de la proteína.'),
+      ]),
+      23: { antes: [{ solo: 'cero', di: 'Primero copia el ADN a ARN letra por letra. Después busca qué aminoácido indica ese trío.' }] },
+      24: q('Una neurona y una célula de tu piel. ¿Crees que tienen el mismo ADN?', [
+        no('No, cada órgano tiene su ADN', 'Todas tus células vienen de una sola. ¿De dónde sacarían otro libro?'),
+        si('Sí, pero leen recetas distintas'),
+        no('Sí, y por eso hacen lo mismo', 'Una neurona no fabrica uñas. Si el libro es el mismo, ¿qué cambia?'),
+      ]),
+      25: { pistas: ['Las dos vienen de la misma primera célula. ¿Qué es distinto entonces?'] },
+      26: q('Un compañero dice: «el ADN viaja hasta el ribosoma». ¿Qué le dirías?', [
+        no('Tiene razón: el ribosoma lo lee', 'El ribosoma lee algo, sí. ¿Es el original o la copia?'),
+        si('No: el ADN se queda y viaja su copia'),
+        no('Tiene razón, pero solo en bacterias', 'Aquí hablamos de células con núcleo. Recuerda la fotocopia.'),
+      ], 'Es la primera confusión. Mira las otras.'),
+      27: { pistas: ['Revisa qué sale del núcleo, qué letra usa el ARN en vez de T y cómo se cuentan los aminoácidos.'] },
+      28: q('El ADN dice TAC. ¿Qué crees que dice su ARN?', [
+        no('TAC', 'Copiar no es repetir: cada letra pone su pareja.'),
+        no('ATG', 'Vas bien con las parejas, pero revisa: ¿el ARN usa T?'),
+        si('AUG'),
+      ]),
+      29: { pistas: ['Revisa tres cosas: parejas, nada de T y contar de tres en tres.'] },
+      31: { antes: [{ solo: 'cero', di: 'Cada hijo recibe una copia de cada progenitor. Haz el cuadro con las dos copias de uno arriba y las del otro al lado.' }] },
+    },
+    final: { elige: 'Para cerrar: en un gen se quita una sola letra al comienzo. ¿Qué es lo más probable para su proteína?', opciones: [
+      no('Cambia un solo aminoácido', 'Quitar no es cambiar. ¿Cómo quedan los tríos que siguen?'),
+      si('Cambian casi todos sus aminoácidos'),
+      no('Queda igual: hay codones de repuesto', 'Los codones repetidos ayudan cuando una letra cambia, no cuando se corre toda la lectura.'),
+    ], bien: 'ADN, copia en ARN, lectura de tres en tres y mutaciones que pesan distinto: ya lees un gen.' },
+    nota: 'Se simplificó: el ADN real tiene partes que no son recetas y la célula corrige muchos errores. El ribosoma empieza a leer en un codón de inicio.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-cts-1.js
+// Clase con tutor de icf-cn-cts-1 (microbios, vacunas y antibióticos, resistencia, riesgo por cada cien, protección de grupo y
+// placebo). Las predicciones salen de la droguería y del barrio; los errores son las ideas previas típicas: «el antibiótico sirve
+// para la gripa», «el remedio crea la resistencia», «más enfermos vacunados = la vacuna falla».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-cts-1'] = {
+    saludo: 'Hoy vas a saber cuándo sirve un antibiótico, por qué una vacuna te protege aunque no te la pongan a ti y cómo leer un dato de salud sin que te engañen.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Tienes gripa y alguien te ofrece un antibiótico. ¿Te sirve?', [
+        no('Sí: el antibiótico cura cualquier infección', 'Los microbios no son todos iguales. ¿Qué causa la gripa: una bacteria o un virus?'),
+        si('No: la gripa es de virus'),
+        no('Sí, pero solo si es fuerte', 'No es cuestión de dosis. El antibiótico ataca algo que el virus no tiene.'),
+      ], 'Conocer al microbio dice qué remedio sirve.'),
+      1: { antes: [{ solo: 'cero', di: 'Los pájaros comen al que más se nota. En pasto verde, ¿cuál se nota más: el pardo o el verde?' }] },
+      3: q('¿Cuál de estos se puede multiplicar solo, sin meterse en una célula?', [
+        no('Un virus', 'Un virus es apenas un paquete de instrucciones: necesita una fábrica ajena para copiarse.'),
+        si('Una bacteria'),
+        no('Los dos', 'Uno de ellos no es una célula completa. ¿Puede algo así crecer por su cuenta?'),
+      ]),
+      4: { pistas: ['La tuberculosis y la infección de una herida tienen algo en común.'] },
+      5: q('Una vacuna, ¿cuándo te sirve?', [
+        no('Cuando ya estás enfermo, para curarte', 'Una vacuna entrena a las defensas. ¿Sirve entrenar cuando el partido ya empezó?'),
+        si('Antes de que llegue el microbio'),
+        no('Solo contra bacterias', 'Las hay contra virus, como la del sarampión. Lo que solo sirve contra bacterias es otra cosa.'),
+      ]),
+      6: { pistas: ['La varicela es de virus: ¿qué remedio no le hace nada?'] },
+      7: {
+        antes: [{ elige: 'Usas un antibiótico muchas veces y deja de servir. ¿Qué pasó?', opciones: [
+          no('El antibiótico volvió fuertes a las bacterias', 'El remedio no les enseña nada. Piensa en las pocas que ya aguantaban desde antes.'),
+          si('Sobrevivieron las que ya resistían y se multiplicaron'),
+          no('El cuerpo se acostumbró al remedio', 'El que cambió no fue tu cuerpo sino la población de bacterias. ¿Cuáles quedaron?'),
+        ], bien: 'Mira cómo pasa, uso tras uso.' }],
+        despues: [{ vamos: 7, otra: 'Es como fumigar un jardín: las pocas plagas que aguantan el veneno quedan solas y llenan el jardín. El veneno no las creó, las escogió.' }],
+      },
+      8: { pistas: ['Cada uso deja vivas a las resistentes, que vuelven a crecer.'] },
+      9: q('Con cinturón hubo 5 heridos de 500 personas; sin cinturón, 3 de 20. ¿Dónde fue mayor el riesgo?', [
+        no('Con cinturón: hubo 5 y no 3', 'Los grupos no son del mismo tamaño. ¿Qué parte de cada grupo se hirió?'),
+        si('Sin cinturón'),
+        no('Igual: la diferencia es pequeña', 'Divide cada número entre su grupo y compara.'),
+      ]),
+      10: { antes: [{ solo: 'cero', di: 'Riesgo es casos entre personas del grupo. Haz las dos divisiones antes de comparar.' }] },
+      11: {
+        antes: [{ elige: 'Con toldillo, 6 de 200 enfermaron de dengue; sin toldillo, 9 de 50. ¿Cuántas veces mayor fue el riesgo sin toldillo?', opciones: [
+          no('1.5 veces: 9 contra 6', 'Comparaste los casos sin mirar el tamaño de los grupos. Pasa cada uno a «por cada cien».'),
+          si('6 veces'),
+          no('4 veces: 200 contra 50', 'Comparaste el tamaño de los grupos, no el riesgo. ¿Cuántos de cada cien se enfermaron?'),
+        ], bien: 'Mira la cuenta por cada cien.' }],
+        despues: [{ vamos: 11, otra: 'Es como comparar dos equipos por goles por partido: uno metió 30 en 30 partidos y otro 20 en 10. El segundo mete el doble, aunque tenga menos goles.' }],
+      },
+      12: { pistas: ['Saca el riesgo de A por cada cien.', 'Un cuarto de ese riesgo, en 300 personas, ¿cuántos casos son?'] },
+      13: q('Te cae una pelota en la mano y quieren ver si se fracturó un hueso. ¿Qué se usa?', [
+        no('Una ecografía', 'La ecografía sirve para tejidos blandos, como ver a un bebé. ¿Qué atraviesa la carne y se frena en el hueso?'),
+        si('Rayos X'),
+        no('Un termómetro', 'El termómetro mide la temperatura, no muestra por dentro.'),
+      ], 'Cada técnica ve algo y tiene su cuidado.'),
+      15: q('En un barrio casi todos están vacunados. Llega un enfermo. ¿Qué pasa con los pocos sin vacuna?', [
+        no('Se enferman todos', 'Para llegar a ellos, el virus tiene que pasar por otros primero. ¿Por quién pasa?'),
+        si('Quedan más protegidos de lo que estarían solos'),
+        no('No les pasa nada nunca', 'Protegidos no es lo mismo que invencibles: si el enfermo los toca directo, pueden enfermarse.'),
+      ]),
+      16: { antes: [{ solo: 'cero', di: 'El enfermo contagia a quien tenga cerca. Si casi todos a su alrededor están vacunados, ¿a quién le pasa el virus?' }] },
+      17: q('Un microbio A contagia a 4 por enfermo y el sarampión a unas 15. ¿Cuál necesita más gente vacunada para apagarse?', [
+        no('A, porque es más común', 'Lo que cuenta es a cuántos contagia cada enfermo. ¿Cuál pasa a más gente?'),
+        si('El sarampión'),
+        no('Los dos lo mismo: el 80 %', 'Con 80 % vacunado, uno que contagia a 15 todavía encuentra a 3 sin vacuna. ¿Basta?'),
+      ]),
+      18: { pistas: ['Para que se apague, cada enfermo debe contagiar a menos de uno.', 'Si contagia a 5, ¿qué parte de esos 5 debe estar vacunada para que quede menos de 1?'] },
+      19: {
+        antes: [{ elige: 'Con un remedio mejoraron 70 de cada 100. ¿Puedes decir que el remedio sirvió en esos 70?', opciones: [
+          no('Sí: todos mejoraron por el remedio', 'Mucha gente mejora sola o por confiar en la pastilla. ¿Cómo lo sabrías sin comparar?'),
+          si('No sin un grupo con placebo'),
+          no('No: el remedio no sirve', 'Tampoco se puede decir eso sin comparar. Falta un dato.'),
+        ], bien: 'Mira cómo se mide con placebo.' }],
+        despues: [{ vamos: 19, otra: 'Es como saber si un abono funciona: siembras dos matas iguales, a una le echas abono y a la otra no. La diferencia es el abono.' }],
+      },
+      20: { pistas: ['300 de 400 y 220 de 400: pásalos a porcentaje.'] },
+      21: q('Hubo 12 enfermos entre 600 vacunados y 8 entre 40 sin vacunar. Alguien dice: «la vacuna falla». ¿Qué le respondes?', [
+        no('Tiene razón: hubo más enfermos vacunados', 'Eran muchos más vacunados. Mira qué parte de cada grupo se enfermó.'),
+        si('El riesgo fue mucho mayor sin vacuna'),
+        no('Ninguna vacuna protege', 'Proteger no es garantizar cero casos. Compara por cada cien.'),
+      ], 'Esa y otras dos trampas.'),
+      23: q('De 200 que se lavaban las manos se enfermaron 6; de 50 que no, 8. ¿Qué concluyes?', [
+        no('Lavarse no sirve: hubo enfermos', 'Proteger no es garantizar cero enfermos. Compara la parte de cada grupo.'),
+        no('Los que no se lavaban se enfermaron más en total', 'En total fueron 8 contra 6, cierto, pero los grupos son distintos. ¿Y por cada cien?'),
+        si('Sin lavarse, el riesgo fue más de cinco veces mayor'),
+      ]),
+      24: { pistas: ['Si los dos grupos duraron lo mismo, ¿qué aportó el jarabe?'] },
+    },
+    final: { elige: 'Para cerrar: un anuncio dice «con nuestra pastilla se curó el 80 %». ¿Qué te falta saber para creerle?', opciones: [
+      no('Nada: 80 % es mucho', 'Mucha gente mejora sola. ¿Contra qué se comparó?'),
+      si('Cuántos mejoraron con un placebo'),
+      no('Si la pastilla es cara', 'El precio no dice si funciona. Lo que dice es una comparación.'),
+    ], bien: 'Saber quién causa la enfermedad, comparar por cada cien y medir contra un placebo: eso es leer salud con evidencia.' },
+    nota: 'Las cifras de contagio (4, 15) y el 95 % del sarampión son aproximados y varían según la población. La protección de grupo baja el riesgo, no lo vuelve cero.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-cts-2.js
+// Clase con tutor de icf-cn-cts-2 (recursos renovables, kWh, CO₂ en toneladas, efecto invernadero, residuos, huella de una casa y
+// costo-beneficio). Las predicciones salen del recibo de la luz, el bus y la basura del colegio; los errores son las ideas previas
+// típicas: «el efecto invernadero es puro daño», «el hueco de ozono calienta la Tierra», «kW y kWh son lo mismo», «renovable es gratis».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-cts-2'] = {
+    saludo: 'Hoy vas a leer el recibo de la luz, contar el CO₂ de una casa y pesar en una balanza lo bueno y lo malo de una tecnología. Yo pregunto, tú pruebas.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('En una hidroeléctrica, ¿qué hace que se produzca la electricidad?', [
+        no('El agua tiene electricidad guardada', 'El agua del río no te da corriente al tocarla. Algo tiene que moverse para que aparezca.'),
+        si('El agua cae y hace girar una turbina'),
+        no('Se quema el agua', 'El agua no arde. Piensa en la fuerza con que baja desde la represa.'),
+      ]),
+      1: { antes: [{ solo: 'cero', di: 'Del aire, el carbono pasa a los seres vivos cuando las plantas hacen fotosíntesis. Ese es el único lugar que lo saca del aire.' }] },
+      3: q('¿Por qué el petróleo es un recurso no renovable?', [
+        no('Porque contamina', 'Contaminar es otro problema. Lo que decide si es renovable es cuánto tarda en volver a formarse.'),
+        si('Porque tardó millones de años en formarse'),
+        no('Porque es caro', 'El precio sube y baja. La pregunta es si la naturaleza lo repone a tiempo.'),
+      ]),
+      4: { pistas: ['Si crecen 40 al año, ¿cuántos puedes talar sin bajar de 500?'] },
+      5: q('Los paneles solares no echan humo. ¿Tienen algún costo para el ambiente?', [
+        no('Ninguno: son limpios', 'No echan humo al funcionar, pero algo hay que hacer para fabricarlos y guardar la energía de noche.'),
+        si('Sí: fabricarlos y sus baterías exigen minerales'),
+        no('Sí: sueltan gases al calentarse', 'Un panel no quema nada. Mira más bien de dónde salen sus materiales.'),
+      ], 'Toda fuente tiene ventajas y costos.'),
+      7: {
+        antes: [{ elige: 'Una plancha de 1 000 W funciona 2 horas. ¿Cuánta energía gasta?', opciones: [
+          no('1 000 W', 'Eso es qué tan rápido gasta, no cuánto gastó. Falta tener en cuenta las horas.'),
+          si('2 kWh'),
+          no('0.5 kWh', 'Dividir diría que más tiempo prendida gasta menos. ¿Cuadra eso con el recibo?'),
+        ], bien: 'Potencia por tiempo. Mira.' }],
+        despues: [{ vamos: 7, otra: 'Los kW son como la velocidad de un carro y los kWh como los kilómetros recorridos: el recibo cobra el recorrido, no la velocidad.' }],
+      },
+      8: { pistas: ['En 30 días tiene que gastar 12 kWh: ¿cuánto por día?', 'A 0.1 kW, ¿cuántas horas dan esos kWh de cada día?'] },
+      9: q('Un bus suelta 4 500 kg de CO₂. ¿Cuántas toneladas son?', [
+        no('4 500 toneladas', 'Una tonelada son 1 000 kg. ¿Puede haber más toneladas que kilos?'),
+        si('4.5 toneladas'),
+        no('45 toneladas', 'Corriste la coma de más. ¿Cuántos grupos de mil caben en 4 500?'),
+      ]),
+      10: { antes: [{ solo: 'cero', di: 'Cada bloque es una tonelada, 1 000 kg. Mira cuántos miles hay en 7 500 y qué parte de bloque sobra.' }] },
+      11: {
+        antes: [{ elige: 'Sin gases de efecto invernadero, ¿cómo estaría la Tierra?', opciones: [
+          no('Más fresca y mejor', 'Esos gases guardan parte del calor del suelo. Sin ellos, ¿cuánto calor se quedaría?'),
+          si('Helada'),
+          no('Igual', 'Si no hicieran nada, nadie hablaría de ellos. ¿Qué hacen con el calor que devuelve el suelo?'),
+        ], bien: 'El problema no es que exista. Mira.' }],
+        despues: [{ vamos: 11, otra: 'Es como una cobija: una te abriga bien en la noche; cinco cobijas encima te hacen sudar. El problema es echarle cobijas de más.' }],
+      },
+      12: { pistas: ['¿Cuántos tramos de 10 km hay en 150 km?'] },
+      13: q('En una gráfica de barras, las líneas van de 40 en 40. Una barra queda justo en la mitad entre 80 y 120. ¿Cuánto vale?', [
+        no('90', 'La mitad de un tramo de 40 no es 10. ¿Cuánto es la mitad de 40?'),
+        si('100'),
+        no('80', 'Eso sería si la barra llegara a la línea de abajo. Está en la mitad.'),
+      ]),
+      14: { pistas: ['175 queda entre 150 y 200.'] },
+      15: q('¿Qué ayuda más al ambiente con las bolsas plásticas?', [
+        no('Reciclarlas', 'Reciclar ayuda, pero también gasta energía y agua. ¿Hay algo que evite la bolsa desde antes?'),
+        si('No pedirlas: llevar tu propia bolsa'),
+        no('Quemarlas', 'Quemarlas suelta humo y gases. Eso empeora las cosas.'),
+      ]),
+      16: { pistas: ['Reducir es que el residuo ni siquiera aparezca.'] },
+      17: q('Una cáscara de plátano, ¿a dónde va?', [
+        no('Al reciclaje con el plástico', 'El reciclaje es para materiales que se funden o se rehacen. La cáscara viene de un ser vivo.'),
+        si('Al compost'),
+        no('Con las pilas', 'Las pilas van aparte por sus sustancias peligrosas. Una cáscara no tiene eso.'),
+      ]),
+      19: q('Con la tabla de emisiones por kWh, ¿qué fuente sale en cero si se cuenta su fabricación?', [
+        no('La solar', 'No echa humo al funcionar, pero fabricar los paneles sí suelta gases. ¿Queda en cero?'),
+        no('La represa', 'Suelta poco gas, pero inunda tierra y su construcción gasta cemento.'),
+        si('Ninguna'),
+      ], 'Por eso «nada» es una trampa.'),
+      20: { antes: [{ solo: 'cero', di: 'kWh por gramos de cada kWh da gramos. Para pasar a kilos, divide entre 1 000.' }] },
+      21: {
+        antes: [{ elige: 'Una casa con bombillos LED, un televisor y una ducha eléctrica de 20 minutos al día. ¿Qué gasta más kWh al mes?', opciones: [
+          no('Los bombillos: están prendidos más horas', 'Muchas horas, pero de muy poca potencia. Multiplica potencia por horas antes de decidir.'),
+          no('El televisor', 'Gasta más que los bombillos, pero hay un aparato de 3 000 W en la lista.'),
+          si('La ducha, aunque se use poco'),
+        ], bien: 'Mira la cuenta de cada uno.' }],
+        despues: [{ vamos: 21, otra: 'Es como el gasto de un mes: un café diario parece poco, pero un almuerzo caro a la semana puede pesar más. Cuenta precio por veces.' }],
+      },
+      22: { pistas: ['Busca el aparato que más kWh gasta: ahí un pequeño cambio rinde más.', 'Hay que bajar 30 kWh al mes: prueba primero con el aparato más gastón y mira cuánto baja.'] },
+      23: q('Un bus eléctrico no echa humo en la calle. Para decidir si conviene, ¿qué haces?', [
+        no('Comprarlo: es eléctrico', 'Mirar solo lo bueno es mirar una columna. ¿Cuánto cuesta y qué pide su batería?'),
+        si('Poner beneficios y costos en una balanza'),
+        no('Descartarlo: es caro', 'Mirar solo lo malo también es mirar una columna. ¿Qué se gana con él?'),
+      ]),
+      24: { antes: [{ solo: 'cero', di: 'Beneficio es lo que se gana; costo, lo que se paga en plata o ambiente; corrección, lo que se hace después para bajar un costo.' }] },
+      25: q('¿Qué tiene que ver el hueco de la capa de ozono con el calentamiento global?', [
+        no('Es su causa principal', 'El ozono filtra los rayos ultravioleta, los que queman la piel. ¿Eso es lo mismo que guardar calor?'),
+        si('Muy poco: es otro problema'),
+        no('Por el hueco entra el calor', 'El calor lo guardan otros gases. El hueco deja pasar más ultravioleta, no más calor.'),
+      ], 'Esa y otras dos confusiones.'),
+      27: q('Se construye una represa y se inunda un bosque. ¿Cuál es la consecuencia más directa?', [
+        no('El río desaparece', 'El río sigue: solo se represa. Busca lo que pasa de inmediato.'),
+        no('Se acaba el oxígeno del planeta', 'Eso es exagerado y lejano. ¿Qué le pasa al bosque mismo?'),
+        si('El bosque queda bajo el agua y se pierde'),
+      ]),
+      28: { pistas: ['Reducir es que la botella ni siquiera llegue al colegio.'] },
+    },
+    final: { elige: 'Para cerrar: tu familia quiere bajar la huella de carbono de la casa. ¿Qué tiene más efecto?', opciones: [
+      no('Desconectar los bombillos LED', 'Gastan muy poquitos kWh. Busca el aparato de mayor potencia por horas.'),
+      si('Acortar la ducha eléctrica'),
+      no('Apagar el televisor un día al mes', 'Un día al mes es muy poco tiempo. Piensa en lo que gasta más cada día.'),
+    ], bien: 'Potencia por horas, la fuente que la produce y la balanza de costos: ya decides con datos.' },
+    nota: 'Las emisiones por kWh y por kilómetro van redondeadas. El «18 bajo cero» sin efecto invernadero es un promedio del planeta.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-cts-3.js
+// Clase con tutor de icf-cn-cts-3 (evidencia, placebo y grupo control, buen experimento, muestras, correlación y causa, azar y
+// conflicto de interés). Las predicciones salen de anuncios, cadenas de WhatsApp y la playa; los errores son las ideas previas
+// típicas: «a mí me sirvió, luego sirve», «si van juntos, uno causa al otro» y «9 de cada 10 es prueba suficiente».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-cts-3'] = {
+    saludo: 'Hoy vas a aprender a no tragarte cualquier dato: qué es una prueba de verdad, para qué sirve un placebo y por qué ir juntos no es lo mismo que causar.',
+    salta: { repaso: [0, 1, 2] },
+    pasos: {
+      0: q('Tu vecina dice: «ese jarabe a mí me curó la tos». ¿Eso prueba que el jarabe sirve?', [
+        no('Sí: ella lo vivió', 'Ella puede decir la verdad, pero la tos también se quita sola. ¿Cómo sabrías qué la curó?'),
+        si('No: es un caso suelto, sin comparar'),
+        no('Sí, si lo dicen muchas personas', 'Mil casos sin compararse con nadie siguen sin decir qué habría pasado sin el jarabe.'),
+      ], 'Una evidencia es otra cosa. Mira.'),
+      1: { antes: [{ solo: 'cero', di: 'Saca el riesgo de A por cada cien; la mitad de eso es el de B. Luego busca cuántos casos dan ese riesgo en 200 personas.' }] },
+      3: q('¿Cuál de estas frases se puede poner a prueba midiendo?', [
+        no('«El reguetón es la mejor música»', 'Eso es un gusto: no hay aparato que mida «lo mejor». Busca una que se pueda contar.'),
+        si('«Dormir poco baja las notas»'),
+        no('«Es injusto cobrar por el agua»', 'Eso es un juicio de valor. Se puede discutir, pero no se mide con una regla.'),
+      ], 'Y no toda prueba pesa igual.'),
+      4: { pistas: ['¿Hay números que alguien midió y comparó?'] },
+      5: q('Un anuncio muestra a cinco personas felices que bajaron de peso con un té. ¿Qué falla?', [
+        no('Nada: se ven los resultados', 'Solo se muestran los casos que salieron bien. ¿Y los que no bajaron?'),
+        si('Se escogieron solo los casos buenos y no se comparó'),
+        no('Que son pocas personas, nada más', 'Aun con cincuenta, si nadie las compara con quien no tomó el té, faltaría algo.'),
+      ]),
+      6: { pistas: ['La más sólida compara dos grupos.'] },
+      7: {
+        antes: [{ elige: 'Con un remedio mejoran 70 de 100; con placebo, 45 de 100. ¿Cuánto aporta de verdad el remedio?', opciones: [
+          no('70 puntos', 'Muchos de esos 70 habrían mejorado igual. ¿Cuántos mejoraron sin medicina?'),
+          si('25 puntos'),
+          no('115 puntos', 'Sumar los dos grupos no tiene sentido: son personas distintas comparadas.'),
+        ], bien: 'Mira qué muestra el grupo control.' }],
+        despues: [{ vamos: 7, otra: 'Es como pesar una fruta en una canasta: primero pesas la canasta vacía y la restas. El placebo es la canasta.' }],
+      },
+      8: { pistas: ['¿Qué número, restado de 64, deja 12?'] },
+      9: q('En un experimento, ¿por qué se reparten las personas al azar?', [
+        no('Para que sea más rápido', 'Repartir al azar no ahorra tiempo. Piensa en qué pasaría si escogieras tú a quién le das el remedio.'),
+        si('Para que los grupos queden parecidos'),
+        no('Para que nadie sepa nada', 'Que nadie sepa es otra regla, el doble ciego. El azar resuelve otro problema.'),
+      ]),
+      10: { antes: [{ solo: 'cero', di: 'Tres reglas: repartir al azar, comparar con un control y que ni el paciente ni quien mide sepa quién recibió qué.' }] },
+      11: {
+        antes: [{ elige: 'Quieres saber cuánta gente del pueblo hace ejercicio. Preguntas a la salida del gimnasio. ¿Qué pasa?', opciones: [
+          no('Sale bien: es gente del pueblo', 'Son del pueblo, sí, pero solo un tipo de gente. ¿A quién dejaste por fuera?'),
+          si('Sale mucho más alto de lo real'),
+          no('Sale más bajo de lo real', 'A la salida del gimnasio, ¿qué tipo de persona te encuentras casi siempre?'),
+        ], bien: 'Eso se llama muestra sesgada.' }],
+        despues: [{ vamos: 11, otra: 'Es como probar si la sopa quedó salada: revuelves y pruebas una cucharada. Si solo pruebas de arriba, donde cayó la sal, te engañas.' }],
+      },
+      12: { pistas: ['Primero arregla cómo se escogen: al azar.', 'Con pocas personas manda la suerte: sube cuántos.'] },
+      13: q('¿Cuál pregunta puede responder la ciencia sola, midiendo?', [
+        no('¿Vale la pena gastar en una vacuna?', 'Medir dice cuánto sirve, pero «vale la pena» también pesa lo que la gente valora.'),
+        si('¿Cuántos se enferman con y sin vacuna?'),
+        no('¿Es justo obligar a vacunarse?', 'Eso mezcla datos con valores: la sociedad decide, con los datos en la mano.'),
+      ]),
+      15: q('En una playa, los días que se venden más helados hay más quemaduras de sol. ¿Qué concluyes?', [
+        no('Los helados causan quemaduras', 'Un helado no le hace nada a la piel. ¿Qué podría traer las dos cosas a la vez?'),
+        si('Hay algo detrás de las dos: el sol'),
+        no('Las quemaduras hacen que la gente compre helados', 'La flecha al revés tampoco está probada. Busca una tercera cosa.'),
+      ]),
+      16: { pistas: ['Puede haber algo detrás de los libros y de las notas, como el estudio de los papás.'] },
+      17: q('Entre niños de primaria, los de pie más grande leen mejor. ¿Por qué?', [
+        no('El pie grande ayuda a leer', 'Pensemos en un niño de 6 años y otro de 10. ¿En qué más se diferencian?'),
+        si('Los mayores tienen pie más grande y más práctica'),
+        no('Es un error de medición', 'El dato es real. Lo que falla es la conclusión, no la medida.'),
+      ]),
+      18: { antes: [{ solo: 'cero', di: 'Prohibir los helados no cambia el sol. Busca en los mandos lo que de verdad causa las quemaduras.' }] },
+      19: {
+        antes: [{ elige: 'Con un remedio mejoran 11 de 20; con placebo, 10 de 20. ¿El remedio sirve?', opciones: [
+          no('Sí: 5 puntos más', 'Esos 5 puntos son una sola persona. ¿Eso no puede pasar por pura suerte?'),
+          si('No se sabe: puede ser azar'),
+          no('No: el placebo es igual de bueno', 'Tampoco se puede decir eso con tan pocos. Falta un dato.'),
+        ], bien: 'El tamaño del grupo ayuda a decidir.' }],
+        despues: [{ vamos: 19, otra: 'Lanza 10 monedas y puede salir 6 caras sin trampa. Lanza 2 000 y que salgan 1 100 caras ya huele a moneda cargada.' }],
+      },
+      20: { pistas: ['Saca el riesgo de A por cada cien.', 'Ese mismo riesgo, en 200 personas, ¿cuántos casos da?'] },
+      21: q('Un estudio dice que una bebida mejora la memoria, y lo pagó la marca. ¿Qué haces?', [
+        no('Descartarlo: seguro es falso', 'Que lo pagara la marca no lo vuelve falso. Obliga a mirarlo con más cuidado.'),
+        no('Creerlo: es un estudio', 'Un estudio solo, pagado por quien gana, no cierra el tema. ¿Qué más pedirías?'),
+        si('Mirarlo con cuidado y buscar si otros lo repitieron'),
+      ]),
+      22: { pistas: ['¿Quién mide gana algo si sale de cierta manera?'] },
+      23: q('Una cadena dice: «a mi tío le funcionó, así que funciona». ¿Cuál es la trampa?', [
+        no('Que el tío miente', 'Puede decir la verdad. El problema está en sacar una regla de un solo caso.'),
+        si('Tomar un caso suelto como prueba'),
+        no('Ninguna: un caso real es prueba', 'Un caso no dice qué les pasó a los demás ni qué habría pasado sin eso.'),
+      ], 'Esa y otras dos trampas.'),
+      25: q('«9 de cada 10 dentistas recomiendan la crema X». ¿Qué haría falta para confiar?', [
+        no('Nada: los dentistas saben', 'Que sean expertos no dice cuántos eran ni cómo se escogieron. ¿Fueron 10 en total?'),
+        si('Saber cuántos se encuestaron y quién pagó'),
+        no('Saber si la crema es la más cara', 'El precio no dice si funciona ni si la encuesta fue limpia.'),
+      ]),
+      26: { pistas: ['Busca la que se responde con un conteo y una comparación.'] },
+    },
+    final: { elige: 'Para cerrar: un video dice que un batido «quema grasa» y muestra a 3 personas que bajaron de peso. ¿Qué pides antes de creer?', opciones: [
+      no('Más videos de gente feliz', 'Más testimonios sin comparar siguen subiendo poco en la escalera. ¿Contra quién se comparan?'),
+      si('Un experimento con grupo control, al azar y con muchos casos'),
+      no('Que lo recomiende alguien famoso', 'La fama no es evidencia. Lo que pesa es una comparación bien hecha.'),
+    ], bien: 'Comparar, escoger al azar, contar suficientes y preguntar quién paga: así se lee la evidencia.' },
+    nota: 'El ejemplo del pie y la lectura es un caso clásico de causa común. En estudios reales, para decidir si algo es azar se usan pruebas estadísticas que aquí no se calculan.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-ecosistemas-1.js
+// Clase con tutor de icf-cn-ecosistemas-1 (niveles de organización, cadenas y redes tróficas, la regla del 10 %,
+// bioacumulación). Cada explicación arranca con una predicción de la vida diaria (la charca, el potrero, el río).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-ecosistemas-1'] = {
+    saludo: 'Hoy vas a entender por qué hay muchísimo pasto y muy pocas águilas, y a dónde se va la energía de la comida. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6, 7, 8] },
+    pasos: {
+      0: q('En una charca hay muchas ranas de la misma clase. ¿Cómo se llama ese grupo de ranas?', [
+        no('Un ecosistema', 'Un ecosistema incluye también el agua, la luz y las otras especies. ¿Solo hay ranas en la charca?'),
+        si('Una población'),
+        no('Una comunidad', 'Comunidad suena a muchos, pero junta a ranas, peces, garzas y matas. Aquí hablamos de una sola clase.'),
+      ], 'Mira cómo cada palabra encierra a la anterior.'),
+      3: q('En un potrero hay una vaca, el pasto, la lluvia y el sol. ¿Cuáles de esos están vivos?', [
+        no('Todos, porque el sol y la lluvia hacen crecer', 'Ayudar a que algo viva no es estar vivo. ¿La lluvia nace, crece y muere?'),
+        si('La vaca y el pasto'),
+        no('Solo la vaca', 'El pasto no se mueve, pero ¿crece, se reproduce y se seca? Eso también es estar vivo.'),
+      ], 'Esa diferencia tiene un nombre técnico. Mira.'),
+      5: q('Una mata fabrica azúcar con la luz. Cuando una oruga se la come y se mueve, ¿qué pasa con esa energía al final?', [
+        no('Se queda para siempre en la oruga', 'Tu cuerpo se calienta al hacer ejercicio. ¿De dónde sale ese calor?'),
+        si('Buena parte sale como calor'),
+        no('Vuelve a la planta por el suelo', 'Lo que vuelve al suelo es materia, como el abono. La energía, ¿se puede volver a usar como luz?'),
+      ], 'Recuerda cómo entra y cómo sale.'),
+      7: q('Las plantas no comen a nadie. ¿De dónde sacan la energía para vivir?', [
+        no('Del suelo, por las raíces', 'Del suelo toman agua y minerales, que no traen energía. Una mata en un cuarto oscuro, ¿crece?'),
+        si('De la luz del Sol'),
+        no('Del agua que absorben', 'El agua es una materia prima, no combustible. ¿Qué le falta a una mata regada pero sin luz?'),
+      ], 'Con eso ya sabes quién fabrica la comida. Mira los tres papeles.'),
+      9: q('Pasto → saltamontes → sapo. ¿Qué quiere decir la flecha entre el saltamontes y el sapo?', [
+        no('Que el saltamontes ataca al sapo', 'Un saltamontes no caza sapos. La flecha no es una lanza: ¿qué viaja del uno al otro?'),
+        si('Que el sapo se come al saltamontes'),
+        no('Que los dos comen lo mismo', 'Si comieran lo mismo, las flechas saldrían del pasto hacia cada uno. Mira de dónde sale esta.'),
+      ], 'La flecha sigue el camino de la comida.'),
+      10: { antes: [{ solo: 'cero', di: 'Empieza siempre por quien usa la luz: ese es el productor. Luego cuenta: el que se lo come es primario, y el siguiente, secundario.' }] },
+      11: q('Algas → bocachico → bagre. ¿Qué nivel ocupa el bagre?', [
+        no('Consumidor primario', 'Primario es quien come productores. ¿El bagre come algas o come peces que comieron algas?'),
+        si('Consumidor secundario'),
+        no('Productor', 'Productor es quien fabrica su comida con luz. ¿El bagre hace eso?'),
+      ], 'Cuenta las flechas desde el productor.'),
+      13: {
+        antes: [{ elige: 'Las plantas de un potrero guardan 20 000 unidades de energía. ¿Cuánto crees que pasa a los animales que se las comen?', opciones: [
+          no('Las 20 000 completas', 'Si pasara todo, arriba habría tanta energía como abajo. ¿Hay tantas águilas como matas de pasto?'),
+          no('La mitad, 10 000', 'Es menos de lo que imaginas: los animales gastan muchísimo en vivir. Piensa en una porción mucho más chica.'),
+          si('Cerca de 2 000'),
+        ], bien: 'Míralo nivel por nivel.' }],
+        despues: [{ vamos: 13, otra: 'Es como pasar agua con las manos de persona a persona en una fila: en cada mano se riega casi toda, y al final llegan unas gotas.' }],
+      },
+      14: { pistas: ['Quitar un cero es dividir entre 10.', 'Hazlo dos veces seguidas: una para cada paso.'] },
+      17: {
+        antes: [{ elige: 'Un grillo come 100 kJ de pasto. ¿A dónde se va la mayor parte de esa energía?', opciones: [
+          no('Se vuelve carne nueva del grillo', 'Si casi todo fuera carne, el grillo crecería como un globo con cada comida. ¿Qué hace todo el día?'),
+          si('Sale como calor al vivir y moverse'),
+          no('Se la pasa entera a la rana', 'La rana solo se come lo que quedó en el cuerpo del grillo. ¿Qué gastó él antes?'),
+        ], bien: 'Sigue los 100 kJ en la figura.' }],
+        despues: [{ vamos: 17, otra: 'Piensa en tu sueldo: la mayor parte se va en gastos del mes, otra parte se pierde, y solo un poquito queda ahorrado. Eso ahorrado es lo que hereda el siguiente.' }],
+      },
+      18: { pistas: ['Lo que comió tiene que repartirse completo entre las tres partes.', 'Resta del total lo que se fue como calor y lo que botó.'] },
+      19: q('El carbono de una hoja seca y la energía de su azúcar, ¿se portan igual en la cadena?', [
+        no('Sí, los dos se pierden como calor', 'El carbono es materia: no se convierte en calor y desaparece. ¿Qué hacen los hongos con la hoja seca?'),
+        no('Sí, los dos dan vueltas sin parar', 'El calor que sale de un animal no vuelve a ser luz para la planta. Una de las dos no regresa.'),
+        si('No: la materia vuelve y la energía se va'),
+      ], 'Mira el camino de cada una.'),
+      21: q('Pasto → saltamontes → sapo → culebra. Una enfermedad acaba con los sapos. ¿Qué pasa con los saltamontes?', [
+        no('Bajan, porque la cadena se daña', 'Piensa en quién se los comía. Si ese cazador desaparece, ¿hay más o menos saltamontes?'),
+        si('Aumentan'),
+        no('No cambian: no les tocaron nada', 'No les tocaron a ellos, pero sí a quien los comía. En una cadena todo está amarrado.'),
+      ], 'Mira cómo se mueve toda la fila.'),
+      23: q('Un ratón come pasto y también come grillos. ¿Cuántos niveles de la cadena ocupa?', [
+        no('Uno solo: cada animal tiene su nivel', 'El nivel depende de lo que come. ¿Comer pasto y comer grillos lo pone en el mismo escalón?'),
+        si('Dos'),
+        no('Ninguno: rompe la cadena', 'No rompe nada: solo cruza cadenas. Piensa en qué escalón queda con cada comida.'),
+      ], 'Cuando se cruzan las cadenas, sale una red.'),
+      24: { antes: [{ solo: 'cero', di: 'Mira cada comida por separado: ¿el pasto es productor o consumidor? ¿Y el grillo? El ratón queda un escalón arriba de cada una.' }] },
+      25: { pistas: ['Busca quién se come a los grillos.', 'Ese cazador también es comida de la culebra, pero no del gavilán.'] },
+      27: {
+        antes: [{ elige: 'Un hato pasa de 20 a 30 venados y otro de 60 a 75. ¿Cuál creció más en porcentaje?', opciones: [
+          no('El de 60 a 75, porque subió 15', 'Subir 15 es más cantidad, sí. Pero 15 frente a 60, ¿es mucho o poco comparado con 10 frente a 20?'),
+          si('El de 20 a 30'),
+          no('Crecieron igual: los dos subieron', 'Los dos subieron, pero no lo mismo comparado con lo que tenían. Mira qué fracción de lo inicial subió cada uno.'),
+        ], bien: 'Haz la cuenta con la figura.' }],
+        despues: [{ vamos: 27, otra: 'Si tienes 2 000 pesos y te regalan 1 000, creciste mucho; si tienes un millón y te regalan 1 000, casi nada. Lo que importa es con cuánto empezaste.' }],
+      },
+      28: { pistas: ['El 25 % es la cuarta parte.', 'Calcula la cuarta parte de lo que había al empezar y súmasela.'] },
+      29: q('Con el mismo terreno, ¿qué alimenta a más personas: sembrar papa o criar cerdos con esa papa?', [
+        no('Los cerdos: la carne alimenta más', 'La carne llena, pero el cerdo gastó casi toda la energía de la papa en vivir. ¿Cuánta llega a ti?'),
+        si('Comer la papa directamente'),
+        no('Da igual: la energía es la misma', 'Recuerda la regla de cada paso. ¿Cuántos pasos hay en cada camino hasta ti?'),
+      ], 'Mira cómo cambia de nivel la misma persona.'),
+      31: q('El mercurio de la minería llega al río. ¿Dónde crees que habrá más mercurio en cada kilo?', [
+        no('En las algas, porque están en el agua', 'Las algas toman un poquito. Pero una sardina come miles de algas: ¿con cuánto se queda?'),
+        no('Igual en todos: está en el mismo río', 'Cada uno come a muchos del nivel de abajo. ¿Qué pasa si el mercurio no se bota del cuerpo?'),
+        si('En el águila que come peces'),
+      ], 'La energía se pierde, pero esta sustancia no. Mira.'),
+      32: { antes: [{ solo: 'cero', di: 'Aquí sube al revés que la energía: en cada nivel la sustancia se multiplica en vez de dividirse.' }] },
+      34: q('Los productores guardan 4 000 kJ. ¿Cuánto le llega al consumidor terciario?', [
+        no('400 kJ', 'Esa es la parte del primero. Al terciario hay que llegar dando más pasos.'),
+        no('40 kJ', 'Ese es el secundario. Cuenta otra vez cuántos pasos hay hasta el terciario.'),
+        si('4 kJ'),
+      ], 'Tres pasos, tres divisiones. Mira.'),
+      35: { pistas: ['Cada casilla es la anterior dividida entre 10.'] },
+      36: q('¿Por qué casi no hay águilas y en cambio hay muchísimo pasto?', [
+        no('Porque las águilas se cazan entre ellas', 'Aun sin cazarse, serían pocas. Piensa en cuánta energía alcanza a llegar hasta arriba.'),
+        si('Porque arriba llega muy poca energía'),
+        no('Porque el pasto se reproduce más rápido', 'Es cierto que crece rápido, pero eso no explica por qué arriba alcanza para tan pocos. Recuerda la décima parte.'),
+      ], 'Es un error muy repetido. Mira.'),
+      37: q('En «grillo → rana», ¿hacia dónde va la energía?', [
+        no('De la rana al grillo', 'La rana no le da nada al grillo. ¿Quién termina con la comida en la barriga?'),
+        si('Del grillo a la rana'),
+        no('Va y vuelve entre los dos', 'Al comer, la energía pasa en un solo sentido. ¿El grillo recupera algo?'),
+      ], 'Léela como «es comido por».'),
+      39: q('Pasto → grillo → rana → garza. Una fumigación mata casi todos los grillos. ¿Qué pasa primero?', [
+        no('Las ranas aumentan', 'Los grillos eran la comida de las ranas. Sin comida, ¿una población crece?'),
+        no('El pasto se acaba', 'Sin grillos, ¿quién se está comiendo el pasto ahora?'),
+        si('Las ranas pierden su comida y bajan'),
+        no('La garza aumenta', 'La garza está dos eslabones lejos. Busca primero el efecto directo, junto a los grillos.'),
+      ], 'Mira cómo se descartan las demás.'),
+      40: { pistas: ['Cuenta los pasos desde el fitoplancton hasta los secundarios.', 'Son dos pasos: divide entre 10 dos veces.'] },
+      41: { antes: [{ solo: 'cero', di: 'Aquí vas al revés: de arriba hacia abajo. Si arriba llega la décima parte, abajo había diez veces más.' }] },
+    },
+    final: { elige: 'Para cerrar: en un lago, los peces grandes tienen mucho mercurio y son pocos. ¿Qué explica las dos cosas?', opciones: [
+      no('Que los peces grandes viven más años', 'Vivir más ayuda a juntar, pero no explica por qué son pocos. Piensa en su lugar en la cadena.'),
+      si('Que están arriba de la cadena: llega poca energía y el mercurio se concentra'),
+      no('Que el mercurio los mata y por eso son pocos', 'Aun sin mercurio serían pocos. ¿Qué pasa con la energía en cada paso?'),
+    ], bien: 'Energía que se pierde, materia que circula y lo que no se degrada se acumula: ya lees un ecosistema.' },
+    nota: 'El 10 % por nivel es un promedio: en la realidad varía entre más o menos 5 % y 20 %. Las cadenas de las figuras son simplificadas.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-ecosistemas-2.js
+// Clase con tutor de icf-cn-ecosistemas-2 (la materia circula: ciclos del agua, el carbono y el nitrógeno, eutrofización y
+// prueba justa). Las preguntas parten de ideas previas reales: «la planta come tierra», «lo podrido desaparece».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-ecosistemas-2'] = {
+    saludo: 'Hoy vas a seguir a los átomos: de dónde salen, a dónde van y por qué nunca se acaban. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4, 5, 6] },
+    pasos: {
+      0: q('Te comes una arepa. ¿Qué pasa con los átomos de la arepa?', [
+        no('Se gastan y desaparecen', 'Si los átomos se gastaran, ¿de qué estaría hecho tu cuerpo, que creció comiendo?'),
+        si('Siguen existiendo: cambian de lugar'),
+        no('Se convierten en energía pura', 'La energía sale del azúcar, pero los átomos que la formaban, ¿a dónde van al respirar?'),
+      ], 'Mira de qué estamos hechos.'),
+      3: q('Un charco se seca al sol de la tarde. ¿Qué pasó con esa agua?', [
+        no('Se acabó: dejó de existir', 'Piensa en la ropa que se seca en la cuerda: el agua no se destruye, ¿a dónde se fue?'),
+        no('Se la tragó el suelo', 'Pasa también en un piso de cemento, que no traga nada. ¿Hacia dónde se fue?'),
+        si('Subió al aire como vapor'),
+      ], 'Sigue la vuelta completa del agua.'),
+      5: q('¿Un árbol suelta agua al aire?', [
+        no('No, solo la toma por la raíz', 'Si solo tomara, ¿a dónde iría toda el agua que sube por el tronco cada día?'),
+        si('Sí, por las hojas, como vapor'),
+        no('Solo cuando llueve encima', 'Bajo una carpa de plástico sobre una rama, aun sin lluvia, se forman gotas. ¿De dónde salen?'),
+      ], 'Y eso tiene que ver con la lluvia. Mira.'),
+      6: { antes: [{ solo: 'cero', di: 'Recuerda: cada árbol soltaba mucha agua como vapor por sus hojas. Piensa qué pasa con ese aporte si quedan solo matas cortas.' }] },
+      7: q('El CO₂ del aire, ¿cómo entra a los seres vivos?', [
+        no('Por la respiración de los animales', 'Al respirar, los animales sueltan ese gas, no lo guardan. ¿Quién lo usa para fabricar algo?'),
+        si('Por la fotosíntesis de las plantas'),
+        no('Por la lluvia que lo baja al suelo', 'La lluvia lleva agua, no fabrica nada con ese gas. ¿Qué proceso lo vuelve azúcar?'),
+      ], 'Mira cómo va y vuelve.'),
+      9: q('¿Las plantas respiran?', [
+        no('No: las plantas hacen fotosíntesis en vez de respirar', 'Las células de la raíz están a oscuras y aun así viven. ¿De dónde sacan energía?'),
+        no('Solo de noche', 'De día también gastan energía para vivir. ¿Por qué se detendría eso con la luz?'),
+        si('Sí, siempre, como todo ser vivo'),
+      ], 'Ponlos frente a frente.'),
+      11: q('Un átomo de carbono está en el aire. ¿Cuál es la única forma de que entre a un ser vivo?', [
+        no('Que un animal lo respire', 'El animal inhala oxígeno y suelta ese gas: no lo guarda en su cuerpo. ¿Quién sí lo atrapa?'),
+        si('Que una planta lo use en la fotosíntesis'),
+        no('Que caiga al suelo con la lluvia', 'Del suelo vuelve al aire, pero esa no es la puerta para entrar a lo vivo. ¿Quién fabrica con él?'),
+      ], 'Síguelo en su viaje.'),
+      12: { pistas: ['Mira qué flechas salen del aire.', 'Solo un ser lo atrapa directo desde ahí, con luz.'] },
+      14: {
+        antes: [{ elige: 'Se quema un bosque viejo. ¿Qué pasa con el carbono que guardaba en su madera?', opciones: [
+          no('Se destruye con el fuego', 'El fuego cambia las cosas de forma, pero los átomos no desaparecen. ¿Qué sale del fuego?'),
+          si('Vuelve al aire en muy poco tiempo'),
+          no('Se queda en la ceniza', 'La ceniza pesa muchísimo menos que el bosque. ¿Dónde está el resto?'),
+        ], bien: 'Mira dónde se guarda y qué tan rápido sale.' }],
+        despues: [{ vamos: 14, otra: 'Es como una alcancía: el bosque ahorró moneda a moneda durante años, y quemarlo es romperla y gastar todo en una tarde.' }],
+      },
+      16: q('El aire tiene muchísimo nitrógeno. ¿Puede una mata tomarlo directo de ahí?', [
+        no('Sí, por las hojas, como el CO₂', 'Con el CO₂ sí funciona. Pero entonces ninguna mata necesitaría abono con nitrógeno, ¿no?'),
+        si('No, necesita ayuda de bacterias'),
+        no('Sí, por la raíz, del aire del suelo', 'Rodeada de nitrógeno y aun así le falta. Algo tiene que convertirlo antes.'),
+      ], 'Mira quién hace el trabajo.'),
+      18: q('En las raíces del fríjol hay bolitas. ¿Qué crees que son?', [
+        no('Una enfermedad de la raíz', 'Si fuera una plaga, la mata sufriría. Pero las que tienen bolitas crecen mejor. ¿Por qué?'),
+        no('Reservas de agua de la planta', 'El agua no se guarda así en la raíz. Lo que hay adentro está vivo y trabaja.'),
+        si('Casas de bacterias que le ayudan'),
+      ], 'Mira lo que pasa adentro.'),
+      20: {
+        antes: [{ elige: 'Al río le llega mucho abono de los cultivos. ¿Qué crees que les pasa a los peces?', opciones: [
+          no('Crecen más, porque hay más alimento', 'El abono alimenta a las algas, no a los peces. ¿Qué pasa cuando las algas se disparan y mueren?'),
+          si('Mueren porque les falta oxígeno'),
+          no('Mueren envenenados por el abono', 'El abono en esa cantidad no los envenena. Sigue la cadena: algas, descomposición y… ¿qué se gasta?'),
+        ], bien: 'Mira la cadena completa.' }],
+        despues: [{ vamos: 20, otra: 'Piensa en un cuarto cerrado lleno de gente: no es que la gente sea tóxica, es que todos gastan el mismo aire y al final falta.' }],
+      },
+      21: { pistas: ['Las algas no mataron a los peces de una vez: hubo pasos en medio.', 'Pregúntate qué gastan las bacterias cuando descomponen.'] },
+      22: q('Una planta acuática a oscuras en un tubo con indicador. ¿Qué hace con el CO₂?', [
+        no('Lo toma, porque es planta', 'Para tomarlo necesita fotosíntesis. ¿Hay luz en ese tubo?'),
+        si('Lo suelta, porque solo respira'),
+        no('Nada: a oscuras se detiene', 'Una planta a oscuras sigue viva. ¿Qué hace todo ser vivo, de día y de noche?'),
+      ], 'Compara los tres tubos.'),
+      23: { antes: [{ solo: 'cero', di: 'Recuerda el código: amarillo es mucho CO₂ y azul es poco. Primero decide si el caracol suelta o toma ese gas.' }] },
+      24: q('Quieres saber si el compost hace crecer más una mata. ¿Qué tiene que cambiar entre las materas?', [
+        no('Todo, para ver muchas diferencias', 'Si cambias abono, agua y luz a la vez, ¿cómo sabes cuál de ellos fue la causa?'),
+        si('Solo el abono'),
+        no('El abono y el agua, porque van juntos', 'Si la del compost recibe más agua, quizás creció por el agua. ¿Cómo lo separarías?'),
+      ], 'Así se arma una prueba justa.'),
+      25: { pistas: ['Mira cuánta agua recibieron las otras dos materas.'] },
+      26: {
+        antes: [{ elige: 'Una mata midió 80 cm y otra 100. ¿Cuánto más alta es la de 100, en porcentaje?', opciones: [
+          no('20 %', 'Veinte es la diferencia en centímetros, no el porcentaje. ¿Veinte de cuántos?'),
+          no('20 de 100, o sea un quinto', 'Dividiste entre la más alta. La comparación se hace contra la de referencia, la de 80.'),
+          si('25 %'),
+        ], bien: 'Hazlo despacio.' }],
+        despues: [{ vamos: 26, otra: 'Es como una nota que sube de 80 a 100 puntos: la pregunta es qué parte de los 80 de antes ganaste.' }],
+      },
+      27: { pistas: ['50 % más es sumar la mitad.', 'Saca la mitad de la altura de A y agrégasela.'] },
+      28: q('Un árbol pesa toneladas. ¿De dónde sacó casi toda esa masa?', [
+        no('De la tierra donde está sembrado', 'Si fuera así, al pie de cada árbol grande habría un hueco enorme. ¿Lo hay?'),
+        no('Del abono que le echaron', 'Los árboles del monte nadie los abona, y crecen igual. Algo más les da la materia.'),
+        si('Del aire y del agua'),
+      ], 'Hace siglos alguien lo midió. Mira.'),
+      29: q('Una pila de compost pesa 25 kg y semanas después 16. ¿Qué pasó con los 9 kg?', [
+        no('Se destruyeron al pudrirse', 'Recuerda: los átomos no desaparecen. ¿Qué hacen hongos y bacterias al comer?'),
+        si('Salieron al aire como gas y vapor'),
+        no('Se hundieron en el suelo', 'Aunque la pila esté sobre cemento, igual pierde peso. ¿Hacia dónde más puede ir?'),
+      ], 'Sigue los kilos que faltan.'),
+      30: { pistas: ['Lo que quedó más lo que salió debe dar lo del comienzo.'] },
+      31: q('Para saber si la luz hace que una planta acuática tome CO₂, ¿qué par de tubos sirve?', [
+        no('Planta a la luz y caracol a oscuras', 'Ahí cambian dos cosas a la vez: la luz y el ser vivo. ¿Cuál fue la causa?'),
+        no('Un solo tubo con planta a la luz', 'Sin otro tubo, ¿con qué comparas el color?'),
+        si('Misma planta, uno a la luz y otro a oscuras'),
+      ], 'Mira cómo caen las demás.'),
+      32: { antes: [{ solo: 'cero', di: 'Fíjate qué tienen de especial las raíces de la arveja. Ya lo viste con el fríjol.' }] },
+    },
+    final: { elige: 'Para cerrar: un tronco caído en la selva desaparece en unos años. ¿Qué pasó con su carbono?', opciones: [
+      no('Se destruyó con el tiempo', 'Ya viste que la materia no se destruye. ¿Quién se alimentó del tronco?'),
+      si('Los descomponedores lo devolvieron al aire y al suelo'),
+      no('Se volvió energía y se fue como calor', 'La energía sí se va como calor, pero los átomos de carbono no. ¿Dónde quedan?'),
+    ], bien: 'Agua, carbono y nitrógeno dan la vuelta: la materia circula y no se pierde.' },
+    nota: 'El experimento del sauce es real y se simplificó. El indicador de los tubos es como el azul de bromotimol; los colores varían según el indicador.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-ecosistemas-3.js
+// Clase con tutor de icf-cn-ecosistemas-3 (relaciones entre especies, presa y depredador, capacidad de carga, invasoras).
+// Las predicciones salen del parque, la finca y el río; los errores son ideas previas reales («todo el que vive encima es parásito»).
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-ecosistemas-3'] = {
+    saludo: 'Hoy vas a entender cómo se ayudan, se estorban y se comen las especies, y por qué ninguna población crece para siempre. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Un ave hace su nido en un árbol. Para entender esa relación, ¿qué conviene preguntar?', [
+        no('Cuál de los dos es más grande', 'El tamaño no dice si se ayudan o se estorban. ¿Qué le cambia a cada uno vivir así?'),
+        si('Qué gana o pierde cada uno'),
+        no('Cuál llegó primero al lugar', 'El orden de llegada no cambia la relación. Piensa en lo que le pasa a cada uno.'),
+      ], 'Mira cómo se anota.'),
+      3: q('Todas las vacas de una finca, juntas, ¿qué forman?', [
+        no('Una especie', 'La especie es el tipo de ser, esté donde esté. Aquí hablamos de las vacas de un lugar.'),
+        si('Una población'),
+        no('Una comunidad', 'La comunidad junta a vacas, pasto, garzas y todo lo vivo. ¿Aquí hay más de una clase?'),
+      ], 'Tres palabras que el examen usa sin explicar.'),
+      5: q('Las abejas toman néctar de las flores y les llevan el polen. ¿A quién le va mejor?', [
+        no('Solo a la abeja: ella se lleva el néctar', 'La flor también necesita algo que ella sola no puede hacer. ¿Quién mueve su polen?'),
+        no('Solo a la flor: le regalan el viaje del polen', 'La abeja no trabaja gratis. ¿Qué se lleva a cambio?'),
+        si('A las dos'),
+      ], 'Hay cinco combinaciones. Mira.'),
+      7: {
+        antes: [{ elige: 'La garrapata chupa sangre de una res. ¿Por qué casi nunca la mata?', opciones: [
+          no('Porque es muy pequeña para hacerle daño', 'Sí le hace daño: le quita sangre. Piensa en qué le pasaría a la garrapata si la res muriera.'),
+          si('Porque necesita a la res viva'),
+          no('Porque la res se defiende', 'Una res no se quita las garrapatas sola. ¿A quién le conviene que siga viva?'),
+        ], bien: 'Mira tres relaciones de cerca.' }],
+        despues: [{ vamos: 7, otra: 'Piensa en un inquilino: si te ayuda con la casa, ganan los dos; si no molesta, te da igual; si no paga y se come tu mercado, pierdes tú.' }],
+      },
+      8: { antes: [{ solo: 'cero', di: 'Pregunta por separado: ¿qué gana la rémora? ¿Y al tiburón le quitan algo o no se entera?' }] },
+      10: q('El gavilán caza de día y la lechuza de noche, pero comen los mismos ratones. ¿Les afecta convivir?', [
+        no('No: nunca se encuentran', 'No se ven, pero el ratón que atrapa uno ya no lo come el otro. ¿Eso no les afecta?'),
+        si('Sí, los dos pierden comida'),
+        no('Sí, se ayudan a controlar los ratones', 'Los dos cazan, sí, pero entre más caza uno, menos le queda al otro.'),
+      ], 'Competir no es pelear. Mira.'),
+      12: q('Un año hay muchísimos conejos. ¿Qué crees que pasa con los zorros después?', [
+        no('Bajan, porque los conejos los superan', 'Los conejos no atacan zorros. ¿Qué significan tantos conejos para quien se los come?'),
+        si('Suben, un tiempo después'),
+        no('No cambian', 'Con tanta comida, ¿crían igual que en un año de escasez?'),
+      ], 'Mira el vaivén.'),
+      14: {
+        antes: [{ elige: 'En la gráfica, los ratones llegan a su punto más alto en el año 3. ¿Cuándo crees que llegan los gavilanes al suyo?', opciones: [
+          no('También en el año 3', 'Los gavilanes necesitan tiempo para criar con esa comida. ¿Crecen al mismo tiempo?'),
+          no('Antes, en el año 1', 'Sin muchos ratones todavía, ¿con qué comida subirían los gavilanes?'),
+          si('Varios años después'),
+        ], bien: 'Léela año por año.' }],
+        despues: [{ vamos: 14, otra: 'Es como un restaurante nuevo y la clientela: primero hay comida de sobra, después llega la gente, se acaba la comida y la gente se va.' }],
+      },
+      15: { pistas: ['Mira la curva de los gavilanes, no la de los ratones.', 'Avanza año por año y busca el momento en que deja de subir.'] },
+      17: q('Un bosque sostiene 3 monos por hectárea y tiene 20 hectáreas. ¿Cuántos monos puede mantener?', [
+        no('23', 'Sumar mezcla monos con hectáreas. Si cada hectárea da para 3, ¿cuántos grupos de 3 hay?'),
+        si('60'),
+        no('Los que nazcan: no hay límite', 'Cada hectárea tiene comida para unos pocos. Con más monos, ¿alcanza?'),
+      ], 'Mira qué pasa si se pasan.'),
+      19: q('Sueltas 10 chigüiros en una sabana. ¿Cómo crees que crece la población con los años?', [
+        no('Sube sin parar', 'El pasto y el agua del lugar no aumentan. ¿Qué pasa cuando ya no alcanzan para todos?'),
+        si('Sube y luego se queda cerca de un tope'),
+        no('Se queda siempre en 10', 'Si hay comida de sobra, nacen más de los que mueren. ¿Se quedan quietos?'),
+      ], 'Cuéntalos año por año.'),
+      20: { pistas: ['Fíjate en la línea punteada: es el tope.'] },
+      21: {
+        antes: [{ elige: 'Alguien suelta el pez león en el Caribe, donde nadie lo come. ¿Qué pasa con los peces de aquí?', opciones: [
+          no('Nada: hay espacio para todos', 'El pez león come peces pequeños sin parar. ¿Los de aquí saben huir de él?'),
+          si('Bajan, mientras el pez león se multiplica'),
+          no('Aprenden a comérselo pronto', 'Eso tarda muchísimo. Mientras tanto, ¿quién frena al recién llegado?'),
+        ], bien: 'Mira qué hace a una especie invasora.' }],
+        despues: [{ vamos: 21, otra: 'Es como un jugador que entra a un partido donde nadie lo puede marcar: hace todos los goles y los demás quedan por fuera.' }],
+      },
+      22: { pistas: ['Compara los dos números de abajo, año por año.'] },
+      23: q('Desaparecen las abejas de una región de cultivos de fruta. ¿A quién afecta?', [
+        no('Solo a las abejas', 'Las flores necesitaban a alguien que les llevara el polen. Sin él, ¿hay frutos?'),
+        no('A nadie más: el viento poliniza', 'Algunas plantas sí usan el viento, pero muchas frutas dependen de animales. ¿Qué les pasa?'),
+        si('A las plantas, sus frutos y a quien los cosecha'),
+      ], 'Una relación sostiene a otras.'),
+      25: q('En una red, desaparece el gavilán, que comía ratones y culebras. ¿Qué pasa primero?', [
+        no('Bajan los ratones y las culebras', 'El gavilán los cazaba. Sin cazador, ¿tienen más o menos peligro?'),
+        si('Suben los ratones y las culebras'),
+        no('Nada cambia: hay otras especies', 'Mira sus vecinos directos: quiénes eran su comida. Algo les cambió.'),
+      ], 'Empieza siempre por los vecinos.'),
+      27: { antes: [{ solo: 'cero', di: 'Busca qué come la rana. Si tiene una sola comida, quitarla la deja sin nada.' }] },
+      28: q('Una sabana de 12 hectáreas tiene pasto para 3 chigüiros por hectárea. Hay 44. ¿Cuántos sobran?', [
+        no('Ninguno: cabe uno por hectárea de más', 'Primero calcula cuántos caben en total y compáralos con los 44.'),
+        no('32', 'Restaste 12 de 44, pero 12 son hectáreas, no chigüiros. ¿Cuántos caben en todas?'),
+        si('8'),
+      ], 'Hazlo paso a paso.'),
+      29: { pistas: ['Cada hectárea da para un grupo de 3.'] },
+      30: q('Las barbas de viejo cuelgan de las ramas de un árbol. ¿Qué relación crees que tienen con él?', [
+        no('Parasitismo: le chupan la savia', 'Mira si tienen raíces metidas en el árbol. ¿De dónde toman el agua?'),
+        si('Comensalismo: solo lo usan de apoyo'),
+        no('Mutualismo: le dan sombra al árbol', 'El árbol no necesita sombra en sus ramas. ¿Qué gana el árbol realmente?'),
+      ], 'Antes de decir parásito, pregunta qué pierde el otro.'),
+      31: q('Se quitan todos los gavilanes de una reserva. ¿Qué crees que les pasa a los ratones a la larga?', [
+        no('Les va bien para siempre', 'Crecen, sí. Pero el pasto del lugar es el mismo. ¿Hasta dónde pueden llegar?'),
+        no('Desaparecen', 'Sin cazador, ¿por qué desaparecerían? Piensa en qué los frena ahora.'),
+        si('Llegan al tope y los frena el hambre'),
+      ], 'El depredador no es el malo. Mira.'),
+      33: q('Dos escarabajos comen semillas. Solos, cada uno llega a 300. Juntos, uno llega a 250 y el otro a 40. ¿Qué relación es?', [
+        no('Mutualismo: viven juntos', 'Vivir en el mismo lugar no es ayudarse. ¿Les fue mejor o peor que solos?'),
+        no('Depredación: uno se come al otro', 'Los dos comen semillas. Nada dice que uno coma escarabajos.'),
+        si('Competencia'),
+        no('Comensalismo: a uno le da igual', 'Compara a cada uno solo y acompañado: ¿a alguno le dio igual?'),
+      ], 'Mira cómo caen las demás.'),
+    },
+    final: { elige: 'Para cerrar: llegan unos caracoles de otro país a un humedal. Comen las mismas plantas que los locales y nadie se los come. ¿Qué es lo más probable?', opciones: [
+      no('Conviven sin problema', 'Comen lo mismo y la comida es limitada. ¿Quién tiene la ventaja si a uno nadie lo frena?'),
+      si('Los forasteros crecen y desplazan a los locales'),
+      no('Los locales se los comen', 'Los locales comen plantas, no caracoles. ¿Quién frena al recién llegado?'),
+    ], bien: 'Quién gana y quién pierde, el tope del lugar y los vecinos en la red: ya lees un ecosistema vivo.' },
+    nota: 'Las curvas de presa y depredador son un modelo: en la naturaleza los ciclos son menos regulares. La capacidad de carga también cambia con las lluvias y las estaciones.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-electrico-2.js
+// Clase con tutor de icf-cn-electrico-2 (carga eléctrica, frotamiento, Coulomb, imanes, electroimán, inducción y generador). Las
+// predicciones salen de la peinilla, el globo, la brújula y la represa; los errores son las ideas previas típicas: «frotar crea
+// carga», «al doble de distancia, la mitad», «un imán quieto da corriente» y «el imán atrae todo metal».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-electrico-2'] = {
+    saludo: 'Hoy vas a entender por qué una peinilla levanta papelitos, cómo una grúa levanta chatarra y de dónde sale la luz de tu casa. Yo pregunto, tú pruebas.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Un átomo neutro pierde un electrón. ¿Con qué carga queda?', [
+        no('Negativa: perdió algo', 'Perdió un negativo, no un positivo. Si te quitan una deuda, ¿quedas debiendo más o menos?'),
+        si('Positiva'),
+        no('Sigue neutro', 'Antes estaban empatados positivos y negativos. Si se va uno de un solo lado, ¿sigue el empate?'),
+      ]),
+      2: { antes: [{ solo: 'cero', di: 'Carga es protones menos electrones. Para −2, tiene que haber dos electrones más que protones.' }] },
+      3: q('Frotas una peinilla en tu pelo y la acercas a unos papelitos sueltos. ¿Qué pasa?', [
+        no('Nada: el papel no tiene carga', 'El papel es neutro, pero tiene cargas adentro que pueden moverse un poquito. ¿Qué harían?'),
+        si('Los papelitos saltan hacia la peinilla'),
+        no('Los papelitos se alejan', 'Seguro lo has visto: se pegan a la peinilla. Piensa por qué.'),
+      ]),
+      4: { pistas: ['Las dos quedaron con el mismo signo.'] },
+      5: q('Frotas un globo con un paño de lana y el globo queda negativo. ¿Y la lana?', [
+        no('Queda neutra', 'Los electrones que llegaron al globo salieron de algún lado. ¿De dónde?'),
+        no('También negativa', 'Si las dos ganaran electrones, ¿de dónde salieron? La carga no se fabrica.'),
+        si('Positiva, en la misma cantidad'),
+      ], 'No se crea carga: cambia de dueño.'),
+      6: { pistas: ['Al trapo le faltan los 5 electrones que se fueron.'] },
+      7: {
+        antes: [{ elige: 'Un globo negativo atrae un papelito neutro. ¿Cómo puede atraer algo que no tiene carga?', opciones: [
+          no('Le pasa electrones desde lejos', 'Si le pasara electrones, el papel quedaría negativo y se repelerían. ¿Qué otra cosa puede pasar?'),
+          si('Las cargas del papel se acomodan'),
+          no('Es magnetismo, no electricidad', 'Un globo de caucho no es imán. Lo que hizo fue frotarse.'),
+        ], bien: 'Mira cómo se acomodan.' }],
+        despues: [{ vamos: 7, otra: 'Es como un salón donde entra alguien famoso: nadie entra ni sale, pero los fans se corren hacia la puerta y los que no lo quieren ver, al fondo.' }],
+      },
+      8: { pistas: ['Lo negativo busca a lo positivo.'] },
+      9: q('Dos cargas se atraen. Las alejas. ¿Qué pasa con la fuerza?', [
+        no('Crece, porque tienen más espacio', 'Piensa en dos imanes: ¿se sienten más cuando los acercas o cuando los alejas?'),
+        si('Baja'),
+        no('No cambia: las cargas son las mismas', 'Las cargas son las mismas, sí, pero la distancia también cuenta.'),
+      ]),
+      10: { antes: [{ solo: 'cero', di: 'Dos cambios, uno a la vez: la distancia al doble divide entre 2 por 2; la carga al triple multiplica por 3, sin cuadrado.' }] },
+      11: {
+        antes: [{ elige: 'Dos cargas se atraen con fuerza 720. Las pones al doble de distancia. ¿Qué fuerza queda?', opciones: [
+          no('360: la mitad', 'Con la distancia no basta dividir entre 2. La fuerza cae más rápido: ¿entre cuánto?'),
+          si('180'),
+          no('1 440: el doble', 'Alejarlas no puede aumentar la fuerza. Revisa hacia dónde va la cuenta.'),
+        ], bien: 'Mira cómo cae con 3 y con 4 veces la distancia.' }],
+        despues: [{ vamos: 11, otra: 'Es como la luz de una linterna en la pared: al doble de distancia, la mancha cubre cuatro veces más área y cada parte queda cuatro veces más oscura.' }],
+      },
+      12: { pistas: ['La novena parte es dividir entre 3 por 3.'] },
+      13: q('Una carga se triplica y la distancia queda igual. ¿Qué le pasa a la fuerza de 720?', [
+        no('Se multiplica por 9', 'El cuadrado es solo para la distancia. La carga cuenta tal cual.'),
+        si('Se triplica'),
+        no('No cambia', 'Más carga es más empuje. Si una de las dos crece, ¿la fuerza se queda quieta?'),
+      ], 'Y con dos cambios, uno a la vez.'),
+      14: { pistas: ['Al doble de distancia la fuerza queda en la cuarta parte.', '360 es la mitad de 720: combina un cambio de carga con uno de distancia.'] },
+      15: q('Partes un imán de barra por la mitad. ¿Qué te queda?', [
+        no('Un polo norte suelto y un polo sur suelto', 'Si así fuera, podrías tener un imán de un solo polo. Nadie ha logrado eso. ¿Qué tendría cada trozo?'),
+        si('Dos imanes completos, cada uno con dos polos'),
+        no('Dos pedazos que ya no son imanes', 'El magnetismo está en todo el material, no en las puntas. ¿Por qué se perdería al partirlo?'),
+      ]),
+      16: { pistas: ['Las latas de aluminio y las monedas de cobre no se pegan.'] },
+      17: q('Pones una brújula cerca de un imán. ¿Qué hace la aguja?', [
+        no('Sigue apuntando al norte de la Tierra', 'El imán está mucho más cerca que el polo de la Tierra. ¿A cuál le hará caso?'),
+        si('Gira y se alinea con el campo del imán'),
+        no('Se queda quieta', 'La aguja también es un imán. ¿Dos imanes cerca se ignoran?'),
+      ]),
+      18: { pistas: ['Afuera del imán el campo va de N a S: sigue esa dirección por encima del centro.'] },
+      19: q('Enrollas un cable en un clavo y le pasas corriente. ¿Qué le pasa al clavo?', [
+        no('Se calienta y nada más', 'Algo se calienta, sí, pero acércale unos clips. ¿Qué crees que hacen?'),
+        si('Se vuelve imán'),
+        no('Nada: el clavo no está en el circuito', 'La corriente no pasa por el clavo, pero el clavo está dentro de algo que la corriente produce.'),
+      ]),
+      21: q('Un electroimán levanta clips. Abres el interruptor. ¿Qué pasa?', [
+        no('Sigue levantándolos: ya quedó imantado', 'El clavo de hierro dulce casi no guarda el magnetismo. ¿Qué lo mantenía como imán?'),
+        si('Los clips caen'),
+        no('Los lanza lejos', 'Sin corriente no hay fuerza que empuje. Solo deja de atraer.'),
+      ], 'Un imán con interruptor. Mira.'),
+      22: { antes: [{ solo: 'cero', di: 'Dos cosas: el interruptor cerrado, para que haya corriente, y el número de vueltas, que decide cuántos clips levanta.' }] },
+      23: {
+        antes: [{ elige: 'Dentro de una bobina con un bombillo, sin pila, dejas un imán muy fuerte quieto. ¿Prende?', opciones: [
+          no('Sí, porque el imán es fuerte', 'La fuerza del imán ayuda solo cuando hay algo más. ¿Qué tiene que pasar con el campo?'),
+          si('No: hace falta que algo cambie'),
+          no('Sí, pero solo un ratico', 'Quieto, el campo no cambia nunca. ¿Por qué empezaría a prender?'),
+        ], bien: 'Mira qué pasa al moverlo.' }],
+        despues: [{ vamos: 23, otra: 'Es como un columpio: tenerlo quieto en alto no lo mueve; hay que empujarlo una y otra vez. La corriente aparece solo mientras el campo se mueve.' }],
+      },
+      24: { pistas: ['Fuerte o no, quieto no sirve.'] },
+      25: q('En una hidroeléctrica, ¿qué mueve al imán del generador?', [
+        no('La electricidad de la represa', 'La electricidad es lo que sale, no lo que entra. ¿Qué se mueve antes?'),
+        si('Una turbina que gira con el agua'),
+        no('Un motor con pilas gigantes', 'Si usara pilas, gastaría más energía de la que da. ¿Qué tiene de sobra una represa?'),
+      ]),
+      26: { pistas: ['Más rápido y más fuerte: los dos mandos al tope.'] },
+      27: q('El polo norte de una brújula apunta al norte de la Tierra. ¿Qué polo magnético hay cerca del norte geográfico?', [
+        no('Un polo norte', 'Polos iguales se rechazan. Si allá hubiera un norte, ¿la aguja se acercaría?'),
+        si('Un polo sur'),
+        no('Ninguno: la Tierra no es imán', 'Entonces la brújula no tendría por qué apuntar siempre igual. Algo la orienta.'),
+      ]),
+      28: { pistas: ['N con N se rechazan.'] },
+      29: q('Una lata de aluminio, ¿se pega a un imán?', [
+        no('Sí: es de metal', 'No todos los metales se comportan igual frente a un imán. ¿Has visto una lata pegada a la nevera?'),
+        si('No'),
+        no('Solo si el imán es muy fuerte', 'Un imán común ni se inmuta con el aluminio. El asunto no es la fuerza sino el material.'),
+      ], 'Esa y otras dos ideas engañan.'),
+      31: q('Una peinilla levanta 2 papelitos con 5 frotes, 4 con 10 y 8 con 20. ¿Qué conclusión tiene evidencia?', [
+        no('La electricidad de la peinilla nunca se acaba', 'Eso va mucho más allá de lo medido. ¿Se midió cuánto dura?'),
+        si('Con más frotes levanta más papelitos'),
+        no('Con plástico pasaría igual', 'Solo se probó una peinilla. ¿Se puede hablar de otros materiales?'),
+      ]),
+      32: { pistas: ['Cambia solo la humedad y deja igual los frotes, la peinilla y el papel.'] },
+    },
+    final: { elige: 'Para cerrar: el dinamo de una bicicleta prende la luz solo mientras pedaleas. ¿Por qué?', opciones: [
+      no('Porque guarda la carga del pedaleo', 'Si la guardara, la luz seguiría prendida al parar. ¿Pasa eso?'),
+      no('Porque frota la rueda y la carga', 'Frotar da cargas quietas, no una corriente que siga. Aquí gira un imán.'),
+      si('Porque el imán gira y el campo cambia'),
+    ], bien: 'Cargas que se mudan, fuerzas que caen con la distancia y campos que cambian: así funciona la electricidad.' },
+    nota: 'En la figura las fuerzas van en números sin unidades para ver la proporción. En la Tierra, el polo magnético no coincide exactamente con el polo geográfico.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-energia-1.js
+// Clase con tutor de icf-cn-energia-1 (energía potencial y cinética, conservación, roce y calor, el cuadrado de la rapidez).
+// Predicciones con cosas de la casa y de la calle: la matera que cae, el columpio que se frena, el carro que necesita frenar.
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-energia-1'] = {
+    saludo: 'Hoy vas a entender a dónde va la energía cuando algo cae, rueda o se frena, y por qué ir el doble de rápido es mucho más peligroso. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Una pila prende un bombillo hasta que se agota. ¿Qué pasó con la energía de la pila?', [
+        no('Se acabó: dejó de existir', 'El bombillo alumbró y se calentó. ¿De dónde salieron esa luz y ese calor?'),
+        si('Se volvió luz y calor'),
+        no('Se quedó guardada en el bombillo', 'Si se quedara ahí, podrías usar el bombillo como pila. ¿Puedes?'),
+      ], 'Mira qué hace la energía en la casa.'),
+      3: q('Subir una manzana de unos 100 gramos un metro pide 1 julio. ¿Cuántos milijulios son medio julio?', [
+        no('5 milijulios', '«Mili» es la milésima parte. ¿Cuántas milésimas caben en un julio entero?'),
+        no('50 milijulios', 'Si un julio fueran 100 milijulios, sería «centi». Mili divide entre mil.'),
+        si('500 milijulios'),
+      ], 'Mira las unidades antes de comparar datos.'),
+      5: q('Una bola quieta arriba de una pista sin roce empieza a bajar. ¿Qué pasa con su energía total?', [
+        no('Aumenta, porque va cada vez más rápido', 'Gana rapidez, sí, pero también pierde algo. ¿Qué le pasa a su altura?'),
+        no('Disminuye, porque baja de altura', 'Pierde altura, sí, pero gana algo a cambio. ¿Qué le pasa a su rapidez?'),
+        si('Se queda igual'),
+      ], 'Mira cómo se pasa de una forma a otra.'),
+      7: { pistas: ['Las dos barras tienen que quedar del mismo tamaño.', 'Si se reparten mitad y mitad, ¿a qué altura le queda la mitad de la potencial?'] },
+      8: q('Una caja de 4 kg está a 2 m del piso. ¿Cuánta energía potencial guarda?', [
+        no('6 julios', 'Sumaste masa y altura. La energía crece multiplicando: más masa y más altura juntas.'),
+        si('80 julios'),
+        no('8 julios', 'Te faltó la jalada de la Tierra sobre cada kilo. ¿Cuántos newtons por kilo eran?'),
+      ], 'Mira cada letra de la fórmula.'),
+      9: { pistas: ['Cada metro de altura le da a la maleta 5 por 10 julios.'] },
+      11: {
+        antes: [{ elige: 'Un balón de 0.4 kg va a 10 m/s. ¿Cuánta energía cinética lleva?', opciones: [
+          no('4 julios', 'Multiplicaste masa por rapidez una sola vez. La rapidez entra dos veces en la cuenta.'),
+          no('40 julios', 'Vas bien con la rapidez, pero falta el último paso de la fórmula: ¿qué parte se toma?'),
+          si('20 julios'),
+        ], bien: 'Hazlo paso a paso.' }],
+        despues: [{ vamos: 11, otra: 'Piensa en recibir un balonazo: uno lento casi no duele, pero uno rápido duele muchísimo más que el doble. La rapidez pesa más que la masa.' }],
+      },
+      12: { antes: [{ solo: 'cero', di: 'Primero la mitad de la masa: la mitad de 4 es 2. Luego busca qué número por sí mismo, multiplicado por 2, da 50.' }] },
+      13: q('Un columpio se va frenando solo. ¿A dónde se va su energía?', [
+        no('Desaparece poco a poco', 'La energía no desaparece. Toca la cadena del columpio después de un rato: ¿está igual?'),
+        si('Pasa a calor por el roce'),
+        no('Se queda en el columpio para después', 'Si estuviera guardada, el columpio volvería a moverse solo. ¿Lo hace?'),
+      ], 'Mira qué hace el roce.'),
+      15: {
+        antes: [{ elige: 'Un carro con 200 J baja por una pista áspera. ¿Con cuánta cinética llega abajo?', opciones: [
+          no('Con los 200 J completos', 'Eso pasaría sin roce. Aquí la pista y las ruedas se calientan: ¿de dónde sale ese calor?'),
+          si('Con menos de 200 J'),
+          no('Con más de 200 J, porque bajó rápido', 'Nada le dio energía extra en el camino. ¿De dónde saldría?'),
+        ], bien: 'Mira las tres barras.' }],
+        despues: [{ vamos: 15, otra: 'Es como pagar con un billete y recibir vueltas: la plata no desaparece, se reparte. Una parte queda en tu bolsillo y otra se fue al calor.' }],
+      },
+      16: { pistas: ['Lo que no llega como cinética se volvió calor.', 'Calcula cuánto calor hace falta y mira cómo cambia con el roce.'] },
+      17: {
+        antes: [{ elige: 'Un carro va al doble de velocidad. ¿Cuánta energía cinética lleva comparada con antes?', opciones: [
+          no('El doble', 'Así funciona con la masa. Pero la rapidez entra dos veces en la cuenta.'),
+          si('Cuatro veces'),
+          no('La misma: es el mismo carro', 'Si el carro no cambió, la masa es igual, pero la rapidez sí cambió. ¿Pesa en la energía?'),
+        ], bien: 'Mira cómo crece.' }],
+        despues: [{ vamos: 17, otra: 'Piensa en un cuadrado de baldosas: si cada lado mide el doble, el piso no tiene el doble de baldosas sino cuatro veces más.' }],
+      },
+      18: { pistas: ['Primero mira cuántas veces cabe 20 en 80.', 'Ese número, por sí mismo, da cuánto crece la energía.'] },
+      20: q('Una matera de 4 kg cae desde 1.8 m y guarda 72 J arriba. Abajo, sin roce, ¿cuánta cinética tiene?', [
+        no('Menos, porque perdió altura', 'Perdió altura, sí. Pero sin roce, ¿a dónde se fue esa energía potencial?'),
+        si('Los mismos 72 J'),
+        no('Nada, porque ya llegó al piso', 'Justo antes de tocar el piso va a toda velocidad. ¿Eso es tener cero?'),
+      ], 'Con eso se despeja la rapidez.'),
+      21: { pistas: ['Primero calcula la energía arriba.', 'Con la mitad de la masa igual a 1, v por v es igual a esa energía.'] },
+      22: q('Una patinadora baja por una rampa en U sin roce. ¿Dónde va más rápido?', [
+        no('Arriba, donde empezó', 'Arriba está quieta. Su energía allí, ¿es de movimiento o de altura?'),
+        si('Abajo, en el punto más bajo'),
+        no('Igual en todas partes', 'Sube y baja, y su altura cambia. Si su potencial cambia, ¿su cinética se queda quieta?'),
+      ], 'Mira cómo se reparte.'),
+      24: {
+        antes: [{ elige: 'Una bola de 1 kg y una de 2 kg se sueltan desde la misma altura, sin roce. ¿Cuál llega más rápido?', opciones: [
+          no('La de 2 kg, porque pesa más', 'Guarda el doble de energía, sí, pero también tiene el doble de masa que mover.'),
+          no('La de 1 kg, porque es más liviana', 'Lo liviano no la acelera más en el vacío. Piensa en la cuenta de las dos energías.'),
+          si('Llegan igual de rápido'),
+        ], bien: 'Míralo con tres bolas.' }],
+        despues: [{ vamos: 24, otra: 'Dos niños bajan por el mismo rodadero sin roce: uno pesado y uno liviano. El pesado trae más energía, pero también tiene más que mover. Llegan a la par.' }],
+      },
+      25: { antes: [{ solo: 'cero', di: 'Recuerda las dos primeras bolas: misma altura y distinta masa. ¿Qué pasó con su rapidez al llegar?' }] },
+      26: q('Un balón rebota cada vez más bajito. ¿Su energía se gastó?', [
+        no('Sí, se gastó y desapareció', 'En cada golpe se oye un ruido y el piso se calienta un poquito. ¿De dónde salió eso?'),
+        si('No: se volvió calor y sonido'),
+        no('No: sigue toda en el balón', 'Si siguiera toda en el balón, rebotaría igual de alto. ¿Lo hace?'),
+      ], 'Hay tres errores muy comunes. Mira.'),
+      27: { pistas: ['La rapidez se duplicó. ¿Por cuánto se multiplica la energía?', 'Los frenos tienen que volver calor esa energía: la distancia crece igual.'] },
+      28: q('Una pelota se suelta desde 4 m sin roce y arriba tiene 20 J. A la mitad del camino, ¿cuánto suman potencial y cinética?', [
+        no('10 J: ya gastó la mitad', 'Perdió la mitad de su altura, sí. Pero sin roce, esa energía no se gastó: ¿en qué se volvió?'),
+        si('20 J'),
+        no('40 J: se suman las dos de arriba', 'Arriba la cinética era cero. Lo que una gana, la otra lo pierde.'),
+      ], 'Mira cómo se descartan las tablas.'),
+      30: { antes: [{ solo: 'cero', di: 'Primero la potencial con masa por 10 por altura. Lo que no llegó como cinética se volvió calor.' }] },
+    },
+    final: { elige: 'Para cerrar: dejas caer un huevo desde un segundo piso y otro desde el doble de altura. ¿Qué pasa con el segundo?', opciones: [
+      no('Llega al doble de rapidez', 'Doble altura da doble energía, pero la rapidez entra dos veces. ¿Crece igual?'),
+      si('Llega con el doble de energía, y algo más rápido'),
+      no('Llega igual, porque es el mismo huevo', 'Mismo huevo, pero distinta altura. ¿Cambia la energía que guarda arriba?'),
+    ], bien: 'Potencial, cinética, roce y el cuadrado de la rapidez: ya sigues la energía de punta a punta.' },
+    nota: 'Se usa g = 10 en vez de 9.8 para que las cuentas salgan limpias. Las pistas sin roce son un ideal: en la vida real siempre algo pasa a calor.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-energia-2.js
+// Clase con tutor de icf-cn-energia-2 (temperatura y calor, equilibrio térmico, conducción, convección y radiación,
+// aislantes, calor específico, mezclas). Los errores son ideas previas reales: «el frío entra», «la lana da calor».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-energia-2'] = {
+    saludo: 'Hoy vas a entender por qué el tinto se enfría, por qué una reja de metal se siente fría y por qué el termo sirve para frío y para caliente. Yo pregunto y tú pruebas en la figura.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Un tinto caliente se deja en la mesa. ¿Por qué se enfría?', [
+        no('Porque el frío del aire le entra', 'El frío no es algo que viaje. ¿Qué tiene de más el tinto que el aire no tiene?'),
+        si('Porque le entrega calor al aire'),
+        no('Porque su calor se destruye solo', 'La energía no se destruye. Si se fue del tinto, ¿a dónde llegó?'),
+      ], 'Mira primero las partículas.'),
+      3: q('Una taza y una olla con agua están a 60 °C. ¿Cuál guarda más energía?', [
+        no('Las dos igual, porque marcan lo mismo', 'Marcan igual porque sus partículas se agitan igual. Pero ¿tienen el mismo número de partículas?'),
+        si('La olla'),
+        no('La taza, porque se siente más caliente', 'Las dos están a la misma temperatura. Piensa cuál tiene más agua para entregar energía.'),
+      ], 'Por eso temperatura y calor no son lo mismo.'),
+      5: q('Juntas un bloque a 80 °C con uno igual a 20 °C. ¿Hasta cuándo pasa calor?', [
+        no('Hasta que el caliente queda en 20', 'El frío también cambia mientras recibe. ¿Se queda en 20 recibiendo energía?'),
+        si('Hasta que los dos marcan lo mismo'),
+        no('Para siempre, sin parar', 'El calor pasa por una diferencia. ¿Qué pasa cuando esa diferencia se acaba?'),
+      ], 'Mira cómo se igualan.'),
+      7: q('Una sopa a 70 °C queda en un cuarto a 22 °C. ¿Hasta qué temperatura baja sola?', [
+        no('Hasta 0 °C', 'Para bajar de 22 tendría que entregar calor a algo más frío. ¿Hay algo así en el cuarto?'),
+        si('Hasta 22 °C'),
+        no('Hasta el punto medio, 46 °C', 'El punto medio sale con dos cosas iguales. El cuarto es enorme frente a la sopa: ¿cambia mucho?'),
+      ], 'Eso tiene un nombre.'),
+      8: { pistas: ['Con cantidades iguales, la mezcla queda en el punto medio.', 'Pregúntate a qué temperatura está el agua fría y cuántos vasos equilibran los calientes.'] },
+      9: q('El Sol calienta la Tierra a través del espacio vacío. ¿Cómo llega ese calor?', [
+        no('Por contacto, partícula a partícula', 'En el vacío no hay partículas que se toquen. ¿Cómo pasaría de una a otra?'),
+        no('Por el aire, que sube y baja', 'Entre el Sol y la Tierra no hay aire. Algo viaja sin necesitar nada en medio.'),
+        si('En ondas, sin nada en medio'),
+      ], 'Hay tres caminos. Mira.'),
+      11: {
+        antes: [{ elige: 'Calientas agua en una olla solo por abajo, pero se calienta toda. ¿Cómo llega el calor arriba?', opciones: [
+          no('Pasa de partícula en partícula sin moverse', 'Eso pasa en un sólido. En el agua, el agua misma puede moverse: ¿qué hace la caliente?'),
+          si('El agua caliente sube y la fría baja'),
+          no('Llega en ondas desde la llama', 'Las ondas calientan un poco, pero mira las burbujitas y los remolinos: el agua da vueltas.'),
+        ], bien: 'Cada camino tiene su señal.' }],
+        despues: [{ vamos: 11, otra: 'Piensa en pasar un balde: conducción es pasarlo de mano en mano en una fila; convección es que una persona corra con él; radiación es lanzarlo por el aire.' }],
+      },
+      12: { antes: [{ solo: 'cero', di: 'Tres preguntas: ¿el calor recorre un sólido? ¿Algo caliente sube? ¿Llega sin tocar? Cada respuesta es un camino.' }] },
+      13: {
+        antes: [{ elige: 'Una varilla de metal y una de madera tienen la punta en la llama. ¿En cuál se quema primero la mano?', opciones: [
+          no('En la de madera, porque se prende', 'La punta de madera puede encenderse, pero lejos de la llama, ¿llega el calor a tu mano?'),
+          si('En la de metal'),
+          no('Igual en las dos: es la misma llama', 'La llama es la misma, pero el material cambia qué tan rápido viaja el calor.'),
+        ], bien: 'Mira por qué.' }],
+        despues: [{ vamos: 13, otra: 'Un conductor es una autopista para el calor; un aislante es una trocha llena de huecos. El calor llega igual, pero por la trocha tarda muchísimo.' }],
+      },
+      14: { pistas: ['Busca el material que frena más el calor.', 'El que atrapa aire quieto es el que mejor guarda.'] },
+      15: q('Un chocolate a 90 °C se enfría en un cuarto a 20 °C. ¿Cuándo baja más rápido?', [
+        no('Al final, cuando ya está tibio', 'Al final se parece mucho al cuarto. ¿Hay mucha diferencia que empuje el calor?'),
+        si('Al comienzo'),
+        no('Igual todo el tiempo', 'El calor pasa más rápido con más diferencia de temperatura. ¿La diferencia es igual con el chocolate hirviendo y ya tibio?'),
+      ], 'Mira cómo se acuesta la curva.'),
+      17: q('Una caja negra y una blanca quedan al sol. ¿Cuál se calienta más?', [
+        no('La blanca, porque brilla más', 'Brilla porque devuelve la luz. Lo que se devuelve, ¿calienta la caja?'),
+        si('La negra'),
+        no('Igual, porque reciben el mismo sol', 'Reciben lo mismo, pero no todas se quedan con lo mismo. ¿Cuál absorbe más?'),
+      ], 'Mira las dos curvas.'),
+      19: q('Al mediodía en la playa, la arena quema y el mar está fresco. ¿Por qué?', [
+        no('Porque el mar recibe menos sol', 'El sol les da a los dos por igual. Lo distinto es cuánto cuesta calentar cada uno.'),
+        si('Porque al agua le cuesta más subir un grado'),
+        no('Porque el agua está fría por dentro', 'Es cierto que es grande, pero aun en un balde al sol el agua tarda más. ¿Qué tiene de especial?'),
+      ], 'Eso tiene un nombre.'),
+      20: { pistas: ['Divide el calor entre lo que pide cada grado.', 'Con el triple de agua, el mismo calor se reparte entre el triple.'] },
+      21: {
+        antes: [{ elige: 'Mezclas 1 kg de agua a 70 °C con 3 kg a 10 °C. ¿La mezcla queda más cerca de cuál?', opciones: [
+          no('Justo en el medio, 40 °C', 'El medio sale si las cantidades son iguales. ¿Lo son aquí?'),
+          si('Más cerca de 10 °C'),
+          no('Más cerca de 70 °C, porque el calor manda', 'El caliente entrega calor, pero hay tres kilos fríos para calentar. ¿Quién tira más?'),
+        ], bien: 'Mira cómo cuenta cada kilo.' }],
+        despues: [{ vamos: 21, otra: 'Es como un promedio de notas donde un examen vale triple: la nota final se acerca a ese examen.' }],
+      },
+      22: { antes: [{ solo: 'cero', di: 'Cuenta cada kilo como un voto: dos votos para 76 y uno para 16. El resultado se corre hacia los dos votos.' }] },
+      23: { pistas: ['35 está mucho más cerca de 20 que de 80.', 'Necesitas más vasos fríos que calientes.'] },
+      24: q('Envuelves un hielo en lana. ¿Qué pasa?', [
+        no('Se derrite más rápido: la lana da calor', 'La lana te calienta porque guarda tu calor. Ella sola, ¿produce algo?'),
+        si('Se derrite más despacio'),
+        no('Se derrite igual: la lana no hace nada', 'La lana sí hace algo con el calor que intenta pasar. ¿Lo deja pasar fácil?'),
+      ], 'Hay tres ideas equivocadas. Mira.'),
+      25: { pistas: ['Piensa en el equilibrio, no en lo que sientes al pisarlas.'] },
+      26: q('Una lata fría de la nevera en tu mano. ¿Qué pasa entre la mano y la lata?', [
+        no('La lata le pasa frío a la mano', 'El frío no viaja. ¿Qué es lo único que pasa de un cuerpo al otro?'),
+        si('La mano le pasa calor a la lata'),
+        no('No pasa nada: no hay energía', 'Tu mano se enfría y la lata se calienta. Algo tuvo que pasar.'),
+      ], 'Mira cómo se descartan las opciones.'),
+    },
+    final: { elige: 'Para cerrar: en una noche fría, ¿por qué te cubres con una cobija?', opciones: [
+      no('Porque la cobija produce calor', 'Una cobija sola en la cama sigue fría. ¿De dónde sale el calor que sientes?'),
+      si('Porque frena el calor que sale de tu cuerpo'),
+      no('Porque impide que entre el frío', 'El frío no entra. ¿Qué es lo que en realidad se escapa sin cobija?'),
+    ], bien: 'Calor que va de lo caliente a lo frío, equilibrio, caminos y aislantes: ya explicas lo que sientes.' },
+    nota: 'Las curvas de enfriamiento de las figuras son modelos. En la vida real también influyen el viento, la tapa del vaso y la evaporación.',
+  };
+})();
+;
+//#archivo js/tutor-icf-cn-gases-1.js
+// Clase con tutor de icf-cn-gases-1 (presión, Boyle, kelvin, Charles y Gay-Lussac). Las predicciones salen del balón, la jeringa,
+// el buzo y la lata de aerosol; los errores son las ideas previas típicas: «la botella vacía no tiene nada», «al calentar las
+// partículas se inflan», «de 10 °C a 20 °C es el doble» y «al apretar aparece más gas».
+(() => {
+  const q = (elige, opciones, bien) => ({ antes: [{ elige, opciones, bien }] });
+  const no = (t, pista) => ({ t, pista }), si = t => ({ t, ok: true });
+  TUTOR['icf-cn-gases-1'] = {
+    saludo: 'Hoy vas a entender por qué un balón se pone duro al inflarlo, por qué una lata de aerosol no va al fuego y qué le pasa al aire de un buzo.',
+    salta: { repaso: [0, 1, 2, 3, 4] },
+    pasos: {
+      0: q('Una botella de plástico «vacía» y bien tapada. ¿Qué hay adentro?', [
+        no('Nada: está vacía', 'Intenta aplastarla tapada: algo la empuja desde adentro. ¿Qué es?'),
+        si('Aire: partículas que no se ven'),
+        no('Solo un poco de humedad', 'Aunque estuviera seca, la botella tapada no se aplasta fácil. ¿Qué la llena?'),
+      ], 'El aire ocupa espacio aunque no lo veas.'),
+      1: { antes: [{ solo: 'cero', di: 'En lo inverso, multiplicar da siempre lo mismo: 4 bombas por 6 horas son 24. ¿Cuántas bombas por 3 horas dan 24?' }] },
+      3: q('Le metes más aire a un balón con el inflador. ¿Por qué se pone más duro?', [
+        no('Porque cada partícula se agranda', 'Las partículas no crecen al entrar. Piensa más bien en cuántas hay ahora.'),
+        si('Porque hay más partículas chocando contra la pared'),
+        no('Porque el aire de adentro se calienta mucho', 'Se calienta un poquito, pero el balón sigue duro cuando se enfría. ¿Qué cambió de verdad?'),
+      ]),
+      5: q('Un balón rígido marca 1 atm. Le metes el triple de partículas. ¿Qué presión marca?', [
+        no('1 atm: el balón es el mismo', 'Más partículas en la misma caja chocan más seguido. ¿Eso no cambia el empuje?'),
+        no('4 atm: se suman', 'No se suma un número fijo: los choques crecen en la misma medida que las partículas.'),
+        si('3 atm'),
+      ], 'Ese empuje tiene unidad propia: la atmósfera.'),
+      6: { pistas: ['Para el triple de choques necesitas el triple de partículas.'] },
+      7: {
+        antes: [{ elige: 'Una llave llena un tanque en 12 minutos. ¿Cuánto tardan dos llaves iguales?', opciones: [
+          no('24 minutos', 'Con más llaves entra más agua por minuto. ¿Eso alarga o acorta la espera?'),
+          si('6 minutos'),
+          no('10 minutos', 'No se resta un número fijo. Si se duplica el chorro, ¿qué le pasa al tiempo?'),
+        ], bien: 'Esa es una relación inversa. Mírala junto a una proporcional.' }],
+        despues: [{ vamos: 7, otra: 'Proporcional es como comprar empanadas: más empanadas, más plata. Inversa es como repartir una pizza: más amigos, menos para cada uno.' }],
+      },
+      9: q('Un gas ocupa 12 litros. Sin cambiar la temperatura, lo aprietas a 6 litros. ¿Qué pasa con la presión?', [
+        no('Baja a la mitad', 'Las mismas partículas en menos espacio: ¿chocan más o menos seguido con las paredes?'),
+        si('Se duplica'),
+        no('No cambia', 'Tapa una jeringa y empuja el émbolo: ¿sientes que se resiste más o igual?'),
+      ]),
+      10: { antes: [{ solo: 'cero', di: 'Boyle: presión por volumen da siempre lo mismo. Saca ese producto y luego divídelo entre la presión nueva.' }] },
+      11: { pistas: ['La presión debe multiplicarse por 4. ¿Qué le pasa al volumen?'] },
+      12: q('Un gas está a 2 atm y ocupa 9 litros. Lo aprietas hasta 6 atm. ¿Qué volumen ocupa?', [
+        no('27 litros', 'Si apretaste, el volumen no puede crecer. Revisa si multiplicaste donde era dividir.'),
+        si('3 litros'),
+        no('5 litros', 'No se resta: presión por volumen debe dar lo mismo que antes. ¿Cuánto daba?'),
+      ]),
+      13: { pistas: ['El producto del comienzo es 15 por 2.'] },
+      14: {
+        antes: [{ elige: 'Un buzo baja a 20 metros con un globo de aire. Cada 10 metros de agua suman 1 atm. ¿Qué le pasa al globo?', opciones: [
+          no('Se infla: el agua lo calienta', 'Bajo el agua hace más frío, no más calor. ¿Qué cambia al bajar?'),
+          no('Queda igual: el aire es el mismo', 'El aire es el mismo, sí, pero ahora lo aprieta más agua encima.'),
+          si('Se encoge a la tercera parte'),
+        ], bien: 'Es Boyle, bajo el agua.' }],
+        despues: [{ vamos: 14, otra: 'Piensa en una pila de colchones: el de abajo queda más aplastado porque carga a todos los de arriba. El globo hondo carga más agua.' }],
+      },
+      15: { pistas: ['Para quedar en la cuarta parte, la presión debe ser 4 veces la de arriba.', 'La superficie ya aporta 1 atm; ¿cuántos metros de agua faltan para 3 más?'] },
+      16: q('Pasas de 10 °C a 20 °C. ¿Se duplicó la temperatura del gas?', [
+        no('Sí: 20 es el doble de 10', 'El 0 °C no es la ausencia de calor: el hielo derretido aún tiene movimiento. ¿Desde dónde habría que contar?'),
+        si('No: hay que contar desde el cero absoluto'),
+        no('Sí, si el gas es aire', 'El tipo de gas no cambia la escala. El problema está en dónde empieza el cero.'),
+      ], 'Por eso existe otra escala.'),
+      17: { pistas: ['Para pasar a Celsius se quitan 273.'] },
+      18: q('Un globo a presión fija pasa de 200 K a 400 K. ¿Qué le pasa a su volumen?', [
+        no('Queda igual: la presión es fija', 'Fija la presión, pero las partículas van más rápido y empujan más. ¿Qué hace la goma?'),
+        si('Se duplica'),
+        no('Se cuadruplica', 'Aquí no hay cuadrados: el volumen sigue a los kelvin tal cual.'),
+      ]),
+      19: { pistas: ['Suma 273 y mira por cuánto se multiplican los kelvin.'] },
+      20: {
+        antes: [
+          { solo: 'cero', di: 'Primero todo a kelvin, sumando 273. Después busca por cuánto se multiplicaron los kelvin y multiplica el volumen por lo mismo.' },
+          { elige: 'Un émbolo libre encierra 5 litros de gas a −23 °C. ¿Qué es lo primero que haces antes de calcular?', opciones: [
+            no('Sumar los grados al volumen', 'Grados y litros miden cosas distintas: no se suman entre sí. ¿En qué escala deben ir los grados?'),
+            si('Pasar la temperatura a kelvin'),
+            no('Nada: con −23 °C se trabaja directo', 'Con Celsius negativo saldría un volumen negativo. ¿Existe un gas que ocupe menos que nada?'),
+          ], bien: 'Mira la cuenta en tres pasos.' },
+        ],
+        despues: [{ vamos: 20, otra: 'Es como una crispeta en la olla: con más calor el grano empuja más y ocupa más. A presión fija, el gas se estira hasta que el empuje de adentro iguala al de afuera.' }],
+      },
+      21: { pistas: ['De 8 L a 6 L el volumen queda en tres cuartos.', 'Los kelvin deben quedar también en tres cuartos de 400.'] },
+      22: q('Una lata de aerosol cerrada se calienta. No puede crecer. ¿Qué pasa adentro?', [
+        no('Nada, porque no se expande', 'Las partículas van más rápido aunque no tengan espacio. ¿Qué hacen contra la pared?'),
+        si('Sube la presión'),
+        no('Baja la presión', 'Calentar hace que choquen más fuerte, no más suave.'),
+      ], 'Por eso dicen «no arrojar al fuego».'),
+      24: { pistas: ['La presión sigue a los kelvin: para el doble, ¿cuántos kelvin necesitas?'] },
+      25: q('Un tanque de acero marca 3 atm a 250 K y se calienta a 300 K. ¿Qué presión marca?', [
+        no('53 atm', 'Subir 50 kelvin no suma 50 atmósferas. ¿Por cuánto se multiplicaron los kelvin?'),
+        no('3 atm: es rígido', 'Rígido quiere decir que no cambia el volumen. La presión sí puede subir.'),
+        si('3.6 atm'),
+      ]),
+      26: { antes: [{ solo: 'cero', di: 'Rígido: la presión sigue a los kelvin. Para que la presión quede en la cuarta parte, ¿cómo deben quedar los kelvin?' }] },
+      27: q('A temperatura fija mides la presión para varios volúmenes. ¿Qué forma tiene la gráfica?', [
+        no('Una recta que baja', 'Si fuera recta, al doble de volumen se restaría un número fijo. Pero la presión se va a la mitad.'),
+        si('Una curva que baja cada vez más despacio'),
+        no('Una recta que sube', 'Más volumen, menos choques. ¿La presión sube o baja?'),
+      ]),
+      29: q('Calientas un gas y ocupa más espacio. ¿Por qué?', [
+        no('Cada partícula se infla', 'Las partículas no son globos: su tamaño no cambia. Fíjate en cómo se mueven.'),
+        si('Las partículas van más rápido y se separan'),
+        no('Aparecen partículas nuevas', 'El recipiente está cerrado: nadie metió nada. ¿De dónde saldrían?'),
+      ], 'Esa y otras dos ideas engañan mucho.'),
+      31: q('Una lata cerrada está a 27 °C y 3 atm. Se calienta a 54 °C. ¿Se duplica su presión?', [
+        no('Sí: 54 es el doble de 27', 'Ese doble está en Celsius. Pasa los dos a kelvin y compáralos otra vez.'),
+        si('No: sube apenas un poco'),
+        no('No: la presión no cambia en una lata', 'La lata no crece, pero la presión sí sigue a los kelvin.'),
+      ]),
+      32: { pistas: ['De 300 mL a 75 mL, ¿cuántas veces más pequeño?'] },
+    },
+    final: { elige: 'Para cerrar: dejas una llanta inflada al sol del mediodía. ¿Qué le pasa a su presión?', opciones: [
+      no('Baja, porque el aire se expande', 'La llanta casi no puede crecer. Si el aire no cabe en más espacio, ¿qué hacen sus choques?'),
+      si('Sube un poco, porque suben los kelvin'),
+      no('Se duplica si pasa de 20 °C a 40 °C', 'Ese doble está en Celsius. En kelvin, de 293 a 313 sube muy poco.'),
+    ], bien: 'Choques, kelvin y qué queda fijo: con eso lees cualquier gas.' },
+    nota: 'Se usa el gas ideal: partículas sin tamaño que no se atraen. Los gases reales se parecen mucho a eso a presiones bajas. El cero absoluto es −273.15 °C; aquí va redondeado.',
+  };
+})();

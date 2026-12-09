@@ -56,3 +56,48 @@ frases cortas, sin emojis. Cierra con resumen y una pregunta que conecta todo.
   respuestas equivocadas, y avisa de desbordes).
 - Siguiente, cuando el usuario apruebe el piloto: escribir guiones por mundos (un guion son unas 60 líneas; la prueba revisa
   todos los que existan).
+
+## Segunda entrega (2026-12-09): método «profesor» y lección de electricidad
+
+El usuario pasó como referencia un proyecto de código abierto (licencia MIT) que convierte un asistente en profesor particular.
+No es código que se pueda poner en la app (son instrucciones para un asistente que conversa y busca en la web), así que **no se
+copió nada**: se tomaron cuatro ideas de su método y se escribieron para el tutor por guion de Zuka.
+
+| Idea del método | En Zuka |
+|---|---|
+| Pistas que crecen: cada petición da un empujón algo mayor, nunca la respuesta | Botón «Dame una pista» en cada «Tu turno». `pistas: [...]` en el paso del guion y, de última, la `pista` del paso de Explora (`tutorPistas`, `tutorPista`). Pedir pista cuenta como no haberlo logrado a la primera |
+| Diario de errores y repaso corto de lo que se está olvidando | Las preguntas falladas se anotan (`S.tutorErr[lección]`, clave «paso:orden»). Al empezar una parte posterior vuelven hasta dos como calentamiento (`tutorRepaso`); la que sale a la primera se borra del diario |
+| Si no se entendió, explicar desde otro ángulo, no repetir | Cada «¿cómo vamos?» lleva `otra`: otra comparación, que se dice antes de volver a mostrar la figura. La prueba lo exige |
+| Reconocer el avance sin puntajes | Rachas: cada tres aciertos seguidos a la primera el tutor lo dice. El robot del tutor cambia de gesto (piensa, duda, celebra) |
+
+Quedó fuera, igual que antes: preguntas libres, «explícamelo tú» (el estudiante escribe y alguien lo lee) y buscar recursos en la
+web. Las tres necesitan un modelo de IA en vivo, que sigue quitado de la app.
+
+Segunda lección con tutor: `icf-cn-electrico-1` (circuitos, ley de Ohm, serie y paralelo, potencia), `js/tutor-icf-cn-electrico-1.js`.
+18 predicciones sacadas de la vida diaria (la manguera, el forro del cable, las luces de Navidad, el recibo, «se va la luz»), dos
+pausas «¿cómo vamos?» y pistas propias en los «Tu turno» más difíciles. La nota de honestidad dice que el agua es una comparación
+y que los circuitos son ideales.
+
+## Tercera entrega (2026-12-09): ritmo y todo el Preicfes
+
+Pedido del usuario: «las explicaciones pasan muy rápido en el chat» y «que todas las lecciones sigan este método; aplícalo a todo
+el Preicfes».
+
+**Ritmo.** Dentro de la clase con tutor, la explicación ya no avanza sola con los tiempos de Explora: el motor de `muestra` le pide
+al tutor que diga cada momento (`api.decir`) y el momento siguiente no empieza hasta que el estudiante toca **«Sigue»**. Después de
+cada «Tu turno», la idea queda a la vista con otro «Sigue». El tutor escribe palabra a palabra a 70 ms (antes 26) y deja leer
+0.6 s + 0.15 s por palabra, hasta 4.5 s (`tutorLectura`); un toque en la conversación adelanta. La explicación clásica no cambia.
+
+**Todo el Preicfes.** Las 190 lecciones `icf-` con explicación tienen guion (`js/tutor-<lección>.js`), con una pregunta antes de cada
+explicación. La prueba exige guion para toda lección `icf-` nueva. Los guiones viajan en el paquete del Preicfes
+(`TUTOR` cuenta como `EXPLORA` en `tools/empaquetar.js`; nadie depende de un guion). Herramienta para escribir y revisar:
+`node tools/tutor-leccion.js <lección>` (los pasos), `--lista <prefijo>` y `--revisa [ids]` (las reglas de `tutorRevisa`, que
+ahora también exigen la pregunta antes de cada explicación, algo para quien empieza de cero, algo que se salta quien repasa y dos
+pausas «¿cómo vamos?»). Robot: `__tutor.todas('icf-')` recorre todas en modo rápido (sin animaciones) y devuelve las que fallan.
+
+Revisión independiente de esta entrega (mismo día), arreglos:
+- «Dame una pista» usa solo las `pistas` del guion; sin ellas, la `pista` del paso de Explora, salvo si es la reacción a un error
+  («Esa…», «Eso…», «Así no…»), que en Explora sale después de equivocarse. Antes la de Explora se añadía al final y repetía.
+- Con «Sigue», el momento ya no espera además el tiempo de lectura (el botón marca el ritmo).
+- Pesos con «$» en un guion de economía (la app lo lee como fórmula): ahora «pesos». Varias ayudas `solo: 'cero'` y pistas que
+  resolvían el «tu turno» se reescribieron para orientar sin dar la cuenta.

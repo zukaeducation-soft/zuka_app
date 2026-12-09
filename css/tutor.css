@@ -57,6 +57,10 @@
 .tu-op:not(:disabled):active { transform: scale(.98); }
 .tu-op.no { border-color: var(--bad); text-decoration: line-through; opacity: .5; }
 .tu-espera { opacity: .45; pointer-events: none; }
+.tu-ayuda { align-self: flex-start; max-width: 92%; padding: 0; border: 0; background: none; }
+.tu-sigue { min-height: 44px; padding: 8px 22px; border-radius: 999px; border-color: var(--c-ink); font-weight: 600; }
+.tu-sigue::after { content: ' →'; }
+.tu-pide { min-height: 40px; padding: 6px 14px; border-radius: 999px; border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); font-size: 14px; font-weight: 600; }
 .tu-nombre { display: grid; gap: 8px; }
 .tu-nombre input { min-height: 44px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--line)); border-radius: 12px; background: var(--card); color: var(--ink); font: 16px var(--font); }
 .tu-nombre .tu-op { text-align: center; }

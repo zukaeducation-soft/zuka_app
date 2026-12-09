@@ -30,7 +30,8 @@ function tutorActos(def, guion, nivel, lo, hi) {
     if (conFinal && k === ultimo) out.push({ ...tuActo(guion.final), final: true });   // la pregunta que conecta todo, antes del resumen
     if (salta.has(k)) { out.push({ tipo: 'salta', k }); continue; }
     const g = guion.pasos?.[k] || {};
-    (g.antes || []).filter(va).forEach(a => out.push(tuActo(a)));
+    let q = 0;   // las preguntas de `antes` se numeran sin contar el nivel: la clave del diario no cambia si cambia el nivel
+    (g.antes || []).forEach(a => { const c = a.elige ? tutorClave(k, q++) : null; if (va(a)) out.push(c ? { ...tuActo(a), clave: c } : tuActo(a)); });
     out.push({ tipo: 'paso', k });
     (g.despues || []).filter(va).forEach(a => out.push(tuActo(a)));
   }
@@ -44,9 +45,38 @@ const TU_ANIMO = {
   primera: ['Eso es, a la primera.', 'Exacto. Lo viste rápido.', 'Así es. Buen ojo.', 'Justo eso.'],
   tras: ['Ahora sí. Y lo corregiste tú, que es lo que cuenta.', 'Eso. Equivocarse y ajustar también es aprender.', 'Ya lo tienes. Ese cambio de idea vale mucho.', 'Bien resuelto. Te costó y lo sacaste.'],
 };
-function tutorAnimo(aLaPrimera, n, nombre) {
+function tutorAnimo(aLaPrimera, n, nombre, racha = 0) {
   const l = TU_ANIMO[aLaPrimera ? 'primera' : 'tras'], t = l[n % l.length];
-  return nombre && n % 3 === 0 ? `${nombre}, ${t[0].toLowerCase()}${t.slice(1)}` : t;
+  const base = nombre && n % 3 === 0 ? `${nombre}, ${t[0].toLowerCase()}${t.slice(1)}` : t;
+  return aLaPrimera && racha >= 3 && racha % 3 === 0 ? `${base} Llevas ${racha} seguidas a la primera.` : base;
+}
+
+// Pistas que crecen: cada vez que se pide una, sale la siguiente (un empujón algo mayor); nunca la respuesta. Son las del
+// guion (`pistas` del paso). Sin ellas, la `pista` del paso de Explora, salvo si es la reacción a un error («Esa…», «Eso…»):
+// en Explora sale después de una elección equivocada y, pedida antes de intentar, no tendría sentido. Se acaban: la última
+// avisa que ya no hay más.
+function tutorPistas(guion, def, k) {
+  const g = guion.pasos?.[k]?.pistas || [], p = def.pasos[k]?.pista;
+  if (g.length) return [...g];
+  return p && !/^((es[aeo]s?|aquel\w*)\b|así no|no:)/i.test(p.trim()) ? [p] : [];
+}
+const tutorPista = (lista, n) => (n < lista.length ? lista[n] : 'Ya te di todas las pistas que tengo. Prueba en la figura: mover y mirar también es pensar.');
+
+// Diario de errores: las preguntas del guion que se fallaron (clave «paso:orden»). Al empezar una parte posterior, hasta dos
+// vuelven como calentamiento; la que se acierta a la primera sale del diario.
+const tutorClave = (k, j) => `${k}:${j}`;
+
+// Ritmo de la conversación (pedido del 2026-12-09: «las explicaciones pasan muy rápido»). El tutor escribe palabra a palabra a
+// TU_PALABRA ms y después deja leer: 0.6 s más 0.15 s por palabra, hasta 4.5 s. Un toque en la conversación adelanta.
+const TU_PALABRA = 70;
+const tutorLectura = txt => Math.min(4500, 600 + 150 * String(txt).split(/\s+/).filter(Boolean).length);
+function tutorRepaso(guion, errores, lo, max = 2) {
+  const out = [];
+  for (const c of errores || []) {
+    const [k, j] = c.split(':').map(Number), a = (guion.pasos?.[k]?.antes || []).filter(x => x.elige)[j];
+    if (a && k < lo && out.length < max) out.push({ ...tuActo(a), repaso: c, bien: '' });
+  }
+  return out;
 }
 
 // Los problemas de un guion (lista vacía = bien). Es lo que hace cumplir el enfoque: una sola correcta, una pista propia y
@@ -78,7 +108,7 @@ function tutorRevisa(id, guion, def) {
   const acto = (a, donde) => {
     if (a.solo && !TUTOR_NIVELES.some(([v]) => v === a.solo)) mal.push(`${donde}: nivel «${a.solo}» no existe`);
     if (a.elige) return pregunta(a, donde);
-    if (a.vamos != null) { if (def.pasos[a.vamos]?.tipo !== 'muestra') mal.push(`${donde}: «¿cómo vamos?» debe apuntar a una explicación`); return; }
+    if (a.vamos != null) { if (def.pasos[a.vamos]?.tipo !== 'muestra') mal.push(`${donde}: «¿cómo vamos?» debe apuntar a una explicación`); if (a.otra) texto(a.otra, donde); else mal.push(`${donde}: «¿cómo vamos?» necesita otra forma de explicarlo (otra)`); return; }
     texto(a.di, donde);
   };
   texto(guion.saludo, 'saludo');
@@ -86,11 +116,18 @@ function tutorRevisa(id, guion, def) {
     if (!(+k >= 0 && +k < n)) { mal.push(`paso ${k}: no existe en la explicación`); continue; }
     (g.antes || []).forEach((a, j) => acto(a, `paso ${k}, antes ${j + 1}`));
     (g.despues || []).forEach((a, j) => acto(a, `paso ${k}, después ${j + 1}`));
+    (g.pistas || []).forEach((t, j) => texto(t, `paso ${k}, pista ${j + 1}`));
+    if (g.pistas && def.pasos[k].tipo === 'muestra') mal.push(`paso ${k}: las pistas son para un «tu turno»`);
   }
   for (const [nivel, l] of Object.entries(guion.salta || {})) {
     if (nivel === 'cero') mal.push('quien empieza de cero no se salta nada');
     for (const k of l) if (!def.pasos[k] || def.pasos[k].tipo === 'cierre') mal.push(`salta ${k}: no se puede saltar`);
   }
+  def.pasos.forEach((p, k) => { if (p.tipo === 'muestra' && !(guion.pasos?.[k]?.antes || []).some(x => x.elige)) mal.push(`paso ${k}: explicación sin pregunta antes`); });
+  const todos = Object.values(guion.pasos || {}).flatMap(g => [...(g.antes || []), ...(g.despues || [])]);
+  if (!todos.some(x => x.solo === 'cero')) mal.push('nada solo para quien empieza de cero');
+  if (!(guion.salta?.repaso || []).length) mal.push('quien repasa no se salta nada');
+  if (todos.filter(x => x.vamos != null).length < 2) mal.push('al menos dos pausas «¿cómo vamos?»');
   if (!guion.final?.elige) mal.push('falta la pregunta final que conecta todo');
   else pregunta(guion.final, 'final');
   if (guion.nota) texto(guion.nota, 'nota');
@@ -110,7 +147,7 @@ function tutorPlayer(host, lesson, course, opts) {
   const st = typeof S !== 'undefined' ? S : {};
   const guarda = () => { if (typeof save === 'function') save(); };
   const ALTO = {};
-  let run = 0, muerto = false, clean = null, i = lo, otro = null, soltar = null, animos = 0, timers = [], ahora = null;   // ahora: lo que se espera del estudiante (para el robot)
+  let run = 0, muerto = false, clean = null, i = lo, otro = null, soltar = null, animos = 0, racha = 0, timers = [], ahora = null;   // ahora: lo que se espera del estudiante (para el robot)
 
   const lesEl = host.closest('.lesson');
   lesEl?.classList.add('has-explora');
@@ -140,6 +177,9 @@ function tutorPlayer(host, lesson, course, opts) {
   root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
   if (typeof ATM !== 'undefined') ATM.pon(root, lesson.id);
 
+  // El robot acompaña con el gesto: piensa mientras pregunta, duda con un error y celebra un acierto.
+  const gesto = pose => { const im = $x('.tu-av img'); if (im && !im.src.endsWith(`${pose}.webp`)) im.src = `brand/robot/${pose}.webp`; };
+  const diario = () => ((st.tutorErr ||= {})[lesson.id] ||= []);
   const ideas = () => def.pasos.filter((p, k) => hechos[k] && p.tipo === 'muestra').map(p => p.idea);
   function chrome() {
     const p = def.pasos[i];
@@ -171,17 +211,27 @@ function tutorPlayer(host, lesson, course, opts) {
   }).then(() => chk(r));
   chat.addEventListener('click', e => { if (!e.target.closest('button, input, a')) { root.classList.add('tu-prisa'); soltar?.(); } });
   // El tutor escribe: primero los tres puntos, después el texto palabra a palabra.
-  async function di(txt, r, cls = '') {
-    chk(r);
+  async function di(txt, r, cls = '', lee = true) {   // lee: deja tiempo de lectura (sin él, cuando después viene «Sigue»)
+    chk(r); txt = String(txt ?? '');
     const still = xpStill(), b = burbuja('t', '<span class="tu-dots" aria-label="Escribiendo"><i></i><i></i><i></i></span>', cls);
     root.classList.remove('tu-prisa');
-    await espera(still ? 0 : Math.min(900, 240 + txt.length * 5), r);
-    b.innerHTML = xpPalabras(txt, 26); baja();
-    await espera(still ? 0 : b.querySelectorAll('.xp-w').length * 26 + 320, r);
+    await espera(still ? 0 : Math.min(1200, 380 + txt.length * 6), r);
+    b.innerHTML = xpPalabras(txt, TU_PALABRA); baja();
+    await espera(still ? 0 : b.querySelectorAll('.xp-w').length * TU_PALABRA + (lee ? tutorLectura(txt) : 300), r);
     b.classList.add('tu-ya'); baja();
     return b;
   }
   const yo = txt => burbuja('yo', tex(txt));
+  // «Sigue»: el estudiante decide cuándo pasar a lo siguiente (cada momento de una explicación y después de cada idea).
+  let pendiente = null;
+  const sigue = (r, t = 'Sigue') => new Promise((res, rej) => {
+    chk(r);
+    const caja = burbuja('ops', `<button type="button" class="tu-op tu-sigue">${t}</button>`, 'tu-ayuda tu-avanza');
+    const b = caja.firstChild;
+    pendiente = () => { caja.remove(); pendiente = null; rej(ALTO); };
+    b.onclick = () => { xpTick(); caja.remove(); pendiente = null; if (r !== run || muerto) return rej(ALTO); res(); };
+    foco(caja);
+  });
   // El foco sigue a lo que hay que responder (teclado y lector de pantalla); en pantallas táctiles no se abre el teclado solo.
   const foco = caja => { const fino = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches; (fino && caja.querySelector('input') || caja.querySelector('.tu-op:not(:disabled)'))?.focus({ preventScroll: true }); };
   // Pregunta con opciones: la equivocada recibe su pista y se vuelve a intentar; nunca se muestra la respuesta.
@@ -190,7 +240,7 @@ function tutorPlayer(host, lesson, course, opts) {
     const caja = burbuja('ops', a.opciones.map((o, k) => `<button type="button" class="tu-op" data-k="${k}">${tex(o.t)}</button>`).join(''));
     caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Elige una respuesta'); foco(caja);
     let fallos = 0;
-    ahora = { pregunta: a };
+    ahora = { pregunta: a }; gesto('think');
     for (;;) {
       const k = await new Promise(res => { caja.onclick = e => { const b = e.target.closest('.tu-op:not(:disabled)'); if (b) res(+b.dataset.k); }; });
       chk(r); xpTick();
@@ -198,11 +248,16 @@ function tutorPlayer(host, lesson, course, opts) {
       const resp = tutorResponde(a, k);
       yo(a.opciones[k].t);
       if (resp.ok) {
-        XS.idea(); caja.remove(); ahora = null;
-        await di(`${tutorAnimo(!fallos, animos++, st.tutorNombre)}${a.bien ? ' ' + a.bien : ''}`, r);
+        XS.idea(); caja.remove(); ahora = null; gesto(fallos ? 'bien' : 'cheer');
+        racha = fallos ? 0 : racha + 1;
+        const c = a.repaso || a.clave, d = diario(), ya = d.indexOf(c);
+        if (c && fallos && ya < 0) d.push(c);                 // lo que costó vuelve después como calentamiento
+        if (a.repaso && !fallos && ya >= 0) d.splice(ya, 1);  // y sale del diario cuando ya sale a la primera
+        if (c) guarda();
+        await di(`${tutorAnimo(!fallos, animos++, st.tutorNombre, racha)}${a.bien ? ' ' + a.bien : ''}`, r);
         return;
       }
-      fallos++; XS.nope();
+      fallos++; XS.nope(); gesto('duda');
       const b = caja.querySelector(`[data-k="${k}"]`); b.disabled = true; b.classList.add('no');
       caja.classList.add('tu-espera');
       await di(resp.pista, r, 'tu-pista');
@@ -222,11 +277,19 @@ function tutorPlayer(host, lesson, course, opts) {
       read.innerHTML = tex(t.lee(s, p));
       const d = t.dice?.(s, p) || '';
       nota.classList.remove('aviso');
-      if (!sola) { nota.innerHTML = tex(d); return; }
-      if (s.n > 0 && d && d !== dicho) { dicho = d; burbuja('t', xpPalabras(d, 30), 'tu-mom'); }   // cada momento de la explicación, un mensaje
+      if (!sola) nota.innerHTML = tex(d);   // en una explicación, cada momento lo dice el tutor (decir) y espera «Sigue»
     };
     const api = {
-      memo, ideas, decir: () => false,
+      memo, ideas,
+      // La explicación le pide al tutor que diga cada frase; el momento siguiente no empieza hasta que el estudiante toca «Sigue».
+      decir(txt, listo) {
+        if (!sola || r !== run || k !== i || hechos[k]) return false;
+        if (txt === p.texto) { timers.push(setTimeout(() => listo(true), 0)); return true; }   // la frase de entrada ya la dijo el tutor
+        if (txt === dicho) return false;
+        dicho = txt;
+        (async () => { await di(txt, r, 'tu-mom', false); await sigue(r); listo(true); })().catch(x => { if (x !== ALTO) throw x; });
+        return true;
+      },
       nota: m => { if (r !== run || k !== i) return; if (!m) return leer(); fallos++; nota.classList.add('aviso'); nota.textContent = m; },
       set(ns, vivo) { if (r !== run || k !== i || (sola && hechos[k])) return; s = estados[k] = ns; leer(); if (!vivo && !hechos[k] && t.ok(s, p)) { hechos[k] = true; chrome(); hecho(); } },
     };
@@ -240,13 +303,34 @@ function tutorPlayer(host, lesson, course, opts) {
     if (sola) { await di(p.texto, r); monta(); }   // primero la frase, después corre la figura
     else { monta(); const b = await di(p.texto, r, p.tipo === 'cierre' ? '' : 'tu-turno'); if (p.tipo !== 'cierre') b.insertAdjacentHTML('afterbegin', '<small>Tu turno, arriba en la figura</small>'); }
     if (p.tipo === 'cierre') { hechos[k] = true; chrome(); return; }
-    if (!hechos[k]) { ahora = { paso: k, resuelve: () => api.set(t.sol(p)), falla: () => api.nota('…') }; await fin; }
-    ahora = null; chk(r);
+    let ayuda = null;
+    if (!hechos[k] && !sola) {
+      const lista = tutorPistas(guion, def, k); let n = 0;
+      if (lista.length) {
+        ayuda = burbuja('ops', '<button type="button" class="tu-op tu-pide">Dame una pista</button>', 'tu-ayuda');
+        ayuda.onclick = async e => {
+          if (!e.target.closest('.tu-pide') || ayuda.classList.contains('tu-espera')) return;
+          fallos++; ayuda.classList.add('tu-espera'); gesto('think');
+          try { await di(tutorPista(lista, n++), r, 'tu-pista'); } catch (x) { if (x !== ALTO) throw x; return; }
+          if (!ayuda.isConnected) return;
+          if (n > lista.length) return ayuda.remove();
+          ayuda.querySelector('.tu-pide').textContent = n < lista.length ? 'Otra pista, un poco más' : 'Sigo sin verlo';
+          ayuda.classList.remove('tu-espera'); msgs.appendChild(ayuda); baja();
+        };
+      }
+    }
+    if (!hechos[k]) { ahora = { paso: k, sola, resuelve: () => api.set(t.sol(p)), falla: () => api.nota('…'), pista: () => ayuda?.querySelector('.tu-pide')?.click() }; gesto(sola ? 'hola' : 'think'); await fin; }
+    ahora = null; ayuda?.remove(); pendiente?.(); chk(r);
     if (!sola) {
-      XS.idea(); xpChispas(stage);
-      if (p.tipo !== 'apuesta') await di(tutorAnimo(!fallos, animos++, st.tutorNombre), r);
+      XS.idea(); xpChispas(stage); gesto(fallos ? 'bien' : 'cheer');
+      racha = fallos ? 0 : racha + 1;
+      if (p.tipo !== 'apuesta') await di(tutorAnimo(!fallos, animos++, st.tutorNombre, racha), r);
     } else await espera(xpStill() ? 0 : 500, r);
-    if (p.idea && p.tipo !== 'apuesta') { burbuja('t', `<span>Idea</span><p>${tex(p.idea)}</p>`, 'tu-idea'); await espera(xpStill() ? 0 : 700, r); }
+    if (p.idea && p.tipo !== 'apuesta') {
+      burbuja('t', `<span>Idea</span><p>${tex(p.idea)}</p>`, 'tu-idea');
+      if (sola) await espera(xpStill() ? 0 : tutorLectura(p.idea), r);
+      else await sigue(r);   // tras construir algo, la idea queda a la vista hasta que el estudiante quiera seguir
+    }
   }
   // «¿Cómo vamos?»: una pausa para respirar. Quien no lo tiene claro ve otra vez la explicación.
   async function vamos(a, r) {
@@ -257,7 +341,8 @@ function tutorPlayer(host, lesson, course, opts) {
     chk(r); caja.remove();
     yo(k ? 'Voy bien, sigamos' : 'Muéstramelo otra vez');
     if (k) return;
-    await di('Claro. Míralo de nuevo, sin afán.', r);
+    if (a.otra) await di(`Te lo digo de otra manera. ${a.otra}`, r);   // otro ángulo, no la misma frase
+    await di(a.otra ? 'Ahora míralo de nuevo en la figura, sin afán.' : 'Claro. Míralo de nuevo, sin afán.', r);
     estados[a.vamos] = undefined; hechos[a.vamos] = false;
     await paso(a.vamos, r);
   }
@@ -293,6 +378,11 @@ function tutorPlayer(host, lesson, course, opts) {
       if (!stage.firstChild) { stage.className = 'xp-stage'; stage.innerHTML = `<div class="tu-portada"><img src="brand/robot/think.webp" alt=""><b>${esc(lesson.title || '')}</b><span>Aquí arriba va la figura. Abajo conversamos.</span></div>`; }
       if (preguntaNivel || !st.tutorNivel) await presenta(r);
       if (lo === 0) await di(guion.saludo, r);
+      const repaso = tutorRepaso(guion, diario(), lo);
+      if (repaso.length) {
+        await di(repaso.length > 1 ? 'Antes de seguir, dos rápidas de lo que ya vimos. Es solo para calentar.' : 'Antes de seguir, una rápida de lo que ya vimos. Es solo para calentar.', r);
+        for (const a of repaso) await elige(a, r);
+      }
       const actos = tutorActos(def, guion, st.tutorNivel, lo, hi);
       let saltado = false;
       for (const a of actos) {
@@ -309,10 +399,11 @@ function tutorPlayer(host, lesson, course, opts) {
       chrome(); fin();
     } catch (e) { if (e !== ALTO) throw e; }
   }
-  const para = () => { run++; timers.forEach(clearTimeout); timers = []; soltar = null; clean?.(); clean = null; };
+  const para = () => { run++; pendiente?.(); timers.forEach(clearTimeout); timers = []; soltar = null; clean?.(); clean = null; };
   function reinicia(preguntaNivel) {
     para();
     for (let k = lo; k <= hi; k++) { estados[k] = undefined; hechos[k] = false; }
+    racha = 0;
     stage.innerHTML = ''; read.innerHTML = ''; nota.textContent = '';
     clase(run, preguntaNivel);
   }

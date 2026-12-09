@@ -21,9 +21,9 @@ TUTOR['icf-ma-lineal-1'] = {
           { t: '3 litros', pista: 'Ese número viene del reloj, no del agua. Separa lo que avanza el tiempo de lo que sube el nivel.' },
         ], bien: 'Ahora míralo en la gráfica, a ver si coincide.' },
       ],
-      despues: [{ vamos: 3 }],
+      despues: [{ vamos: 3, otra: 'Piensa en una escalera: la pendiente es cuánto sube cada escalón. Si todos los escalones son iguales, da lo mismo en cuál la midas.' }],
     },
-    4: { antes: [{ solo: 'cero', di: 'Una pista para lo que viene: primero mira cuánto creció **en total** y entre cuántas semanas se reparte.' }] },
+    4: { pistas: ['Mira cuánto creció la planta entre los dos puntos y cuántas semanas pasaron.', 'Reparte ese crecimiento en partes iguales, una por semana: eso sube cada escalón.'], antes: [{ solo: 'cero', di: 'Una pista para lo que viene: primero mira cuánto creció **en total** y entre cuántas semanas se reparte.' }] },
     5: { antes: [
       { elige: 'La batería de un celular se va gastando. Si dibujas su carga contra las horas, ¿cómo va la recta hacia la derecha?', opciones: [
         { t: 'Sube', pista: 'Subir sería tener más carga cada hora. ¿Eso le pasa a una batería mientras la usas?' },
@@ -47,7 +47,7 @@ TUTOR['icf-ma-lineal-1'] = {
           { t: 'No se puede saber', pista: 'Sí se puede: los ejes traen números. Con ellos se mide cuánto sube cada recta.' },
         ], bien: 'Lo empinado engaña. Compruébalo.' },
       ],
-      despues: [{ vamos: 9 }],
+      despues: [{ vamos: 9, otra: 'Es como un mapa: dos ciudades pueden verse a un dedo de distancia en dos mapas distintos. Los kilómetros los dice la escala, no el dedo.' }],
     },
     11: { antes: [
       { elige: 'Un tanque tiene 50 litros y pierde 5 por minuto. Antes de ver las tablas: ¿qué debe decir la tabla en el minuto 2?', opciones: [

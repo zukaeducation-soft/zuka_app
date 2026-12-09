@@ -183,7 +183,7 @@ function plan() {
     for (const id of corre(`COURSES[${i}].units.flatMap(u => u.lessons.map(l => l.id))`)) leccion[id] = c;
   });
   const explora = corre("typeof EXPLORA === 'undefined' ? [] : Object.keys(EXPLORA)").filter(id => leccion[id]);
-  for (const f of dif) for (const a of aporta[f] || []) { const m = a.match(/^(?:EXPLORA|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\.(.+)$/); if (m && leccion[m[1]]) de[f].add(leccion[m[1]]); }
+  for (const f of dif) for (const a of aporta[f] || []) { const m = a.match(/^(?:EXPLORA|TUTOR|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\.(.+)$/); if (m && leccion[m[1]]) de[f].add(leccion[m[1]]); }
   // xpSuma('<lección>', …) añade pasos a una lección que quizá ya tenía entrada en XP_SUMA (no aparece como clave nueva):
   // ese archivo también es del curso de la lección. Sin esto quedaba sin curso y arrastraba al común lo que nombra.
   for (const f of dif) for (const m of txt[f].matchAll(/\bxp(?:Suma|Cambia|Detalla|Amplia)\(\s*'([\w-]+)'/g)) if (leccion[m[1]]) de[f].add(leccion[m[1]]);
@@ -204,7 +204,7 @@ function plan() {
     const t = txt[f];
     for (const n in decl) if (decl[n] !== f && new RegExp(`(^|[^\\w$.])${esc(n)}(?![\\w$])`).test(t)) deps[f].add(decl[n]);
     for (const a in apo) {
-      if (apo[a] === f) continue;
+      if (apo[a] === f || a.startsWith('TUTOR.')) continue;   // un guion de la clase con tutor no lo usa nadie: va con su curso
       const k = a.slice(a.indexOf('.') + 1);
       if (t.includes(a) || (k.length >= 4 && (t.includes(`'${k}'`) || t.includes(`"${k}"`)))) deps[f].add(apo[a]);
     }
@@ -223,7 +223,7 @@ function plan() {
   const paraArranque = Object.keys(apo).filter(a => /^[\w$]+\.[A-Za-z_$][\w$]*$/.test(a) && !/^(GAMES|EXPLORA|GUIDES)\./.test(a) && arranque.includes(a));
   for (const a of paraArranque) cursos.forEach(c => de[apo[a]].add(c));
   for (const f of dif) {
-    if ((registra[f] || []).length || (aporta[f] || []).some(a => /^(EXPLORA|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\./.test(a))) continue;
+    if ((registra[f] || []).length || (aporta[f] || []).some(a => /^(EXPLORA|TUTOR|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\./.test(a))) continue;
     for (const g of deps[f]) if ((registra[g] || []).length) for (const c of de[g]) de[f].add(c);
   }
   propaga();

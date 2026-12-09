@@ -274,8 +274,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   propia por cada error y que no delate**, pregunta final que conecta todo (va antes del cierre), sin emojis. Nombre y nivel se
   preguntan una vez (`S.tutorNombre`, `S.tutorNivel`); se vuelve a lo de antes con «Ver la explicación clásica» o Ajustes →
   «Clase con tutor» (`S.tutor`). Sin voz ni preguntas libres con IA (el tutor de IA sigue quitado). Va en los paquetes diferidos
-  (`esDiferido` en `tools/empaquetar.js`). Piloto: `icf-ma-lineal-1`; **espera el visto bueno del usuario** para escribir guiones
-  de más lecciones (lección nueva con tutor = su guion y su `<script>` antes de `player.js`).
+  (`esDiferido` en `tools/empaquetar.js`). **Todo el Preicfes tiene clase con tutor** (190 guiones, pedido del 2026-12-09; la prueba exige guion
+  en cada lección `icf-` nueva: su `js/tutor-<lección>.js` y su `<script>` antes de `player.js`; `node tools/tutor-leccion.js <id>` muestra
+  los pasos y `--revisa` aplica las reglas; robot `__tutor.todas('icf-')`). **Ritmo**: cada momento de una explicación espera «Sigue» y el
+  tutor escribe a 70 ms por palabra con tiempo de lectura (`tutorLectura`); el usuario dijo que iba muy rápido. **Segunda entrega, mismo día** (ideas de un
+  proyecto de referencia que pasó el usuario; no se copió código): pistas que crecen en cada «Tu turno» (`pistas: [...]` en el paso,
+  botón «Dame una pista»), diario de errores (`S.tutorErr`: lo fallado vuelve como calentamiento en la parte siguiente,
+  `tutorRepaso`), cada `{ vamos }` lleva `otra` (otra comparación; la prueba lo exige), rachas de tres a la primera y el robot
+  cambia de gesto.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

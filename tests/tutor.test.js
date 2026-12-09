@@ -106,7 +106,11 @@ test('la revisión de guiones atrapa los errores típicos', () => {
   const q = opciones => ({ elige: '¿Cuánto sube por minuto?', opciones });
   const base = ops => ({ saludo: 'Hola.', pasos: { 0: { antes: [q(ops)] } }, final: q([{ t: 'tres', ok: true }, { t: 'uno', pista: 'Mira cuánto cambia en cada paso.' }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]) });
   const mal = ops => tutorRevisa('x', base(ops), def).join(' | ');
-  assert.equal(mal([{ t: 'tres', ok: true }, { t: 'uno', pista: 'Mira cuánto cambia en cada paso.' }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]), '');
+  const bien = mal([{ t: 'tres', ok: true }, { t: 'uno', pista: 'Mira cuánto cambia en cada paso.' }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]);
+  assert.doesNotMatch(bien, /correcta|pista|delata|pregunta antes/, 'las opciones están bien');
+  assert.match(bien, /empieza de cero/);
+  assert.match(bien, /repasa/);
+  assert.match(bien, /dos pausas/);
   assert.match(mal([{ t: 'tres', ok: true }, { t: 'cuatro', ok: true }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]), /una sola correcta/);
   assert.match(mal([{ t: 'tres', ok: true }, { t: 'uno' }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]), /sin pista/);
   assert.match(mal([{ t: 'tres', ok: true }, { t: 'uno', pista: 'Cuenta otra vez los pasos que avanza.' }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]), /repetida/);
@@ -127,4 +131,70 @@ test('el tutor va con los paquetes que se piden al abrir el curso, y Tutorías s
   const arranque = [...lista.matchAll(/zuka-a\d+\.[0-9a-f]+\.js/g)].map(m => fs.readFileSync(path.join(ROOT, 'js/paquetes', m[0]), 'utf8')).join('\n');
   assert.ok(arranque.includes('function renderTutorias'), 'js/tutorias.js no es del tutor: se queda en el arranque');
   assert.ok(!arranque.includes('function tutorPlayer'), 'el motor del tutor no pesa en el arranque');
+});
+
+// --- lo que se trajo del método «profesor» (2026-12-09): pistas que crecen, diario de errores, otra explicación, rachas ---
+const tutorPistas = get(ctx, 'tutorPistas'), tutorPista = get(ctx, 'tutorPista'), tutorRepaso = get(ctx, 'tutorRepaso');
+
+test('pistas que crecen: las del guion en orden; sin ellas, la del paso si no es la reacción a un error; al final avisa', () => {
+  const def = { pasos: [{ tipo: 'dibujo', pista: 'Cuenta los pasos.' }, { tipo: 'dibujo' }, { tipo: 'hoja', pista: 'Esa no cambia si alguien cocina.' }, { tipo: 'hoja', pista: 'Escoge la frase que lo dice.' }] };
+  const l = tutorPistas({ pasos: { 0: { pistas: ['Mira el eje.', 'Reparte en partes iguales.'] } } }, def, 0);
+  assert.equal([...l].join('|'), 'Mira el eje.|Reparte en partes iguales.', 'con pistas del guion, la de Explora no se repite');
+  assert.equal(tutorPista(l, 1), 'Reparte en partes iguales.');
+  assert.match(tutorPista(l, 2), /todas las pistas/);
+  assert.equal([...tutorPistas({ pasos: {} }, def, 0)].join(), 'Cuenta los pasos.');
+  assert.equal(tutorPistas({ pasos: {} }, def, 1).length, 0);
+  assert.equal(tutorPistas({ pasos: {} }, def, 2).length, 0, '«Esa…» es lo que dice Explora tras un error');
+  assert.equal(tutorPistas({ pasos: {} }, def, 3).length, 1, '«Escoge…» sí sirve como pista');
+});
+
+test('diario de errores: lo fallado en partes anteriores vuelve como calentamiento, máximo dos y nunca lo que aún no se ha visto', () => {
+  const [id, g] = Object.entries(TUTOR)[0], def = EXPLORA[id];
+  const claves = tutorActos(def, g, 'cero', 0, def.pasos.length - 1).filter(a => a.clave).map(a => a.clave);
+  assert.ok(claves.length >= 5 && new Set(claves).size === claves.length, 'cada pregunta tiene su clave');
+  assert.equal(tutorActos(def, g, 'repaso', 0, def.pasos.length - 1).filter(a => a.clave).every(a => claves.includes(a.clave)), true, 'la clave no depende del nivel');
+  const k3 = +claves[2].split(':')[0];
+  assert.equal(tutorRepaso(g, claves, 0).length, 0, 'al empezar no hay nada que repasar');
+  const r = tutorRepaso(g, claves, k3 + 1);
+  assert.equal(r.length, 2);
+  assert.ok(r.every(a => a.tipo === 'elige' && a.repaso && +a.repaso.split(':')[0] <= k3));
+  assert.equal(tutorRepaso(g, ['99:0', 'x'], 50).length, 0, 'una clave vieja no rompe nada');
+});
+
+test('rachas: tres seguidas a la primera se reconocen; tras un fallo no', () => {
+  assert.match(tutorAnimo(true, 1, '', 3), /3 seguidas/);
+  assert.ok(!/seguidas/.test(tutorAnimo(true, 1, '', 2)) && !/seguidas/.test(tutorAnimo(false, 1, '', 3)));
+});
+
+test('cada «¿cómo vamos?» trae otra forma de explicarlo, distinta de la explicación', () => {
+  for (const [id, g] of Object.entries(TUTOR)) {
+    const def = EXPLORA[id], vs = Object.values(g.pasos).flatMap(p => p.despues || []).filter(a => a.vamos != null);
+    assert.ok(vs.length >= 2, `${id}: al menos dos pausas`);
+    for (const a of vs) {
+      assert.ok(a.otra && a.otra.length > 40, `${id}: paso ${a.vamos}`);
+      assert.ok(!def.pasos[a.vamos].momentos.some(m => m.dice === a.otra) && a.otra !== def.pasos[a.vamos].texto);
+    }
+  }
+});
+
+test('ritmo: el tutor deja leer según el largo y las explicaciones esperan «Sigue» del estudiante', () => {
+  const tutorLectura = get(ctx, 'tutorLectura');
+  assert.ok(tutorLectura('Mira.') >= 700);
+  assert.ok(tutorLectura('una '.repeat(15)) > tutorLectura('una '.repeat(5)));
+  assert.equal(tutorLectura('una '.repeat(200)), 4500);
+  assert.ok(get(ctx, 'TU_PALABRA') >= 60, 'palabra a palabra, sin prisa');
+  const src = require('fs').readFileSync(require('path').join(ROOT, 'js/tutor.js'), 'utf8');
+  assert.match(src, /decir\(txt, listo\)/, 'cada momento de la explicación pasa por el tutor');
+  assert.match(src, /tu-sigue/);
+});
+
+test('todo el Preicfes va con clase con tutor: cada lección con explicación tiene su guion (pedido del 2026-12-09)', () => {
+  const faltan = Object.keys(EXPLORA).filter(id => id.startsWith('icf-') && !TUTOR[id]);
+  assert.deepEqual(faltan, []);
+});
+
+test('los guiones viajan con su curso, no en el paquete común', () => {
+  const { plan } = require('../tools/empaquetar');
+  const p = plan();
+  for (const f of guiones) assert.ok(!p.grupos.comun.includes(f), `${f} quedó en el común`);
 });
