@@ -69,5 +69,34 @@ window.__tres = {
     removeEventListener('error', oye); removeEventListener('unhandledrejection', oye);
     return malos;
   },
+  // Hoja de contactos: cada acto (de las vistas pedidas) en miniatura, con su vista y sus etiquetas.
+  // `await __tres.galeria('icf-ma-', { vistas: ['frente', 'arriba'] })`; después `__tres.hoja(n)` muestra la página n.
+  async galeria(prefijo = 'icf-', o = {}) {
+    const fotos = this.fotos = [];
+    for (const mundo of Object.keys(TRES.escenas).filter(m => m.startsWith(prefijo))) {
+      for (const [id, actos] of Object.entries(TRES.escenas[mundo].actos || {})) {
+        for (const k of Object.keys(actos)) {
+          if (o.solo && !o.solo.includes(`${id}#${k}`)) continue;
+          if (o.vistas && !o.vistas.includes(TRES.vistaDe(id, +k)) && !(o.vistas.includes('plano') && TRES.vistaDe(id, +k) !== '3d')) continue;
+          try {
+            await this.maqueta(id, +k, { ancho: o.ancho || 375, alto: o.alto || 470 });
+            await new Promise(r => setTimeout(r, o.ms ?? 700));
+            fotos.push({ id, k, v: this.T.vistaActual(), src: this.T.foto(0.6) });
+          } catch (e) { fotos.push({ id, k, v: 'error ' + e.message, src: '' }); }
+          this.cierra();
+        }
+      }
+    }
+    return fotos.length;
+  },
+  hoja(n = 0, por = 24) {
+    document.getElementById('robot-hoja')?.remove();
+    const d = document.createElement('div');
+    d.id = 'robot-hoja';
+    d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#fff;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:4px;overflow:auto';
+    d.innerHTML = this.fotos.slice(n * por, (n + 1) * por).map(f => `<figure style="margin:0;font:10px sans-serif;color:#000"><img src="${f.src}" style="width:100%;border:1px solid #ccc"><figcaption>${f.id.replace('icf-', '')} ${f.k} · ${f.v}</figcaption></figure>`).join('');
+    document.body.appendChild(d);
+    return Math.ceil(this.fotos.length / por);
+  },
   cierra() { this.lam?.destruye(); this.lim?.(); this.maq?.destruye?.(); this.T?.destruye(); this.T = this.lam = this.lim = this.maq = null; document.getElementById('robot-tres')?.remove(); },
 };

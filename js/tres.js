@@ -87,7 +87,12 @@ const TRES = (() => {
       encuadreT = t;
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
       mundo.updateMatrixWorld(true);
-      mundo.traverseVisible(m => {
+      const cv = vistaAct !== '3d' ? cajaVisible() : null;   // en plano: lo mismo que eligió la vista
+      if (cv) for (let i = 0; i < 8; i++) {
+        esq.set(i & 1 ? cv.max.x : cv.min.x, i & 2 ? cv.max.y : cv.min.y, i & 4 ? cv.max.z : cv.min.z).project(camera);
+        x0 = Math.min(x0, esq.x); x1 = Math.max(x1, esq.x); y0 = Math.min(y0, esq.y); y1 = Math.max(y1, esq.y);
+      }
+      if (!cv) mundo.traverseVisible(m => {
         if (!m.isMesh || m.userData.sinEncuadre || !m.geometry) return;
         if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
         caja3.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
@@ -112,7 +117,7 @@ const TRES = (() => {
     }
     function colocaCamara(t) {
       if (!arrastrando) { encuadre(t); orb.ajuste += (ajusteMeta - orb.ajuste) * 0.08; }
-      const sway = quieto() || arrastrando || o.fijo ? 0 : Math.sin((t - t0) / 3200) * 0.035;
+      const sway = quieto() || arrastrando || o.fijo || vistaAct !== '3d' ? 0 : Math.sin((t - t0) / 3200) * 0.035;
       const th = orb.th + sway, s = Math.sin(orb.ph);
       const r = orb.r * (o.fijo ? 1 : orb.ajuste);   // el encuadre solo (abajo) acerca o aleja según quepa lo visible
       camera.position.set(orb.mira.x + r * s * Math.sin(th), orb.mira.y + r * Math.cos(orb.ph), orb.mira.z + r * s * Math.cos(th));
@@ -273,13 +278,15 @@ const TRES = (() => {
         for (const [m, o0, c0] of mats) { if (a.opac != null) { m.transparent = true; m.opacity = o0 + (a.opac - o0) * Math.min(1, k); } if (cA && c0) m.color.lerpColors(c0, cA, Math.min(1, k)); }
       }, op);
     };
+    let camaraActo = false, camId = 0;   // camaraActo: el acto movió la cámara; camId: el vuelo de cámara vigente
     T.camara = (en, mira = [orb.mira.x, orb.mira.y, orb.mira.z], ms = 900) => {
+      camaraActo = true; const yo = ++camId;
       const a = { th: orb.th, ph: orb.ph, r: orb.r, m: orb.mira.clone() };
       ponCamara(en, mira);
       const b = { th: orb.th, ph: orb.ph, r: orb.r, m: orb.mira.clone() };
       Object.assign(orb, { th: a.th, ph: a.ph, r: a.r }); orb.mira.copy(a.m);
       let dth = b.th - a.th; dth = Math.atan2(Math.sin(dth), Math.cos(dth));
-      return T.tween(ms, k => { orb.th = a.th + dth * k; orb.ph = a.ph + (b.ph - a.ph) * k; orb.r = a.r + (b.r - a.r) * k; orb.mira.lerpVectors(a.m, b.m, k); orb.base = orb.th; });
+      return T.tween(ms, k => { if (vistaAct !== '3d' || yo !== camId) return; orb.th = a.th + dth * k; orb.ph = a.ph + (b.ph - a.ph) * k; orb.r = a.r + (b.r - a.r) * k; orb.mira.lerpVectors(a.m, b.m, k); orb.base = orb.th; });
     };
     T.orbita = op => Object.assign(orb, op);
 
@@ -385,6 +392,7 @@ const TRES = (() => {
       }
       const dx = e.clientX - arrastrando.x, dy = e.clientY - arrastrando.y;
       arrastrando.x = e.clientX; arrastrando.y = e.clientY; movido += Math.abs(dx) + Math.abs(dy);
+      if (vistaAct !== '3d') return;   // una vista plana no se gira: es un dibujo
       orb.vth = -dx * 0.008; orb.vph = -dy * 0.006;
       orb.th += orb.vth; orb.ph = Math.min(orb.phMax, Math.max(orb.phMin, orb.ph + orb.vph));
       orb.th = Math.max(orb.base - orb.thMax, Math.min(orb.base + orb.thMax, orb.th));
@@ -402,10 +410,89 @@ const TRES = (() => {
     lienzo.addEventListener('wheel', e => { e.preventDefault(); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
     lienzo.addEventListener('keydown', e => {
       const d = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
-      if (!d) return; e.preventDefault(); e.stopPropagation();
+      if (!d || vistaAct !== '3d') return; e.preventDefault(); e.stopPropagation();
       orb.th = Math.max(orb.base - orb.thMax, Math.min(orb.base + orb.thMax, orb.th + d[0])); orb.ph = Math.min(orb.phMax, Math.max(orb.phMin, orb.ph + d[1]));
     });
     function levanta(o) { if (o.userData.alza) return o.userData.alza(); const y = o.position.y; if (o.userData.alto) return; o.userData.alto = true; T.anima(o, { en: [o.position.x, y + 0.25, o.position.z] }, 220).then(() => T.anima(o, { en: [o.position.x, y, o.position.z] }, 420, { resorte: true })).then(() => { o.userData.alto = false; }); }
+
+    // Vista: '3d' (la de la maqueta, se gira) o plana, para lo que es un dibujo (una recta, barras, una gráfica, un tablero):
+    // 'frente' o 'arriba', casi sin perspectiva, sin girar y sin sombras. 'plano' elige sola: desde arriba si lo visible está
+    // tendido sobre la mesa, de frente si está de pie, y nunca mirando a lo largo de algo que se arrastra (no se podría mover).
+    let vistaAct = '3d', vista3 = null;
+    const pisos = [];
+    // Lo visible, sin el piso. Una losa ancha y delgada solo es «la mesa» si es mucho más grande que lo que tiene encima:
+    // una barra de fracciones también es ancha y delgada, y esa sí es el dibujo.
+    function cajaVisible() {
+      const caja = new T3.Box3(), losas = [];
+      mundo.updateMatrixWorld(true);
+      mundo.traverseVisible(m => {
+        if (!m.isMesh || m.userData.sinEncuadre || !m.geometry) return;
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
+        const ex = b.max.x - b.min.x, ey = b.max.y - b.min.y, ez = b.max.z - b.min.z;
+        if (Math.max(ex, ez) > 7 && Math.min(ex, ey, ez) < 0.45) losas.push(b); else caja.union(b);
+      });
+      // la mesa es la losa más grande, y solo si es mucho mayor que todo lo demás junto
+      const area = c => { const s = c.getSize(new T3.Vector3()); return Math.max(s.x * s.z, s.x * s.y, 1e-6); };
+      losas.sort((p, q) => area(q) - area(p));
+      const resto = caja.clone(); losas.slice(1).forEach(b => resto.union(b));
+      losas.forEach((b, i) => { if (i > 0 || resto.isEmpty() || area(b) < area(resto) * 2.5) caja.union(b); });
+      return caja.isEmpty() ? null : caja;
+    }
+    const seVe = obj => { for (let p = obj; p; p = p.parent) if (!p.visible) return false; return true; };
+    T.vista = (modo = '3d') => {
+      const caja = modo === '3d' ? null : cajaVisible();
+      if (modo !== '3d' && !caja) modo = '3d';
+      const tam = caja?.getSize(new T3.Vector3());
+      const ejes = new Set([...arrastres.values()].filter(m => seVe(m.obj)).map(m => m.op.eje || 'x'));
+      if ((modo === 'frente' && ejes.has('z')) || (modo === 'arriba' && ejes.has('y'))) modo = 'plano';   // el dedo no podría moverlo
+      if (modo === 'plano') {
+        const tendido = tam.z > tam.y * 1.15;
+        modo = tendido && !ejes.has('y') ? 'arriba' : !ejes.has('z') ? 'frente' : !ejes.has('y') ? 'arriba' : '3d';
+      }
+      if (!vista3) vista3 = { th: orb.th, ph: orb.ph, r: orb.r, mira: orb.mira.clone(), fov: camera.fov, min: orb.min, max: orb.max, base: orb.base };
+      vistaAct = modo;
+      raiz.classList.toggle('plano', modo !== '3d');
+      lienzo.setAttribute('aria-label', modo === '3d' ? (o.titulo || 'Escena en 3D: arrastra para girarla') : 'Dibujo: toca las piezas y mueve los mandos');
+      orb.vth = 0; orb.ajuste = ajusteMeta = 1;
+      if (modo === '3d') {
+        if (!camaraActo) { Object.assign(orb, { th: vista3.th, ph: vista3.ph, r: vista3.r, base: vista3.base }); orb.mira.copy(vista3.mira); }
+        Object.assign(orb, { min: vista3.min, max: vista3.max });
+        camera.fov = vista3.fov; camera.up.set(0, 1, 0);
+        hemi.intensity = 1.6; sol.intensity = 2.2; relleno.intensity = 0.45; sol.castShadow = true;
+        pisos.forEach(m => { m.visible = true; }); pisos.length = 0;
+      } else {
+        camera.fov = 12;   // casi sin perspectiva: se lee como un dibujo
+        caja.getCenter(orb.mira);
+        const alto = modo === 'frente' ? tam.y : tam.z, ancho = tam.x, asp = camera.aspect || 1;
+        orb.r = Math.max(alto, ancho / asp, 1) * 0.62 / Math.tan(camera.fov * Math.PI / 360) + (modo === 'frente' ? tam.z : tam.y) / 2;
+        orb.th = 0; orb.ph = modo === 'frente' ? Math.PI / 2 : 1e-4;
+        orb.min = orb.r * 0.4; orb.max = orb.r * 2.5;   // la rueda y la pinza acercan o alejan desde aquí, sin saltar
+        camera.up.set(0, modo === 'frente' ? 1 : 0, modo === 'frente' ? 0 : -1);   // desde arriba, el fondo de la mesa queda arriba
+        hemi.intensity = 2.7; sol.intensity = 0.9; relleno.intensity = 0.15; sol.castShadow = false;
+        mundo.traverse(m => { if (m.userData.sinEncuadre && m.visible && !pisos.includes(m)) pisos.push(m); });
+        pisos.forEach(m => { m.visible = false; });
+      }
+      camera.updateProjectionMatrix(); quietoDesde = 0;
+      return modo;
+    };
+    T.vistaActual = () => vistaAct;
+    // Foto del lienzo con las etiquetas encima (para la galería del robot).
+    T.foto = (q = 0.72) => {
+      mide(); colocaCamara(performance.now()); renderer.render(scene, camera); pintaEtqs();
+      const c = document.createElement('canvas'); c.width = lienzo.width; c.height = lienzo.height;
+      const g = c.getContext('2d'), k = c.width / (w || 1), cs = getComputedStyle(raiz);
+      g.fillStyle = cs.getPropertyValue('--bg') || '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(lienzo, 0, 0);
+      for (const e of etqs) {
+        if (e.el.style.display === 'none' || !e.rect) continue;
+        const [x0, y0, x1, y1] = e.rect.map(v => v * k);
+        g.fillStyle = 'rgba(255,255,255,.88)'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+        g.fillStyle = '#0b1b3f'; g.font = `${Math.round(11 * k)}px sans-serif`; g.textBaseline = 'middle';
+        g.fillText(e.el.textContent.slice(0, 40), x0 + 3 * k, (y0 + y1) / 2, x1 - x0 - 4 * k);
+      }
+      return c.toDataURL('image/jpeg', q);
+    };
+    T.nuevoActo = () => { camId++; if (vistaAct !== '3d') { camaraActo = false; T.vista('3d'); } camaraActo = false; };
 
     // Tamaño, ciclo y limpieza
     let w = 0, h = 0, vivo = true, pausa = false;
@@ -662,7 +749,9 @@ const TRES = (() => {
         deshace?.(); deshace = null;
         const a = def.actos?.[id]?.[k]; if (!a) return null;
         deshace = T.alcance();
+        T.nuevoActo?.();
         a.pon?.(T, ctx);
+        T.vista?.(TRES.vistaDe(id, k));
         return a;
       },
       cumple: k => { const a = def.actos?.[id]?.[k]; return !a?.meta || !!a.meta.cumple(ctx); },
@@ -671,7 +760,49 @@ const TRES = (() => {
     };
   }
 
-  return { puede, cargar, listo, monta, lamina, maqueta, tinta, escenas: {}, apagado: false,
+  // ¿2D o 3D? (pedido del 2026-12-09: «hay lecciones que quedan mejor en 2D, sobre todo las de matemáticas»). Un acto va en
+  // 3D solo si el espacio es la idea (sólidos, volúmenes, átomos, células, aparatos, mapas); lo que es un dibujo (rectas,
+  // barras, gráficas, curvas, tableros, líneas del tiempo, textos) va en vista plana. vistaMundo da la vista de todo un mundo
+  // y vistas, la de un acto suelto ('lección': { paso: vista }). Lo que no está en ninguna de las dos va en 3D.
+  const PLANO = 'plano';
+  const vistaMundo = {};
+  for (const m of ['argumenta', 'azar', 'base', 'cuentas', 'curvas', 'datos', 'dispersion', 'ecuaciones', 'espacio', 'finanzas', 'forma',
+    'frecuencias', 'lineal', 'medida', 'numeros', 'potencias', 'proporcion']) vistaMundo[`icf-ma-${m}`] = PLANO;
+  const tresD = '3d';
+  const vistas = {
+    // Matemáticas: lo espacial sigue en 3D
+    'icf-ma-espacio-2': { 0: tresD, 3: tresD, 5: tresD },        // esquinas del cubo, torres y sus vistas, el molde que se dobla
+    'icf-ma-espacio-3': { 7: tresD },                            // el bombillo en tres coordenadas
+    'icf-ma-medida-3': { 5: tresD, 13: tresD, 21: tresD },       // capas de cubitos, el cono en el cilindro, las caras de la caja
+    'icf-ma-forma-3': { 0: 'frente', 7: tresD },                 // la foto que se amplía; el cuadrado y el cubo que crecen
+    'icf-ma-cuentas-1': { 4: tresD, 8: tresD, 22: tresD },       // los bloques de base diez
+    // Matemáticas: lo que está de pie (torres, balanzas, jarras, escaleras, la rueda, la rampa) se mira de frente
+    'icf-ma-base-4': { 15: 'frente', 19: 'frente' }, 'icf-ma-cuentas-2': { 19: 'frente' },
+    'icf-ma-dispersion-1': { 3: 'frente', 5: 'frente', 14: 'frente' }, 'icf-ma-ecuaciones-2': { 9: 'frente' },
+    'icf-ma-finanzas-1': { 11: 'frente', 20: 'frente' }, 'icf-ma-forma-2': { 0: 'frente' }, 'icf-ma-forma-4': { 0: 'frente' },
+    'icf-ma-medida-2': { 3: 'frente' }, 'icf-ma-potencias-2': { 3: 'frente', 7: 'frente', 13: 'frente' },
+    'icf-ma-proporcion-1': { 10: 'frente', 26: 'frente' }, 'icf-ma-proporcion-4': { 26: 'frente' },
+    // Ciencias: reglas, barras y gráficas
+    'icf-cn-medir-1': { 4: PLANO, 8: PLANO }, 'icf-cn-medir-3': { 9: PLANO, 16: PLANO }, 'icf-cn-medir-4': { 21: PLANO },
+    'icf-cn-indaga-2': { 7: PLANO, 23: PLANO }, 'icf-cn-ondas-1': { 9: PLANO }, 'icf-cn-ecosistemas-1': { 13: 'frente' },
+    // Sociales: barras y la escala de un mapa
+    'icf-sc-economia-2': { 6: PLANO }, 'icf-sc-sistemico-2': { 6: 'frente' }, 'icf-sc-bases-2': { 12: PLANO },
+    // Inglés: líneas del tiempo, relojes, números, la casa vista desde arriba y textos
+    'icf-en-gramatica-1': { 8: PLANO, 16: PLANO, 18: PLANO }, 'icf-en-verbos-2': { 24: PLANO }, 'icf-en-modales-3': { 28: PLANO },
+    'icf-en-avisos-2': { 22: PLANO }, 'icf-en-base-2': { 10: PLANO, 17: 'frente' }, 'icf-en-base-3': { 8: PLANO },
+    'icf-en-dialogos-1': { 6: 'frente' }, 'icf-en-verbos-1': { 32: PLANO }, 'icf-en-corto-1': { 2: PLANO }, 'icf-en-corto-2': { 2: PLANO },
+    // Lectura: lo que pasa sobre el texto (hilos, lupa, renglones, párrafos)
+    'icf-lc-literal-1': { 8: PLANO }, 'icf-lc-literal-2': { 8: PLANO }, 'icf-lc-bases-1': { 0: PLANO }, 'icf-lc-bases-2': { 16: PLANO },
+    'icf-lc-bases-4': { 16: PLANO, 22: PLANO }, 'icf-lc-discontinuo-1': { 2: PLANO }, 'icf-lc-discontinuo-3': { 2: PLANO },
+    'icf-lc-inferir-1': { 7: PLANO }, 'icf-lc-estructura-1': { 4: PLANO }, 'icf-lc-comparar-2': { 2: PLANO },
+  };
+  const vistaDe = (id, k) => vistas[id]?.[k] || vistaMundo[String(id).replace(/-\d+$/, '')] || tresD;
+  // La lámina 3D de los dibujos de la explicación: apagada (el dibujo 2D con sus animaciones explica mejor). Para probarla en
+  // un mundo, poner su prefijo en `laminas`.
+  const laminas = [];
+  const laminaEn = id => laminas.some(p => String(id).startsWith(p));
+
+  return { puede, cargar, listo, monta, lamina, maqueta, tinta, escenas: {}, apagado: false, vistaMundo, vistas, vistaDe, laminas, laminaEn,
     // La maqueta del mundo de una lección: 'icf-cn-electrico-2' → TRES.escenas['icf-cn-electrico'].
     escena: id => TRES.escenas[String(id).replace(/-\d+$/, '')] || null };
 })();

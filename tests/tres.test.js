@@ -139,3 +139,57 @@ test('todo el Preicfes tiene maqueta 3D: un archivo por mundo', { skip: !!proces
   const faltan = mundos.filter(m => !TRES.escenas[m]);
   assert.deepEqual(faltan, []);
 });
+
+// ---- 2D o 3D (pedido del 2026-12-09: «hay lecciones que quedan mejor en 2D, sobre todo las de matemáticas») ----
+// La lámina 3D (el dibujo de la explicación vuelto losa) no se usa: el dibujo 2D con sus animaciones explica mejor. Cada acto
+// de una maqueta va en 3D solo si el espacio es la idea; lo plano (rectas, barras, gráficas, tableros, textos) va en vista plana.
+const VISTAS = ['3d', 'plano', 'frente', 'arriba'];
+test('2D o 3D: la lámina 3D no se usa en el Preicfes', () => {
+  for (const id of ['icf-ma-lineal-1', 'icf-cn-celula-1', 'icf-sc-bases-1', 'icf-en-base-1', 'icf-lc-bases-1']) assert.equal(TRES.laminaEn(id), false, id);
+  assert.match(fs.readFileSync(path.join(ROOT, 'js/tutor.js'), 'utf8'), /TRES\.laminaEn\(/, 'el tutor pregunta antes de armar la lámina');
+});
+
+test('2D o 3D: cada acto tiene su vista, y las de la tabla apuntan a actos que existen', () => {
+  const malas = [];
+  for (const [l, ks] of Object.entries(TRES.vistas)) for (const [k, v] of Object.entries(ks)) {
+    if (!VISTAS.includes(v)) malas.push(`${l} ${k}: «${v}»`);
+    const def = TRES.escena(l);
+    if (def && !def.actos?.[l]?.[k]) malas.push(`${l} ${k}: no hay acto`);
+  }
+  for (const [m, v] of Object.entries(TRES.vistaMundo)) if (!VISTAS.includes(v) || !TRES.escenas[m]) malas.push(`${m}: «${v}»`);
+  assert.deepEqual(malas, []);
+});
+
+test('2D o 3D: Matemáticas va en plano salvo sólidos, volúmenes y el espacio', { skip: !!process.env.TRES }, () => {
+  let plano = 0, tres = 0; const tresDe = [];
+  for (const [m, def] of Object.entries(TRES.escenas)) {
+    if (!m.startsWith('icf-ma-')) continue;
+    for (const [l, ks] of Object.entries(def.actos || {})) for (const k of Object.keys(ks)) {
+      const v = TRES.vistaDe(l, k);
+      if (v === '3d') { tres++; tresDe.push(l); } else plano++;
+    }
+  }
+  assert.ok(plano > tres * 4, `casi todo en plano (${plano} en plano, ${tres} en 3D)`);
+  for (const l of tresDe) assert.match(l, /-(espacio|medida|forma|cuentas)-/, `${l} en 3D: solo lo espacial`);
+  assert.equal(TRES.vistaDe('icf-ma-medida-3', 13), '3d', 'el cono que se vacía en el cilindro');
+  assert.equal(TRES.vistaDe('icf-ma-espacio-2', 5), '3d', 'el molde que se dobla en cubo');
+  assert.equal(TRES.vistaDe('icf-ma-curvas-1', 0), 'plano', 'la parábola');
+  assert.equal(TRES.vistaDe('icf-ma-datos-1', 3), 'plano', 'la gráfica de barras');
+});
+
+test('2D o 3D: en los demás componentes queda en 3D lo que es un objeto y en plano lo que es gráfica, regla o texto', { skip: !!process.env.TRES }, () => {
+  assert.equal(TRES.vistaDe('icf-cn-celula-1', 3), '3d');
+  assert.equal(TRES.vistaDe('icf-cn-electrico-1', 0), '3d');
+  assert.equal(TRES.vistaDe('icf-cn-medir-3', 16), 'plano', 'la gráfica de botellas');
+  assert.equal(TRES.vistaDe('icf-en-gramatica-1', 8), 'plano', 'la línea del tiempo');
+  assert.equal(TRES.vistaDe('icf-lc-literal-2', 8), 'plano', 'los hilos sobre el texto');
+  assert.equal(TRES.vistaDe('icf-lc-argumento-1', 0), '3d', 'la mesa con patas');
+});
+
+test('2D o 3D: la vista plana mira de frente o desde arriba, sin girar ni sombras, y elige según lo que se arrastra', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'js/tres.js'), 'utf8');
+  assert.match(src, /T\.vista = /);
+  assert.match(src, /'arriba'/); assert.match(src, /'frente'/);
+  assert.match(src, /castShadow = /, 'las sombras se apagan en plano');
+  assert.match(src, /TRES\.vistaDe\(id, k\)/, 'la maqueta pone la vista de cada acto');
+});

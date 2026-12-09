@@ -120,6 +120,7 @@
 .tutor.tu-3d .tu-fig > .xp-read, .tutor.tu-3d .tu-fig > .xp-nota { display: none; }
 .tres { position: absolute; inset: 0; overflow: hidden; }
 .tres-lienzo { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.tres.plano .tres-lienzo { cursor: default; }   /* vista plana: no se gira (la mano y el agarre siguen) */
 .tres.agarra .tres-lienzo { cursor: grabbing; }
 .tres.mano .tres-lienzo { cursor: pointer; }
 .tres-lienzo:focus-visible { box-shadow: inset 0 0 0 2px var(--c-ink); }

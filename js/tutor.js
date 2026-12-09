@@ -392,7 +392,7 @@ function tutorPlayer(host, lesson, course, opts) {
   let T3 = null, lam = null;
   const tresHost = $x('.tu-tres');
   async function con3d(r) {
-    if (!TRES.puede()) return false;
+    if (!TRES.puede() || !TRES.laminaEn(lesson.id)) return false;   // por ahora el dibujo de la explicación va en 2D
     if (!T3) {
       if (typeof THREE === 'undefined') return false;   // aún baja: este paso va en 2D (nunca se espera)
       try { T3 = TRES.monta(tresHost, { fijo: true, titulo: 'Dibujo de la explicación en 3D: arrastra para girarlo, toca una pieza' }); }

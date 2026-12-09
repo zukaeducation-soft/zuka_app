@@ -305,6 +305,12 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
     - Mundo nuevo del Preicfes = su maqueta (la prueba lo exige), registrada en `index.html` entre `tres.js` y `tutor.js`.
     - El reparto en paquetes lo hace `tools/empaquetar.js` por el nombre del archivo.
   - **Sin WebGL**, con «reducir movimiento» o con `TRES.apagado`, todo sigue en 2D.
+  - **2D o 3D** (pedido del 2026-12-09: «hay lecciones que quedan mejor en 2D, sobre todo las de matemáticas»): la lámina 3D
+    está apagada (`TRES.laminaEn`, lista `TRES.laminas` vacía) y cada acto de maqueta tiene su vista, `TRES.vistaDe(lección,
+    paso)`: `'3d'` solo donde el espacio es la idea; `'frente'`, `'arriba'` o `'plano'` (elige sola) para lo que es un dibujo
+    (vista casi sin perspectiva, sin girar ni sombras, con los mismos toques y arrastres). Tablas `vistaMundo` (todo
+    Matemáticas en plano) y `vistas` (excepciones por acto) al final de `js/tres.js`. Acto nuevo que sea un dibujo = su vista
+    ahí; se revisa con `__tres.galeria(prefijo, { vistas: ['plano'] })` y `__tres.hoja(n)`.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

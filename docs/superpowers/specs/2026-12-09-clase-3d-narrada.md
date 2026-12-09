@@ -74,3 +74,26 @@ Para revisión docente (datos ilustrativos que inventaron los agentes, con la id
   - bolas «doradas/rojas» de la lección hechas lima/turquesa en la maqueta.
 
 Falta: mirar cada maqueta en pantalla (encuadre y legibilidad a 375 px). Se revisó una muestra.
+
+## 2D o 3D (pedido del 2026-12-09: «hay lecciones que no se necesitan en 3D y quedan mejor en 2D, sobre todo las de matemáticas»)
+
+Decisión: el 3D se usa solo donde el espacio es la idea.
+
+- **Lámina 3D apagada en todo el Preicfes** (`TRES.laminas = []`, `TRES.laminaEn(id)`). Un dibujo plano vuelto losa inclinada
+  no explica mejor que el dibujo 2D, que además trae sus animaciones (VIVA) y sus manijas. El código queda: para probarla en un
+  mundo, poner su prefijo en `TRES.laminas`.
+- **Cada acto de una maqueta tiene su vista** (`TRES.vistaDe(lección, paso)`): `'3d'` (se gira, con sombras), `'frente'` o
+  `'arriba'` (vista plana: cámara casi sin perspectiva, sin girar, sin sombras, sin piso; se lee como un dibujo y conserva todo
+  lo que se toca, se arrastra y se desliza) o `'plano'` (elige sola: desde arriba si lo visible está tendido sobre la mesa, de
+  frente si está de pie, nunca mirando a lo largo de algo que se arrastra). `TRES.vistaMundo` da la vista de un mundo entero y
+  `TRES.vistas` la de un acto suelto; lo que no está en ninguna va en 3D.
+- **Matemáticas**: todo en plano (rectas, barras, gráficas, curvas, tableros, Venn, cuadrículas, balanzas) salvo lo espacial:
+  las esquinas del cubo, las torres y sus vistas, el molde que se dobla, el punto en tres coordenadas, las capas de cubitos, el
+  cono que se vacía en el cilindro, las caras de la caja, el cuadrado y el cubo que crecen y los bloques de base diez. Unos 20
+  actos con cosas de pie (torres, balanza, jarras, escaleras, la rueda, la rampa, la pared) van fijos «de frente»: la elección
+  sola los miraba desde arriba. Revisado acto por acto con la galería del robot (`__tres.galeria('icf-ma-', { vistas:
+  ['plano'] })` y `__tres.hoja(n)`).
+- **Ciencias y Sociales**: en 3D (átomos, células, aparatos, circuitos, mapas, pirámides), salvo reglas, barras y gráficas.
+- **Inglés y Lectura**: en 3D las metáforas que son objetos (la mesa con patas, la balanza, el puente, la tarima, el muñeco);
+  en plano lo que pasa sobre un texto (hilos, lupa, renglones, párrafos), las líneas del tiempo, los relojes y la casa vista
+  desde arriba.
