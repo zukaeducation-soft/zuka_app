@@ -10,6 +10,7 @@ const DEFAULTS = () => ({
   // Modo revisión: todas las lecciones abiertas y sin perder vidas, para revisar el contenido mientras
   // se construye. Se apaga en Perfil → Ajustes (o aquí, con false, antes de abrirla a estudiantes).
   unlockAll: true,
+  tutor: true,   // clase con tutor en las lecciones que tienen guion (js/tutor.js); apagado, la explicación clásica
   tourDone: false,   // recorrido guiado de bienvenida (js/tour.js): ya visto o saltado
   guides: {}, guideAuto: true,   // guías «Cómo se juega» ya vistas, por juego o tipo de ejercicio (js/guia.js)
   tutorias: [],      // asesorías separadas en la pestaña Tutorías (js/tutorias.js)
@@ -1076,6 +1077,10 @@ function renderSettings() {
       <h3 class="eyebrow">Aprendizaje</h3>
       <div class="set-row">${row('target', 'Meta diaria', `${todayXP()} de ${S.goal} XP hoy`)}</div>
       <div class="seg" role="group" aria-label="Meta diaria">${[10, 20, 30, 50].map(g => `<button data-goal="${g}" class="${S.goal === g ? 'on' : ''}" aria-pressed="${S.goal === g}">${g} XP</button>`).join('')}</div>
+    </section>
+    <section class="set-group">
+      <h3 class="eyebrow">Explicaciones</h3>
+      <button class="set-row" data-set="tutor" role="switch" aria-checked="${!!S.tutor}">${row('play', 'Clase con tutor', 'Un tutor te pregunta y te guía paso a paso, donde esté disponible', toggle('tutor'))}</button>
     </section>
     <section class="set-group">
       <h3 class="eyebrow">Sonido</h3>

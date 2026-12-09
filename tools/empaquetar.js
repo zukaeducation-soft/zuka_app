@@ -33,7 +33,7 @@ const EN_ARRANQUE = new Set(['js/games/kit.js', 'js/games/formula.js', 'js/games
 // Listas que nombran lecciones entre comillas sin usar su código (js/explora-voces.js: qué lecciones tienen voz). Si se
 // contaran como dependencias, arrastrarían al común las explicaciones de esas lecciones (pasó con 30 de Ciencias, 2026-12-05).
 const SIN_DEPENDENCIAS = new Set(['js/explora-voces.js']);
-const esDiferido = f => (f.startsWith('js/games/') || /^js\/explora/.test(f)) && !EN_ARRANQUE.has(f);
+const esDiferido = f => (f.startsWith('js/games/') || /^js\/(explora|tutor(-|\.js$))/.test(f)) && !EN_ARRANQUE.has(f);   // tutor: la clase con tutor (js/tutor.js y sus guiones)
 
 // DATOS DE LOS CURSOS (spec 2026-11-30-datos-por-curso). El contenido tampoco va en el arranque. En su lugar va un
 // ESQUELETO (lo que pintan el inicio, los mapas, el gimnasio, la lista de simulacros y la Tienda: títulos, ids, videos y,

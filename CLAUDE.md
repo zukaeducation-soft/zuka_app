@@ -261,6 +261,21 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   juegos `sc-` distintos; evaluación con una A–D y dos `sc-` por lección más las A–D viejas de `js/courses/preicfes-sc-repaso.js`;
   gimnasio en `js/gimnasio-icf-sc-<mundo>.js`. En el navegador, para probar, quitar `#landing` del todo (ocultarlo deja `#overlay`
   inerte por `tapa.js`).
+- **Clase con tutor: enfoque socrático y guiado** (pedido del 2026-12-09, con el texto «clase interactiva con tutor» y un ejemplo
+  `tutor.html` del usuario; spec `2026-12-09-clase-con-tutor`, pruebas `tests/tutor.test.js`, robot `tests/robot-tutor.js`:
+  `await __tutor.run(id, { falla: true, nivel, ancho, alto, deja, para })`). La explicación de una lección pasa a ser una
+  **conversación**: figura fija arriba (las mismas escenas `XPD` de Explora) y abajo un tutor que escribe, **pregunta antes de
+  explicar**, deja comprobar en la figura y solo entonces nombra la idea; se detiene solo cuando el estudiante hace algo. Motor
+  `js/tutor.js` (`tutorPlayer`, que `makePlayer` prueba antes que Explora; reutiliza `XP`, `XP_MEM`, `xpTramo`), estilos
+  `css/tutor.css` (clases `.tu-*` bajo `.explora.tutor`; **ojo: Tutorías también usa `.tu-*`**, no repetir sus nombres) y un guion
+  por lección `js/tutor-<lección>.js`: `TUTOR[id] = { saludo, pasos: { índice: { antes, despues } }, salta: { repaso: [...] }, final, nota }`
+  con actos `{ di }`, `{ elige, opciones: [{ t, ok } | { t, pista }], bien }` y `{ vamos: índice }`; `solo: 'cero'` = solo para quien
+  empieza. Reglas que la prueba exige a todo guion (`tutorRevisa`): pregunta antes de cada `muestra`, una sola correcta, **pista
+  propia por cada error y que no delate**, pregunta final que conecta todo (va antes del cierre), sin emojis. Nombre y nivel se
+  preguntan una vez (`S.tutorNombre`, `S.tutorNivel`); se vuelve a lo de antes con «Ver la explicación clásica» o Ajustes →
+  «Clase con tutor» (`S.tutor`). Sin voz ni preguntas libres con IA (el tutor de IA sigue quitado). Va en los paquetes diferidos
+  (`esDiferido` en `tools/empaquetar.js`). Piloto: `icf-ma-lineal-1`; **espera el visto bueno del usuario** para escribir guiones
+  de más lecciones (lección nueva con tutor = su guion y su `<script>` antes de `player.js`).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

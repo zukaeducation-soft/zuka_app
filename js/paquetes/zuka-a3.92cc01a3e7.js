@@ -2113,7 +2113,8 @@ class YouTubeClip {
 
 // Si la lección tiene explicación interactiva (js/explora.js), va en lugar del video; desde ella se puede pedir el video.
 const makePlayer = (host, lesson, course, opts) =>
-  (typeof exploraPlayer === 'function' && exploraPlayer(host, lesson, course, opts)) || makeClipPlayer(host, lesson, course, opts);
+  (typeof tutorPlayer === 'function' && tutorPlayer(host, lesson, course, opts))   // clase con tutor (js/tutor.js), si la lección tiene guion
+    || (typeof exploraPlayer === 'function' && exploraPlayer(host, lesson, course, opts)) || makeClipPlayer(host, lesson, course, opts);
 const makeClipPlayer = (host, lesson, course, opts) =>
   // opts.clip elige uno de los videos de la lección (ver clipsOf); por defecto, el primero.
   (opts.clip || lesson.clip).youtube ? new YouTubeClip(host, lesson, course, opts)
