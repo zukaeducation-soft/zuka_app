@@ -61,5 +61,8 @@ terminados.
 - 2026-12-07: estructura, temario, kit, pruebas; mundos 1 y 2 (9 lecciones, 63 juegos nuevos) escritos, revisados por un revisor
   independiente (sin errores de clave; se corrigieron enunciados del dron y de la función por tramos, la escala de la balanza y avisos
   de la sustitución). `data.js` ya no nombra el curso: lo pone `integral.js`.
-- Pendiente: mundos 3 a 10 (30 lecciones), gimnasio, simulacros de parciales, videos, resúmenes y voz. Las filas de las lecciones en
+- 2026-12-08: mundos 3 a 10 (`int-10`…`int-39`, unos 210 juegos nuevos con escena, siete por lección, ninguno repetido en el curso), sus
+  láminas y evaluaciones; revisados por tres revisores independientes. `tools/guia-int.js` reconoce los ayudantes que envuelven un
+  armazón; `tests/load.js` y `tools/explora-frases.js` cargan `INTK` antes de las explicaciones del curso.
+- Pendiente: gimnasio, simulacros de parciales, videos, resúmenes y voz. Las filas de las lecciones en
   la tabla `lecciones` de Supabase (`node tools/sync-lecciones.js`) se ponen al día cuando el usuario lo autorice.

@@ -14,6 +14,7 @@ function archivoDe(id) {
 }
 const KIT = ['js/explora.js', 'js/explora-angulo.js', 'js/explora-numeros.js', 'js/explora-escenas.js'];
 function carga(archivos) {
+  if (archivos.some(f => /explora-int-\d/.test(f)) && !archivos.includes('js/games/int-kit.js')) archivos = ['js/games/int-kit.js', ...archivos];   // kit de dibujo de Cálculo Integral
   const ctx = vm.createContext({ console, Math, setTimeout, clearTimeout });
   ctx.window = ctx;
   for (const f of archivos) {

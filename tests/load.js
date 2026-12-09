@@ -6,7 +6,12 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 
+// Las explicaciones de Cálculo Integral (js/explora-int-N.js) dibujan con el kit INTK de js/games/int-kit.js, que en la app
+// carga antes con los juegos: si una lista las trae sin el kit, se pone delante.
+const conKitInt = files => files.some(f => /explora-int-\d/.test(f)) && !files.includes('js/games/int-kit.js') ? ['js/games/int-kit.js', ...files] : files;
+
 function loadScripts(files) {
+  files = conKitInt(files);
   const doc = { createElement: () => ({}), head: { appendChild() {} } };
   const ctx = vm.createContext({ document: doc, console, Math, setTimeout, clearTimeout });
   ctx.window = ctx;

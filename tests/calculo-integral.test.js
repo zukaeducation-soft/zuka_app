@@ -264,7 +264,7 @@ test('los juegos propios del curso no usan lienzo ni colores propios y están re
 });
 
 // Estado: los mundos que ya deben estar hechos. Al terminar uno, se añade aquí.
-const HECHOS = ['integral', 'int-tfc'];
+const HECHOS = ['integral', 'int-tfc', 'int-tecnicas', 'int-impropias', 'int-volumen', 'int-curvas', 'int-fisica', 'int-sucesiones', 'int-series', 'int-taylor'];
 test('mundos terminados', () => {
   for (const w of HECHOS) assert.ok(DONE.includes(w), `${w} sin terminar`);
 });
