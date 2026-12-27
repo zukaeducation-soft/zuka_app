@@ -67,7 +67,7 @@ function simHaz(nombre, texto, o, idea) {
   const M = SIM.modelos[nombre];
   if (!M) throw new Error(`simHaz: no hay modelo «${nombre}»`);
   const manijas = (o.mueve || Object.keys(M.mandos)).map(k => ({ k, ...M.mandos[k] }));
-  return { tipo: 'simula', sim: nombre, texto, idea, alto: M.alto + 54 * manijas.length + 6, sep: 54, v: { ...M.v, ...o.v }, manijas,
+  return { tipo: 'simula', sim: nombre, texto, idea, alto: M.alto + (manijas.some(m => !m.en) ? 54 * manijas.filter(m => !m.en).length + 6 : 0), sep: 54, v: { ...M.v, ...o.v }, manijas,
     dib: (v, K) => M.dib(v, K, M.calc(v)), lee: v => M.lee(v, M.calc(v)), dice: v => M.dice(v, M.calc(v)),
     cumple: v => !!o.hasta(M.calc(v), v), sol: o.sol, predice: o.predice || null };
 }

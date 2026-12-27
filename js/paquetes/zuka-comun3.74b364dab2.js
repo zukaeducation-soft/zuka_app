@@ -1,672 +1,5 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
-//#archivo js/explora-bio.js
-// Ilustraciones naturalistas de seres vivos para las explicaciones de biología (pedido del 2026-12-03: «lo más reales posibles»).
-//   BIO.<nombre>(opciones)            el dibujo, centrado en (0, 0), mirando a la derecha, en una caja de unos 44 × 34
-//   BIO.en(x, y, s, nombre, opciones) el mismo dibujo puesto en (x, y) a escala s
-// Son cadenas de SVG hechas por código: anatomía reconocible, colores naturales (los únicos colores escritos son los de este
-// archivo), volumen con degradados, luz de arriba a la izquierda, ojo con brillo y sombra de contacto. Cada figura va en un
-// <g class="xlab" data-bio> (el boceto a mano y el robot de la gama no la tocan; el motor VIVA la hace entrar entera) y trae sus propios degradados, con ids estables
-// `bio-…` que dependen solo del color: si dos figuras repiten uno, es el mismo. Las variantes de color son un parámetro
-// (`BIO.pez('rojo')`, `BIO.flor({ v: 'rosada', tallo: 19 })`), nunca una clase. Sin texto. Va después de explora-lab.js.
-const BIO = (() => {
-  const n = x => Math.round(x * 100) / 100;
-  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const hex = c => `#${c.map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('')}`;
-  const mez = (a, b, t) => { const p = rgb(a), q = rgb(b); return hex(p.map((x, i) => x + (q[i] - x) * t)); };
-  const claro = (c, t = 0.35) => mez(c, '#ffffff', t), oscuro = (c, t = 0.35) => mez(c, '#14110f', t);
-  const op = o => (typeof o === 'string' ? { v: o } : o || {});
-  // Gira los pares «x y» de un trazado escrito con órdenes absolutas (M, L, C, Q): así la luz no gira con la pieza.
-  const giro = (d, g) => { const a = g * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${n(x * c - y * s)} ${n(+x * s + y * c)}`); };
-
-  // ------------------------------------------------------------------------------------------------------ piezas
-  const P = (d, fill, o = 1, extra = '') => `<path d="${d}" fill="${fill}"${o < 1 ? ` opacity="${o}"` : ''} ${extra}/>`;
-  const L = (d, c, w = 0.6, o = 1, extra = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o < 1 ? ` opacity="${o}"` : ''} ${extra}/>`;
-  // Óvalo como trazado (con giro g en grados): las figuras no usan <circle> ni <ellipse>, solo trazados en su propio sistema.
-  const ov = (x, y, rx, ry = rx, g = 0) => { const a = g * Math.PI / 180, dx = rx * Math.cos(a), dy = rx * Math.sin(a), r = `A${n(rx)} ${n(ry)} ${g} 1 0 `; return `M${n(x - dx)} ${n(y - dy)}${r}${n(x + dx)} ${n(y + dy)}${r}${n(x - dx)} ${n(y - dy)}Z`; };
-  const C = (x, y, r, fill, o = 1) => P(ov(x, y, r), fill, o);
-  const EL = (x, y, rx, ry, fill, o = 1, g = 0) => P(ov(x, y, rx, ry, g), fill, o);
-  const sombra = (x, y, rx) => P(ov(x, y, rx, Math.max(1.2, rx * 0.13)), '#05070a', 0.22);
-  // Ojo: iris (si lo hay), pupila y el brillo arriba a la izquierda.
-  const ojo = (x, y, r, iris, aro) => (aro ? C(x, y, r * 1.3, aro) : '')
-    + (iris ? P(ov(x, y, r), iris, 1, `stroke="#1a1410" stroke-width="${n(r * 0.2)}"`) + C(x + r * 0.08, y, r * 0.55, '#14110f') : C(x, y, r, '#17130f'))
-    + C(x - r * 0.32, y - r * 0.34, r * 0.32, '#ffffff');
-  // Hoja puntiaguda de la base a la punta, con media anchura w.
-  const hojaD = (x0, y0, x1, y1, w) => {
-    const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), px = -dy / l * w, py = dx / l * w, mx = x0 + dx * 0.45, my = y0 + dy * 0.45;
-    return `M${n(x0)} ${n(y0)}Q${n(mx + px)} ${n(my + py)} ${n(x1)} ${n(y1)}Q${n(mx - px)} ${n(my - py)} ${n(x0)} ${n(y0)}Z`;
-  };
-
-  // Una figura: `dib(F)` devuelve el SVG; F reparte los degradados que se usen y los declara una sola vez.
-  function fig(dib) {
-    const defs = {};
-    const F = {
-      // Volumen: del tono claro (arriba a la izquierda) al oscuro.
-      v(c) { const id = `bio-v-${c.slice(1)}`; defs[id] = `<radialGradient id="${id}" cx=".34" cy=".26" r=".82"><stop offset="0" stop-color="${claro(c, 0.42)}"/><stop offset=".48" stop-color="${c}"/><stop offset="1" stop-color="${oscuro(c, 0.4)}"/></radialGradient>`; return `url(#${id})`; },
-      // De arriba abajo (lomo y vientre).
-      d(a, b) { const id = `bio-d-${a.slice(1)}-${b.slice(1)}`; defs[id] = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${mez(a, b, 0.3)}"/><stop offset="1" stop-color="${b}"/></linearGradient>`; return `url(#${id})`; },
-      // Resplandor que se apaga hacia afuera.
-      luz(c) { const id = `bio-l-${c.slice(1)}`; defs[id] = `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset=".55" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`; return `url(#${id})`; },
-      // Forma con volumen y su borde fino (un tono más oscuro del mismo color).
-      S: (d, c, w = 0.7, fill) => `<path d="${d}" fill="${fill || F.v(c)}" stroke="${oscuro(c, 0.58)}" stroke-width="${w}" stroke-linejoin="round"/>`,
-      E: (x, y, rx, ry, c, g = 0, w = 0.7) => F.S(ov(x, y, rx, ry, g), c, w),
-      // Tubo: un trazo grueso con su borde (cuellos, tallos, culebras).
-      T: (d, w, c, extra = '') => L(d, oscuro(c, 0.58), w + 1.3, 1, extra) + L(d, c, w, 1, extra) + L(d, claro(c, 0.45), w * 0.3, 0.55, `transform="translate(${n(-w * 0.12)} ${n(-w * 0.2)})" ${extra}`),
-    };
-    const s = dib(F), ids = Object.keys(defs);
-    return `<g class="xlab" data-bio="">${ids.length ? `<defs>${ids.map(k => defs[k]).join('')}</defs>` : ''}${s}</g>`;
-  }
-  // Pata corta de un cuadrúpedo, de y0 a y1, con su casco o su pie.
-  const pata = (F, x, y0, y1, w, c, pie) => F.S(`M${n(x - w * 1.15)} ${y0}Q${n(x - w * 0.6)} ${n((y0 + y1) / 2)} ${n(x - w * 0.8)} ${n(y1 - 1)}Q${n(x)} ${n(y1 + 0.6)} ${n(x + w * 0.9)} ${n(y1 - 1)}Q${n(x + w * 0.6)} ${n((y0 + y1) / 2)} ${n(x + w * 1.15)} ${y0}Z`, c, 0.6)
-    + (pie ? P(`M${n(x - w * 0.75)} ${n(y1 - 2.2)}L${n(x - w * 0.8)} ${n(y1 - 1)}Q${n(x)} ${n(y1 + 0.6)} ${n(x + w * 0.9)} ${n(y1 - 1)}L${n(x + w * 0.85)} ${n(y1 - 2.2)}Z`, pie) : '');
-
-  const PEZ = { azul: '#3f8fd2', gris: '#7f8d99', rojo: '#d9512f', dorado: '#d6a23a', verde: '#5f9e56', plata: '#9fb4c4' };
-  const RAPAZ = { gris: '#7c838c', dorado: '#b98a4c', pardo: '#7d5a3c' };
-  const FLOR = { roja: '#d42f3c', rosada: '#f191b4', blanca: '#f7f4ec', amarilla: '#f2c12e', morada: '#9463c4' };
-  const TOMATE = { rojo: '#d8362b', amarillo: '#f0b72c', verde: '#8fb043' };
-  const SALTA = { verde: '#62ab3c', pardo: '#b08a50', grillo: '#7d5c38' };
-  const CONCHA = { dorado: '#dba93f', rojizo: '#c9603c', morado: '#916a96', verde: '#93a24c', pardo: '#a57a4e' };
-  const LIEBRE = { blanca: '#f2f0ea', parda: '#a8845a' };
-  const HOJA = { verde: '#4f9e3c', seca: '#b98d3c' };
-
-  const X = {
-    // ---------------------------------------------------------------------------------------------------- plantas y hongos
-    pasto: () => fig(F => {
-      const V = ['#3f8a34', '#62b041', '#4a9a38', '#77bf4c', '#3f8a34', '#62b041', '#4a9a38'];
-      const br = [[-13, -19.5, -8, 2], [-8.5, -11.5, -15, 2.3], [-4, -5, -11, 1.9], [0, 1.2, -18, 2.5], [4.5, 9, -13, 2.1], [9, 15, -10, 2.3], [13, 20.5, -4.5, 1.9]];
-      return sombra(0.5, 12.6, 19) + br.map(([x0, x1, y1, w], i) => F.S(`M${n(x0 - w)} 12Q${n(x0 - w * 0.9)} ${n((y1 + 12) * 0.3)} ${x1} ${y1}Q${n(x0 + w * 1.3)} ${n((y1 + 12) * 0.42)} ${n(x0 + w)} 12Z`, V[i], 0.5)).join('')
-        + L('M-12.5 11C-13 6 -15 -1 -18 -6M0.3 11C0.8 2 1 -8 1.1 -15M9.6 11C10.5 5 12.5 -3 14.2 -8', '#b9e08a', 0.4, 0.6)
-        + P('M-18 12.2Q0 9.8 19.5 12.2Q0 14 -18 12.2Z', '#6b4a2b', 0.9);
-    }),
-    mata: () => fig(F => {
-      const hj = (x0, y0, x1, y1, w, c) => F.S(hojaD(x0, y0, x1, y1, w), c, 0.6) + L(`M${x0} ${y0}L${n(x0 + (x1 - x0) * 0.86)} ${n(y0 + (y1 - y0) * 0.86)}`, claro(c, 0.55), 0.45, 0.8);
-      return F.T('M0 14Q-1.2 2 0 -12', 1.5, '#4c8a34') + hj(0, 8, 12.5, 2.5, 3.3, '#4a9638') + hj(0, 5, -16, -6.5, 4.8, '#55a53e') + hj(0, 0, 16, -11.5, 4.8, '#4a9638')
-        + hj(0, -8, -8.5, -20.5, 3.8, '#62b446') + hj(0, -11.5, 6.5, -20, 3, '#6dbd4c');
-    }),
-    alga: () => fig(F => {
-      const fr = (d, m, c) => F.S(d, c, 0.55) + L(m, claro(c, 0.5), 0.45, 0.7);
-      return fr('M-10.5 13C-16.5 6 -13.5 0 -11.5 -4C-9.5 -8 -11.5 -12 -9 -17C-5.5 -12 -5 -8 -6.5 -4C-8 0 -11 6 -6 13Z', 'M-8.4 12C-12.6 5 -10.4 0 -9 -4C-7.6 -8 -9 -12 -9 -15', '#5f8f3c')
-        + fr('M6 13C2 7 6 3 7.5 -1C9 -5 7 -9 8.5 -13.5C12.4 -9 12.8 -5 11.6 -1C10.4 3 7.4 7 10.8 13Z', 'M8.4 12C5.4 7 8.6 3 9.6 -1C10.6 -5 9 -9 8.8 -12', '#7c9a34')
-        + fr('M-2.6 13C3 6 -2 0 -1.6 -5C-1.2 -10 -1.2 -14 1 -19C4.2 -14 3.4 -10 2.8 -5C2.2 0 7.4 6 2.6 13Z', 'M0 12C4.6 6 0.4 0 0.6 -5C0.8 -10 0.6 -14 1 -17', '#4f8a48')
-        + C(-13.5, -9, 1.1, '#cfe9f6', 0.7) + C(5, -15, 0.8, '#cfe9f6', 0.7) + P('M-12 13.2Q0 11.4 12 13.2Q0 14.6 -12 13.2Z', '#7a6a4a', 0.85);
-    }),
-    arbol: () => fig(F => sombra(0, 16.3, 12)
-      + F.S('M-5.5 16.2C-3.2 11 -2.6 6 -2.6 -1L2.6 -1C2.6 6 3.2 11 5.5 16.2Q0 14.6 -5.5 16.2Z', '#7b5330', 0.6) + L('M-0.8 14L-0.6 3M1.2 12L1 4', '#4d321c', 0.35, 0.6)
-      + F.S('M-11 3C-19.5 4 -22.5 -4 -17.5 -8.5C-20.5 -15.5 -13 -21.5 -7 -19.5C-4 -25.5 6 -25.5 9 -19.5C16 -21.5 21.5 -14.5 18 -8.5C22.5 -3 18 4.2 11 3C7 6 -6 6 -11 3Z', '#4b9839', 0.6)
-      + C(9.5, -3.5, 5.6, '#2c6a28', 0.4) + C(0.5, 0.2, 4.4, '#2c6a28', 0.38) + C(13.5, -11, 3.4, '#2c6a28', 0.32) + C(-9, -2.5, 3.6, '#2c6a28', 0.25)
-      + C(-7.5, -13, 5.2, '#86c95e', 0.5) + C(3, -17.5, 4.2, '#86c95e', 0.45) + C(-13.5, -6.5, 3.2, '#86c95e', 0.4) + C(8.5, -11.5, 3, '#86c95e', 0.3)),
-    hoja: o => fig(F => {
-      const c = HOJA[op(o).v] || HOJA.verde, nv = claro(c, 0.55);
-      return L('M-24.5 0.6L-20 0', oscuro(c, 0.3), 1.5) + F.S('M-21 0C-14 -11.5 6 -14 23.5 -1C8 13.5 -13 11.5 -21 0Z', c)
-        + P('M-20 -0.4C-13 -10.5 6 -12.8 22 -1.4C8 -3.6 -8 -2.6 -20 -0.4Z', claro(c, 0.35), 0.4)
-        + L('M-21 0Q0 -2.6 23 -1', nv, 0.75) + L('M-13 -0.7L-8 -6.6M-5 -1.4L1 -8.8M3 -1.8L9 -8.2M11 -1.7L15.5 -5.6M-12 -0.3L-7 5.6M-4 -1L2 7.2M4 -1.4L10 6.6M12 -1.3L16 3.6', nv, 0.4, 0.85);
-    }),
-    // Flor de cinco pétalos; `tallo` es su largo (0: sin tallo). El centro de la flor queda en (0, 0).
-    flor: o => fig(F => {
-      const q = op(o), c = FLOR[q.v] || FLOR.roja, t = q.tallo || 0, pet = 'M0 -0.8C-5.6 -3.4 -6.2 -10 0 -12.6C6.2 -10 5.6 -3.4 0 -0.8Z';
-      return (t ? F.T(`M0 6Q-1.6 ${n(6 + t / 2)} 0 ${n(8 + t)}`, 1.5, '#4c8a34') + F.S(hojaD(0, 8 + t * 0.62, 9.5, 8 + t * 0.3, 2.8), '#55a53e', 0.5) + F.S(hojaD(-0.4, 8 + t * 0.8, -8, 8 + t * 0.55, 2.4), '#4a9638', 0.5) : '')
-        + [144, 216, 72, 288, 0].map(g => F.S(giro(pet, g), c, 0.55) + L(giro('M0 -3.4L0 -9.4M-1.6 -4.4L-2.6 -8.4M1.6 -4.4L2.6 -8.4', g), oscuro(c, 0.3), 0.3, 0.45)).join('')
-        + F.S(ov(0, 0, 3.5), '#f0b429', 0.5) + [0, 60, 120, 180, 240, 300].map(g => C(1.9 * Math.cos(g * Math.PI / 180), 1.9 * Math.sin(g * Math.PI / 180), 0.55, '#a2620c')).join('') + C(-0.9, -1, 0.7, '#fff3c0', 0.8);
-    }),
-    tomate: o => fig(F => {
-      const c = TOMATE[op(o).v] || TOMATE.rojo;
-      return sombra(0, 11.4, 10) + F.S('M0 -10.5C7 -11.6 12.6 -6.5 12.6 0C12.6 7 7 11.2 0 11.2C-7 11.2 -12.6 7 -12.6 0C-12.6 -6.5 -7 -11.6 0 -10.5Z', c)
-        + L('M-3.2 -9.6Q-8.4 0 -4.2 10.2M3.6 -9.6Q8.6 0 4.6 10.2', oscuro(c, 0.3), 0.45, 0.35) + EL(-5.4, -4.6, 2.8, 1.5, '#ffffff', 0.6, -36) + C(-7.6, -1, 0.7, '#ffffff', 0.5)
-        + F.S('M0 -9.9L-2 -12.6L-1 -9.6L-6.6 -10.6L-2.2 -8L-5.2 -5.4L-0.5 -7.6L1.5 -4.4L1.8 -7.8L6.6 -7L2.8 -9.3L6 -12.2L1.2 -10Z', '#43903a', 0.45) + L('M0.2 -9.4Q0.6 -12.6 2.8 -13.8', '#2f6e2a', 1.3);
-    }),
-    hongo: () => fig(F => sombra(0, 13.3, 10)
-      + F.S('M-3.6 13C-3 8 -2.8 4 -3 0L3 0C2.8 4 3 8 3.9 13Q0 14.3 -3.6 13Z', '#efe5cf', 0.6) + L('M-3 5.4Q0 7 3.1 5.4', '#b9a98a', 0.9)
-      + F.S('M-13.5 0.6Q0 4.4 13.5 0.6Q0 -1.4 -13.5 0.6Z', '#c7ab84', 0.5) + L('M-9 1.2L-7.5 2.6M-5 1.4L-4.2 3.2M5 1.4L4.2 3.2M9 1.2L7.5 2.6M0 1.4L0 3.4', '#8a7150', 0.3, 0.8)
-      + F.S('M-15.6 1C-15.2 -11 -7 -17.6 0 -17.6C7 -17.6 15.2 -11 15.6 1C10 2.6 -10 2.6 -15.6 1Z', '#b9632d')
-      + EL(-6, -8.5, 2.3, 1.6, '#f7edd8', 0.92, -20) + EL(3, -12.6, 1.9, 1.3, '#f7edd8', 0.92) + EL(7.5, -5.4, 2.1, 1.4, '#f7edd8', 0.92, 18) + EL(-10.5, -2.6, 1.5, 1, '#f7edd8', 0.9, -30) + EL(-0.5, -4, 1.4, 0.95, '#f7edd8', 0.9)),
-
-    // ---------------------------------------------------------------------------------------------------- insectos y otros pequeños
-    saltamontes: o => fig(F => {
-      const c = SALTA[op(o).v] || SALTA.verde, b = oscuro(c, 0.36);
-      return sombra(-1, 11.2, 14) + L('M12.6 -5Q17 -13 21.5 -12M11.6 -5.6Q13 -14 17.8 -15.8', b, 0.5) + L('M5 3L6.6 7.2L5.4 10.8M8.6 2.6L11 6.6L10.4 10.8', b, 0.85)
-        + F.S('M-17.5 1.6C-12 -2.6 -2 -4 6 -3.6L7 3.6C0 5.6 -10 5.2 -17.5 1.6Z', c, 0.55) + L('M-11.6 -1L-12 3.4M-7.4 -2.2L-7.8 4.4M-3.2 -3L-3.6 4.8', b, 0.35, 0.6)
-        + F.S('M5 -4.3C-3 -6.8 -13 -4.4 -20 -0.4C-12 -1 -3 -1.4 5 -1.2Z', mez(c, '#e3d59a', 0.4), 0.5)
-        + F.S('M4 -5.2C7 -6.3 10 -5.8 10.6 -3.2L10.2 3.3C8 4.3 5.5 4.1 4 3.3Z', oscuro(c, 0.1), 0.55)
-        + F.S('M10 -5.6C13 -7.2 15.7 -5.2 15.7 -2C15.7 1.6 13.6 3.9 11.6 3.9C10 3.9 9.6 0 10 -5.6Z', c, 0.55) + ojo(13.2, -3.5, 1.35)
-        + F.S('M1.4 2.8C-2 -3 -7 -9.2 -10.8 -10.9C-10.4 -7 -6 0 -1.6 4.8Z', claro(c, 0.12), 0.55) + L('M-1 2L-7.6 -7', b, 0.3, 0.5) + L('M-10.6 -10.4L-14.8 8.4L-12 10.6', b, 0.95);
-    }),
-    grillo: () => X.saltamontes('grillo'),
-    hormiga: () => fig(F => {
-      const c = '#7d3f24', b = oscuro(c, 0.22);
-      return sombra(0, 9.4, 11) + L('M-1.5 1L-4.5 5L-8 9M1 1.5L1.6 5.4L1 9M3 0.6L7 3.2L11 8.4', oscuro(c, 0.4), 0.55, 0.9) + L('M-2 1L-6.4 -3.6L-10.6 5.6M0 1.5L-1 5L-3.2 9.2M2 1L5.6 4.6L8.2 9.2', b, 0.7)
-        + F.E(-8.6, -0.6, 5.3, 3.9, c, -8, 0.5) + L('M-10.6 -4Q-11.4 -0.6 -10.4 3M-7 -4.4Q-7.6 -0.6 -6.8 3', b, 0.3, 0.5) + F.E(-3.1, 0.7, 1.3, 1.3, c, 0, 0.4) + F.E(1.1, 0, 3.5, 2.4, c, -6, 0.5)
-        + F.E(7.6, -1.6, 3.3, 3, c, 0, 0.5) + ojo(8.7, -2.3, 0.75) + L('M9 -4.2L12 -8.2L15.6 -6.6M8 -4.4L9.6 -9.2L13.2 -9.8', b, 0.5) + L('M10.4 -0.4L12.8 0.9', b, 0.7);
-    }),
-    garrapata: () => fig(F => {
-      const c = '#8d4a2c', b = oscuro(c, 0.5), lado = 'M-4 -3L-9 -7.2L-11.6 -5M-5 -1L-11 -2L-13.2 0.6M-5 1.6L-11 3.6L-12.6 6.6M-4 4L-8.6 8.6L-9 11.6';
-      return L(lado, b, 0.85) + L(lado.replace(/([ML])(-?[\d.]+)/g, (_, k, x) => `${k}${-x}`), b, 0.85)
-        + F.S('M0 -5.6C4.6 -5.6 7.2 -1.6 7.2 2.6C7.2 6.6 4 9.2 0 9.2C-4 9.2 -7.2 6.6 -7.2 2.6C-7.2 -1.6 -4.6 -5.6 0 -5.6Z', c)
-        + F.S('M0 -5.3C2.8 -5.3 4.3 -3 4.1 -0.8C3 0.9 -3 0.9 -4.1 -0.8C-4.3 -3 -2.8 -5.3 0 -5.3Z', oscuro(c, 0.3), 0.4) + L('M-5 6.4Q0 9 5 6.4M-2.4 8.2L-2.2 6.4M0 8.9L0 6.8M2.4 8.2L2.2 6.4', b, 0.3, 0.6)
-        + F.S('M-1.7 -5L-1.1 -8.7L1.1 -8.7L1.7 -5Z', oscuro(c, 0.42), 0.4) + EL(-2.4, 2.4, 1.6, 2.2, '#ffffff', 0.18, -20);
-    }),
-    abeja: () => fig(F => {
-      const am = '#eab42c', ng = '#4a3c30', ala = (d) => `<path d="${d}" fill="#e6f4fc" fill-opacity=".72" stroke="#6f93a8" stroke-width=".4"/>`;
-      return ala('M2 -4.4C3 -11.4 8.4 -14 10 -10.8C10.6 -7 6 -5 2 -4.4Z') + ala('M1 -4C-3 -11.4 -10.4 -13.4 -11.6 -9.8C-11.6 -6 -4 -4 1 -4Z') + L('M0.4 -4.6Q-4 -8.6 -9.6 -9.4M2.4 -5Q5 -9 8.6 -10.4', '#6f93a8', 0.25, 0.7)
-        + L('M-1 4L-2 8.2M2 4.6L2.6 8.6M5 4L7.2 7.6', ng, 0.65)
-        + F.S('M-12.4 1.6C-11.8 -3 -6 -5.1 -1 -4.6L-0.4 5.1C-5 6.6 -10.6 5.6 -12.4 1.6Z', am, 0.55)
-        + P('M-9 -3.5C-10 -1 -9.8 3 -8.8 5.2L-6.7 5.6C-7.5 3 -7.6 -1.5 -6.9 -4.3Z', ng, 0.92) + P('M-4.7 -4.6C-5.3 -1.5 -5.1 3 -4.5 5.6L-2.4 5.4C-3 2.5 -3 -2 -2.6 -4.7Z', ng, 0.92) + L('M-12.4 1.6L-14.2 2.2', ng, 0.5)
-        + F.E(2.6, 0, 3.9, 4.3, '#b5832a', 0, 0.55) + L('M0.6 -3.4l-.5 -.9M2.6 -4.2l0 -1M4.6 -3.6l.5 -.9', '#8a611c', 0.3) + F.E(8.1, 0.4, 3, 3.3, '#3d322a', 0, 0.5) + ojo(9.1, -0.4, 1.15, null, '#6b5a4c')
-        + L('M9.6 -2.5L12.6 -6.2L14.6 -5.6M8.6 -2.8L10 -7.2', ng, 0.5);
-    }),
-    bacteria: () => fig(F => {
-      const c = '#57b199', b = oscuro(c, 0.3);
-      return L('M8.6 0q3 -4.4 6 0t6 0', b, 0.65) + L('M-6 -4.7l-.8 -1.9M-2 -4.7l0 -2.1M2 -4.7l.6 -2M-5 4.7l-.8 1.9M0 4.7l0 2.1M4 4.7l.8 1.8', b, 0.35, 0.8)
-        + `<path d="M-6 -4.7h10a4.7 4.7 0 0 1 0 9.4h-10a4.7 4.7 0 0 1 0 -9.4Z" fill="${claro(c, 0.5)}" fill-opacity=".5" stroke="${b}" stroke-width=".5"/>`
-        + F.S('M-5.6 -3.2h9.2a3.2 3.2 0 0 1 0 6.4h-9.2a3.2 3.2 0 0 1 0 -6.4Z', c, 0.4) + L('M-4.4 0.6q2 -2.6 4 0t4 -0.6', oscuro(c, 0.5), 0.7, 0.75) + C(-5.4, -1, 0.5, '#ffffff', 0.6) + C(5, 1.2, 0.45, oscuro(c, 0.4), 0.7);
-    }),
-    lombriz: () => fig(F => {
-      const d = 'M-19 7Q-13 -8 -5 2T9 0Q14 -4 19 -8', c = '#e6b3a3';
-      return F.T(d, 3.6, c) + L(d, oscuro(c, 0.4), 3.6, 0.3, 'stroke-dasharray=".5 2.6" stroke-linecap="butt"') + C(19, -8, 0.6, oscuro(c, 0.5));
-    }),
-    caracol: o => fig(F => {
-      const c = CONCHA[op(o).v] || CONCHA.dorado, cu = '#cdbb9c', pts = [];
-      for (let i = 0; i <= 30; i++) { const a = -0.6 + i / 30 * Math.PI * 4.2, r = 0.7 + i / 30 * 8.2; pts.push(`${n(r * Math.cos(a))} ${n(r * Math.sin(a))}`); }
-      return `<g transform="translate(-5 -1.5)">${sombra(4, 10.8, 16)}`
-        + F.S('M-12.5 9.6C-8 7 4 6.6 12 7C14 3 16.6 0.6 19.6 1C22.2 2 22.2 6 20 8.6C17 10.7 0 11 -12.5 9.6Z', cu, 0.6) + L('M-9 9.4Q4 10.4 18 8.6', oscuro(cu, 0.3), 0.3, 0.6)
-        + L('M19.4 1.6L21.8 -5M17.2 2L17.6 -3.4', oscuro(cu, 0.45), 1.4) + L('M19.4 1.6L21.8 -5M17.2 2L17.6 -3.4', cu, 0.8) + C(21.8, -5.2, 0.95, '#2a2018') + C(17.6, -3.6, 0.85, '#2a2018')
-        + F.S(ov(0, 0, 10), c) + L(`M${pts.join('L')}`, oscuro(c, 0.48), 0.85, 0.9)
-        + L('M-9.4 -2.4Q-7 -6.4 -3 -9.2M9.6 2Q9 6 5.6 8.4M-8.4 4.6Q-5 8 -0.6 9.6', oscuro(c, 0.3), 0.4, 0.5) + EL(-3.8, -5.4, 2.8, 1.4, '#ffffff', 0.45, -36) + '</g>';
-    }),
-
-    // ---------------------------------------------------------------------------------------------------- peces, anfibios y reptiles
-    // `patas`: aletas carnosas que ya son patas cortas (un pez de transición).
-    pez: o => fig(F => {
-      const q = op(o), c = PEZ[q.v] || PEZ.azul, dk = oscuro(c, 0.22), b = oscuro(c, 0.58);
-      const pat = x => F.S(`M${x} 5.4L${x + 1.4} 10.4L${x + 5.6} 11L${x + 5.2} 9.2L${x + 3.6} 8.8L${x + 3.6} 5.2Z`, dk, 0.5);
-      return F.S('M-9.5 -1.6L-20.5 -9.6Q-16.4 0 -20.5 9.6L-9.5 1.8Z', dk, 0.6) + L('M-18.6 -6.4L-12 -1M-18.2 0L-12 0.2M-18.6 6.4L-12 1.4', b, 0.3, 0.5)
-        + F.S('M-4 -6L2 -12.6Q7 -9.4 8.6 -5.6Z', dk, 0.6) + L('M-0.6 -8.6L1.4 -6.2M2.6 -10.6L4.4 -6', b, 0.3, 0.5)
-        + (q.patas ? pat(-9) + pat(3.4) : F.S('M-6 5.6L-9 10.6L-1 7Z', dk, 0.55) + F.S('M3.6 6.4L2 11.4L8.6 6Z', dk, 0.55))
-        + `<path d="M19 0.6C14 -6.6 2 -9.6 -10 -2.2L-10 2.6C2 9.2 14 6.6 19 0.6Z" fill="${F.d(oscuro(c, 0.18), claro(c, 0.72))}" stroke="${b}" stroke-width=".7" stroke-linejoin="round"/>`
-        + P('M16 -1.6C11 -6 3 -8 -6 -3.6C3 -6.4 10 -5.6 16 -1.6Z', '#ffffff', 0.28) + L('M7 -0.4Q-2 -1.8 -9.6 0.2', claro(c, 0.5), 0.35, 0.7)
-        + L('M-4 -3.6q1.4 1.6 0 3.2M-0.6 -4.4q1.4 2 0 4M2.8 -4.6q1.4 2 0 4M-7 -2.4q1.2 1.2 0 2.6', b, 0.25, 0.4)
-        + L('M9.8 -4.6Q7.2 0 9.8 4.6', b, 0.5) + F.S('M7 1L1.4 5.6Q4.4 6.2 8 3.2Z', dk, 0.5) + ojo(13.6, -1.6, 1.75, '#f1e3a8') + L('M18.8 0.8L16.6 1.6', b, 0.45);
-    }),
-    rana: () => fig(F => {
-      const c = '#5aa646', b = oscuro(c, 0.55);
-      return sombra(0, 12.9, 15)
-        + F.S('M-15 7C-15 0 -6 -5 3 -7.6C6 -11.2 13 -11.7 16.6 -7C19.2 -4 18.6 0 14.6 2.6C12 7 7 10 1 10.6L-10 10.6C-13.6 10.6 -15 9.6 -15 7Z', c)
-        + P('M15.6 1.2C12.6 6.6 7 9.9 1 10.3L-7 10.3C1 8.6 9 5 13.2 -0.4Z', '#eef0c2', 0.9) + C(-4, -1.2, 1.6, b, 0.35) + C(1.6, -3.4, 1.15, b, 0.35) + C(-9.4, 1.6, 1.3, b, 0.35) + C(-1, 3, 1, b, 0.3)
-        + L('M18.2 -2.6Q14 -0.4 9.4 -2.2', b, 0.5) + C(6.4, -3.8, 1.5, oscuro(c, 0.3), 0.75) + C(18, -5.6, 0.4, b)
-        + F.E(10.4, -9.6, 3.5, 3.2, c, 0, 0.6) + ojo(10.9, -9.7, 2.15, '#dba520')
-        + F.E(-7, 5.4, 7.2, 4, c, -18, 0.6) + F.S('M-13.6 9.6C-9 8.6 -3 10 2.6 11.3L5.4 12.9L-12 12.9C-14.2 12.6 -14.6 10.6 -13.6 9.6Z', oscuro(c, 0.1), 0.55) + L('M-1 12.6L2 11.6M-4.6 12.6L-1.6 11', b, 0.3, 0.6)
-        + F.S('M9 4C10.6 6 10.9 9 10.6 11.2L14.6 12.9L7.4 12.9C8 10 7.5 7 6.5 5Z', c, 0.55);
-    }),
-    anfibio: () => fig(F => {
-      const c = '#7f9a45', b = oscuro(c, 0.55), pt = (d, k) => L(d, b, 2.6) + L(d, k, 1.5);
-      return sombra(0, 8.9, 18) + pt('M-5 2L-3 6.4L0.6 7.6M11.6 2L13.6 6.4L17 7.4', oscuro(c, 0.2))
-        + F.S('M-8 -2.8C-14 -3.2 -19 -1 -22.5 4C-17 3.8 -12 4.2 -8 3.6Z', oscuro(c, 0.08), 0.6)
-        + F.S('M-9 -3C-3 -5.2 6 -5.2 12 -3.6C16 -5.2 21.4 -3.6 21.9 -0.4C21.9 2.6 17 4.2 12.6 3.6C6 4.7 -3 4.7 -9 3.6Z', c)
-        + P('M20.6 1.6C17 3.6 13 3.4 12 3.3C6 4.4 -3 4.4 -8.6 3.4C0 2.6 12 2.4 20.6 1.6Z', '#e9e6b4', 0.75) + C(-4, -1.6, 1.1, b, 0.35) + C(1, -2.6, 0.9, b, 0.35) + C(6, -1.8, 1.1, b, 0.35) + C(-12, 0.4, 0.9, b, 0.35) + C(10.4, -2.8, 0.7, b, 0.35)
-        + pt('M-7.4 2.6L-9.8 7.2L-6 8.4M9 2.6L8 7.2L11.8 8.4', c) + ojo(17.6, -2.7, 1.05, '#e8c53a') + L('M21.6 0.4Q18 1.7 14.6 1.5', b, 0.4);
-    }),
-    culebra: () => fig(F => {
-      const d = 'M-21 9Q-15 -6 -8 4T6 4T15.5 -4.4', c = '#7c9440';
-      return sombra(-3, 10.6, 17) + F.T(d, 4, c) + L(d, oscuro(c, 0.5), 4, 0.55, 'stroke-dasharray="1.5 3.6" stroke-linecap="butt"')
-        + F.S('M13.4 -6.4C16 -9.2 22 -8.4 24 -5.6C23 -3 17.6 -1.5 14 -2.4Z', c, 0.6) + ojo(19.4, -6, 0.95, '#e8c53a') + L('M24 -5.4L26.6 -5.8L28 -7.2M26.6 -5.8L28.2 -4.7', '#c0392b', 0.5);
-    }),
-
-    // ---------------------------------------------------------------------------------------------------- aves
-    garza: () => fig(F => {
-      const w = '#f4f3ec', pico = '#e2a82e', pa = '#4b473d';
-      return sombra(1, 20.7, 9) + L('M-1.5 6L-2.6 13L-2 20M-2 20L1.6 20.7M-2 20L-4 20.9M3 6L5.2 13L4 20M4 20L7.6 20.7M4 20L2 20.9', pa, 0.9)
-        + F.T('M6 -2C15.5 -6 3 -15 9.4 -23', 2.9, w)
-        + F.S('M-17.5 5.4C-12 -3 -3 -7.6 5 -5C9 -3.6 10.2 1 7 4.6C3 8 -6 8.6 -11 6.6Z', w) + P('M-14 4.4C-8 -1.6 -1 -4 4 -2.6C5 1.6 0 5.6 -7 6Z', '#b9c0c8', 0.5) + L('M-12 4.6Q-5 3.6 2.6 -1.4M-9 5.6Q-2 5 3.6 0.6', '#8f98a2', 0.3, 0.7)
-        + F.S('M12.6 -26.4L25 -23.4L12.6 -22.6Z', pico, 0.5) + F.E(10.3, -24.8, 3.6, 2.9, w, 0, 0.6) + L('M8 -26.6Q5 -27.6 3.6 -25.6', '#d9d9d2', 0.6) + ojo(11.4, -25.3, 0.95, '#ecc93c');
-    }),
-    // Ave rapaz en vuelo, con las alas en alto.
-    rapaz: o => fig(F => {
-      const c = RAPAZ[op(o).v] || RAPAZ.gris, dk = oscuro(c, 0.28), cr = '#eadbb8', b = oscuro(c, 0.58);
-      return F.S('M6 -3.6C8 -10 12 -15 17.4 -18.2L16.8 -15L19.4 -14.6L17.6 -12L19.8 -10.8L16.6 -8.6C13 -6 10 -3.6 8 -2Z', dk, 0.6) + L('M16 -14.4L10.6 -6.6M17 -11.4L11.6 -5', b, 0.3, 0.5)
-        + F.S('M-10 -0.4L-22.4 -2L-21.6 1.2L-23 3.6L-20.8 5.8L-9 4.2Z', dk, 0.6) + L('M-19.4 -0.6L-18.6 4.6M-16 -0.4L-15.4 4.4', cr, 0.7, 0.7)
-        + L('M2 4.4L3.2 7.4L5.8 7.9M-2 4.8L-1.2 7.6L1.4 8.2', '#d9a528', 0.9)
-        + F.S('M-12 1C-8 -3.6 2 -5.2 9 -4.6C12 -6.7 16.2 -6.2 17.2 -3.5C17.7 -1.4 16 0.6 13 1.1C9 4.6 0 5.6 -7 4.6Z', c)
-        + P('M13 1.1C9 4.5 0 5.5 -7 4.5C-1 3.4 6 1.6 10.6 -1.6Z', cr, 0.9) + L('M2 2.2l1 .5M-1.6 3l1 .5M5.4 1.2l1 .5M8.4 -0.2l1 .5', dk, 0.45, 0.8)
-        + F.S('M5 -3.2C3 -10 -2 -16.2 -8.2 -19.8L-8.8 -16.6L-11.8 -17.2L-11.2 -13.9L-14.3 -13.7L-12.8 -10.7L-15.5 -9.7L-13 -7L-14.8 -5.2C-10 -3 -5 -0.5 -1 1.3Z', c, 0.6)
-        + L('M-9.4 -16L-2.6 -4.4M-11.6 -13L-4.6 -3.4M-13 -9.8L-6.6 -2.4', b, 0.3, 0.55) + L('M2.4 -5.6C0.6 -10 -2.6 -14.4 -6.6 -17.4', claro(c, 0.4), 0.9, 0.5)
-        + F.S('M16.7 -4.7Q20.9 -4.5 20.6 -1.1Q18.7 -2.4 16.4 -2Z', '#e0ae2c', 0.45) + ojo(14.5, -3.9, 0.95, '#f0c234');
-    }),
-    // Pájaro pequeño posado, de los que cazan insectos.
-    pajaro: () => fig(F => {
-      const lomo = '#7a5c42', pecho = '#e2a15c', b = oscuro(lomo, 0.55);
-      return sombra(0, 15.3, 10) + F.S('M-10 2L-25 9L-23.4 3.4L-12 -3Z', oscuro(lomo, 0.2), 0.6) + L('M-2 8L-2.6 14L-5.2 15M-2.6 14L0 15M4 8L4.6 14L2 15M4.6 14L7.2 15', '#8a6a40', 0.75)
-        + F.S('M-13 -1C-9 -8.2 2 -10.2 9 -6C13.2 -3 13.2 4 8 7.6C2 10.6 -8 9 -13 -1Z', pecho) + F.S('M-13.2 -1.6C-8 -8.8 2 -9.8 7 -6.6C6 0 -1 4.2 -11.4 2Z', lomo, 0.55) + L('M-10 0.6Q-3 0 3.6 -4.6M-7.6 2Q-1 1.6 4.6 -2.4', b, 0.3, 0.6)
-        + F.S('M17 -9.8L26.4 -6.6L17 -4.8Z', '#4a4038', 0.5) + F.E(12, -8, 6, 5.6, lomo, 0, 0.6) + P('M9 -4.6C11 -2.8 15 -3 17.4 -5.4C15 -5.2 11.6 -5.4 9 -4.6Z', '#f0dcb4', 0.85) + ojo(14.2, -9.2, 1.35);
-    }),
-
-    // ---------------------------------------------------------------------------------------------------- mamíferos
-    raton: () => fig(F => {
-      const c = '#9a8c81', rosa = '#e3a79c';
-      return sombra(1, 11.4, 15) + L('M-11 5C-19 8.4 -24.4 2 -22 -6', oscuro(rosa, 0.4), 1.7) + L('M-11 5C-19 8.4 -24.4 2 -22 -6', rosa, 0.95)
-        + F.E(-5, 10.4, 3, 1.2, rosa, 0, 0.4) + F.E(7.4, 10.5, 2.6, 1.1, rosa, 0, 0.4)
-        + F.S('M-12.4 5C-13.4 -3 -5 -7.7 3 -6.1C8 -5.6 12 -2.6 15 1C17.6 2.6 19.7 4 19.7 5.3C19.7 6.6 17.6 7.1 15 7.1C12 9.6 6 10.3 -2 10.3C-8 10.3 -11.6 9 -12.4 5Z', c)
-        + P('M15 7C12 9.4 6 10.1 -2 10.1C2 8.6 9 7.6 13.4 5.4Z', '#ece3d8', 0.85) + F.E(8, -5.6, 3.7, 4.1, mez(c, rosa, 0.35), 0, 0.55) + EL(8.4, -5.3, 2.1, 2.6, rosa, 0.9)
-        + ojo(13.6, 1.1, 1.15) + C(19.5, 5.1, 0.9, '#c9837a') + L('M17.6 5.5L22.4 3.4M17.6 6L22.8 6.6M17.6 6.4L21.8 9', '#b9b0a8', 0.3, 0.9);
-    }),
-    cuy: () => fig(F => {
-      const c = '#c58a4b', bl = '#f4ede1';
-      return sombra(1, 11.4, 16) + F.E(-7.6, 10.2, 2.7, 1.4, '#e2b9a2', 0, 0.4) + F.E(8.6, 10.2, 2.7, 1.4, '#e2b9a2', 0, 0.4)
-        + F.S('M-15.4 3C-15.4 -5 -8 -8.7 0 -8.7C8 -8.7 14 -7.6 17.6 -3.6C19.8 -1 19.8 3 17.6 5.6C15 8.6 9 10.1 0 10.1C-9 10.1 -15.4 9 -15.4 3Z', c)
-        + P('M-2.4 -8.5C2 -8.7 5 -8.3 7.4 -7.6C6 -2 6.6 5 5 9.7C2.6 10 0 10 -3.4 9.9C-1.6 4 -3.4 -3 -2.4 -8.5Z', bl, 0.93) + P('M17.4 -3.4C19.5 -1 19.5 3 17.4 5.4C15.4 4 15 -1 17.4 -3.4Z', bl, 0.9)
-        + L('M-11 -6Q-12.6 0 -11 7M-7 -7.6Q-8 0 -7 9', oscuro(c, 0.3), 0.3, 0.4)
-        + F.S('M8.4 -7.6C8.8 -10.8 12.6 -10.8 13.2 -7.6C12 -6 10 -6 8.4 -7.6Z', oscuro(c, 0.22), 0.5) + ojo(14.2, -2.6, 1.25) + C(19.2, 0.6, 0.75, '#b9776a') + L('M19.4 2.2Q18 3.4 16.4 3', oscuro(c, 0.5), 0.35);
-    }),
-    chiguiro: () => fig(F => {
-      const c = '#a97a44', dk = oscuro(c, 0.3), b = oscuro(c, 0.58);
-      return sombra(1, 14.6, 18) + pata(F, -7, 5, 14, 2.1, dk) + pata(F, 7.6, 5, 14, 2.1, dk)
-        + F.S('M-17.4 1C-18 -6 -10 -9.7 -1 -9.7C4 -9.7 8 -9.2 11 -8.2L13.4 5C10 8.7 3 9.7 -4 9.7C-12 9.7 -16.8 7 -17.4 1Z', c) + L('M-12 -6Q-13.6 0 -12 6.6M-6 -8.4Q-7.4 0 -6 8.6M1 -8.6Q0 0 1 8.6', b, 0.3, 0.3)
-        + pata(F, -11.4, 5.6, 14.4, 2.3, c, '#4a3524') + pata(F, 10.6, 5.6, 14.4, 2.3, c, '#4a3524')
-        + F.S('M6.6 -9C10 -12.7 17 -13.2 21 -11.7C23.7 -10.6 24.7 -8 24.7 -4.5C24.7 -1.4 23.6 0.6 21 1.1L15 2.1C10 2.1 5.6 -2 6.6 -9Z', claro(c, 0.06))
-        + F.S('M9 -11.6C9 -14.3 12.2 -14.5 12.7 -11.9Z', oscuro(c, 0.25), 0.5) + ojo(14.6, -8.7, 1.05) + EL(23.7, -7, 0.7, 1, '#3a2a1c', 0.9) + L('M24.2 -2.4Q21 -1.4 18.4 -2.3', b, 0.45);
-    }),
-    hipo: () => fig(F => {
-      const c = '#8d8892', rosa = '#c9a09a', dk = oscuro(c, 0.28), b = oscuro(c, 0.58);
-      return sombra(2, 13.9, 21) + L('M-18.6 -3Q-21.4 -0.4 -20.6 3.4', b, 1) + pata(F, -8, 5, 13.2, 2.6, dk) + pata(F, 7, 5, 13.2, 2.6, dk)
-        + F.S('M-19.4 1C-20 -8 -11 -11.7 -1 -11.7C5 -11.7 10 -10.7 13 -9.2L15.4 6C11 10.2 3 10.7 -4 10.7C-13 10.7 -18.8 8 -19.4 1Z', c) + P('M13 7.6C9 10.2 2 10.5 -4 10.5C-11 10.5 -16 9 -18 5.6C-10 8.4 4 8.6 13 7.6Z', rosa, 0.6)
-        + pata(F, -13, 6, 13.6, 2.9, c, '#5a5560') + pata(F, 11, 6.4, 13.6, 2.9, c, '#5a5560')
-        + F.S('M8.6 -10C12 -13.2 16 -12.7 18 -10.6C21 -11.7 26.2 -10.6 27.7 -6.5C28.7 -2.5 27.6 3 24 5.6C20 7.7 14 6.6 11 3.6C8.4 0.6 7.6 -6 8.6 -10Z', c)
-        + P('M19 -3C23 -5.2 27.6 -4 27.9 -1C27.6 3 25 5.3 22 5.9C19 5 18 0 19 -3Z', rosa, 0.7) + L('M27 1.6Q23.6 4 19.6 3', b, 0.45)
-        + F.S('M9.8 -11.6C9.8 -14.3 12.9 -14.3 13.2 -11.8Z', c, 0.5) + F.E(15.6, -9.9, 1.9, 1.7, c, 0, 0.5) + ojo(15.8, -9.8, 0.95) + EL(25.6, -8.2, 0.9, 0.65, '#3d3a42', 0.9);
-    }),
-    vaca: () => fig(F => {
-      const bl = '#f3efe6', ma = '#4c3a30', rosa = '#e2a79c', lej = '#cfc8bb';
-      return sombra(1, 16.6, 18) + L('M-15.6 -5Q-20 0 -18.4 7', '#8a8378', 1.1) + EL(-18.2, 8.6, 1.3, 2.3, ma) + pata(F, -8, 5, 16, 1.9, lej, ma) + pata(F, 6.6, 5, 16, 1.9, lej, ma)
-        + F.E(-5.4, 8.8, 3.3, 2.3, rosa, 0, 0.5)
-        + F.S('M-16.4 -6C-12 -9.7 6 -9.7 11 -8.2C14 -6 14.7 2 12.6 6.6C8 9.7 -9 9.7 -14.6 7.1C-17.2 3 -17.8 -3 -16.4 -6Z', bl)
-        + P('M-11 -8.3C-6 -9.3 -1 -8.6 0 -5C0.5 -1 -4 1.6 -8 0C-11.6 -1.5 -12.6 -5 -11 -8.3Z', ma, 0.95) + P('M3 2C6 0 10 1 10.6 4.5C10 7.6 6 8.6 3.5 7C2 5.5 2 3.5 3 2Z', ma, 0.95) + P('M-16.2 -2C-14.6 -1 -14 2 -15.3 4.5C-16.9 3 -17.1 0 -16.2 -2Z', ma, 0.95)
-        + pata(F, -12, 5.6, 16.4, 2, bl, ma) + pata(F, 10.4, 5.6, 16.4, 2, bl, ma)
-        + F.S('M12.6 -10C10 -11.7 8.4 -10.6 8.7 -9C10 -8.1 11.6 -8.4 12.6 -9.2Z', bl, 0.5)
-        + F.S('M9 -8.6C12 -11.7 17 -12.2 20 -10.1L24.6 -3C25.6 -1 24.6 1.6 22 1.6L18.4 1C15 0.5 12.4 -2 11.4 -5Z', bl) + P('M12.4 -9.6C15 -11.3 18 -11 19.5 -9.8L20.6 -7C17 -6 14 -7 12.4 -9.6Z', ma, 0.95)
-        + F.S('M21 -1.9C22.6 -3.6 25.2 -2.9 25.2 -0.6C25 1.4 22.8 1.9 21.3 1.3Z', rosa, 0.5) + C(24, -1.2, 0.4, '#8a5a52')
-        + F.S('M15 -11.3Q14.4 -14.7 17 -15.7Q16.5 -13 17.3 -11.4Z', '#e9dfc2', 0.45) + ojo(18.3, -7.1, 0.95);
-    }),
-    liebre: o => fig(F => {
-      const c = LIEBRE[op(o).v] || LIEBRE.parda, b = oscuro(c, 0.58);
-      return sombra(-1, 14.5, 15) + F.E(-14.6, 6.4, 2.9, 2.7, '#f7f5ef', 0, 0.5)
-        + F.S('M-15 6C-15 -3 -8 -7.6 0 -6.6C5 -6 9 -3 10.6 1C12 5 11 11 8 14.2L-9 14.2C-13 13 -15 10 -15 6Z', c) + L('M-4.6 12C-10 10 -10.4 4.6 -5.6 2.2C-3 1 -0.4 1.6 1 3.4', b, 0.5, 0.4)
-        + F.S('M-9.4 12.1L4 12.1C6.2 12.3 6.4 14.1 4.6 14.3L-9.4 14.3Z', c, 0.55) + F.S('M7 3C9 6 9.6 10 9 12.6L11.8 14.3L6.4 14.3C7 11 6.5 7 5 4.5Z', c, 0.55)
-        + F.S('M9 -9C6.4 -14 6.4 -19.6 8.5 -21.2C10.6 -19 11.6 -14 11.6 -9.5Z', oscuro(c, 0.14), 0.55) + F.S('M11.5 -9.5C10 -15 11 -20.2 13.6 -21.2C15.7 -19 15.7 -13.5 14.6 -9Z', c, 0.55) + P('M12.6 -10.6C11.9 -14.5 12.4 -18 13.6 -19.3C14.5 -17.5 14.5 -13.5 13.9 -10.2Z', '#e8b3a6', 0.85)
-        + F.S('M7 -6C7 -10.6 11 -12.6 14.6 -11.6C18 -10.6 20.7 -7.5 20.7 -5C20.7 -3 18.6 -1.4 15.6 -1.4C11 -1.4 7.5 -2.4 7 -6Z', c) + ojo(15.2, -7.6, 1.25) + C(20.5, -5.2, 0.75, '#c98a80') + L('M19 -3.6L23 -4.4M19 -3L23 -2', '#b9b0a8', 0.3, 0.9);
-    }),
-    // Un niño, de busto y de frente.
-    persona: () => fig(F => {
-      const piel = '#d9a273', pelo = '#3a2a1e';
-      return F.S('M-10.4 15C-10.8 6 -7 2 -2.6 1L2.6 1C7 2 10.8 6 10.4 15Z', '#3f7fc0') + L('M-3 1.4Q0 4.6 3 1.4', '#2a5a8c', 0.5)
-        + F.S('M-2.1 -3.4L-2.3 1.6Q0 3.8 2.3 1.6L2.1 -3.4Z', oscuro(piel, 0.12), 0.5) + F.E(-5.8, -8.4, 1.1, 1.7, piel, 0, 0.45) + F.E(5.8, -8.4, 1.1, 1.7, piel, 0, 0.45) + F.E(0, -9, 5.8, 6.5, piel, 0, 0.6)
-        + F.S('M-6 -9.4C-7.2 -15.6 -2 -17.6 1 -17.1C5.6 -17.1 7.2 -13 6 -9.4C4.6 -12.4 1 -13.6 -2.6 -13C-4.6 -12.5 -5.6 -11 -6 -9.4Z', pelo, 0.5)
-        + C(-2.2, -8.4, 0.75, '#2a1c14') + C(2.2, -8.4, 0.75, '#2a1c14') + C(-2.45, -8.65, 0.25, '#ffffff') + C(1.95, -8.65, 0.25, '#ffffff') + L('M-1.8 -5.5Q0 -4.2 1.8 -5.5', '#8a4a35', 0.5) + L('M0 -7.6L-0.5 -6.5', oscuro(piel, 0.3), 0.35);
-    }),
-
-    // ---------------------------------------------------------------------------------------------------- lo que no está vivo
-    sol: () => fig(F => {
-      const rayo = 'M-1.5 -10.6L0 -17.6L1.5 -10.6Z', corto = 'M-1.3 -10.6L0 -14.8L1.3 -10.6Z';
-      return P(ov(0, 0, 19), F.luz('#ffd95a')) + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((g, i) => P(giro(i % 2 ? corto : rayo, g), '#ffb82e', 1, 'stroke="#d98a10" stroke-width=".35" stroke-linejoin="round"')).join('')
-        + F.S(ov(0, 0, 8.8), '#ffc72c', 0.6);
-    }),
-    // `vapor`: una nube tenue, que deja leer lo que se escriba encima.
-    nube: o => fig(F => {
-      const d = 'M-14 9C-22.4 9 -22.8 -1 -14 -3C-13.6 -12.6 0 -15.6 5.6 -8C11 -12 19.6 -8 18 -1.6C24.2 0 23 9 15 9Z';
-      if (op(o).vapor) return `<path d="${d}" fill="#dfe8f0" fill-opacity=".26" stroke="#9fb0c0" stroke-opacity=".8" stroke-width=".6"/>` + L('M-8 -1.6Q-3 -6.6 3 -3M6 0Q11 -4 15 0', '#9fb0c0', 0.45, 0.6);
-      return `<path d="${d}" fill="${F.d('#ffffff', '#c3cfdb')}" stroke="#8f9fb0" stroke-width=".6" stroke-linejoin="round"/>` + L('M-8 -1.6Q-3 -6.6 3 -3M6 0Q11 -4 15 0M-15 3Q-12 0.6 -9 2', '#aab8c6', 0.5, 0.75) + EL(-6, -8, 4.4, 1.8, '#ffffff', 0.7, -18);
-    }),
-    gota: () => fig(F => F.S('M0 -13C5 -5 8.2 0 8.2 5A8.2 8.2 0 0 1 -8.2 5C-8.2 0 -5 -5 0 -13Z', '#3f9fe2') + L('M-4.4 3C-5 6 -3.6 8.6 -1.4 9.6', '#ffffff', 1, 0.7) + C(-2.6, -2.6, 0.9, '#ffffff', 0.6)),
-    piedra: () => fig(F => sombra(0, 9.7, 16) + F.S('M-15 8C-17.2 0 -12 -7 -4 -9.2C5 -11.2 13 -7 15.6 0C17.7 6 13 9.6 7 9.6L-9 9.6C-12 9.6 -14 9.2 -15 8Z', '#8d9196')
-      + P('M-12 -2.6C-8 -8 2 -9.7 8 -7C2 -6 -5 -4.4 -12 -2.6Z', '#ffffff', 0.28) + L('M2 -9L4.2 -3L1 2L3.6 6.4M4.2 -3L9 -1.4M-8 0L-5 4.6L-7 8.6', '#4d5257', 0.45, 0.55) + P('M-14 5C-11 2.6 -8 3 -6.4 5.4C-9 7 -12 7 -14 5Z', '#6f9a4c', 0.55)),
-    termo: () => fig(F => `<path d="M-3 -14a3 3 0 0 1 6 0L3 3.6a6.2 6.2 0 1 1 -6 0Z" fill="#eef4f7" fill-opacity=".92" stroke="#74838d" stroke-width=".7"/>`
-      + L('M0 8L0 -5', '#d8342b', 2.3) + F.S(ov(0, 9, 4.2), '#d8342b', 0.4) + L('M3.5 -10h2.6M3.5 -6h1.7M3.5 -2h2.6M3.5 2h1.7', '#74838d', 0.5) + L('M-1.5 -13L-1.5 2', '#ffffff', 0.6, 0.8)),
-    fuego: () => fig(F => P(ov(0, 2, 15), F.luz('#ff9a2e'), 0.55)
-      + F.S('M0 -17C2 -11 9 -6 8.6 2.6C8 9 4 12.2 0 12.2C-4.6 12.2 -8.6 9 -8.6 3C-8.6 -1 -6 -4 -4.6 -8C-3 -5 -2 -4 -1 -4.6C0.6 -8 -1 -12 0 -17Z', '#ef531c', 0.6, F.d('#f7401c', '#ff8a1e'))
-      + P('M0.6 -8C2 -4 6 -1 5.6 4.6C5.2 9 3 11 0 11C-3.2 11 -5.6 8.6 -5.4 5C-5.2 2 -3.4 0.6 -2.6 -2C-1.6 0 -0.6 0.4 0 -0.4C0.8 -3 0 -5 0.6 -8Z', '#ffb52a') + P('M0.2 1C1.4 3.4 3 5 2.8 7.6C2.6 9.6 1.4 10.4 0 10.4C-1.6 10.4 -2.8 9.4 -2.8 7.4C-2.8 5.6 -1.4 4.4 -1 3C-0.4 3.8 0 3 0.2 1Z', '#fff1a6')),
-  };
-
-  X.en = (x, y, s, nombre, o) => `<g transform="translate(${n(x)} ${n(y)}) scale(${n(s)})">${X[nombre](o)}</g>`;
-  // Los nombres de las figuras (para galerías y pruebas).
-  X.lista = Object.keys(X).filter(k => k !== 'en');
-  return X;
-})();
-;
-//#archivo js/explora-viva.js
-// Explicaciones vivas (spec 2026-11-30-explicaciones-vivas): en matemáticas y ciencias los dibujos se ven y se
-// mueven como los laboratorios virtuales.
-//   VIVA  el motor: en vez de borrar y volver a pintar un dibujo, cambia solo lo que cambió; las piezas nuevas entran (las líneas
-//         se trazan, las figuras crecen, el texto sube) y las que sobran se desvanecen. Así los halos y el movimiento continuo
-//         (clases xv-*) no se reinician en cada cuadro. Las escenas lo usan solas: no hay que llamarlo.
-//   VV    piezas planas para dibujar escenas nuevas junto a las de XPK (son cadenas de SVG; ancho de lienzo 340).
-// Va después de explora-escenas.js y explora-lab.js.
-const VIVA = (() => {
-  const NS = 'http://www.w3.org/2000/svg';
-  const V = {
-    prefijos: ['icf-ma-', 'icf-cn-', 'alg-', 'trig-', 'geo-', 'euc-', 'int-', 'lin-',
-      'pu-ct-', 'pu-cm-', 'pu-ge-', 'pu-nu-', 'pu-cj-', 'pu-ec-', 'pu-ar-', 'pu-op-', 'pu-lo-', 'pu-gr-', 'pu-cd-', 'pu-se-', 'pu-es-', 'pu-co-', 'pu-pr-', 'pu-or-', 'pu-pb-'],
-    aplica: id => typeof id === 'string' && V.prefijos.some(p => id.startsWith(p)),
-    // Para cada pieza nueva, la vieja que se conserva (o −1): en orden, buscando la primera de la misma clave algo más adelante.
-    empareja(viejas, nuevas, ventana = 16) {
-      let j = 0;
-      return nuevas.map(c => {
-        for (let k = j; k < Math.min(viejas.length, j + ventana); k++) if (viejas[k] === c) { j = k + 1; return k; }
-        return -1;
-      });
-    },
-    // El texto sin sus cifras: si solo cambia un número (a mitad de un recorrido) no se vuelve a anunciar.
-    esqueleto: t => String(t).replace(/[−-]?\d+(?:[.,]\d+)?/g, '#'),
-  };
-  if (typeof document === 'undefined') return V;
-
-  const quieto = () => typeof xpStill === 'function' && xpStill();
-  const clave = el => `${el.tagName}.${el.getAttribute('class') || ''}.${el.getAttribute('data-casa') ?? ''}.${el.getAttribute('data-slot') ?? ''}`;
-  const vivas = el => [...el.children].filter(n => !n.hasAttribute('data-xv-sale'));
-  const FIJAS = /^(defs|clipPath|style|title)$/;
-
-  // Una pieza entra: `i` es su turno dentro de lo que apareció a la vez.
-  function entra(el, turno) {
-    if (FIJAS.test(el.tagName) || !el.animate) return turno;
-    if (/\bdrag\b/.test(el.getAttribute('class') || '')) return turno;   // la ficha que va en el dedo no «nace»
-    if (el.hasAttribute('data-bio')) {   // una ilustración de BIO (un ser vivo) entra entera, no pieza por pieza
-      el.setAttribute('data-xv', '');
-      const a = el.animate([{ opacity: 0, scale: '0.7' }, { opacity: 1, scale: '1' }], { duration: 420, delay: Math.min(turno * 26, 620), easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'backwards' });
-      a.onfinish = () => el.removeAttribute('data-xv');
-      return turno + 1;
-    }
-    if (el.tagName === 'g') { for (const h of el.children) turno = entra(h, turno); return turno; }
-    const delay = Math.min(turno * 26, 620), cls = el.getAttribute('class') || '';
-    const trazo = /^(line|path|polyline)$/.test(el.tagName) && /\bxl\b/.test(cls) && !/\b(d|xv-fluye)\b/.test(cls) && !el.hasAttribute('stroke-dasharray');
-    let largo = 0;
-    if (trazo) { try { largo = el.getTotalLength(); } catch (e) { largo = 0; } }
-    if (largo > 12) el.animate([{ strokeDasharray: `${largo} ${largo}`, strokeDashoffset: largo }, { strokeDasharray: `${largo} ${largo}`, strokeDashoffset: 0 }], { duration: 560, delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
-    else if (el.tagName === 'text') el.animate([{ opacity: 0, translate: '0px 7px' }, { opacity: 1, translate: '0px 0px' }], { duration: 380, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-    else if (el.hasAttribute('transform') || /\bxv-/.test(cls)) el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity || 1 }], { duration: 360, delay, fill: 'backwards' });
-    else {
-      el.setAttribute('data-xv', '');   // css: crece desde su centro
-      const a = el.animate([{ opacity: 0, scale: '0.55' }, { opacity: 1, scale: '1' }], { duration: 430, delay, easing: 'cubic-bezier(.3,1.45,.5,1)', fill: 'backwards' });
-      a.onfinish = () => el.removeAttribute('data-xv');
-    }
-    return turno + 1;
-  }
-
-  function sale(el) {
-    if (FIJAS.test(el.tagName) || !el.animate || quieto() || /\bdrag\b/.test(el.getAttribute('class') || '')) return el.remove();
-    el.setAttribute('data-xv-sale', '');
-    el.style.pointerEvents = 'none';
-    const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
-    a.onfinish = a.oncancel = () => el.remove();
-  }
-
-  // Pone en `viejo` (que está en pantalla) lo que dice `nuevo`, pieza por pieza.
-  function morph(viejo, nuevo, turno) {
-    const a = vivas(viejo), b = [...nuevo.children], de = V.empareja(a.map(clave), b.map(clave)), usadas = new Set(de);
-    a.forEach((el, k) => { if (!usadas.has(k)) sale(el); });
-    let ancla = null;   // se recorre de atrás hacia adelante: cada nueva entra antes de la que le sigue
-    const nuevas = [];
-    for (let i = b.length - 1; i >= 0; i--) {
-      if (de[i] < 0) { viejo.insertBefore(b[i], ancla); nuevas.unshift(b[i]); ancla = b[i]; continue; }
-      const el = a[de[i]];
-      ancla = el;
-      turno = parcha(el, b[i], turno);
-    }
-    if (!quieto()) for (const el of nuevas) turno = entra(el, turno);
-    return turno;
-  }
-
-  function parcha(el, de, turno) {
-    for (const { name, value } of [...de.attributes]) if (el.getAttribute(name) !== value) el.setAttribute(name, value);
-    for (const { name } of [...el.attributes]) if (!de.hasAttribute(name) && name !== 'data-xv') el.removeAttribute(name);
-    if (/^(text|tspan|style|defs|clipPath)$/.test(el.tagName)) {
-      if (el.innerHTML !== de.innerHTML) {
-        const antes = V.esqueleto(el.textContent);
-        el.innerHTML = de.innerHTML;
-        if (el.tagName === 'text' && antes !== V.esqueleto(el.textContent) && el.animate && !quieto()) el.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 300 });
-      }
-      return turno;
-    }
-    return morph(el, de, turno);
-  }
-
-  V.vivo = svg => { const l = svg.closest?.('.lesson[data-leccion]'); return !!l && V.aplica(l.dataset.leccion); };
-  // Devuelve false si el dibujo no es de una lección viva (entonces se pinta como siempre).
-  V.pinta = (svg, h) => {
-    if (!V.vivo(svg)) return false;
-    try {
-      const caja = document.createElementNS(NS, 'svg');
-      caja.innerHTML = h;
-      morph(svg, caja, 0);
-    } catch (e) { svg.innerHTML = h; }
-    return true;
-  };
-  return V;
-})();
-
-// ------------------------------------------------------------------------------------------------------------ piezas
-const VV = (() => {
-  const n = x => Math.round(x * 100) / 100;
-  const largoDe = s => String(s).replace(/<[^>]+>/g, '').length;
-  const azar = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // fijo: no tiembla al repintar
-  const P = {
-    // Flecha; o: { fluye } hace correr el trazo.
-    flecha(x1, y1, x2, y2, cls = 'la', o = {}) {
-      if (Math.hypot(x2 - x1, y2 - y1) < 3) return '';
-      const a = Math.atan2(y2 - y1, x2 - x1), q = d => `${n(x2 - 9 * Math.cos(a + d))} ${n(y2 - 9 * Math.sin(a + d))}`;
-      return `<line class="xl ${cls}${o.fluye ? ' xv-fluye' : ''}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/><path class="xl ${cls}" d="M${q(0.45)} L${n(x2)} ${n(y2)} L${q(-0.45)}"/>`;
-    },
-    // Ejes de una gráfica con esquina inferior izquierda en (x, y), de w × h. o: { xmax, ymax, xmin, ymin, xl, yl, xp, yp (cada cuánto marca) }.
-    // Devuelve { h: el dibujo, px(v), py(v) }.
-    ejes(x, y, w, h, o = {}) {
-      const x0 = o.xmin || 0, y0 = o.ymin || 0, x1 = o.xmax ?? 10, y1 = o.ymax ?? 10;
-      const px = v => n(x + (v - x0) / (x1 - x0) * w), py = v => n(y - (v - y0) / (y1 - y0) * h);
-      let s = '';
-      if (o.yp) for (let v = y0 + o.yp; v <= y1 + 1e-9; v += o.yp) s += `<line class="xl ls" x1="${n(x)}" y1="${py(v)}" x2="${n(x + w)}" y2="${py(v)}"/><text class="xt s tm" x="${n(x - 6)}" y="${n(py(v) + 4)}" style="text-anchor:end">${n(v)}</text>`;
-      if (o.xp) for (let v = x0 + o.xp; v <= x1 + 1e-9; v += o.xp) s += `<line class="xl lm" x1="${px(v)}" y1="${n(y)}" x2="${px(v)}" y2="${n(y + 4)}"/><text class="xt s tm" x="${px(v)}" y="${n(y + 18)}" style="text-anchor:middle">${n(v)}</text>`;
-      s += `<line class="xl lm" x1="${n(x)}" y1="${n(y)}" x2="${n(x + w + 6)}" y2="${n(y)}"/><line class="xl lm" x1="${n(x)}" y1="${n(y)}" x2="${n(x)}" y2="${n(y - h - 6)}"/>`;
-      if (o.xl) s += `<text class="xt s tm" x="${n(x + w + 6)}" y="${n(y + (o.xp ? 32 : 18))}" style="text-anchor:end">${o.xl}</text>`;
-      if (o.yl) s += `<text class="xt s tm" x="${n(x - 2)}" y="${n(y - h - 14)}" style="text-anchor:start">${o.yl}</text>`;
-      return { h: s, px, py };
-    },
-    curva: (pts, cls = 'la gr') => (pts.length < 2 ? '' : `<polyline class="xl ${cls}" points="${pts.map(q => `${n(q[0])},${n(q[1])}`).join(' ')}"/>`),
-    // Punto que late (lo que está pasando ahora). tono: 'fA' hielo, 'fG' oro, 'fF' naranja.
-    punto: (x, y, tono = 'fA', r = 5.5) => `<circle class="xf fn xv-late" cx="${n(x)}" cy="${n(y)}" r="${n(r + 5)}" style="stroke:var(--c-ink);opacity:.35"/><circle class="xf ${tono}" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`,
-    // Número grande en vivo con su unidad.
-    num: (x, y, v, unidad = '', cls = 'ta', a = 'middle') => `<text class="xt B ${cls}" x="${n(x)}" y="${n(y)}" style="text-anchor:${a}">${v}${unidad ? `<tspan class="xt s tm" dx="4">${unidad}</tspan>` : ''}</text>`,
-    // Barra horizontal que se llena (f de 0 a 1), con su rótulo a la izquierda arriba y el valor a la derecha.
-    barra(x, y, w, h, f, tono = 'fA', rot = '', valor = '') {
-      const k = Math.max(0, Math.min(1, f));
-      return `<rect class="xf fc" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(h / 2)}"/>` +
-        `<rect class="xf ${tono}" x="${n(x)}" y="${n(y)}" width="${n(Math.max(h * (k > 0), w * k))}" height="${n(h)}" rx="${n(h / 2)}" opacity="${k > 0 ? 1 : 0}"/>` +
-        (rot ? `<text class="xt s tm" x="${n(x + 2)}" y="${n(y - 7)}" style="text-anchor:start">${rot}</text>` : '') +
-        (valor !== '' ? `<text class="xt s" x="${n(x + w - 2)}" y="${n(y - 7)}" style="text-anchor:end">${valor}</text>` : '');
-    },
-    // Suelo: una línea con rayitas.
-    suelo(y, x1 = 14, x2 = 326) {
-      let s = `<line class="xl lm" x1="${n(x1)}" y1="${n(y)}" x2="${n(x2)}" y2="${n(y)}"/>`;
-      for (let x = x1 + 8; x < x2 - 4; x += 18) s += `<line class="xl ls" x1="${n(x)}" y1="${n(y + 2)}" x2="${n(x - 7)}" y2="${n(y + 9)}"/>`;
-      return s;
-    },
-    // Carro visto de lado, apoyado en (x = centro, y = suelo). o: { w, tono, rueda (grados) }.
-    carro(x, y, o = {}) {
-      const w = o.w || 58, t = o.tono || 'fa', g = o.rueda || 0, r = w * 0.13;
-      const rueda = cx => `<circle class="xf fc" cx="${n(cx)}" cy="${n(y - r)}" r="${n(r)}" style="stroke:var(--ink)"/><line class="xl" x1="${n(cx - r * Math.cos(g * Math.PI / 180))}" y1="${n(y - r - r * Math.sin(g * Math.PI / 180))}" x2="${n(cx + r * Math.cos(g * Math.PI / 180))}" y2="${n(y - r + r * Math.sin(g * Math.PI / 180))}"/>`;
-      return `<path class="xf ${t}" d="M${n(x - w / 2)} ${n(y - r)} L${n(x - w / 2)} ${n(y - r - w * 0.2)} L${n(x - w * 0.24)} ${n(y - r - w * 0.22)} L${n(x - w * 0.12)} ${n(y - r - w * 0.4)} L${n(x + w * 0.2)} ${n(y - r - w * 0.4)} L${n(x + w * 0.32)} ${n(y - r - w * 0.22)} L${n(x + w / 2)} ${n(y - r - w * 0.17)} L${n(x + w / 2)} ${n(y - r)} Z"/>` + rueda(x - w * 0.28) + rueda(x + w * 0.28);
-    },
-    bloque: (x, y, w, h, rot = '', tono = 'fa') => `<rect class="xf ${tono}" x="${n(x - w / 2)}" y="${n(y - h)}" width="${n(w)}" height="${n(h)}" rx="7"/>` + (rot !== '' ? `<text class="xt" x="${n(x)}" y="${n(y - h / 2 + 5)}" style="text-anchor:middle">${rot}</text>` : ''),
-    bola: (x, y, r = 12, tono = 'fa', rot = '') => `<circle class="xf ${tono}" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>` + (rot !== '' ? `<text class="xt s" x="${n(x)}" y="${n(y + 4)}" style="text-anchor:middle">${rot}</text>` : ''),
-    // Etiqueta redondeada del tamaño de su texto, centrada en (x, y).
-    chip(x, y, s, tono = 'fc', cls = '') {
-      const w = Math.max(30, largoDe(s) * 7.4 + 18);
-      return `<rect class="xf ${tono}" x="${n(x - w / 2)}" y="${n(y - 13)}" width="${n(w)}" height="26" rx="13"/><text class="xt s ${cls}" x="${n(x)}" y="${n(y + 4)}" style="text-anchor:middle">${s}</text>`;
-    },
-    // Tarjeta con un título corto y hasta tres renglones cortos. (x, y) = esquina superior izquierda.
-    tarjeta(x, y, w, titulo, lineas = [], tono = 'fc') {
-      const h = 30 + lineas.length * 18;
-      return `<rect class="xf ${tono}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="12"/><text class="xt" x="${n(x + w / 2)}" y="${n(y + 21)}" style="text-anchor:middle">${titulo}</text>` +
-        lineas.map((l, i) => `<text class="xt s tm" x="${n(x + w / 2)}" y="${n(y + 40 + i * 18)}" style="text-anchor:middle">${l}</text>`).join('');
-    },
-    // Nodo de un diagrama (círculo con texto dentro o debajo).
-    nodo(x, y, r, s = '', tono = 'fa', abajo = '') {
-      return `<circle class="xf ${tono}" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>` + (s !== '' ? `<text class="xt" x="${n(x)}" y="${n(y + 5)}" style="text-anchor:middle">${s}</text>` : '') +
-        (abajo ? `<text class="xt s tm" x="${n(x)}" y="${n(y + r + 16)}" style="text-anchor:middle">${abajo}</text>` : '');
-    },
-    // Flecha entre dos nodos: sale del borde de uno y llega al borde del otro (r1, r2 = sus radios).
-    arista(a, b, r1 = 20, r2 = 20, cls = 'la', o = {}) {
-      const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (d <= r1 + r2 + 6) return '';
-      const ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
-      return P.flecha(a[0] + ux * (r1 + 3), a[1] + uy * (r1 + 3), b[0] - ux * (r2 + 3), b[1] - uy * (r2 + 3), cls, o);
-    },
-    // Partículas que se mueven solas dentro de la caja. o: { tono, r, t (segundos de ida), a (cuánto se mueven), semilla }.
-    particulas(x, y, w, h, cuantas, o = {}) {
-      const r = o.r || 5, t = o.t || 1.6, a = o.a ?? 18, sem = o.semilla || 1, tono = o.tono || 'fa';
-      const cols = Math.max(1, Math.ceil(Math.sqrt(cuantas * w / Math.max(1, h)))), filas = Math.max(1, Math.ceil(cuantas / cols));
-      let s = '';
-      for (let i = 0; i < Math.round(cuantas); i++) {
-        const cx = x + r + (w - 2 * r) * ((i % cols) + 0.2 + 0.6 * azar(i + sem)) / cols;
-        const cy = y + r + (h - 2 * r) * (Math.floor(i / cols) + 0.2 + 0.6 * azar(i * 3 + sem)) / filas;
-        const mx = Math.max(x + r - cx, Math.min(x + w - r - cx, (azar(i * 7 + sem) - 0.5) * 2 * a));
-        const my = Math.max(y + r - cy, Math.min(y + h - r - cy, (azar(i * 11 + sem) - 0.5) * 2 * a));
-        s += `<circle class="xf ${tono} xv-p" cx="${n(cx)}" cy="${n(cy)}" r="${r}" style="--dx:${n(mx)}px;--dy:${n(my)}px;--t:${n(t * (0.7 + 0.6 * azar(i * 5 + sem)))}s;--xd:${n(-t * azar(i * 13 + sem))}s"/>`;
-      }
-      return s;
-    },
-    // Una persona de medio cuerpo, centrada en (x, y), con su nombre debajo. fantasma: no está (contorno punteado).
-    persona(x, y, nombre = '', tono = 'fa', fantasma = false) {
-      const t = fantasma ? 'fn d' : tono;
-      return `<circle class="xf ${t}" cx="${n(x)}" cy="${n(y - 14)}" r="8"/><path class="xf ${t}" d="M${n(x - 15)} ${n(y + 9)} C${n(x - 15)} ${n(y - 9)} ${n(x + 15)} ${n(y - 9)} ${n(x + 15)} ${n(y + 9)} Z"/>` +
-        (nombre !== '' ? `<text class="xt s${fantasma ? ' tm' : ''}" x="${n(x)}" y="${n(y + 25)}" style="text-anchor:middle">${nombre}</text>` : '');
-    },
-    // Dónde va algo que camina por unos puestos: s = −1 en su banca, 0 en puestos[0], 1.5 a medio camino entre el 1 y el 2.
-    camino(s, banca, puestos) {
-      const ult = puestos.length - 1, k = Math.max(-1, Math.min(ult, s)), i = Math.floor(k), f = k - i;
-      const a = i < 0 ? banca : puestos[i], b = puestos[Math.min(ult, i + 1)];
-      return [n(a[0] + (b[0] - a[0]) * f), n(a[1] + (b[1] - a[1]) * f)];
-    },
-    // Onda desde x hasta x + w alrededor de y. fase en vueltas (anímala con un valor de `v`).
-    onda(x, y, w, amp, lambda, fase = 0, cls = 'la gr') {
-      const pts = [], paso = Math.max(2, lambda / 16);
-      for (let k = 0; k <= w + 0.01; k += paso) pts.push([x + k, y - amp * Math.sin(2 * Math.PI * (k / lambda - fase))]);
-      return P.curva(pts, cls);
-    },
-  };
-  return P;
-})();
-;
-//#archivo js/explora-atmosfera.js
-// Atmósfera de la lección (spec 2026-12-04-matematicas-lista): detrás de la explicación, cada mundo de Matemáticas del Preicfes
-// lleva un motivo propio dibujado a línea fina (rectas que suben, parábolas, cubos, una balanza…) que se mueve muy despacio y
-// se desplaza un poco al pasar de paso. Es adorno: no lleva texto, no recibe toques y se queda quieto con «reducir movimiento».
-// Los colores salen de la lección (clases .atm-*, final de css/explora.css): aquí no se escribe ninguno.
-// Va después de explora-viva.js.
-const ATM = (() => {
-  const W = 360, H = 640;
-  const n = v => Math.round(v * 10) / 10;
-  const L = (x1, y1, x2, y2, c = '') => `<line class="atm-l ${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
-  const P = (d, c = '', at = '') => `<path class="atm-l ${c}"${at ? ' ' + at : ''} d="${d}"/>`;
-  const C = (x, y, r, c = 'atm-p', at = '') => `<circle class="${c}"${at ? ' ' + at : ''} cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`;
-  const R = (x, y, w, h, c = 'atm-l', at = '') => `<rect class="${c}"${at ? ' ' + at : ''} x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2"/>`;
-  const G = (c, s, st = '') => `<g class="${c}"${st ? ` style="${st}"` : ''}>${s}</g>`;
-  const rep = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
-  // Azar que no cambia: la misma lámina cada vez.
-  const azar = s => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  const curva = (f, x0, x1, paso = 8) => { let d = ''; for (let x = x0; x <= x1; x += paso) d += `${d ? 'L' : 'M'}${n(x)} ${n(f(x))}`; return d; };
-  const cubo = (x, y, a) => { const h = a * 0.5, w = a * 0.87; return P(`M${n(x)} ${n(y)}l${n(w)} ${n(-h)}l${n(w)} ${n(h)}l${n(-w)} ${n(h)}zM${n(x)} ${n(y)}v${n(a)}l${n(w)} ${n(h)}l${n(w)} ${n(-h)}v${n(-a)}M${n(x + w)} ${n(y + h)}v${n(a)}`); };
-
-  // Los puntos de cada cara de un dado (del 1 al 5), sobre una cuadrícula de 3 × 3.
-  const CARAS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8]];
-
-  const motivos = {
-    // Valor posicional: columnas de bloques, cada una más alta que la anterior.
-    cuentas: () => rep(4, i => G('atm-respira', rep(3 + i * 2, j => R(40 + i * 84, 560 - j * 26 - i * 30, 46, 18)), `--atm-d:${i * 0.9}s`)),
-    // La recta numérica y sus saltos.
-    numeros: () => G('atm-deriva', L(-20, 470, 380, 470) + rep(13, i => L(i * 30, 462, i * 30, 478)) + rep(5, i => P(`M${60 + i * 60} 470q30 ${-58 - i * 10} 60 0`, 'atm-s'))) + rep(6, i => C(40 + i * 62, 150 + (i % 2) * 40, 3 + (i % 3))),
-    // Cuadrados que se duplican.
-    potencias: () => G('atm-gira', rep(5, i => R(180 - 12 * 2 ** i / 2, 330 - 12 * 2 ** i / 2, 12 * 2 ** i, 12 * 2 ** i)), 'transform-origin:180px 330px;--atm-t:140s'),
-    // Dos barras con las mismas partes: la misma razón a otra escala.
-    proporcion: () => G('atm-deriva', R(30, 150, 120, 16) + rep(3, i => L(60 + i * 30, 150, 60 + i * 30, 166)) + R(30, 500, 300, 40) + rep(3, i => L(105 + i * 75, 500, 105 + i * 75, 540)) + L(30, 166, 30, 500, 'atm-s') + L(150, 166, 330, 500, 'atm-s')),
-    // Cien casillas.
-    base: () => rep(10, i => rep(10, j => C(45 + i * 30, 185 + j * 30, (i + j) % 7 === 0 ? 4 : 1.6, (i * 3 + j) % 11 === 0 ? 'atm-p atm-respira' : 'atm-p'))),
-    // Rayitas de conteo que se vuelven barras.
-    frecuencias: () => rep(5, i => G('atm-respira', rep(4, j => L(34 + i * 64 + j * 9, 150, 34 + i * 64 + j * 9, 182)) + L(28 + i * 64, 178, 70 + i * 64, 154) + R(34 + i * 64, 560 - [70, 130, 190, 110, 50][i], 36, [70, 130, 190, 110, 50][i]), `--atm-d:${i * 0.7}s`)),
-    // Barras y la línea del centro.
-    datos: () => rep(7, i => R(28 + i * 46, 540 - [60, 120, 210, 260, 190, 110, 50][i], 30, [60, 120, 210, 260, 190, 110, 50][i])) + L(10, 540, 350, 540) + L(180, 240, 180, 560, 'atm-s atm-respira'),
-    // Una nube de puntos alrededor de una tendencia.
-    dispersion: () => { const r = azar(7); return L(20, 560, 340, 180, 'atm-s') + rep(34, i => { const x = 30 + r() * 300; return C(x, 570 - x * 1.15 + (r() - 0.5) * 150, 2.2 + r() * 2.4, i % 9 ? 'atm-p' : 'atm-p atm-respira'); }); },
-    // Dados y lo que cae.
-    azar: () => { const r = azar(11); return rep(5, i => { const x = 40 + r() * 250, y = 130 + i * 92, a = 44; return G('atm-flota', R(x, y, a, a) + CARAS[(i * 2) % 5].map(k => C(x + 11 + (k % 3) * 11, y + 11 + Math.floor(k / 3) * 11, 2.6)).join(''), `--atm-d:${i * 0.8}s`); }); },
-    // La regla y el transportador.
-    medida: () => L(24, 120, 24, 600) + rep(25, i => L(24, 120 + i * 20, i % 5 ? 34 : 44, 120 + i * 20)) + P('M70 520a130 130 0 0 1 260 0', 'atm-s') + G('atm-vaiven', L(200, 520, 290, 430), 'transform-origin:200px 520px') + rep(7, i => L(200 + 122 * Math.cos(Math.PI * (i + 1) / 8), 520 - 122 * Math.sin(Math.PI * (i + 1) / 8), 200 + 130 * Math.cos(Math.PI * (i + 1) / 8), 520 - 130 * Math.sin(Math.PI * (i + 1) / 8))),
-    // El triángulo rectángulo con sus tres cuadrados.
-    forma: () => G('atm-vaiven', P('M120 400h120v-90z') + R(120, 400, 120, 120) + R(240, 310, 90, 90) + P('M120 400l-90 -120l120 -90l90 120', 'atm-s'), 'transform-origin:180px 400px;--atm-a:3deg'),
-    // Cubos apilados, en isométrico.
-    espacio: () => G('atm-flota', cubo(96, 330, 56) + cubo(144.7, 358, 56) + cubo(144.7, 302, 56) + cubo(48, 420, 40) + cubo(232, 250, 34)),
-    // Rectas con la misma pendiente y una que la cambia.
-    lineal: () => G('atm-deriva', rep(6, i => L(-20, 660 - i * 70, 380, 380 - i * 70, i === 2 ? '' : 'atm-s')) + L(-20, 600, 380, 90) + rep(4, i => C(60 + i * 80, 558 - i * 56 + 0, 3))),
-    // La balanza: los dos lados pesan lo mismo.
-    ecuaciones: () => L(180, 300, 180, 520) + P('M130 520h100') + G('atm-vaiven', L(60, 300, 300, 300) + L(60, 300, 60, 360) + L(300, 300, 300, 360) + P('M30 360h60') + P('M270 360h60') + R(44, 334, 14, 24) + R(62, 334, 14, 24) + C(300, 346, 12, 'atm-l'), 'transform-origin:180px 300px;--atm-a:4deg'),
-    // Parábolas de una misma familia.
-    curvas: () => G('atm-deriva', rep(5, i => P(curva(x => 560 - (0.9 + i * 0.45) * (1 - ((x - 180) / (170 - i * 22)) ** 2) * 160, 180 - (170 - i * 22), 180 + (170 - i * 22)), i === 2 ? '' : 'atm-s')) + L(0, 560, 360, 560)),
-    // El dinero que crece cada período un poco más.
-    finanzas: () => P(curva(x => 560 - 46 * 1.0064 ** x, 10, 350)) + rep(7, i => G('atm-respira', R(22 + i * 46, 560 - 46 * 1.0064 ** (22 + i * 46), 30, 46 * 1.0064 ** (22 + i * 46), 'atm-l atm-s'), `--atm-d:${i * 0.5}s`)) + rep(3, i => C(280 + i * 14, 150 + i * 10, 15, 'atm-l')),
-    // Razones que llevan a una conclusión.
-    argumenta: () => { const N = [[90, 180], [270, 180], [180, 300], [90, 430], [270, 430], [180, 540]]; const E = [[0, 2], [1, 2], [2, 3], [2, 4], [3, 5], [4, 5]]; return E.map(([a, b]) => L(N[a][0], N[a][1] + 16, N[b][0], N[b][1] - 16, 'atm-s atm-fluye')).join('') + N.map(([x, y], i) => C(x, y, 16, i === 5 ? 'atm-l atm-respira' : 'atm-l')).join(''); },
-  };
-
-  // ── Ciencias Naturales (spec 2026-12-04-ciencias-lista): el aparato o la estructura de cada mundo. ──
-  const elip = (cx, cy, rx, ry, c = '') => P(`M${n(cx - rx)} ${n(cy)}a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0z`, c);
-  const polar = (cx, cy, r, g) => [cx + r * Math.cos(g * Math.PI / 180), cy + r * Math.sin(g * Math.PI / 180)];
-  const ciencias = {
-    // La probeta graduada con su menisco, una gota y la regla.
-    medir: () => P('M140 170v330a12 12 0 0 0 12 12h56a12 12 0 0 0 12 -12v-330') + rep(15, i => L(220, 200 + i * 20, i % 5 ? 208 : 198, 200 + i * 20)) + G('atm-respira', P('M141 330q39 12 78 0')) + G('atm-flota', P('M180 104q-13 22 0 28q13 -6 0 -28z')) + L(30, 584, 330, 584) + rep(16, i => L(30 + i * 20, 584, 30 + i * 20, i % 5 ? 576 : 568)),
-    // Tres tubos con distinto nivel (uno es el control), la lupa y la tabla de datos.
-    indaga: () => rep(3, i => P(`M${90 + i * 70} 300v150a16 16 0 0 0 32 0v-150`, i ? '' : 'atm-s') + L(86 + i * 70, 300, 126 + i * 70, 300) + L(90 + i * 70, 410 - i * 34, 122 + i * 70, 410 - i * 34)) + G('atm-flota', C(250, 180, 34, 'atm-l') + L(274, 204, 304, 234)) + rep(4, i => L(60, 522 + i * 22, 300, 522 + i * 22)) + L(140, 522, 140, 588) + L(220, 522, 220, 588),
-    // Moléculas de agua: un oxígeno y dos hidrógenos, a 104.5°.
-    particulas: () => [[80, 170], [262, 214], [150, 322], [284, 404], [88, 470], [212, 546]].map(([x, y], i) => { const g = i * 50, a = polar(x, y, 24, g + 37.75), b = polar(x, y, 24, g + 142.25); return G('atm-flota', L(x, y, a[0], a[1]) + L(x, y, b[0], b[1]) + C(x, y, 13, 'atm-l', 'data-a="O"') + C(a[0], a[1], 7, 'atm-l', 'data-a="H"') + C(b[0], b[1], 7, 'atm-l', 'data-a="H"'), `--atm-d:${i * 1.3}s`); }).join(''),
-    // Los tres estados: partículas en red, juntas y sueltas.
-    materia: () => { const r = azar(5); return rep(4, i => rep(6, j => C(105 + j * 30, 482 + i * 26, 9, 'atm-l'))) + G('atm-flota', rep(11, () => C(96 + r() * 168, 330 + r() * 90, 9, 'atm-l'))) + G('atm-deriva', rep(6, () => { const x = 70 + r() * 220, y = 130 + r() * 130, g = r() * 360, p = polar(x, y, 24, g); return C(x, y, 9, 'atm-l') + L(x, y, p[0], p[1], 'atm-s'); })); },
-    // Un lanzamiento: la posición a tiempos iguales y la velocidad en cada una.
-    movimiento: () => G('atm-deriva', P(curva(x => 520 - ((x - 30) / 38 * 8 - ((x - 30) / 38) ** 2) * 22, 30, 334, 4), 'atm-s') + rep(9, t => C(30 + t * 38, 520 - (t * 8 - t * t) * 22, 5) + L(30 + t * 38, 520 - (t * 8 - t * t) * 22, 49 + t * 38, 520 - (t * 8 - t * t) * 22 - (8 - 2 * t) * 5.5))) + L(0, 526, 360, 526),
-    // El átomo de sodio: 2, 8 y 1 electrones por capa.
-    atomo: () => C(180, 330, 11) + [2, 8, 1].map((k, c) => C(180, 330, 50 + c * 50, 'atm-l atm-s') + G('atm-gira', rep(k, e => { const p = polar(180, 330, 50 + c * 50, e * 360 / k + c * 25); return C(p[0], p[1], 4.5, 'atm-p', `data-capa="${c + 1}"`); }), `transform-origin:180px 330px;--atm-t:${90 + c * 60}s`)).join(''),
-    // El péndulo y la rampa: la energía cambia de forma.
-    energia: () => L(120, 150, 240, 150) + P('M89 400a266 266 0 0 0 182 0', 'atm-s') + G('atm-vaiven', L(180, 150, 180, 400) + C(180, 416, 16, 'atm-l'), 'transform-origin:180px 150px;--atm-a:14deg') + P('M30 500q80 120 170 70t130 -60') + L(30, 600, 330, 600) + rep(3, i => L(30 + i * 150, 600, 30 + i * 150, [500, 594, 524][i], 'atm-s')),
-    // La membrana: dos capas de fosfolípidos y un canal por donde pasa lo que no cabe entre ellos.
-    celula: () => rep(11, i => { const x = 20 + i * 32; return i === 5 ? R(166, 238, 28, 124) : C(x, 250, 9, 'atm-l') + L(x - 3, 259, x - 3, 294) + L(x + 3, 259, x + 3, 294) + C(x, 350, 9, 'atm-l') + L(x - 3, 341, x - 3, 306) + L(x + 3, 341, x + 3, 306); }) + G('atm-flota', C(180, 190, 4) + C(180, 300, 4) + C(180, 420, 4)) + rep(5, i => C(50 + i * 66, 150 + (i % 2) * 30, 3)) + rep(3, i => C(90 + i * 90, 470 + (i % 2) * 40, 3)),
-    // La mitocondria con sus crestas y el cloroplasto con sus pilas de tilacoides.
-    organelos: () => G('atm-flota', elip(180, 230, 124, 60) + rep(8, i => P(`M${96 + i * 24} ${i % 2 ? 186 : 274}v${i % 2 ? 52 : -52}`))) + G('atm-flota', elip(180, 450, 132, 64) + rep(4, i => G('atm-respira', rep(3, j => R(92 + i * 48, 430 + j * 13, 32, 8)), `--atm-d:${i * 0.8}s`)), '--atm-d:4s'),
-    // El matraz: burbujas que suben mientras la reacción avanza.
-    reacciones: () => P('M150 180h60M160 180v110l-70 190a14 14 0 0 0 12 20h156a14 14 0 0 0 12 -20l-70 -190v-110') + L(112, 420, 248, 420, 'atm-s') + rep(6, i => G('atm-flota', C(140 + (i * 37) % 84, 440 + (i * 23) % 44, 3 + (i % 3) * 1.5, 'atm-l'), `--atm-d:${i * 1.1}s`)) + L(60, 580, 300, 580, 'atm-fluye') + P('M290 572l10 8l-10 8'),
-    // La pirámide trófica: cada nivel recibe menos energía que el de abajo.
-    ecosistemas: () => rep(4, i => R(40 + i * 38, 520 - i * 70, 280 - i * 76, 56, 'atm-l', `data-nivel="${i}"`)) + rep(3, i => L(180, 518 - i * 70, 180, 508 - i * 70, 'atm-fluye')) + G('atm-respira', C(290, 130, 24, 'atm-l') + rep(8, i => { const a = polar(290, 130, 32, i * 45), b = polar(290, 130, 42, i * 45); return L(a[0], a[1], b[0], b[1]); })) + L(268, 152, 200, 300, 'atm-s atm-fluye'),
-    // El gas en su cilindro: el émbolo sube y baja con los choques.
-    gases: () => { const r = azar(3); return P('M110 160v380h140v-380') + G('atm-flota', L(110, 250, 250, 250) + L(180, 250, 180, 150) + L(150, 150, 210, 150)) + G('atm-deriva', rep(12, () => { const x = 126 + r() * 108, y = 290 + r() * 230, p = polar(x, y, 16, r() * 360); return C(x, y, 5) + L(x, y, p[0], p[1], 'atm-s'); })); },
-    // La doble hélice: dos hebras y los peldaños que las unen.
-    herencia: () => { const h = s => { let d = ''; for (let y = 90; y <= 570; y += 6) d += `${d ? 'L' : 'M'}${n(180 + s * 62 * Math.sin(y / 38))} ${y}`; return d; }; return G('atm-deriva', P(h(1), '', 'data-hebra') + P(h(-1), '', 'data-hebra') + rep(24, i => { const y = 96 + i * 20, w = 62 * Math.sin(y / 38); return Math.abs(w) < 14 ? '' : L(180 - w, y, 180 + w, y, i % 2 ? 'atm-s' : ''); })); },
-    // Tres ondas: a mayor frecuencia, menor longitud; y los frentes que salen de una fuente.
-    ondas: () => G('atm-deriva', rep(3, i => P(curva(x => 170 + i * 130 + 30 * Math.sin(x / (30 - i * 9)), -20, 380, 4), i === 1 ? '' : 'atm-s'))) + rep(4, i => G('atm-respira', C(300, 590, 20 + i * 28, 'atm-l'), `--atm-d:${i * 0.9}s`)),
-    // Un circuito cerrado: la pila, la resistencia y el bombillo; la corriente da la vuelta.
-    electrico: () => P('M70 220h220v240h-220z', 'atm-fluye', 'data-circuito') + L(168, 202, 168, 238) + L(186, 211, 186, 229) + P('M130 460l8 -12l14 24l14 -24l14 24l14 -24l14 24l8 -12') + G('atm-respira', C(290, 340, 20, 'atm-l') + P('M278 328l24 24M302 328l-24 24')) + rep(3, i => L(40, 540 + i * 26, 320, 540 + i * 26, 'atm-s')) + C(70, 340, 4),
-    // El planeta, un satélite que lo rodea y un engranaje: ciencia y tecnología sobre el mismo mundo.
-    cts: () => C(180, 320, 90, 'atm-l') + elip(180, 320, 38, 90, 'atm-s') + L(90, 320, 270, 320, 'atm-s') + P('M104 270q76 26 152 0M104 370q76 -26 152 0', 'atm-s') + C(180, 320, 140, 'atm-l atm-s') + G('atm-gira', R(312, 312, 16, 16) + L(304, 320, 296, 320) + L(328, 320, 336, 320), 'transform-origin:180px 320px;--atm-t:150s') + G('atm-gira', C(70, 560, 20, 'atm-l') + C(70, 560, 6) + rep(8, i => { const a = polar(70, 560, 20, i * 45), b = polar(70, 560, 30, i * 45); return L(a[0], a[1], b[0], b[1]); }), 'transform-origin:70px 560px;--atm-t:100s'),
-  };
-
-  const A = {
-    W, H, motivos, ciencias,
-    // El mundo de una lección de Matemáticas o de Ciencias del Preicfes («icf-ma-<mundo>-N», «icf-cn-<mundo>-N»), o null.
-    de: id => { const m = /^icf-(ma|cn)-([a-z]+)-\d+$/.exec(String(id)); return m && (m[1] === 'ma' ? motivos : ciencias)[m[2]] ? m[2] : null; },
-    svg: mundo => (motivos[mundo] || ciencias[mundo] ? `<svg class="atm" data-atm="${mundo}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="atm-capa">${(motivos[mundo] || ciencias[mundo])()}</g></svg>` : ''),
-    // Pone el motivo detrás de la explicación (una sola vez).
-    pon(root, id) {
-      const m = A.de(id);
-      if (!m || !root || root.querySelector('.atm')) return null;
-      root.insertAdjacentHTML('afterbegin', A.svg(m));
-      root.classList.add('con-atm');
-      return root.firstElementChild;
-    },
-    // Al cambiar de paso, el motivo se corre un poco: se siente que se avanza por un lugar.
-    mueve(root, i) { const s = root && root.querySelector('.atm-capa'); if (s) s.style.setProperty('--atm-x', -((i * 7) % 28) + 'px'); },
-  };
-  return A;
-})();
-;
 //#archivo js/explora-simula.js
 // Explora · simulaciones dentro de la explicación (spec 2026-12-01-preicfes-mejoras-aprendizaje). Va después de explora-viva.js.
 // El estudiante mueve una variable y la escena responde en vivo: el dibujo cambia, la cuenta se escribe sola (`lee`) y una
@@ -737,7 +70,7 @@ function simHaz(nombre, texto, o, idea) {
   const M = SIM.modelos[nombre];
   if (!M) throw new Error(`simHaz: no hay modelo «${nombre}»`);
   const manijas = (o.mueve || Object.keys(M.mandos)).map(k => ({ k, ...M.mandos[k] }));
-  return { tipo: 'simula', sim: nombre, texto, idea, alto: M.alto + 54 * manijas.length + 6, sep: 54, v: { ...M.v, ...o.v }, manijas,
+  return { tipo: 'simula', sim: nombre, texto, idea, alto: M.alto + (manijas.some(m => !m.en) ? 54 * manijas.filter(m => !m.en).length + 6 : 0), sep: 54, v: { ...M.v, ...o.v }, manijas,
     dib: (v, K) => M.dib(v, K, M.calc(v)), lee: v => M.lee(v, M.calc(v)), dice: v => M.dice(v, M.calc(v)),
     cumple: v => !!o.hasta(M.calc(v), v), sol: o.sol, predice: o.predice || null };
 }
@@ -1161,6 +494,27 @@ SIM.modelos.media = {
   lee: (v, c) => `$\\dfrac{4 + 5 + 6 + 7 + ${v.x}}{5} = ${simX(c.media)}$ · el del centro: $${c.mediana}$`,
   dice: (v, c) => (v.x > 9 ? 'Un dato lejano jala la media hacia él; la mediana sigue en el centro del grupo.' : v.x < 3 ? 'Un dato muy bajo también jala la media; la mediana casi no se entera.' : 'Con los datos juntos, la media y la mediana quedan cerca.'),
 };
+;
+//#archivo js/explora-molde.js
+// El molde único de una lección (spec 2026-12-26-molde-unico): toda explicación escrita con xpMolde tiene el mismo orden.
+//   El reto → de 3 a 4 ideas (predecir y mover, nombrar, practicar) → El error común → Un problema real → para terminar.
+// xpMolde(id, { reto: paso, ideas: [[título, paso con predice, explicación, ['juego', …]]…], error: paso, problema: paso, cierre })
+// Los ejercicios van intercalados (`practica`, xpRuta en explora.js): los de cada idea tras ella, «caza-error» tras el error
+// común y el resto (el juego en movimiento y la zona de examen) al final. Va después de explora-simula.js.
+function xpMolde(id, o) {
+  const caps = ['El reto', ...o.ideas.map(x => x[0]), 'El error común', 'Un problema real'], ult = caps.length - 1;
+  EXPLORA[id] = {
+    caps, molde: true,
+    practica: { ...Object.fromEntries(o.ideas.map(([t, , , juegos]) => [t, juegos])), 'El error común': ['caza-error'] },
+    pasos: [
+      { ...o.reto, cap: 0 },
+      ...o.ideas.flatMap(([, prueba, nombra], k) => [{ ...prueba, cap: k + 1 }, { ...nombra, cap: k + 1 }]),
+      { ...o.error, cap: ult - 1 },
+      { ...o.problema, cap: ult },
+      { cap: ult, tipo: 'cierre', clave: id, real: '', texto: 'Esto fue lo que construiste. Falta un juego en movimiento y dos preguntas como las del examen.', idea: o.cierre },
+    ],
+  };
+}
 ;
 //#archivo js/explora-ilustra.js
 // Explora · ilustraciones con volumen y movimiento (spec 2026-12-04-ilustraciones-vivas). Va después de explora-simula-2.js.
@@ -9264,3 +8618,900 @@ const FRX = {
 ;
 //#archivo js/explora-det-icf-ma-argumenta.js
 // Lecciones muy detalladas del mundo «icf-ma-argumenta» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
+;
+//#archivo js/explora-det-icf-ma-azar.js
+// Lecciones muy detalladas del mundo «icf-ma-azar» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para quien
+// casi no sabe nada: cada palabra y cada signo se explican, antes de cada ejercicio hay un «Paso a paso» y los ejercicios van
+// intercalados (`practica`). Ejemplos propios, distintos de los de los ejercicios, el gimnasio y la explicación original.
+{
+  const clip = x => Math.max(0, Math.min(1, x));
+  const ent = x => Math.round(x) || 0;
+  const mez = (a, b, t) => a + (b - a) * clip(t);
+  const mira = (texto, dib, v, alto, momentos, idea) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
+  // El rótulo de una casilla en TeX: el «por», el «entre», el «menos» y el tanto por ciento salen del texto.
+  const tx = t => `$\\text{${t.replace(/%/g, '\\%').replace(/·/g, '}\\cdot\\text{').replace(/÷/g, '}\\div\\text{').replace(/−/g, '}-\\text{')}}$`;
+  const casillas = (texto, filas, fichas, pista, idea) => xpHaz('casillas', texto, { filas: filas.map(([t, r]) => ({ tex: tx(t), r })), fichas, pista }, idea);
+  const toca = (texto, opciones, bien, pista, idea) =>
+    xpHaz('hoja', texto, { modo: 'toca', letras: ['A', 'B', 'C', 'D'].slice(0, opciones.length), meta: bien, paras: opciones.map(o => [o]), pista }, idea);
+  // Fichas con los casilleros en una sola fila.
+  const enFila = (texto, rotulos, fichas, meta, pista, idea) => {
+    const n = rotulos.length, w = Math.min(92, Math.floor(340 / n) - 8);
+    return xpHaz('fichas', texto, { slots: rotulos.map((et, i) => ({ x: 340 * (i + 0.5) / n, y: 36, w, et })), fichas, meta, alto: 80, pista }, idea);
+  };
+  // Un casillero redondeado con su texto en el centro.
+  const caja = (K, x, y, w, h, s, tono = 'fc', cls = '') => K.r(x, y, w, h, tono, 8) + K.t(x + w / 2, y + h / 2 + 5, s, cls);
+  // Renglones de una solución: [rótulo, cuenta, color]; aparecen de a uno (f = cuántos se ven).
+  const tablero = filas => (v, K) => {
+    let h = K.t(170, 20, v.t, 'ta') + K.r(10, 32, 320, filas.length * 40 + 4, 'fn d', 10);
+    filas.forEach(([rot, cuenta, tono], i) => {
+      const y = 38 + i * 40;
+      h += K.f(clip(v.f - i), caja(K, 16, y, 96, 32, rot, 'fc', 's') + caja(K, 118, y, 206, 32, cuenta, tono || 'fa'));
+    });
+    return h + K.t(170, filas.length * 40 + 60, v.r, 'tg');
+  };
+  // Cuatro errores comunes: a la izquierda lo que está mal y a la derecha lo correcto; aparecen de a uno (f1…f4).
+  const errores = (v, K) => {
+    let h = K.t(87, 18, 'así no', 's tf') + K.t(253, 18, 'así sí', 's to');
+    for (let i = 1; i <= 4; i++) {
+      const y = 28 + (i - 1) * 42;
+      h += K.f(v[`f${i}`], caja(K, 6, y, 160, 32, v[`m${i}`], 'ff', 's') + K.l(26, y + 28, 146, y + 28, 'lf') + caja(K, 174, y, 160, 32, v[`b${i}`], 'fo', 's'));
+    }
+    return h;
+  };
+  const cuatro = lista => lista.reduce((o, [m, b], i) => ({ ...o, [`m${i + 1}`]: m, [`b${i + 1}`]: b, [`f${i + 1}`]: 0 }), {});
+  // Puestos en fila: rótulo arriba y, al llegar su turno (k), cuántas opciones tiene cada uno.
+  const puestos = (rotulos, nums) => (v, K) => {
+    const n = rotulos.length, w = Math.min(64, (324 - (n - 1) * 5) / n), x0 = 170 - (n * w + (n - 1) * 5) / 2;
+    let h = '';
+    rotulos.forEach((r, i) => {
+      const x = x0 + i * (w + 5);
+      h += K.t(x + w / 2, 26, r, 's tm') + K.r(x, 36, w, 48, 'fc', 8) + K.f(clip(v.k - i), K.r(x, 36, w, 48, 'fa', 8) + K.t(x + w / 2, 67, nums[i], 'b'));
+      if (i) h += K.f(clip(v.k - i), K.t(x - 2.5, 104, '·', 'b tg'));
+    });
+    return h + K.t(170, 132, v.r, 'b') + K.t(170, 160, v.s, 's tg');
+  };
+  // Tres casillas de una clave: rótulo, lo que cabe y cuántas opciones son.
+  const clave = (rotulos, dentro, nums, ri = -1) => (v, K) => {
+    let h = '';
+    [20, 128, 236].forEach((x, i) => {
+      const f = [v.a, v.b, v.c][i], n = i === ri && v.rep > 0.5 ? nums[0] : nums[i];
+      h += K.t(x + 42, 22, rotulos[i], 's tm') + K.r(x, 32, 84, 40, 'fc', 8) + K.f(v.ej, K.t(x + 42, 57, dentro[i], ''));
+      h += K.f(f, K.r(x + 20, 80, 44, 32, i === 2 ? 'fg' : 'fa', 8) + K.t(x + 42, 102, n, 'b'));
+    });
+    h += K.f(v.b, K.t(116, 102, '·', 'b tg')) + K.f(v.c, K.t(224, 102, '·', 'b tg'));
+    let d = '';
+    for (let i = 0; i < 10; i++) d += K.r(22 + i * 30, 124, 26, 28, 'fa', 6) + K.t(35 + i * 30, 143, i, 's');
+    return h + K.f(v.d, d) + K.t(170, 180, v.r, 'tg') + K.t(170, 206, v.s, 's tm');
+  };
+
+  // ============================================================================================ 1 · sumar o multiplicar
+  const signos1 = (v, K) => {
+    let h = K.t(170, 22, v.t, 'ta');
+    ['banano', 'pera', 'uva', 'galleta', 'galleta'].forEach((n, i) => {
+      const x = [12, 76, 140, 214, 278][i];
+      h += K.f(i < 3 ? v.a : v.b, caja(K, x, 36, 56, 34, n, i < 3 ? 'fa' : 'fg', 's'));
+    });
+    h += K.f(v.q, K.l(282, 72, 330, 34, 'lf gr'));
+    for (let g = 0; g < 3; g++) h += K.f(v.g, K.r(44 + g * 90, 86, 72, 34, 'fc', 12) + K.c(66 + g * 90, 103, 9, 'fA') + K.c(94 + g * 90, 103, 9, 'fA'));
+    return h + K.t(170, 154, v.r, 'b') + K.t(170, 182, v.n, 's tg');
+  };
+  const helado = (v, K) => {
+    let h = caja(K, 10, 14, 78, 36, '4 sabores', 'fa', 's') + caja(K, 104, 14, 78, 36, '2 tamaños', 'fa', 's') + caja(K, 198, 14, 78, 36, v.s > 0.5 ? '5 salsas' : '? salsas', 'fg', 's');
+    h += K.t(96, 38, '·', 'b') + K.t(190, 38, '·', 'b') + K.f(v.tot, K.t(308, 38, '= 40', 'b'));
+    for (let f = 0; f < 5; f++) for (let c = 0; c < 8; c++) {
+      h += K.f(f ? clip(v.k - f) : v.a, K.r(66 + c * 26, 64 + f * 24, 22, 18, f ? 'fg' : 'fa', 4));
+    }
+    return h + K.t(170, 208, v.r, 'tg');
+  };
+  const cosas = (v, K) => {
+    let h = K.t(87, 20, 'las dos cosas: ·', 's to') + K.t(253, 20, 'una sola: +', 's tg');
+    h += K.l(170, 30, 170, 156, 'lm d');
+    h += K.f(v.a, caja(K, 6, 32, 156, 34, 'buñuelo y café', 'fo', 's'));
+    h += K.f(v.b, caja(K, 178, 32, 156, 34, 'buñuelo o café: uno', 'fg', 's'));
+    h += K.f(v.c, caja(K, 6, 74, 156, 34, 'cine hoy y río mañana', 'fo', 's'));
+    h += K.f(v.d, caja(K, 6, 116, 156, 34, 'libro, lápiz y regla', 'fo', 's'));
+    return h + K.t(170, 186, v.r, 'tg');
+  };
+  const caminos = (v, K) => {
+    let h = '';
+    [-16, 0, 16].forEach(d => { h += K.f(v.a, K.pl([[40, 108], [105, 82 + d], [170, 62]], 'la')); });
+    [-26, -13, 0, 13, 26].forEach(d => { h += K.f(v.b, K.pl([[170, 62], [235, 86 + d], [300, 108]], 'lg')); });
+    [150, 170].forEach(y => { h += K.f(v.d, K.pl([[40, 108], [95, y], [245, y], [300, 108]], 'lf')); });
+    h += K.c(40, 108, 9, 'fA') + K.c(170, 62, 9, 'fG') + K.c(300, 108, 9, 'fF');
+    h += K.t(26, 88, 'casa', 's') + K.t(170, 24, 'parque', 's') + K.t(308, 136, 'estadio', 's');
+    h += K.f(v.a, K.t(82, 46, '3 calles', 's ta')) + K.f(v.b, K.t(272, 46, '5 calles', 's tg')) + K.f(v.d, K.t(170, 190, '2 avenidas directas', 's tf'));
+    return h + K.t(170, 216, v.r, 'tg');
+  };
+  const claveRST = clave(['letra', 'otra letra', 'número'], ['R a V', 'R a V', '1 a 3'], ['5', '4', '3'], 1);
+  const clavePar = clave(['rueda 1', 'rueda 2', 'rueda 3'], ['1 a 8', '1 a 8', 'solo pares'], ['8', '8', '4']);
+  const luces = (v, K) => {
+    const n = Math.max(1, ent(v.n)), m = 2 ** n;
+    let h = '';
+    for (let j = 0; j < n; j++) h += K.c(170 - (n - 1) * 17 + j * 34, 36, 12, 'fG');
+    h += K.t(16, 20, `luces: ${n}`, 's tm', 'start');
+    for (let i = 0; i < m; i++) {
+      const x = 40 + (i % 4) * 68, y = 60 + Math.floor(i / 4) * 24;
+      h += K.r(x, y, 58, 20, 'fc', 6);
+      for (let j = 0; j < n; j++) h += K.c(x + 9 + j * 13, y + 10, 5, (i >> j) & 1 ? 'fG' : 'fn');
+    }
+    return h + K.t(170, 180, v.r, 'b') + K.t(170, 210, v.s, 's tg');
+  };
+  const soloLuces = (v, K) => {
+    const n = ent(v.n);
+    let h = K.t(170, 24, 'meta: 128 maneras', 'tg');
+    for (let j = 0; j < n; j++) h += K.c(170 - (n - 1) * 17 + j * 34, 62, 13, 'fG') + K.r(163 - (n - 1) * 17 + j * 34, 76, 14, 10, 'fc', 2);
+    return h;
+  };
+  const siNo = (v, K) => {
+    let h = K.t(170, 22, 'dos preguntas de sí o no', 'ta');
+    ['sí, sí', 'sí, no', 'no, sí', 'no, no'].forEach((s, i) => {
+      const x = 10 + i * 82;
+      h += caja(K, x, 44, 74, 42, s, 'fc') + (i < 3 ? K.f(v.al, caja(K, x, 44, 74, 42, s, 'fo')) : K.f(v.nin, caja(K, x, 44, 74, 42, s, 'ff')));
+    });
+    h += K.f(v.al, K.t(133, 112, 'al menos un sí: 3', 's to')) + K.f(v.nin, K.t(293, 112, 'ningún sí: 1', 's tf'));
+    return h + K.t(170, 146, v.r, 'b') + K.t(170, 176, v.s, 's tg');
+  };
+
+  xpDetalla('icf-ma-azar-1', {
+    antes: [
+      ['Desde cero: casos y signos',
+        mira('Empecemos desde cero. **Contar casos** es averiguar de cuántas **maneras distintas** puede pasar algo. Para eso hay unos **signos**.',
+          signos1, { a: 0, b: 0, g: 0, q: 0, t: 'cada manera distinta es un caso', r: '', n: '' }, 196, [
+            ['Un caso es una de las maneras distintas en que puede pasar algo.', {}],
+            ['Con 3 frutas, escoger una puede pasar de 3 maneras: son 3 casos.', { a: 1, t: '3 frutas: 3 casos' }],
+            ['El signo + se lee «más» y junta: 3 frutas más 2 galletas son 5 cosas.', { b: 1, t: 'juntar', r: '3 + 2 = 5', n: '+ se lee «más»' }, '$3 + 2 = 5$'],
+            ['El punto · se lee «por». Quiere decir grupos iguales: 3 grupos de 2.', { g: 1, t: '3 grupos de 2', r: '3 · 2 = 6', n: '· se lee «por»' }, '$3 \\cdot 2 = 6$'],
+            ['El signo − se lee «menos» y quita: de 5 cosas, si quitas 1, quedan 4.', { g: 0, q: 1, t: 'quitar 1', r: '5 − 1 = 4', n: '− se lee «menos»' }, '$5 - 1 = 4$'],
+            ['El signo ÷ se lee «entre» y deshace el «por»: 6 entre 3 grupos da 2.', { q: 0, g: 1, t: 'repartir', r: '6 ÷ 3 = 2', n: '÷ se lee «entre»' }, '$6 \\div 3 = 2$'],
+            ['El signo = se lee «es igual a»: los dos lados valen lo mismo.', { t: 'los dos lados valen igual', r: '3 · 2 = 6', n: '= se lee «es igual a»' }],
+          ], 'Más junta, por repite grupos, menos quita, entre reparte e igual dice que dos cosas valen lo mismo.'),
+        casillas('Calcula cada cuenta.', [['5 + 8', '13'], ['5 · 8', '40'], ['40 ÷ 5', '8']], ['40', '3', '13', '45', '8'],
+          'Más junta los dos números, por repite grupos y entre reparte en partes iguales.', '5 + 8 = 13, 5 · 8 = 40 y 40 ÷ 5 = 8.')],
+    ],
+    luego: {
+      'Y multiplica': [['Paso a paso: el número que falta',
+        mira('Un helado lleva **sabor, tamaño y salsa**. Con 4 sabores y 2 tamaños salen **40** helados. ¿Cuántas **salsas** hay?',
+          helado, { a: 0, k: 1, s: 0, tot: 0, r: 'tres decisiones seguidas' }, 224, [
+            ['Armar el helado son tres decisiones, y todas se hacen: se multiplica.', {}],
+            ['Primero lo que ya se sabe: 4 sabores por 2 tamaños son 8 parejas.', { a: 1, r: '4 · 2 = 8' }, '$4 \\cdot 2 = 8$'],
+            ['El problema dice que en total salen 40 helados distintos.', { tot: 1, r: 'en total: 40 helados' }],
+            ['Cada salsa repite las 8 parejas una vez más: aquí van dos tandas.', { k: 2, r: 'una tanda de 8 por cada salsa' }],
+            ['Falta el número que por 8 da 40. Se halla dividiendo: 40 entre 8.', { r: '8 · ? = 40' }, '$40 \\div 8 = 5$'],
+            ['Caben justo 5 tandas: hay 5 salsas.', { k: 5, s: 1, r: '40 ÷ 8 = 5 salsas' }],
+            ['Comprueba multiplicando las tres decisiones: 4 por 2 por 5 son 40.', { r: '4 · 2 · 5 = 40' }, '$4 \\cdot 2 \\cdot 5 = 40$'],
+          ], 'Multiplica lo que conoces y divide el total entre ese resultado: sale la decisión que falta.'),
+        enFila('Una bicicleta lleva **5** colores, **3** sillas y varios tipos de llanta: hay **45** modelos. Pon colores por sillas y las llantas.',
+          ['color · silla', 'llantas'], ['8', '3', '40', '15', '5'], ['15', '3'],
+          'Primero multiplica lo que conoces. Luego busca el número que por ese resultado da el total.', '$5 \\cdot 3 = 15$ y $45 \\div 15 = 3$.')],
+      ],
+      'O suma': [
+        ['Paso a paso: ¿una cosa o varias?',
+          mira('Antes de hacer la cuenta, lee la situación y pregunta: ¿al final hago **las dos cosas** o escojo **una sola**?',
+            cosas, { a: 0, b: 0, c: 0, d: 0, r: '¿las dos o una sola?' }, 196, [
+              ['La clave no está en los números, sino en lo que se hace con ellos.', {}],
+              ['Llevarse un buñuelo y un café son dos elecciones: se multiplica.', { a: 1, r: 'dos elecciones: ·' }],
+              ['Pedir un solo producto, buñuelo o café, es una elección: se suma.', { b: 1, r: 'una elección: +' }],
+              ['Si pasan en días distintos, igual son dos elecciones: se multiplica.', { c: 1, r: 'dos días, dos elecciones' }],
+              ['Tres elecciones seguidas también se multiplican, una tras otra.', { d: 1, r: 'tres elecciones: · y ·' }],
+              ['No cuentes cuántas cosas se nombran: cuenta con cuántas te quedas.', { r: '¿con cuántas me quedo?' }],
+            ], 'Si se hacen todas las elecciones, se multiplica; si se toma una sola entre varios grupos, se suma.'),
+          toca('Toca las **dos** situaciones en que los números se **multiplican**.',
+            ['Donar un solo juguete: un balón o un trompo', 'Elegir una camiseta y unos tenis', 'Pedir una sola bebida: un jugo o una gaseosa', 'Ir al museo temprano y al parque en la tarde'],
+            [1, 3], 'En dos de ellas al final se tienen dos cosas o se hacen dos planes.', 'Camiseta y tenis, museo y parque: dos elecciones en cada una.')],
+        ['Paso a paso: caminos con paradas',
+          mira('Un viaje puede tener **tramos**: pedazos de camino que se recorren uno después del otro. ¿Cuántas maneras hay de llegar?',
+            caminos, { a: 0, b: 0, d: 0, r: 'de la casa al estadio' }, 224, [
+              ['Hay que ir de la casa al estadio. En la mitad queda un parque.', {}],
+              ['De la casa al parque hay 3 calles. Del parque al estadio, 5.', { a: 1, b: 1, r: 'dos tramos seguidos' }],
+              ['Pasando por el parque se hacen los dos tramos: 3 por 5 son 15.', { r: 'por el parque: 3 · 5 = 15' }, '$3 \\cdot 5 = 15$'],
+              ['También hay 2 avenidas que van directo, sin pasar por el parque.', { d: 1, r: 'directo: 2' }],
+              ['En un viaje se va por el parque o directo, no por ambos: se suma.', { r: 'uno u otro: se suma' }],
+              ['En total hay 15 más 2: 17 maneras de llegar.', { r: '15 + 2 = 17 maneras' }, '$15 + 2 = 17$'],
+            ], 'Tramos seguidos se multiplican; caminos entre los que se escoge se suman.'),
+          enFila('Del colegio a la biblioteca: pasando por la plaza hay **4** calles y luego **3**; directo hay **6**. Pon cada cantidad y el total.',
+            ['por la plaza', 'directo', 'en total'], ['7', '6', '72', '18', '12', '13'], ['12', '6', '18'],
+            'Por la plaza se recorren los dos tramos. Al final escoges un lado u otro.', '$4 \\cdot 3 = 12$, directo 6 y $12 + 6 = 18$.')],
+        ['Paso a paso: casillas sin repetir',
+          mira('Una **clave** se cuenta casilla por casilla: se escribe cuántas opciones caben en cada una y luego se **multiplica**.',
+            claveRST, { a: 0, b: 0, c: 0, d: 0, ej: 0, rep: 0, r: 'una casilla por cada decisión', s: '' }, 218, [
+              ['Cada casilla de la clave es una decisión, y todas se llenan.', {}],
+              ['Dígitos son los signos 0, 1, 2 y así hasta 9. Con el cero son diez.', { d: 1, r: 'del 0 al 9 hay 10 dígitos' }],
+              ['Ejemplo: dos letras distintas entre R, S, T, U y V, y un número del 1 al 3.', { d: 0, ej: 1, r: 'qué cabe en cada casilla' }],
+              ['En la primera caben 5 letras. «Distintas» prohíbe repetir: en la segunda quedan 4.', { a: 1, b: 1, r: 'primero 5 y después 4' }],
+              ['El número no choca con las letras: tiene sus 3 opciones.', { c: 1, r: 'número: 3' }],
+              ['Se multiplican las tres casillas: 5 por 4 por 3 son 60 claves.', { r: '5 · 4 · 3 = 60 claves' }, '$5 \\cdot 4 \\cdot 3 = 60$'],
+              ['Si dijera «se pueden repetir», la segunda tendría otra vez 5.', { rep: 1, r: 'repitiendo: 5 en la segunda', s: 'lee si deja repetir' }],
+            ], 'Una casilla por decisión; sin repetir, la siguiente casilla del mismo tipo tiene una opción menos.'),
+          enFila('Un casillero usa dos letras **distintas** entre M, N, P, Q, R, S y T, y un número del 1 al 4. Pon cada casilla y el total.',
+            ['letra', 'otra', 'número', 'claves'], ['196', '6', '4', '17', '168', '7', '49'], ['7', '6', '4', '168'],
+            'Cuenta las letras de la lista. La segunda no puede copiar a la primera; el número va aparte.', '$7 \\cdot 6 \\cdot 4 = 168$ claves.')],
+        ['Paso a paso: duplicar y duplicar',
+          mira('Cada **luz** puede estar prendida o apagada. ¿De cuántas maneras puede quedar un grupo de luces?',
+            luces, { n: 1, r: '1 luz: 2 maneras', s: 'prendida o apagada' }, 224, [
+              ['Con una sola luz hay 2 maneras: apagada o prendida.', {}],
+              ['Con dos luces, cada estado de una va con cada estado de la otra.', { n: 2, r: '2 · 2 = 4', s: '4 maneras' }, '$2 \\cdot 2 = 4$'],
+              ['Con tres, las 4 de antes salen con la nueva apagada y con ella prendida.', { n: 3, r: '2 · 2 · 2 = 8', s: '8 maneras' }, '$4 \\cdot 2 = 8$'],
+              ['Cada luz nueva duplica, o sea multiplica por 2, lo que había.', { s: 'cada luz: el doble' }],
+              ['2 · 2 · 2 se escribe corto 2³. El numerito dice cuántos doses se multiplican.', { r: '2³ = 8', s: '2³ es 2 · 2 · 2' }, '$2^3 = 8$'],
+              ['Al revés: si hay 16 maneras, se multiplicaron cuatro doses. Son 4 luces.', { n: 4, r: '2⁴ = 16: son 4 luces', s: '2 · 2 · 2 · 2 = 16' }, '$2^4 = 16$'],
+            ], 'Para saber cuántas luces hay, multiplica doses hasta llegar al total y cuenta cuántos usaste.'),
+          xpHaz('dibujo', 'Un tablero de luces puede quedar de **128** maneras. Mueve el control hasta las **luces** que tiene.',
+            { dib: soloLuces, v: { n: 1 }, metas: { n: 7 }, alto: 172, manijas: [{ k: 'n', min: 1, max: 9, paso: 1, et: 'luces' }],
+              dice: () => 'Cada luz nueva duplica las maneras.', pista: 'Empieza en 2 con una luz y ve doblando; cuenta las luces que gastas hasta la meta.' },
+            'Siete doses multiplicados dan 128: son 7 luces.')],
+        ['Paso a paso: una casilla con regla',
+          mira('A veces **una casilla** trae su propia regla. Esa casilla pierde opciones y las demás quedan **igual**.',
+            clavePar, { a: 0, b: 0, c: 0, d: 0, ej: 0, rep: 0, r: 'tres ruedas con números', s: '' }, 218, [
+              ['Un candado tiene tres ruedas con los números del 1 al 8.', { ej: 1 }],
+              ['La regla de este candado: la última rueda solo acepta números pares.', { r: 'la regla es de la última', s: 'pares: 2, 4, 6 y 8' }],
+              ['La primera y la segunda no tienen regla: cada una tiene 8 opciones.', { a: 1, b: 1, r: 'sin regla: 8 y 8' }],
+              ['La última se queda con 2, 4, 6 y 8: son 4 opciones.', { c: 1, r: 'con regla: 4' }],
+              ['Se permite repetir, así que usar un número no le quita nada a otra rueda.', { r: 'repetir permitido', s: 'no se resta nada más' }],
+              ['Se multiplica rueda por rueda: 8 por 8 por 4 son 256 claves.', { r: '8 · 8 · 4 = 256 claves' }, '$8 \\cdot 8 \\cdot 4 = 256$'],
+              ['Otra regla común, «no puede ser 0», quita una sola opción a esa casilla.', { s: '«no puede ser 0»: una menos' }],
+            ], 'Primero mira qué casilla tiene regla, cuenta sus opciones y después multiplica todas.'),
+          casillas('Dos ruedas del 1 al 7, se puede repetir, y la **segunda** solo acepta **impares**. Completa.',
+            [['opciones de la primera', '7'], ['opciones de la segunda', '4'], ['claves en total', '28']], ['4', '49', '28', '3', '7', '11'],
+            'Cuenta los impares uno por uno: 1, 3 y los que siguen. La primera rueda no tiene regla.', 'La segunda tiene 1, 3, 5 y 7: $7 \\cdot 4 = 28$.')],
+      ],
+      'Más difícil: al menos uno': [['Errores que quitan puntos',
+        mira('Estos son los **cuatro errores** más comunes al contar casos. Míralos despacio.',
+          errores, cuatro([['sumar dos elecciones', 'multiplicarlas'], ['repetir si es distinto', 'quitar esa opción'], ['sumar y no restar', 'quitar los de ambos'], ['pasar del total', 'revisar el doble']]), 196, [
+            ['Error 1: sumar cuando se hacen dos elecciones. Ahí se multiplica.', { f1: 1 }],
+            ['Error 2: contar igual las casillas cuando el enunciado dice «distintos».', { f2: 1 }],
+            ['Error 3: sumar dos grupos sin restar a quienes están en los dos.', { f3: 1 }],
+            ['Error 4: dar un resultado mayor que todo lo que había. Algo se contó dos veces.', { f4: 1 }],
+            ['Con las cifras 1, 2, 3 y 4, dos distintas dan 4 por 3: son 12 y no 16.', {}, '$4 \\cdot 3 = 12$'],
+            ['Si dos grupos comparten gente, resta los repetidos una sola vez.', {}],
+          ], 'Revisa si son dos elecciones o una, si se puede repetir y si alguien quedó contado dos veces.'),
+        casillas('De **45** clientes, **28** compraron pan, **21** leche y **9** las dos cosas. Completa.',
+          [['solo pan', '19'], ['solo leche', '12'], ['ninguna de las dos', '5']], ['5', '28', '19', '4', '12'],
+          'A cada grupo quítale los que están en ambos. Después mira cuántos clientes faltan por contar.', '$28 - 9 = 19$, $21 - 9 = 12$ y $45 - 19 - 12 - 9 = 5$.')],
+      ],
+    },
+    previo: {
+      'Más difícil: al menos uno': [['Antes: alguno y ninguno',
+        mira('Pronto saldrá la frase «**al menos uno**». Entendamos qué quiere decir y cuál es su **contrario**.',
+          siNo, { al: 0, nin: 0, r: '4 formas de responder', s: '2 · 2 = 4' }, 188, [
+            ['Dos preguntas de sí o no se pueden responder de 2 por 2 maneras.', {}, '$2 \\cdot 2 = 4$'],
+            ['«Al menos uno» quiere decir uno o más: con uno ya se cumple.', { al: 1, r: 'al menos un sí', s: 'uno, dos o más' }],
+            ['Las tres primeras tienen al menos un «sí», aunque una tenga dos.', { r: '3 tienen algún sí' }],
+            ['Lo contrario es «ninguno»: ni un solo «sí». Solo la última cumple eso.', { nin: 1, r: 'ningún sí: no, no', s: 'el contrario' }],
+            ['Juntas completan todo: las 4 formas menos la de ningún «sí» dejan 3.', { r: '4 − 1 = 3', s: 'todas − ninguno' }, '$4 - 1 = 3$'],
+          ], '«Al menos uno» y «ninguno» son contrarios: juntos completan todos los casos.'),
+        enFila('Ahora son **tres** preguntas de sí o no. Pon cuántas formas hay, cuántas sin ningún «sí» y cuántas con **al menos uno**.',
+          ['formas', 'ningún sí', 'algún sí'], ['6', '1', '7', '9', '8', '3'], ['8', '1', '7'],
+          'Cada pregunta nueva duplica las formas. Solo una forma es toda de «no».', '$2 \\cdot 2 \\cdot 2 = 8$, una es toda de «no» y $8 - 1 = 7$.')],
+      ],
+    },
+    practica: {
+      'Paso a paso: el número que falta': ['arbol-ramas'],
+      'Paso a paso: ¿una cosa o varias?': ['se-multiplica'],
+      'Paso a paso: caminos con paradas': ['rutas-tramos'],
+      'Paso a paso: casillas sin repetir': ['placa-casillas'],
+      'Paso a paso: duplicar y duplicar': ['interruptores'],
+      'Paso a paso: una casilla con regla': ['completa-solucion'],
+      'Errores que quitan puntos': ['caza-error'],
+    },
+    cierre: 'Contar casillas, multiplicar elecciones seguidas, sumar caminos aparte y restar lo que se contó dos veces.',
+  });
+
+  // ============================================================================================ 2 · permutaciones y combinaciones
+  const oficios = (v, K) => {
+    let h = '';
+    [105, 235].forEach((x, i) => { h += K.r(x - 42, 104, 84, 44, 'fc', 10) + K.t(x, 166, i ? 'trapea' : 'barre', 's tm'); });
+    for (let i = 0; i < 5; i++) {
+      const t = i === 0 ? clip(v.a) : i === 1 ? clip(v.b) : 0, x = mez(70 + i * 50, i ? 235 : 105, t), y = mez(36, 126, t);
+      h += K.c(x, y, 15, i === 0 ? 'fa' : i === 1 ? 'fg' : 'fc') + K.t(x, y + 5, i + 1, '');
+    }
+    h += K.f(v.a, K.t(105, 92, '5 opciones', 's ta')) + K.f(v.b, K.t(235, 92, '4 opciones', 's tg'));
+    return h + K.t(170, 196, v.r, 'tg');
+  };
+  const siete = puestos(['1.º', '2.º', '3.º', '4.º', '5.º', '6.º', '7.º'], ['7', '6', '5', '4', '3', '2', '1']);
+  const cuadros = puestos(['lugar 1', 'lugar 2', 'lugar 3', 'lugar 4'], ['8', '7', '6', '5']);
+  const prueba = (v, K) => {
+    const ficha = (x, y, s, tono) => caja(K, x - 34, y - 14, 68, 28, s, tono, 's');
+    let h = K.t(90, 18, 'presidente', 's tm') + K.t(250, 18, 'vocero', 's tm') + K.r(48, 26, 84, 40, 'fc', 8) + K.r(208, 26, 84, 40, 'fc', 8);
+    const a = clip(v.a), b = clip(v.b), salto = Math.sin(Math.PI * a) * 12;
+    h += ficha(mez(90, 250, a), 46 - salto, 'Ana', 'fa') + ficha(mez(250, 90, a), 46 + salto, 'Luis', 'fg');
+    h += K.f(v.va, K.t(170, 86, 'al cambiar: otro resultado', 's tf'));
+    const s2 = Math.sin(Math.PI * b) * 12;
+    h += K.r(70, 100, 200, 52, 'fc', 24) + ficha(mez(120, 220, b), 126 - s2, 'atlas', 'fa') + ficha(mez(220, 120, b), 126 + s2, 'novela', 'fg');
+    h += K.f(v.vb, K.t(170, 176, 'al cambiar: llevas lo mismo', 's to'));
+    return h + K.t(170, 206, v.r, 'tg');
+  };
+  const premios = (v, K) => {
+    let h = '';
+    const usados = [v.a, v.b, v.c].filter(x => x > 0.5).length;
+    for (let i = 0; i < 9; i++) h += K.c(34 + i * 34, 34, 14, i < usados ? 'fn d' : 'fa') + K.t(34 + i * 34, 39, i + 1, 's');
+    [[v.a, 80, '9', '1.º premio', 'fg'], [v.b, 170, '8', '2.º premio', 'fa'], [v.c, 260, '7', '3.º premio', 'ff']].forEach(([f, x, n, rot, tono]) => {
+      h += K.r(x - 36, 74, 72, 48, 'fc', 8) + K.f(f, K.r(x - 36, 74, 72, 48, tono, 8) + K.t(x, 105, n, 'b')) + K.t(x, 140, rot, 's tm');
+    });
+    h += K.f(v.b, K.t(125, 105, '·', 'b')) + K.f(v.c, K.t(215, 105, '·', 'b'));
+    return h + K.t(170, 168, v.r, 'b') + K.t(170, 196, v.s, 's tg');
+  };
+  const buscar = tablero([['la meta', '132 maneras', 'fg'], ['10 personas', '10 · 9 = 90: falta', 'ff'], ['11 personas', '11 · 10 = 110: falta', 'ff'], ['12 personas', '12 · 11 = 132: es', 'fo']]);
+  const veces = tablero([['2 personas', '2 · 1 = 2 órdenes'], ['3 personas', '3 · 2 · 1 = 6 órdenes'], ['4 personas', '4 · 3 · 2 · 1 = 24 órdenes'], ['los grupos', 'con orden ÷ veces', 'fo']]);
+  const juntar = (v, K) => {
+    let h = K.t(170, 20, '9 poemas, se publican 3', 'ta') + K.f(v.a, K.t(170, 48, 'con orden: 9 · 8 · 7 = 504', ''));
+    ['PQR', 'PRQ', 'QPR', 'QRP', 'RPQ', 'RQP'].forEach((s, i) => { h += K.f(clip(v.b * 6 - i), caja(K, 13 + i * 53, 62, 49, 28, s, v.c > 0.5 ? 'fa' : 'fc', 's')); });
+    h += K.f(v.c, `<rect class="xl lg d gr" x="7" y="56" width="327" height="40" rx="14"/>` + K.t(170, 116, 'los mismos 3 poemas: 6 veces', 's tg'));
+    h += K.f(v.d, K.t(170, 150, '504 ÷ 6 = 84', 'b to'));
+    return h + K.t(170, 180, v.r, 's tm');
+  };
+
+  xpDetalla('icf-ma-azar-2', {
+    antes: [
+      ['Desde cero: puestos y decisiones',
+        mira('Empecemos desde cero. Un **puesto** es un lugar que hay que llenar: una silla, un cargo o una posición en una fila.',
+          oficios, { a: 0, b: 0, r: 'dos puestos por llenar' }, 210, [
+            ['Aquí hay 5 voluntarios y dos puestos: quien barre y quien trapea.', {}],
+            ['Llenar un puesto es tomar una decisión: ¿quién va ahí?', { r: 'un puesto, una decisión' }],
+            ['Para barrer sirve cualquiera: hay 5 opciones.', { a: 1, r: 'primero: 5 opciones' }],
+            ['Para trapear quedan 4, porque quien barre ya está ocupado.', { b: 1, r: 'después: 4 opciones' }],
+            ['Son decisiones seguidas, así que se multiplican con el punto, «por».', { r: '5 · 4' }],
+            ['5 por 4 son 20 maneras de repartir los dos oficios.', { r: '5 · 4 = 20 maneras' }, '$5 \\cdot 4 = 20$'],
+            ['Como nadie ocupa dos puestos, las opciones bajan de una en una.', { r: 'nadie repite: baja de a 1' }],
+          ], 'Cada puesto es una decisión; si nadie repite, el siguiente tiene una opción menos.'),
+        casillas('Entre **12** personas se eligen quien cocina y quien lava, y nadie hace las dos cosas. Completa.',
+          [['opciones para cocinar', '12'], ['opciones para lavar', '11'], ['maneras en total', '132']], ['144', '11', '132', '23', '12'],
+          'Después de elegir a quien cocina, esa persona ya no está disponible.', '$12 \\cdot 11 = 132$ maneras.')],
+    ],
+    luego: {
+      'Desde cero: ordenar en fila': [['Paso a paso: la fila completa',
+        mira('Cuando se acomodan **todas** las cosas en fila, hay tantos puestos como cosas. Llenemos **7** puestos despacio.',
+          siete, { k: 0, r: '7 cuadernos, 7 puestos', s: '' }, 172, [
+            ['Hay 7 cuadernos distintos y un estante con 7 puestos.', {}],
+            ['En el primer puesto sirven los 7; en el segundo, los 6 que quedan.', { k: 2, r: '7 y luego 6' }],
+            ['Siguen 5, 4, 3 y 2: cada puesto gasta un cuaderno.', { k: 6, r: 'baja de uno en uno' }],
+            ['En el último queda 1: solo hay una manera de llenarlo.', { k: 7, r: 'el último: 1' }],
+            ['Se multiplica por partes: 42, luego 210, 840 y 2 520.', { r: '7 · 6 = 42, 42 · 5 = 210', s: '210 · 4 = 840, 840 · 3 = 2 520' }],
+            ['Por 2 da 5 040, y multiplicar por 1 no cambia nada.', { r: '2 520 · 2 = 5 040', s: 'por 1 queda igual' }, '$2\\,520 \\cdot 2 = 5\\,040$'],
+            ['A toda esa cadena se le llama 7 factorial y se escribe 7!.', { r: '7! = 5 040', s: 'se lee «7 factorial»' }, '$7! = 5\\,040$'],
+          ], 'En una fila con todas las cosas se multiplica desde la cantidad que hay hasta llegar a 1.'),
+        enFila('**Seis** bailarines entran en fila, uno por puesto. ¿Cuántas opciones quedan en el **tercer** puesto y en el **último**?',
+          ['tercer puesto', 'último'], ['6', '1', '3', '4', '2'], ['4', '1'],
+          'Ve restando: antes del tercero ya pasaron dos bailarines.', 'Para el tercero quedan 4 y para el último, 1.')],
+      ],
+      '¿Importa el orden?': [['Paso a paso: la prueba del cambio',
+        mira('Para saber si **importa el orden** hay una prueba: arma un resultado, **cambia dos de lugar** y compara.',
+          prueba, { a: 0, b: 0, va: 0, vb: 0, r: 'cambia dos y compara' }, 220, [
+            ['Primer caso: Ana queda de presidenta y Luis de vocero.', {}],
+            ['Cambiemos: ahora preside Luis y habla Ana. Es otro resultado.', { a: 1, va: 1, r: 'otro resultado' }],
+            ['Entonces el orden importa: hay cargos o puestos distintos.', { r: 'cargos distintos: importa' }],
+            ['Segundo caso: sacas de la biblioteca un atlas y una novela. Cambiémoslos.', { r: 'ahora, los libros' }],
+            ['Te llevas exactamente los mismos libros: no pasó nada nuevo.', { b: 1, vb: 1, r: 'el mismo resultado' }],
+            ['Cuando todos cumplen el mismo papel, el orden no importa.', { r: 'mismo papel: no importa' }],
+            ['Palabras como «turno» o «puesto» avisan, pero haz siempre el cambio.', { r: 'ante la duda, cambia' }],
+          ], 'Si al cambiar dos de lugar sale algo distinto, importa; si queda igual, no importa.'),
+        toca('Toca las **dos** situaciones en que el orden **sí** importa.',
+          ['Repartir los turnos del lunes y del martes', 'Dos vecinos que cargan juntos una mesa', 'Fijar a qué pueblo se va primero y a cuál después', 'Tres colores de témpera para llevar a clase'],
+          [0, 2], 'Cambia dos de lugar en cada una y mira si alguien nota la diferencia.', 'Cambiar los turnos o el recorrido da otro resultado.')],
+      ],
+      'Con orden': [
+        ['Paso a paso: tres premios distintos',
+          mira('**Nueve** poemas compiten por tres premios distintos. Solo hay **3** puestos: no se llenan los demás.',
+            premios, { a: 0, b: 0, c: 0, r: '9 poemas, 3 premios', s: '' }, 208, [
+              ['Hay primero, segundo y tercer premio. Los otros poemas no reciben nada.', {}],
+              ['Para el primer premio sirven los 9 poemas.', { a: 1, r: '9' }],
+              ['Para el segundo quedan 8: el que ganó ya no puede repetir.', { b: 1, r: '9 · 8' }],
+              ['Para el tercero quedan 7.', { c: 1, r: '9 · 8 · 7' }],
+              ['9 por 8 son 72, y 72 por 7 son 504 maneras.', { r: '9 · 8 · 7 = 504', s: '72 · 7 = 504' }, '$9 \\cdot 8 \\cdot 7 = 504$'],
+              ['Se para en tres números porque son tres premios: no se baja hasta 1.', { s: 'tres premios, tres números' }],
+              ['Y no se divide: si dos poemas cambian de premio, el resultado es otro.', { s: 'con premios no se divide' }],
+            ], 'Con orden, multiplica tantos números como puestos haya, bajando de uno en uno.'),
+          enFila('**Seis** danzas compiten por **cuatro** premios distintos. Pon las opciones de cada premio y el total.',
+            ['1.º', '2.º', '3.º', '4.º', 'total'], ['18', '5', '360', '3', '6', '120', '4'], ['6', '5', '4', '3', '360'],
+            'Son tantos números como premios, y cada premio entregado deja una danza menos.', '$6 \\cdot 5 \\cdot 4 \\cdot 3 = 360$ maneras.')],
+        ['Paso a paso: hallar cuántos eran',
+          mira('Ahora **al revés**: se sabe cuántas maneras hay de elegir **monitor y secretario**, y falta saber cuántas personas son.',
+            buscar, { f: 0, t: 'monitor y secretario', r: '' }, 232, [
+              ['Son dos cargos distintos, así que no se divide nada.', {}],
+              ['Hay 132 maneras. El total es un número por el que le sigue hacia abajo.', { f: 1, r: 'personas · (una menos)' }],
+              ['Probemos con 10 personas: 10 por 9 son 90. Se queda corto.', { f: 2, r: 'hay que subir' }, '$10 \\cdot 9 = 90$'],
+              ['Con 11 personas: 11 por 10 son 110. Todavía falta.', { f: 3 }, '$11 \\cdot 10 = 110$'],
+              ['Con 12 personas: 12 por 11 son 132. Justo la meta.', { f: 4, r: 'son 12 personas' }, '$12 \\cdot 11 = 132$'],
+              ['La respuesta es la cantidad de personas, el número mayor de la cuenta.', { r: 'respuesta: 12' }],
+            ], 'Busca dos números seguidos que multiplicados den el total; el mayor es la cantidad de personas.'),
+          enFila('Hay **182** maneras de elegir capitán y suplente. Pon cuántas **personas** son y cuántas quedan para **suplente**.',
+            ['personas', 'para suplente'], ['12', '13', '91', '14', '180'], ['14', '13'],
+            'Prueba con números mayores que 12 y multiplica cada uno por el anterior.', '$14 \\cdot 13 = 182$.')],
+      ],
+      'Sin orden se divide': [
+        ['Paso a paso: grupos sin cargos',
+          mira('Ahora de **9** poemas se escogen **3** para publicar, **sin premios**. Se hace en tres pasos.',
+            juntar, { a: 0, b: 0, c: 0, d: 0, r: 'sin premios: el orden no importa' }, 192, [
+              ['Los tres elegidos reciben lo mismo: es un grupo sin orden.', {}],
+              ['Paso 1: cuenta como si importara el orden: 9 por 8 por 7, son 504.', { a: 1, r: 'paso 1: con orden' }, '$9 \\cdot 8 \\cdot 7 = 504$'],
+              ['Mira los poemas P, Q y R: en esa cuenta salieron en 6 órdenes.', { b: 1, r: 'paso 2: los repetidos' }],
+              ['Pero son el mismo grupo. Tres cosas se ordenan de 3 · 2 · 1 maneras.', { c: 1, r: '3 · 2 · 1 = 6' }, '$3 \\cdot 2 \\cdot 1 = 6$'],
+              ['Paso 3: como cada grupo se contó 6 veces, divide 504 entre 6.', { d: 1, r: 'paso 3: dividir' }, '$504 \\div 6 = 84$'],
+              ['Son 84 grupos. Ojo: se divide entre 6, no entre 3.', { r: 'entre 6, no entre 3' }],
+            ], 'Cuenta con orden, halla en cuántos órdenes sale un mismo grupo y divide.'),
+          enFila('De **13** láminas se escogen **2** para regalar juntas. Pon las parejas con orden, las veces que se repite cada una y los grupos.',
+            ['con orden', 'se repite', 'grupos'], ['26', '2', '312', '78', '156', '13'], ['156', '2', '78'],
+            'Dos láminas se pueden nombrar empezando por cualquiera de las dos.', '$13 \\cdot 12 = 156$ y $156 \\div 2 = 78$.')],
+        ['Paso a paso: escribir la solución',
+          mira('Una solución se escribe por renglones. Primero lee si el enunciado pide **decidir el orden** de lo que se escoge.',
+            cuadros, { k: 0, r: 'de 8 cuadros, 4 en fila', s: '' }, 172, [
+              ['De 8 cuadros se escogen 4 y se cuelgan en orden en una pared.', {}],
+              ['Como se decide qué va en cada lugar, el orden importa.', { s: 'importa: no se divide' }],
+              ['Primer renglón: para el primer lugar hay 8 opciones.', { k: 1, r: 'primer lugar: 8' }],
+              ['Segundo renglón: para los siguientes quedan 7, luego 6 y luego 5.', { k: 4, r: 'después: 7, 6 y 5' }],
+              ['Último renglón: se multiplican los cuatro y salen 1 680.', { r: '8 · 7 · 6 · 5 = 1 680' }, '$8 \\cdot 7 \\cdot 6 \\cdot 5 = 1\\,680$'],
+              ['No se divide: los mismos 4 cuadros en otro orden forman otra pared.', { s: 'otro orden, otra pared' }],
+            ], 'Si se pide el orden, escribe las opciones de cada lugar, multiplícalas y no dividas.'),
+          casillas('De **16** fotos se escogen una para la portada y otra para la contraportada. Completa.',
+            [['opciones para la portada', '16'], ['opciones para la otra', '15'], ['maneras en total', '240']], ['120', '15', '240', '16', '31'],
+            'Portada y contraportada son lugares distintos. La foto usada ya no se repite.', '$16 \\cdot 15 = 240$, sin dividir.')],
+      ],
+      'Más difícil: filas con condiciones': [['Errores que quitan puntos',
+        mira('Estos son los **cuatro errores** más comunes al contar órdenes y grupos.',
+          errores, cuatro([['sumar los puestos', 'multiplicarlos'], ['repetir a una persona', 'una opción menos'], ['dividir con cargos', 'solo si no hay orden'], ['no dividir en grupos', 'quitar repetidos']]), 196, [
+            ['Error 1: sumar las opciones de los puestos. Se multiplican.', { f1: 1 }],
+            ['Error 2: dejar que una misma persona llene dos puestos.', { f2: 1 }],
+            ['Error 3: dividir cuando hay cargos o premios distintos.', { f3: 1 }],
+            ['Error 4: contar parejas sin cargos como si hubiera orden.', { f4: 1 }],
+            ['Con 18 personas, jefe y ayudante no son 18 + 17: son 18 por 17.', {}, '$18 \\cdot 17 = 306$'],
+            ['Antes de dividir, cambia dos de lugar: si sale otra cosa, no dividas.', {}],
+          ], 'Pregunta siempre si importa el orden: de eso depende que se divida o no.'),
+        casillas('Hay **20** personas. Compara: elegir **capitán y suplente**, o elegir **dos que carguen juntos**.',
+          [['capitán y suplente', '380'], ['dos que cargan juntos', '190']], ['39', '190', '400', '380', '760'],
+          'En un caso cambiar los nombres da otro resultado; en el otro, no.', '$20 \\cdot 19 = 380$ y, sin orden, $380 \\div 2 = 190$.')],
+      ],
+    },
+    previo: {
+      'Sin orden se divide': [['Antes: veces repetidas',
+        mira('Para contar **grupos** hay que usar **÷**, que se lee «entre», y saber en cuántos órdenes sale un mismo grupo.',
+          veces, { f: 0, t: 'un mismo grupo, varios órdenes', r: '' }, 232, [
+            ['Dividir es repartir en montones iguales: 12 fichas de a 2 son 6 montones.', {}, '$12 \\div 2 = 6$'],
+            ['Una pareja, Sol y Luz, se puede nombrar de 2 maneras.', { f: 1 }, '$2 \\cdot 1 = 2$'],
+            ['Tres personas se pueden nombrar de 6 maneras distintas.', { f: 2 }, '$3 \\cdot 2 \\cdot 1 = 6$'],
+            ['Con cuatro personas ya son 24 maneras de nombrar el mismo grupo.', { f: 3 }, '$4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$'],
+            ['Si cuentas con orden, cada grupo aparece todas esas veces.', { r: 'cada grupo sale repetido' }],
+            ['Para contar grupos, divide la cuenta con orden entre las veces repetidas.', { f: 4, r: 'así quedan los grupos' }],
+          ], 'Un grupo de 2 se repite 2 veces; de 3, 6 veces; de 4, 24 veces.'),
+        casillas('Calcula cada cuenta.', [['5 · 4 · 3 · 2 · 1', '120'], ['60 ÷ 2', '30'], ['72 ÷ 6', '12']], ['30', '15', '120', '12', '66', '20'],
+          'La primera es una cadena que baja de uno en uno. Las otras reparten en montones iguales.', '120 órdenes; 60 ÷ 2 = 30 y 72 ÷ 6 = 12.')],
+      ],
+    },
+    practica: {
+      'Paso a paso: la fila completa': ['fila-factorial'],
+      'Paso a paso: la prueba del cambio': ['orden-no-importa'],
+      'Paso a paso: tres premios distintos': ['podio-puestos'],
+      'Paso a paso: hallar cuántos eran': ['cuantos-candidatos'],
+      'Paso a paso: grupos sin cargos': ['divide-ordenes'],
+      'Paso a paso: escribir la solución': ['completa-solucion'],
+      'Errores que quitan puntos': ['caza-error'],
+    },
+    cierre: 'Llenar puestos, probar si el orden importa, multiplicar bajando y dividir los grupos repetidos.',
+  });
+
+  // ============================================================================================ 3 · probabilidad simple
+  const partes = (v, K) => {
+    const n = Math.max(1, ent(v.n)), w = 280 / n;
+    let h = K.t(170, 20, 'una barra en partes iguales', 's tm');
+    for (let i = 0; i < n; i++) h += K.r(30 + i * w, 32, w - 3, 42, i < ent(v.k) ? 'fA' : 'fc', 6);
+    return h + K.t(170, 106, v.a, 'b') + K.t(170, 138, v.b, 'ta') + K.t(170, 166, v.c, 's tg');
+  };
+  const escala = (v, K) => {
+    let h = '';
+    for (let i = 0; i < 20; i++) h += K.f(v.d, K.c(44 + (i % 10) * 28, 24 + Math.floor(i / 10) * 26, 10, i < ent(v.k) ? 'fG' : 'fc'));
+    h += K.l(30, 112, 310, 112, 'gr');
+    for (let i = 0; i <= 10; i++) h += K.l(30 + i * 28, i % 5 ? 107 : 103, 30 + i * 28, i % 5 ? 117 : 121, 'lm');
+    h += K.t(30, 138, '0', '') + K.t(170, 138, '0.5', '') + K.t(310, 138, '1', '') + K.f(v.p, K.t(58, 138, '0.1', 's ta') + K.t(114, 138, '0.3', 's ta') + K.t(142, 138, '0.4', 's ta'));
+    h += K.f(v.q, K.c(30 + 280 * v.m, 112, 8, 'fF') + K.l(30 + 280 * v.m, 90, 30 + 280 * v.m, 102, 'lf gr') + K.t(30 + 280 * v.m, 84, '0.35', 's tf'));
+    return h + K.t(170, 174, v.r, 'tg');
+  };
+  const tuEscala = (v, K) => {
+    let h = K.t(170, 20, '20 canicas: 13 doradas', 'ta');
+    for (let i = 0; i < 20; i++) h += K.c(44 + (i % 10) * 28, 40 + Math.floor(i / 10) * 24, 9, i < 13 ? 'fG' : 'fc');
+    h += K.l(30, 122, 310, 122, 'gr');
+    for (let i = 0; i <= 20; i++) h += K.l(30 + i * 14, i % 2 ? 119 : 115, 30 + i * 14, i % 2 ? 125 : 129, 'lm');
+    h += K.t(30, 152, '0', '') + K.t(170, 152, '0.5', '') + K.t(310, 152, '1', '');
+    return h + K.t(170, 180, `tu punto: ${Math.round(v.x * 100) / 100}`, 's tg');
+  };
+  const dosUrnas = (v, K) => {
+    const n = ent(v.n);
+    let h = K.f(v.a, K.t(170, 18, 'urna A: 4 naranjas de 16', 's'));
+    for (let i = 0; i < 16; i++) h += K.f(v.a, K.c(40 + (i % 8) * 37, 36 + Math.floor(i / 8) * 22, 9, i < 4 ? 'ff' : 'fo'));
+    h += K.l(20, 76, 320, 76, 'lm d') + K.f(v.b, K.t(170, 94, `urna B: ${n} bolas`, 's'));
+    for (let i = 0; i < n; i++) h += K.f(v.b, K.c(40 + (i % 8) * 37, 112 + Math.floor(i / 8) * 22, 9, i < 6 ? 'ff' : 'fo'));
+    return h + K.t(170, 196, v.r, 'tg');
+  };
+  const tuUrnas = (v, K) => {
+    let h = K.t(170, 18, 'urna A: 5 naranjas de 8', 's');
+    for (let i = 0; i < 8; i++) h += K.c(40 + i * 37, 38, 10, i < 5 ? 'ff' : 'fo');
+    h += K.l(20, 58, 320, 58, 'lm d') + K.t(170, 78, 'urna B: 10 naranjas y tus verdes', 's');
+    for (let i = 0; i < 10 + ent(v.g); i++) h += K.c(40 + (i % 8) * 37, 98 + Math.floor(i / 8) * 24, 10, i < 10 ? 'ff' : 'fo');
+    return h;
+  };
+  const doce = (v, K) => {
+    let h = '';
+    for (let i = 0; i < 12; i++) {
+      const n = i + 1, x = 22 + (i % 6) * 50, y = 22 + Math.floor(i / 6) * 44;
+      const on = Math.max(n % 2 === 0 ? v.p : 0, n % 4 === 0 ? v.m : 0, v.todas, n > 9 ? v.g : 0);
+      h += caja(K, x, y, 44, 36, n, 'fc') + K.f(on, caja(K, x, y, 44, 36, n, 'fa'));
+    }
+    return h + K.t(170, 134, v.r, '') + K.t(170, 162, v.s, 's tg');
+  };
+  const dados = (v, K) => {
+    let h = K.t(152, 16, 'filas: dado 1, columnas: dado 2', 's tm');
+    for (let a = 1; a <= 6; a++) {
+      h += K.t(92 + (a - 1) * 24, 36, a, 's tg') + K.t(66, 56 + (a - 1) * 24, a, 's ta');
+      for (let b = 1; b <= 6; b++) {
+        const x = 80 + (b - 1) * 24, y = 41 + (a - 1) * 24, s = a + b;
+        const on = Math.max((a === 2 && b === 4) || (a === 4 && b === 2) ? v.par : 0, s === 6 ? v.s6 : 0, s === 11 ? v.s11 : 0, a > 4 && b > 4 ? v.g : 0);
+        h += K.r(x, y, 22, 20, 'fc', 4) + K.f(on, K.r(x, y, 22, 20, 'fA', 4)) + (a === 3 && b === 3 ? K.f(v.t3, K.r(x, y, 22, 20, 'fG', 4)) : '');
+      }
+    }
+    h += K.f(v.s6, K.t(282, 74, 'suma 6: 5', 's ta')) + K.f(v.s11, K.t(282, 104, 'suma 11: 2', 's tf')) + K.f(v.g, K.t(282, 134, 'ambos 5 o 6: 4', 's tg'));
+    return h + K.t(170, 208, v.r, 'tg');
+  };
+  const completa = (v, K) => {
+    const w = 280 * v.a;
+    let h = K.r(30, 40, 280, 48, 'fc', 8);
+    for (let i = 1; i < 8; i++) h += K.f(v.u, K.l(30 + i * 35, 40, 30 + i * 35, 88, 'lm'));
+    h += K.r(30, 40, w, 48, 'fg', 8) + K.t(30 + w / 2, 112, v.x, 's tg') + K.t(30 + w + (280 - w) / 2, 28, v.y, 's ta');
+    return h + K.t(170, 144, v.r, 'b') + K.t(170, 172, v.s, 's tm');
+  };
+  const quince = (v, K) => {
+    let h = '';
+    for (let i = 0; i < 15; i++) {
+      const x = 82 + (i % 5) * 44, y = 26 + Math.floor(i / 5) * 30;
+      h += K.c(x, y, 11, i < 9 ? 'fa' : i < 13 ? 'ff' : 'fG') + (i < 9 ? K.f(v.x, K.l(x - 12, y + 12, x + 12, y - 12, 'lf gr')) : '');
+    }
+    return h + K.t(170, 132, v.a, '') + K.t(170, 160, v.b, 'ta') + K.t(170, 188, v.c, 'tg');
+  };
+  const comparar = (v, K) => {
+    const n = Math.max(5, ent(v.n)), k = Math.round(n * 0.6);
+    let h = K.t(170, 20, `urna A: ${k} doradas de ${n}`, 's');
+    for (let i = 0; i < n; i++) h += K.r(30 + i * 280 / n, 30, 280 / n - 2, 30, i < k ? 'fG' : 'fc', 3);
+    h += K.f(v.b, K.t(170, 86, 'urna B: 13 doradas de 20', 's'));
+    for (let i = 0; i < 20; i++) h += K.f(v.b, K.r(30 + i * 14, 96, 12, 30, i < 13 ? 'fG' : 'fc', 3));
+    return h + K.t(170, 154, v.r, 'b') + K.t(170, 182, v.s, 's tg');
+  };
+
+  xpDetalla('icf-ma-azar-3', {
+    antes: [
+      ['Desde cero: partes de un total',
+        mira('Empecemos desde cero. Para medir qué tan fácil es algo se usan **partes de un total**: fracciones, decimales y porcentajes.',
+          partes, { n: 4, k: 0, a: '4 partes iguales', b: '', c: '' }, 180, [
+            ['Una barra se corta en 4 partes del mismo tamaño: ese es el total.', {}],
+            ['Si pintas 3 de las 4, tienes la fracción 3/4, «tres de cuatro».', { k: 3, a: '3/4', b: '3 de 4' }, '$\\tfrac34$'],
+            ['Arriba van las partes pintadas y abajo todas las partes. La raya es «entre».', { b: 'arriba pintadas, abajo todas', c: '3/4 es 3 ÷ 4' }],
+            ['Al dividir 3 entre 4 sale 0.75: es el decimal de la misma parte.', { a: '3 ÷ 4 = 0.75', b: 'decimal', c: 'el punto separa las partes' }, '$3 \\div 4 = 0.75$'],
+            ['Multiplicado por 100 es el porcentaje: 75 %, o sea 75 de cada 100.', { a: '75 %', b: '75 de cada 100', c: '0.75 · 100 = 75' }, '$0.75 \\cdot 100 = 75$'],
+            ['Si cortas cada parte en dos, ves 6/8: la zona pintada es la misma.', { n: 8, k: 6, a: '6/8 = 3/4', b: 'la misma parte', c: '' }],
+            ['Simplificar es dividir arriba y abajo entre el mismo número: aquí, 2.', { c: 'simplificar: ambos ÷ 2' }, '$\\tfrac68 = \\tfrac34$'],
+          ], 'Una misma parte se escribe como fracción, como decimal o como porcentaje.'),
+        casillas('Escribe la misma parte de otras formas.', [['7 ÷ 10', '0.7'], ['0.7 en porcentaje', '70 %'], ['10/16 simplificada', '5/8']], ['70 %', '7 %', '0.7', '5/8', '1.7', '4/8'],
+          'Divide para el decimal, multiplica por 100 para el porcentaje y reparte arriba y abajo para simplificar.', '0.7 es 70 %, y 10/16 entre 2 es 5/8.')],
+    ],
+    luego: {
+      'Favorables entre posibles': [
+        ['Paso a paso: la escala de 0 a 1',
+          mira('La probabilidad se puede marcar en una **escala**: una recta que va de **0** a **1** partida en pasos iguales.',
+            escala, { d: 0, k: 0, p: 0, q: 0, m: 0, r: 'una recta de 0 a 1' }, 190, [
+              ['En la punta izquierda está el 0 y en la derecha el 1.', {}],
+              ['La recta tiene 10 pasos iguales y cada paso vale 0.1.', { p: 1, r: 'cada paso: 0.1' }],
+              ['Una caja tiene 20 fichas y 7 son doradas: 7 favorables de 20.', { d: 1, k: 7, r: '7 de 20' }, '$\\tfrac{7}{20}$'],
+              ['Para ponerla en la recta se divide 7 entre 20: sale 0.35.', { r: '7 ÷ 20 = 0.35' }, '$7 \\div 20 = 0.35$'],
+              ['0.35 queda justo a la mitad entre 0.3 y 0.4.', { q: 1, m: 0.35, r: 'entre 0.3 y 0.4' }],
+              ['Está antes de 0.5: sacar dorada es menos fácil que no sacarla.', { r: 'menos de la mitad' }],
+            ], 'Divide favorables entre posibles y busca ese decimal en la recta de 0 a 1.'),
+          xpHaz('dibujo', 'En una bolsa hay **20** canicas y **13** son doradas. Arrastra el punto hasta la probabilidad de sacar **dorada**.',
+            { dib: tuEscala, v: { x: 0 }, metas: { x: 0.65 }, alto: 196,
+              manijas: [{ k: 'x', min: 0, max: 1, paso: 0.05, r: 10, en: v => [30 + 280 * v.x, 122], de: x => (x - 30) / 280 }],
+              pista: 'Divide las doradas entre todas las canicas y busca ese decimal en la recta.' },
+            '13 ÷ 20 = 0.65, un poco más de la mitad.')],
+        ['Paso a paso: dos urnas parejas',
+          mira('Una **urna** es una caja de la que se saca una bola sin mirar. Dos son **igual de probables** si la parte naranja es igual.',
+            dosUrnas, { a: 0, b: 0, n: 6, r: '«igual de probable»' }, 210, [
+              ['«Igual de probable» quiere decir que las dos urnas dan la misma fracción.', {}],
+              ['La urna A tiene 4 naranjas entre 16 bolas, y simplificando es 1/4.', { a: 1, r: '4/16 = 1/4' }, '$\\tfrac{4}{16} = \\tfrac14$'],
+              ['O sea que, de cada cuatro bolas, una es naranja.', { r: 'una de cada cuatro' }],
+              ['La urna B solo tiene sus 6 naranjas. Deben ser la cuarta parte.', { b: 1, r: '6 deben ser 1/4' }],
+              ['Si 6 es un cuarto, el total son cuatro veces 6: 24 bolas.', { n: 24, r: '6 · 4 = 24 bolas' }, '$6 \\cdot 4 = 24$'],
+              ['Las 24 incluyen las naranjas, así que las verdes son 24 − 6 = 18.', { r: 'verdes: 24 − 6 = 18' }, '$24 - 6 = 18$'],
+              ['Comprueba: 6 de 24 también es 1/4. Las dos urnas quedan parejas.', { r: '6/24 = 1/4' }, '$\\tfrac{6}{24} = \\tfrac14$'],
+            ], 'Halla la fracción de la primera urna, busca el total de la otra y resta las que ya había.'),
+          xpHaz('dibujo', 'La urna A tiene **5** naranjas de **8** bolas. Ponle **verdes** a la B, que tiene **10** naranjas, hasta que queden parejas.',
+            { dib: tuUrnas, v: { g: 0 }, metas: { g: 6 }, alto: 204, manijas: [{ k: 'g', min: 0, max: 12, paso: 1, et: 'verdes en B' }],
+              pista: 'Las naranjas de B son el doble que las de A. Piensa cuántas bolas debe tener B en total.' },
+            '10 de 16 es lo mismo que 5 de 8: van 6 verdes.')],
+      ],
+      'De 0 a 1': [['Paso a paso: tarjetas numeradas',
+        mira('Con tarjetas numeradas hay que saber qué es **par**, **impar**, **múltiplo**, **mayor que** y **menor que**.',
+          doce, { p: 0, m: 0, todas: 0, g: 0, r: 'tarjetas del 1 al 12', s: '12 casos posibles' }, 176, [
+            ['Se saca una tarjeta entre 12, todas igual de fáciles de salir.', {}],
+            ['Par es el que se reparte en dos sin que sobre; impar, el que deja 1.', { p: 1, r: 'pares: 2, 4, 6, 8, 10, 12', s: 'los demás son impares' }],
+            ['Múltiplo de 4 es lo que sale al contar de 4 en 4.', { p: 0, m: 1, r: 'múltiplos de 4: 4, 8, 12', s: 'contar de 4 en 4' }],
+            ['Sirven 3 de 12: la probabilidad es 3/12, que es 1/4.', { s: '3/12 = 1/4' }, '$\\tfrac{3}{12} = \\tfrac14$'],
+            ['Que salga el 15 no lo cumple ninguna: 0 de 12 es 0, algo imposible.', { m: 0, r: 'el 15: ninguna', s: '0/12 = 0' }],
+            ['«Menor que 20» lo cumplen todas: 12 de 12 es 1, algo seguro.', { todas: 1, r: 'menor que 20: todas', s: '12/12 = 1' }],
+            ['«Mayor que 9» no incluye al 9: sirven solo el 10, el 11 y el 12.', { todas: 0, g: 1, r: 'mayor que 9: 10, 11 y 12', s: '3 de 12' }],
+          ], 'Marca las tarjetas que cumplen, cuéntalas y divide entre todas.'),
+        enFila('Tarjetas del **1 al 8**. Pon la probabilidad de **múltiplo de 5**, de **menor que 4** y de que sea **del 1 al 8**.',
+          ['múltiplo de 5', 'menor que 4', 'del 1 al 8'], ['4/8', '1', '3/8', '0', '1/8', '5'], ['1/8', '3/8', '1'],
+          'Escribe los números del 1 al 8 y marca los que cumplen cada condición. El 4 no es menor que 4.', 'Sirve el 5; luego 1, 2 y 3; y al final las ocho.')],
+      ],
+      'Lo contrario y dos dados': [
+        ['Paso a paso: la tabla de dos dados',
+          mira('Con **dos dados** conviene una tabla. La pareja **(2, 4)** quiere decir 2 en el primer dado y 4 en el segundo.',
+            dados, { par: 0, s6: 0, t3: 0, s11: 0, g: 0, r: 'cada casilla es una pareja' }, 222, [
+              ['La tabla tiene 6 filas y 6 columnas: 36 parejas, todas igual de fáciles.', {}, '$6 \\cdot 6 = 36$'],
+              ['(2, 4) y (4, 2) caen en casillas distintas: cuentan por separado.', { par: 1, r: '(2, 4) y (4, 2): dos casos' }],
+              ['Para que sumen 6: (1, 5), (2, 4), (3, 3), (4, 2) y (5, 1).', { par: 0, s6: 1, r: 'suma 6: 5 parejas' }],
+              ['La pareja doble (3, 3) tiene una sola casilla: se cuenta una vez.', { t3: 1, r: '(3, 3) una sola vez' }],
+              ['Para que sumen 11 solo sirven (5, 6) y (6, 5): son 2 de 36.', { s6: 0, t3: 0, s11: 1, r: 'suma 11: 2 de 36' }],
+              ['Los dos dados con 5 o 6: dos opciones en cada uno, 4 parejas.', { s11: 0, g: 1, r: '2 · 2 = 4 parejas' }, '$2 \\cdot 2 = 4$'],
+              ['La probabilidad siempre va sobre las 36 parejas, como 4/36.', { r: 'favorables sobre 36' }, '$\\tfrac{4}{36}$'],
+            ], 'Cuenta las casillas que cumplen y escribe ese número sobre 36.'),
+          xpHaz('rejilla', 'Toca **todas** las parejas en que los dos dados **suman 8**. Filas: primer dado; columnas: segundo.',
+            { f: 6, c: 6, cw: 40, ch: 30, izq: 40, filas: ['1', '2', '3', '4', '5', '6'], cols: ['1', '2', '3', '4', '5', '6'], meta: [11, 16, 21, 26, 31], unoAUno: true,
+              pista: 'Recorre el primer dado del 1 al 6 y pregunta qué le falta para 8. La pareja volteada es otra.' },
+            'Son (2, 6), (3, 5), (4, 4), (5, 3) y (6, 2): 5 de 36.')],
+        ['Paso a paso: lo que falta',
+          mira('Algo **pasa** o **no pasa**. Las dos probabilidades juntas son **todo**: 1, o también 100 %.',
+            completa, { a: 0, u: 0, x: '', y: '', r: 'todo es 1', s: '' }, 188, [
+              ['La barra entera es todo lo que puede ocurrir.', {}],
+              ['Ese todo se escribe 1, o 8/8 si hay ocho partes, o 100 %.', { u: 1, r: '1 = 8/8 = 100 %' }],
+              ['Si graniza con 3/8, no graniza con lo que falta: 5/8.', { a: 0.375, x: 'sí: 3/8', y: 'no: 5/8', r: '8/8 − 3/8 = 5/8' }, '$1 - \\tfrac38 = \\tfrac58$'],
+              ['Si un tiro entra con 70 %, falla con 100 % menos 70 %: 30 %.', { u: 0, a: 0.7, x: 'entra: 70 %', y: 'falla: 30 %', r: '100 % − 70 % = 30 %' }],
+              ['Lo contrario de «todos llegan» es «alguno no llega», no «nadie llega».', { r: 'todos / alguno no', s: 'son contrarios' }],
+              ['Lo contrario de «ninguno» es «al menos uno». Si ninguno es 4/11, falta 7/11.', { a: 0.36, x: 'ninguno: 4/11', y: 'al menos uno: 7/11', r: '11/11 − 4/11 = 7/11', s: '' }, '$1 - \\tfrac{4}{11} = \\tfrac{7}{11}$'],
+            ], 'La probabilidad de lo contrario es 1 menos la que ya conoces, o 100 % menos ella.'),
+          casillas('Pon en cada renglón la probabilidad de lo **contrario**.',
+            [['si pasa 4/7, no pasa', '3/7'], ['si acierta 65 %, falla', '35 %'], ['ninguno 5/12, alguno', '7/12']], ['35 %', '7/4', '3/7', '5/12', '7/12', '45 %'],
+            'Piensa cuánto le falta a cada una para completar el todo.', '$\\tfrac77 - \\tfrac47$, 100 % − 65 % y $\\tfrac{12}{12} - \\tfrac{5}{12}$.')],
+        ['Paso a paso: sumar los que sirven',
+          mira('Cuando sirven **varias clases** a la vez, se resuelve en tres renglones: el **total**, los que **sirven** y la **fracción**.',
+            quince, { x: 0, a: '', b: '', c: '' }, 202, [
+              ['Una caja tiene 9 canicas azules, 4 naranjas y 2 doradas.', {}],
+              ['Renglón 1, el total: 9 más 4 más 2 son 15 canicas.', { a: '9 + 4 + 2 = 15' }, '$9 + 4 + 2 = 15$'],
+              ['Piden naranja o dorada: las azules no sirven.', { x: 1, b: 'sirven naranjas o doradas' }],
+              ['Renglón 2: sirven 4 naranjas más 2 doradas, que son 6.', { b: 'sirven: 4 + 2 = 6' }, '$4 + 2 = 6$'],
+              ['Renglón 3: la probabilidad es 6 de 15.', { c: '6/15' }, '$\\tfrac{6}{15}$'],
+              ['6 y 15 se pueden dividir entre 3: queda 2/5.', { c: '6/15 = 2/5' }, '$\\tfrac{6}{15} = \\tfrac25$'],
+              ['«Que no sea azul» pide lo mismo. Revisa: 15/15 menos 9/15 da 6/15.', { b: '15/15 − 9/15 = 6/15' }],
+            ], 'Suma el total, suma las clases que sirven, divide y simplifica.'),
+          casillas('Hay **7** galletas de avena, **8** de coco y **5** de limón. Se quiere una **de coco o de limón**. Completa.',
+            [['total de galletas', '20'], ['las que sirven', '13'], ['probabilidad', '13/20']], ['13', '7/20', '20', '13/20', '8', '15'],
+            'Junta las tres clases para el total y solo las dos que se nombran para las que sirven.', '8 + 5 = 13, así que es 13 de 20.')],
+      ],
+      'Más difícil: casos igual de probables': [
+        ['Paso a paso: comparar dos urnas',
+          mira('¿En cuál urna es **más fácil** sacar dorada? No se decide contando doradas, sino comparando **qué parte** son.',
+            comparar, { n: 5, b: 0, r: '¿cuál conviene?', s: '' }, 196, [
+              ['La urna A tiene 3 doradas de 5 bolas.', {}],
+              ['La urna B tiene 13 doradas de 20 bolas.', { b: 1, r: 'A: 3/5 y B: 13/20' }],
+              ['Contar doradas no basta, porque las urnas tienen distinto tamaño.', { r: 'distinto tamaño' }],
+              ['Para compararlas se ponen sobre el mismo total: A pasa a 20 partes.', { n: 20, r: '3/5 = 12/20', s: 'arriba y abajo por 4' }, '$\\tfrac35 = \\tfrac{12}{20}$'],
+              ['Ahora es fácil: 13 de 20 es un poco más que 12 de 20.', { r: '13/20 es mayor que 12/20', s: 'conviene B' }],
+              ['Con decimales sale igual: A es 0.6 y B es 0.65.', { r: '0.6 contra 0.65', s: 'conviene B' }, '$0.6 \\quad 0.65$'],
+            ], 'Compara fracciones con el mismo total, o como decimales: gana la mayor.'),
+          toca('Premio en la rifa A: **2** de 5 sobres. En la B: **5** de 10. En la C: **9** de 20. Subraya en cuál conviene sacar.',
+            ['En la A', 'En la B', 'En la C', 'Da lo mismo en cualquiera'],
+            [1], 'Escribe las tres rifas con el mismo número abajo antes de comparar.', 'Sobre 20 son 8, 10 y 9: gana la B.')],
+        ['Errores que quitan puntos',
+          mira('Estos son los **cuatro errores** más comunes en probabilidad.',
+            errores, cuatro([['contar favorables', 'comparar fracciones'], ['dividir entre las otras', 'dividir entre todas'], ['dar más que 1', 'quedar entre 0 y 1'], ['creer que «ya toca»', 'cada vez empieza igual']]), 196, [
+              ['Error 1: escoger la urna con más doradas sin mirar cuántas bolas tiene.', { f1: 1 }],
+              ['Error 2: con 3 doradas y 7 azules, dorada es 3/10, no 3/7.', { f2: 1 }, '$\\tfrac{3}{10}$'],
+              ['Error 3: responder 10/3. Una probabilidad nunca pasa de 1.', { f3: 1 }],
+              ['Error 4: pensar que, tras varios sellos, la cara «ya tiene que salir».', { f4: 1 }],
+              ['Antes de marcar, pregunta: ¿cuál es el total?, ¿cuáles sirven?', {}],
+              ['Si te dan fracciones, compáralas con el mismo total o como decimales.', {}],
+            ], 'Total de casos abajo, resultado entre 0 y 1 y comparación por la parte, no por la cantidad.'),
+          casillas('Una bolsa tiene **2** fichas doradas y **6** azules. Completa.',
+            [['sacar dorada', '1/4'], ['que no sea dorada', '3/4'], ['¿puede valer 5/4?', 'no']], ['3/4', 'sí', '1/3', '1/4', 'no'],
+            'El total incluye los dos colores. Una probabilidad tiene un tope.', '2 de 8 es 1/4; lo contrario, 3/4; y nada pasa de 1.')],
+      ],
+    },
+    practica: {
+      'Paso a paso: la escala de 0 a 1': ['punto-escala'],
+      'Paso a paso: dos urnas parejas': ['iguala-urnas'],
+      'Paso a paso: tarjetas numeradas': ['cero-a-uno'],
+      'Paso a paso: la tabla de dos dados': ['cuantas-parejas'],
+      'Paso a paso: lo que falta': ['lo-que-falta'],
+      'Paso a paso: sumar los que sirven': ['completa-solucion'],
+      'Errores que quitan puntos': ['caza-error'],
+    },
+    cierre: 'Contar favorables y posibles, marcar de 0 a 1, usar la tabla de dados, restar lo contrario y comparar partes.',
+  });
+
+  // ============================================================================================ 4 · tablas y eventos dependientes
+  const cuadrito = (v, K) => {
+    let h = '';
+    for (let i = 0; i < 3; i++) h += K.f(v.t, K.r(90 + i * 54, 40, 50, 60, i < 2 ? 'fa' : 'fc', 5));
+    for (let f = 0; f < 2; f++) for (let c = 0; c < 4; c++) {
+      const x = 90 + c * 40, y = 28 + f * 42;
+      h += K.f(v.g, K.r(x, y, 38, 40, 'fc', 5)) + (c < 3 ? K.f(v.a, K.r(x, y, 38, 40, 'fa', 5)) : '');
+      h += (c < 3 && !f ? K.f(v.b, K.r(x, y, 38, 40, 'fG', 5)) : '') + (c === 3 || f ? K.f(v.c, K.r(x, y, 38, 40, 'ff', 5)) : '');
+    }
+    return h + K.t(170, 142, v.r, 'b') + K.t(170, 170, v.s, 's tg');
+  };
+  const gorras = (v, K) => {
+    let h = K.t(20, 20, 'niñas: 28 (con gorra: 12)', 's', 'start') + K.t(20, 82, 'niños: 20 (con gorra: 6)', 's', 'start');
+    h += K.r(20, 28, 196, 32, 'fc', 6) + K.r(20, 90, 140, 32, 'fc', 6);
+    h += K.f(v.m, K.r(20, 90, 140, 32, 'fa', 6)) + K.f(v.g, K.r(20, 28, 84, 32, 'fG', 6) + K.r(20, 90, 42, 32, 'fG', 6));
+    h += K.f(v.s, K.r(104, 28, 112, 32, 'ff', 6) + K.r(62, 90, 98, 32, 'ff', 6)) + K.f(v.h, K.r(104, 28, 112, 32, 'ff', 6));
+    h += K.l(104, 28, 104, 60, 'lm') + K.l(62, 90, 62, 122, 'lm');
+    return h + K.t(170, 156, v.r, 'b') + K.t(170, 186, v.t, 's tg');
+  };
+  const arbol = (v, K) => {
+    let h = K.f(v.a, K.l(30, 112, 130, 58, 'la gr') + K.l(30, 112, 130, 166, 'lg gr') + K.t(68, 72, '6/9', '') + K.t(68, 162, '3/9', ''));
+    h += K.f(v.b, K.l(130, 58, 250, 32, 'la') + K.l(130, 58, 250, 84, 'lg') + K.t(184, 34, '5/8', '') + K.t(184, 90, '3/8', '') + K.c(250, 32, 9, 'fA') + K.c(250, 84, 9, 'fG') + K.t(266, 37, 'azul', 's', 'start') + K.t(266, 89, 'dorada', 's', 'start'));
+    h += K.f(v.c, K.l(130, 166, 250, 140, 'la') + K.l(130, 166, 250, 192, 'lg') + K.t(184, 142, '6/8', '') + K.t(184, 198, '2/8', '') + K.c(250, 140, 9, 'fA') + K.c(250, 192, 9, 'fG') + K.t(266, 145, 'azul', 's', 'start') + K.t(266, 197, 'dorada', 's', 'start'));
+    h += K.c(30, 112, 8, 'fk') + K.f(v.a, K.c(130, 58, 11, 'fA') + K.c(130, 166, 11, 'fG'));
+    return h + K.t(170, 224, v.r, 'tg');
+  };
+  const sacar = (v, K) => {
+    let h = K.t(170, 18, '3 doradas y 5 azules', 's tm');
+    for (let i = 0; i < 8; i++) {
+      const x = 65 + i * 30, sale = i === 0 ? clip(v.q) : 0;
+      h += K.f(sale, K.c(x, 40, 11, 'fn d')) + K.c(x, mez(40, 82, sale), 11, i < 3 ? 'fG' : 'fa');
+    }
+    h += K.f(v.q, K.t(120, 87, 'se queda afuera', 's tf', 'start')) + K.f(v.d, K.t(170, 87, 'vuelve a la bolsa', 's to'));
+    return h + K.t(170, 120, v.a, '') + K.t(170, 150, v.b, 'b') + K.t(170, 180, v.r, 's tg');
+  };
+  const dosLados = (v, K) => {
+    let h = K.t(87, 20, 'no cambia', 's to') + K.t(253, 20, 'sí cambia', 's tf') + K.l(170, 28, 170, 118, 'lm d');
+    h += K.f(v.a, caja(K, 6, 32, 156, 36, 'un dado, dos veces', 'fo', 's')) + K.f(v.b, caja(K, 178, 32, 156, 36, 'dos monitores', 'ff', 's'));
+    h += K.f(v.c, caja(K, 6, 78, 156, 36, 'papelito que regresa', 'fo', 's')) + K.f(v.d, caja(K, 178, 78, 156, 36, 'dos galletas comidas', 'ff', 's'));
+    return h + K.t(170, 148, v.r, '') + K.t(170, 176, v.s, 's tg');
+  };
+  const aro = (v, K) => {
+    let h = K.t(130, 20, 'Ana sí', 's ta') + K.t(210, 20, 'Ana no: 3/4', 's tm') + K.t(100, 63, 'Beto sí', 's tg', 'end') + K.t(100, 135, 'Beto no: 3/5', 's tm', 'end');
+    for (let f = 0; f < 5; f++) for (let c = 0; c < 4; c++) {
+      const x = 110 + c * 40, y = 30 + f * 28, ninguno = c > 0 && f > 1;
+      h += K.r(x, y, 38, 26, 'fc', 4) + (c === 0 ? K.f(v.a, K.r(x, y, 38, 26, 'fa', 4)) : '') + (f < 2 ? K.f(v.b, K.r(x, y, 38, 26, 'fG', 4)) : '');
+      h += ninguno ? K.f(v.n, K.r(x, y, 38, 26, 'ff', 4)) : K.f(v.al, K.r(x, y, 38, 26, 'fo', 4));
+    }
+    return h + K.t(170, 196, v.r, 'b') + K.t(170, 224, v.s, 's tg');
+  };
+  const club = (v, K) => {
+    let h = K.t(20, 20, 'mujeres: 14', 's', 'start') + K.t(20, 76, 'hombres: 16', 's', 'start');
+    [[14, 6, 28], [16, 4, 84]].forEach(([n, a, y], f) => {
+      for (let i = 0; i < n; i++) {
+        const x = 20 + i * 19;
+        h += K.r(x, y, 16, 24, 'fc', 4) + (i < a ? K.f(v.a, K.r(x, y, 16, 24, 'fG', 4)) : K.f(f ? v.no : Math.max(v.no, v.m), K.r(x, y, 16, 24, !f && v.m > 0.5 ? 'fo' : 'fa', 4)));
+      }
+    });
+    h += K.f(v.a, K.t(320, 20, 'dorado: juega ajedrez', 's tg', 'end'));
+    return h + K.t(170, 144, v.r, 'b') + K.t(170, 174, v.s, 's tg');
+  };
+
+  xpDetalla('icf-ma-azar-4', {
+    antes: [
+      ['Desde cero: partes de partes',
+        mira('Empecemos desde cero. En este tema se usan **fracciones**: hay que saber **multiplicarlas**, **simplificarlas** y restarlas de 1.',
+          cuadrito, { t: 1, g: 0, a: 0, b: 0, c: 0, r: '2/3', s: 'de 3 partes iguales, 2' }, 180, [
+            ['La fracción 2/3 dice: de 3 partes iguales, toma 2.', {}],
+            ['Ahora un cuadro de 8 partes con 3 de sus 4 columnas pintadas: es 3/4.', { t: 0, g: 1, a: 1, r: '3/4', s: '3 de 4 columnas' }],
+            ['La mitad de esos 3/4 es la fila de arriba de lo pintado.', { b: 1, r: '1/2 de 3/4', s: '«de» se vuelve «por»' }],
+            ['Se multiplica arriba con arriba y abajo con abajo: quedan 3 de 8.', { r: '1/2 · 3/4 = 3/8', s: '1 · 3 = 3 y 2 · 4 = 8' }, '$\\tfrac12 \\cdot \\tfrac34 = \\tfrac38$'],
+            ['El todo es 1, aquí 8/8. Lo que no es esa parte son 5/8.', { c: 1, r: '1 − 3/8 = 5/8', s: 'lo que falta para el todo' }, '$1 - \\tfrac38 = \\tfrac58$'],
+            ['Simplificar es dividir arriba y abajo entre lo mismo: 8/14 es 4/7.', { r: '8/14 = 4/7', s: 'los dos entre 2' }, '$\\tfrac{8}{14} = \\tfrac47$'],
+            ['«Entre los de la noche» quiere decir que abajo van solo los de la noche.', { r: 'entre los de noche', s: 'cambia el número de abajo' }],
+          ], 'Para multiplicar fracciones, arriba con arriba y abajo con abajo; para lo contrario, resta de 1.'),
+        casillas('Calcula cada resultado.', [['2/3 · 4/7', '8/21'], ['6/21 simplificada', '2/7'], ['1 − 4/9', '5/9']], ['5/9', '6/10', '8/21', '2/7', '4/9', '3/7'],
+          'Multiplica de frente, divide los dos números entre 3 y piensa el 1 como nueve novenos.', '$\\tfrac{2 \\cdot 4}{3 \\cdot 7} = \\tfrac{8}{21}$, $\\tfrac27$ y $\\tfrac59$.')],
+    ],
+    luego: {
+      '¿Sobre quiénes?': [['Paso a paso: escoger entre todos',
+        mira('Si la persona se escoge **entre todas**, abajo de la fracción va **todo el grupo**, aunque preguntes por una parte pequeña.',
+          gorras, { m: 0, g: 0, s: 0, h: 0, r: '28 + 20 = 48', t: 'personas en total' }, 198, [
+            ['Hay 28 niñas y 20 niños: en total, 48 personas.', {}, '$28 + 20 = 48$'],
+            ['Usan gorra 12 niñas y 6 niños. Se escoge una persona entre todas.', { g: 1, r: 'abajo siempre 48' }],
+            ['Que sea niño: 20 de 48. Dividiendo los dos entre 4 queda 5/12.', { g: 0, m: 1, r: '20/48 = 5/12', t: 'niño' }, '$\\tfrac{20}{48} = \\tfrac{5}{12}$'],
+            ['Que no use gorra: usan 12 más 6, o sea 18; no usan 48 menos 18.', { m: 0, s: 1, r: '48 − 18 = 30', t: 'sin gorra, de los dos grupos' }, '$48 - 18 = 30$'],
+            ['Entonces es 30 de 48, que dividiendo entre 6 queda 5/8.', { r: '30/48 = 5/8', t: 'sin gorra' }, '$\\tfrac{30}{48} = \\tfrac58$'],
+            ['Niña sin gorra: de las 28 niñas quita las 12 que sí usan. Quedan 16.', { s: 0, h: 1, r: '28 − 12 = 16', t: 'niña sin gorra' }, '$28 - 12 = 16$'],
+            ['Es 16 de 48, o sea 1/3: abajo siguen las 48 personas.', { r: '16/48 = 1/3', t: 'niña sin gorra' }, '$\\tfrac{16}{48} = \\tfrac13$'],
+          ], 'Cuenta quiénes cumplen, sumando o restando grupos, y divide entre todas las personas.'),
+        enFila('Hay **15** mujeres y **25** hombres. Van en bici **5** mujeres y **9** hombres. Escoge **entre todos** y completa.',
+          ['mujer', 'sin bici', 'mujer en bici'], ['1/3', '1/8', '3/8', '3/5', '13/20', '7/20'], ['3/8', '13/20', '1/8'],
+          'Suma primero a todas las personas. «Sin bici» son todas menos las que sí van en bici.', '15/40, 26/40 y 5/40, simplificadas.')],
+      ],
+      'Con o sin devolver': [
+        ['Paso a paso: el árbol de la bolsa',
+          mira('Un **árbol** dibuja dos pasos seguidos: cada **rama** es algo que puede salir y lleva escrita su probabilidad.',
+            arbol, { a: 0, b: 0, c: 0, r: '6 azules y 3 doradas' }, 236, [
+              ['La bolsa tiene 6 bolas azules y 3 doradas. Se sacan dos sin devolver.', {}],
+              ['Primera rama: azul con 6 de 9 y dorada con 3 de 9.', { a: 1, r: 'primera vez: sobre 9' }],
+              ['Si salió azul, quedan 5 azules y 3 doradas: 8 bolas.', { r: 'tras azul quedan 8' }],
+              ['Desde ahí, azul vale 5/8 y dorada 3/8.', { b: 1, r: 'tras azul: 5/8 y 3/8' }],
+              ['Si en cambio salió dorada, quedan 6 azules y 2 doradas: otra vez 8.', { r: 'tras dorada quedan 8' }],
+              ['Desde esa rama, azul vale 6/8 y dorada 2/8.', { c: 1, r: 'tras dorada: 6/8 y 2/8' }],
+              ['Revisa: las dos ramas que salen de un mismo punto suman 1.', { r: '5/8 + 3/8 = 8/8 = 1' }, '$\\tfrac58 + \\tfrac38 = 1$'],
+            ], 'En la segunda rama hay una bola menos en total, y una menos del color que ya salió.'),
+          xpHaz('fichas', 'Ahora son **7** azules y **4** doradas, **sin devolver**. Pon la probabilidad de cada segunda rama.',
+            { slots: [{ x: 90, y: 24, w: 90, et: 'azul tras azul' }, { x: 250, y: 24, w: 90, et: 'dorada tras azul' }, { x: 90, y: 94, w: 90, et: 'azul tras dorada' }, { x: 250, y: 94, w: 90, et: 'dorada tras dorada' }],
+              fichas: ['3/10', '7/11', '4/10', '6/10', '4/11', '7/10'], meta: ['6/10', '4/10', '7/10', '3/10'], alto: 134,
+              pista: 'Había 11 bolas y ya salió una. Resta solo del color que salió.' },
+            'Quedan 10 bolas: 6 y 4 tras azul; 7 y 3 tras dorada.')],
+        ['Paso a paso: dos veces seguidas',
+          mira('Para que pasen **dos cosas seguidas** se multiplica la primera probabilidad por la segunda. Ojo a si **se devuelve**.',
+            sacar, { q: 0, d: 0, a: 'dos bolas, una tras otra', b: '', r: '' }, 192, [
+              ['Queremos dos doradas seguidas, sacando de esta bolsa.', {}],
+              ['La primera dorada: 3 de las 8 bolas.', { a: 'primera dorada: 3/8' }, '$\\tfrac38$'],
+              ['Si se devuelve, la bolsa queda igual y la segunda vuelve a ser 3/8.', { d: 1, a: 'segunda, devolviendo: 3/8' }],
+              ['Entonces las dos son 3/8 por 3/8: arriba 9 y abajo 64.', { b: '3/8 · 3/8 = 9/64', r: 'devolviendo' }, '$\\tfrac38 \\cdot \\tfrac38 = \\tfrac{9}{64}$'],
+              ['Sin devolver, la dorada que salió falta: quedan 2 doradas de 7 bolas.', { d: 0, q: 1, a: 'segunda, sin devolver: 2/7', b: '', r: '' }, '$\\tfrac27$'],
+              ['Las dos son 3/8 por 2/7: sale 6/56, que dividido entre 2 es 3/28.', { b: '3/8 · 2/7 = 3/28', r: 'sin devolver' }, '$\\tfrac38 \\cdot \\tfrac27 = \\tfrac{3}{28}$'],
+              ['Si lo segundo es de otro color, cuenta cuántas de ese color quedan.', { r: 'cuenta el color que se pide' }],
+            ], 'Devolviendo, la bolsa no cambia; sin devolver, la segunda fracción se calcula con lo que queda.'),
+          casillas('Hay **3** fichas rojas y **4** blancas. Se quiere **roja y después blanca**. Completa.',
+            [['blanca, devolviendo', '4/7'], ['blanca, sin devolver', '2/3'], ['las dos, devolviendo', '12/49'], ['las dos, sin devolver', '2/7']], ['2/7', '4/7', '12/49', '7/49', '2/3', '3/7'],
+            'Mira qué queda en la caja antes del segundo turno y luego multiplica con la primera.', '3/7 · 4/7 = 12/49, y 3/7 · 4/6 = 2/7.')],
+        ['Paso a paso: ¿cambia o no cambia?',
+          mira('Dos cosas son **independientes** cuando lo primero que pasa **no cambia** la probabilidad de lo segundo.',
+            dosLados, { a: 0, b: 0, c: 0, d: 0, r: '¿lo primero cambia lo segundo?', s: '' }, 188, [
+              ['La pregunta es siempre: la segunda vez, ¿hay los mismos casos?', {}],
+              ['Tirar un dado dos veces: el segundo tiro tiene las mismas 6 caras.', { a: 1, r: 'mismos casos', s: 'independientes' }],
+              ['Dos monitores del curso: para el segundo hay uno menos. Eso es ser dependientes.', { b: 1, r: 'cambian los casos', s: 'dependientes' }],
+              ['Sacar un papelito, anotarlo y meterlo otra vez: la bolsa queda igual.', { c: 1, r: 'regresa: todo igual', s: 'independientes' }],
+              ['Comerse dos galletas de una caja: la primera ya no puede volver a salir.', { d: 1, r: 'no regresa: cambia', s: 'dependientes' }],
+              ['Si dependen, igual se multiplica, pero con la segunda ya cambiada.', { r: 'cambiada: otra fracción', s: 'dependientes' }],
+            ], 'Son independientes si la segunda vez hay exactamente los mismos casos que la primera.'),
+          toca('Toca las **dos** en que lo primero **no cambia** lo segundo.',
+            ['Repartir dos turnos sin repetir persona', 'Lanzar un dado y después una moneda', 'Prestar dos libros de un estante, uno tras otro', 'Sacar una ficha, regresarla, revolver y sacar otra'],
+            [1, 3], 'En dos de ellas algo se gasta y no vuelve.', 'El dado no toca la moneda, y la ficha regresa.')],
+      ],
+      'Al menos uno': [
+        ['Paso a paso: que fallen los dos',
+          mira('Dos personas lanzan **cada una por su lado**. Para saber si **alguna** acierta, primero se calcula que **fallen las dos**.',
+            aro, { a: 0, b: 0, n: 0, al: 0, r: '4 · 5 = 20 casillas', s: '' }, 236, [
+              ['Ana encesta con 1/4: una columna de cuatro. Beto con 2/5: dos filas de cinco.', { a: 1, b: 1, r: 'aciertos: 1/4 y 2/5' }],
+              ['Fallar es lo contrario: Ana falla con 3/4 y Beto con 3/5.', { r: 'fallos: 3/4 y 3/5' }, '$1 - \\tfrac14 = \\tfrac34$'],
+              ['Las casillas donde fallan los dos son 9 de las 20.', { n: 1, r: '3/4 · 3/5 = 9/20', s: 'fallan los dos' }, '$\\tfrac34 \\cdot \\tfrac35 = \\tfrac{9}{20}$'],
+              ['«Alguno acierta» son todas las demás casillas.', { a: 0, b: 0, al: 1, r: 'alguno: lo demás', s: 'todo menos «fallan los dos»' }],
+              ['Se resta del todo, que es 20/20, y quedan 11/20.', { r: '20/20 − 9/20 = 11/20', s: 'al menos uno acierta' }, '$1 - \\tfrac{9}{20} = \\tfrac{11}{20}$'],
+              ['No sumes 1/4 y 2/5: contarías dos veces las casillas donde aciertan ambos.', { al: 0, a: 1, b: 1, r: 'no se suman', s: 'la esquina se repite' }],
+            ], 'Alguno acierta = 1 menos (falla el primero por falla el segundo).'),
+          enFila('Dos timbres suenan con **1/2** y **2/7**, cada uno por su lado. Pon que **fallen** ambos, que suene **alguno** y que **suenen** ambos.',
+            ['fallan ambos', 'alguno', 'suenan ambos'], ['11/14', '1/7', '9/14', '1/2', '5/14', '2/7'], ['5/14', '9/14', '1/7'],
+            'Para los fallos usa lo contrario de cada uno. Para que suenen ambos, multiplica los aciertos.', '$\\tfrac12 \\cdot \\tfrac57 = \\tfrac{5}{14}$, alguno $\\tfrac{9}{14}$ y ambos $\\tfrac12 \\cdot \\tfrac27 = \\tfrac17$.')],
+        ['Paso a paso: escoger dentro de un grupo',
+          mira('En un club hay **14** mujeres y **16** hombres; juegan ajedrez **6** mujeres y **4** hombres. Escojamos entre quienes **no** juegan.',
+            club, { a: 0, no: 0, m: 0, r: '14 y 16 personas', s: '' }, 190, [
+              ['Pinta primero a quienes juegan ajedrez: 6 mujeres y 4 hombres.', { a: 1, r: 'juegan: 6 y 4' }],
+              ['La elección es solo entre quienes no juegan. Ese es el nuevo total.', { no: 1, r: 'entre quienes no juegan' }],
+              ['No juegan 14 − 6 = 8 mujeres y 16 − 4 = 12 hombres.', { r: '8 mujeres y 12 hombres' }, '$14 - 6 = 8$'],
+              ['Renglón 1: el grupo tiene 8 más 12, o sea 20 personas.', { r: 'total: 8 + 12 = 20' }, '$8 + 12 = 20$'],
+              ['Renglón 2: queremos que sea mujer; dentro del grupo hay 8.', { m: 1, r: 'sirven: 8', s: 'mujeres que no juegan' }],
+              ['Renglón 3: 8 de 20, que dividiendo entre 4 es 2/5.', { r: '8/20 = 2/5', s: 'los 30 del club no van abajo' }, '$\\tfrac{8}{20} = \\tfrac25$'],
+            ], 'La frase «entre quienes…» fija el total; después se cuenta cuántos de ese grupo sirven.'),
+          casillas('Hay **20** niñas y **15** niños varones; llevan lonchera **7** niñas y **5** niños. Se escoge **entre los varones**. Probabilidad de **lonchera**.',
+            [['total del grupo', '15'], ['llevan lonchera', '5'], ['probabilidad de lonchera', '1/3']], ['5', '35', '1/7', '15', '1/3', '12'],
+            'Solo cuenta el grupo que se nombra al escoger; lo demás no entra.', 'Entre los 15 niños, 5: es 1/3.')],
+      ],
+      'Más difícil: completar la tabla': [['Errores que quitan puntos',
+        mira('Estos son los **cuatro errores** más comunes con tablas y dos cosas seguidas.',
+          errores, cuatro([['bajar solo arriba', 'bajar arriba y abajo'], ['dividir entre todos', 'entre el grupo dicho'], ['sumar dos seguidos', 'multiplicarlos'], ['sumar los aciertos', '1 − fallan todos']]), 196, [
+            ['Error 1: sin devolver, restar 1 arriba y olvidar restar 1 también abajo.', { f1: 1 }],
+            ['Error 2: usar todo el grupo cuando se escoge solo entre algunos.', { f2: 1 }],
+            ['Error 3: sumar las probabilidades de dos cosas seguidas.', { f3: 1 }],
+            ['Error 4: sumar aciertos para saber si alguno acierta.', { f4: 1 }],
+            ['Moneda y dado: cara y un 6 son 1/2 por 1/6, que da 1/12.', {}, '$\\tfrac12 \\cdot \\tfrac16 = \\tfrac{1}{12}$'],
+            ['Sumar daría 4/6: lograr las dos no puede ser más fácil que solo la cara.', {}],
+          ], 'Revisa el total de cada paso y recuerda que dos cosas seguidas se multiplican.'),
+        casillas('Hay **5** doradas y **4** azules. Se sacan dos **sin devolver**: primero **azul** y después **dorada**.',
+          [['primera azul', '4/9'], ['segunda dorada', '5/8'], ['en ese orden', '5/18']], ['5/9', '5/8', '5/18', '4/9', '20/81'],
+          'Después de la primera hay una bola menos, pero las doradas siguen completas.', '4/9 · 5/8 = 20/72, que es 5/18.')],
+      ],
+    },
+    practica: {
+      'Paso a paso: escoger entre todos': ['grupo-gafas'],
+      'Paso a paso: el árbol de la bolsa': ['arbol-bolsa'],
+      'Paso a paso: dos veces seguidas': ['devuelve-o-no'],
+      'Paso a paso: ¿cambia o no cambia?': ['no-se-afectan'],
+      'Paso a paso: que fallen los dos': ['fallan-todos'],
+      'Paso a paso: escoger dentro de un grupo': ['completa-solucion'],
+      'Errores que quitan puntos': ['caza-error'],
+    },
+    cierre: 'Mirar entre quiénes se escoge, ver qué queda, multiplicar los pasos y usar «todo menos ninguno».',
+  });
+}

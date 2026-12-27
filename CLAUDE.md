@@ -267,6 +267,16 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   paquetes y `sw.js`; prueba en `tests/tutor.test.js`); los archivos `js/tutor*.js`, `js/tres*.js`, `js/habla.js` y `css/tutor.css`
   siguen en el repositorio, sin uso. No proponer burbujas, «Sigue» de conversación ni un tutor que escribe. Una lección nueva **no**
   lleva guion ni maqueta. Lo que sigue en este punto es historia.
+- **Molde único de lección** (pedido del 2026-12-26: «no hay una consistencia en la app», clases «muy interactivas»; spec
+  `2026-12-26-molde-unico`, pruebas `tests/molde.test.js`, robot `tests/robot-molde.js`: `__molde.revisa()`, `__molde.galeria(id)` y
+  `await __moldeJuega(id)`, que recorre la lección arrastrando y fallando una vez a propósito). Toda lección nueva o rehecha sigue el
+  mismo orden, sobre Explora: **El reto** (se mueve la escena antes de cualquier explicación) → 3 o 4 **ideas**, cada una «predice y
+  mueve» (`simHaz` con `predice`), explicación corta (`muestra` de 4 o 5 momentos) y uno o dos ejercicios → **El error común** →
+  **Un problema real** → juego en movimiento y zona de examen. Se arma con `xpMolde(id, { reto, ideas, error, problema, cierre })`
+  (`js/explora-molde.js`) y `MOLDE.ejercicios(id, ex)` (`js/courses/algebra-molde.js`); los juegos son `XG.tacto`, `XG.ensayo` o
+  `XG.suelta` y dan `errores`: con el molde, el primer fallo siempre enseña y deja reintentar (`activoEn`), y la escena nunca dibuja
+  la respuesta buena. **Modelo: Sucesiones y Series de Álgebra** (`alg-14` a `alg-15`; `js/explora-alg-series.js`,
+  `js/games/series-molde.js`). Faltan todas las demás lecciones; se pasan por mundos.
 - **(Retirada el 2026-12-26) Clase con tutor: enfoque socrático y guiado** (pedido del 2026-12-09, con el texto «clase interactiva con tutor» y un ejemplo
   `tutor.html` del usuario; spec `2026-12-09-clase-con-tutor`, pruebas `tests/tutor.test.js`, robot `tests/robot-tutor.js`:
   `await __tutor.run(id, { falla: true, nivel, ancho, alto, deja, para })`). La explicación de una lección pasa a ser una

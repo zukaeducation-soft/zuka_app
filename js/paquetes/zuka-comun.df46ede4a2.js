@@ -3966,7 +3966,7 @@ Object.assign(XG, (() => {
         svg.style.touchAction = 'none';
         pinta(); ui.nota('');   // la instrucción la da la guía sobre el juego (d.pie queda para lectores de pantalla)
         if (d.vive) late(ui, mem, () => { if (dedo == null) pinta(); });
-        const revela = fin => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); ui.lee(d.lee?.(v, p) || ''); fin(); });
+        const revela = (fin, calla) => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); if (!calla) ui.lee(d.lee?.(v, p) || ''); fin(); });   // `lee` es la cuenta de la clave: si aún puede reintentar, no sale
         return (ok, prueba) => {
           dedo = act = null; svg.classList.remove('drag'); ui.nota('');
           revela(() => {
@@ -3978,7 +3978,7 @@ Object.assign(XG, (() => {
               ui.muestra(b); ui.lee('');
               ui.tween(0, 1, 900, t => { for (const k in b) v[k] = a[k] + (b[k] - a[k]) * t; pinta(1); }, () => { v = { ...b }; pinta(1); ui.lee(d.lee?.(v, p) || ''); ui.nota(d.bien(v, p)); });
             });
-          });
+          }, prueba);
         };
       },
     });

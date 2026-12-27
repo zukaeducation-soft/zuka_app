@@ -27,7 +27,8 @@ for (const [id, L] of Object.entries(EXPLORA)) {
     const caps = L.pasos.map(p => p.cap);
     assert.equal(caps.join(), [...caps].sort((a, b) => a - b).join(), 'capítulos en orden');
     assert.equal(new Set(caps).size, L.caps.length, 'ningún capítulo vacío');
-    L.caps.slice(0, -1).forEach((c, k) => assert.equal(L.pasos.find(p => p.cap === k).tipo, 'muestra', `«${c}» abre explicando`));
+    // El molde único (tests/molde.test.js) abre cada capítulo con el estudiante moviendo la escena.
+    if (!L.molde) L.caps.slice(0, -1).forEach((c, k) => assert.equal(L.pasos.find(p => p.cap === k).tipo, 'muestra', `«${c}» abre explicando`));
     const ult = L.pasos.filter(p => p.cap === L.caps.length - 1);
     assert.notEqual(ult[0].tipo, 'muestra', 'el último capítulo es un problema, no otra explicación');
     assert.equal(L.pasos.at(-1).tipo, 'cierre');

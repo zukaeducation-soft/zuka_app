@@ -100,10 +100,10 @@ for (const w of VIVOS) {
 // figura, dos cambios o más y rótulos cortos). BARRAS: dibujos hechos solo de rectángulos (barras, rejillas, áreas), revisados.
 const CURSOS = {
   'Álgebra': { id: /^alg-/,
-    DIBUJADAS: `alg-13b:4 alg-14b:2 alg-14c:4 alg-14d:0 alg-14d:4 alg-15:0 alg-15:2 alg-15:4 alg-23a:2 alg-3:4 alg-24c:2
+    DIBUJADAS: `alg-13b:4 alg-23a:2 alg-3:4 alg-24c:2
       alg-24c:4 alg-24b:4 alg-23c:2 alg-1:2 alg-4:4 alg-23b:0 alg-23b:2 alg-23b:4 alg-92:4 alg-93:4 alg-25a:2
       alg-25b:0 alg-25b:2 alg-25b:4 alg-101:2 alg-101:4 alg-102:2 alg-102:4 alg-72:4 alg-73:0 alg-73:2 alg-73:4`,
-    BARRAS: `alg-13b:0 alg-13b:2 alg-14:0 alg-14b:0 alg-14b:4 alg-14c:0 alg-14d:2 alg-23a:0 alg-23a:4 alg-24b:0 alg-24b:2
+    BARRAS: `alg-13b:0 alg-13b:2 alg-23a:0 alg-23a:4 alg-24b:0 alg-24b:2
       alg-3:0 alg-4a:2 alg-71:4 alg-72:2` },
   'Trigonometría': { id: /^trig-/,
     DIBUJADAS: `trig-42c:0 trig-43b:4 trig-45:4 trig-4:2 trig-47b:0 trig-47b:2 trig-47b:4 trig-48a:2 trig-48a:4 trig-48b:0 trig-48b:2

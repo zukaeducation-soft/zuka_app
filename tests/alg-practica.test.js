@@ -8,7 +8,8 @@ const { loadScripts, get, ROOT } = require('./load');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const all = require('./load').enRepo(html).filter(f => /content|games\/|courses\/|data\.js|worlds|guia|explora|alg-practica/.test(f));
 const ctx = loadScripts(all), GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES'), K = get(ctx, 'XPK');
-const L = get(ctx, 'COURSE_ALGEBRA').units.flatMap(u => u.lessons);
+// Las lecciones con el molde único (js/courses/algebra-molde.js) tienen su propia prueba: tests/molde.test.js.
+const L = get(ctx, 'COURSE_ALGEBRA').units.flatMap(u => u.lessons).filter(l => !l.molde);
 
 test('cada lección de Álgebra tiene siete ejercicios con escena, juegos distintos, pista, y cierra en movimiento', () => {
   const vistos = new Set();

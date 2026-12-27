@@ -100,7 +100,7 @@ test('cada paso con simulación se puede cumplir con sus mandos y no nace cumpli
       assert.ok(x >= m.min && x <= m.max && Math.abs((x - m.min) / m.paso - Math.round((x - m.min) / m.paso)) < 1e-9, `${id}: ${k} = ${x} no cae en una marca`);
       assert.notEqual(p.v[k], x, `${id}: ${k} ya está en la respuesta`);
     }
-    assert.ok(p.alto >= M.alto + 44 * p.manijas.length, `${id}: caben el dibujo y sus reglas`);
+    assert.ok(p.alto >= M.alto + 44 * p.manijas.filter(m => !m.en).length, `${id}: caben el dibujo y sus reglas`);
     assert.ok(p.texto.includes('**'), `${id}: el enunciado resalta qué se mueve`);
     if (p.predice) {
       assert.ok(p.predice.ops.length === 3 && p.predice.bien >= 0 && p.predice.bien < 3, `${id}: tres predicciones`);

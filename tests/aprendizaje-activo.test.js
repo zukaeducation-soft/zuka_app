@@ -19,6 +19,7 @@ test('el piloto son cuatro lecciones, una por curso, y las demás siguen como es
   assert.equal(PILOTO.sort().join(), 'alg-0a,icf-ma-lineal-1,pu-cm-1,trig-41a');
   assert.equal(new Set(lecciones.map(l => l.id)).size, 4);
   assert.ok(activoEn('pu-cm-1') && !activoEn('pu-cm-2') && !activoEn(undefined));
+  assert.ok(activoEn('alg-14'), 'las lecciones con el molde único entran solas (tests/molde.test.js)');
 });
 
 test('errorTipico: primero los errores del ejercicio, luego los del juego, luego su aviso; nunca lanza', () => {

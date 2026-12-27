@@ -184,7 +184,7 @@ EX.play = (area, ex, ready) => {
 // Fase 1, en prueba en cuatro lecciones: al primer fallo no se muestra la solución; se dice por qué esa idea falla y se
 // deja corregir. Las demás lecciones siguen como estaban hasta que el usuario apruebe el piloto.
 const ACTIVO_PILOTO = new Set(['pu-cm-1', 'icf-ma-lineal-1', 'alg-0a', 'trig-41a']);
-const activoEn = id => ACTIVO_PILOTO.has(id);
+const activoEn = id => ACTIVO_PILOTO.has(id) || !!(typeof EXPLORA !== 'undefined' && id && EXPLORA[id]?.molde);   // y toda lección con el molde único (js/explora-molde.js)
 
 // Pura. El mensaje del error típico en que cae el estado `s`: primero los `errores` del ejercicio, luego los del juego
 // ([{ si(s, p), dice | dice(s, p), ej(p) → estado de ejemplo }]) y, si no, el `aviso` de su armazón. '' si no hay.
@@ -194,7 +194,7 @@ function errorTipico(ex, s) {
   for (const e of [...(ex.errores || []), ...(g.errores || [])]) {
     try { if (e.si(s, ex.params)) return String(typeof e.dice === 'function' ? e.dice(s, ex.params) : e.dice || ''); } catch (er) { /* un error mal escrito no tumba la lección */ }
   }
-  try { return String((g.aviso && g.aviso(s, ex.params)) || ''); } catch (er) { return ''; }
+  try { return String((g.aviso && g.aviso(g.ensayo && s.v ? s.v : s, ex.params)) || ''); } catch (er) { return ''; }
 }
 
 // Pura. Juegos que ya traen sus intentos dentro (tiros, lanzamientos): al fallar no queda nada por ajustar, se empiezan de nuevo.

@@ -39,53 +39,6 @@
     V('Lanza con el número que falta.', 0, 20, [['$\\sqrt{18} = \\square\\sqrt2$', 3, '\\sqrt{9 \\cdot 2} = 3\\sqrt2'], ['$7\\sqrt3 - 2\\sqrt3 = \\square\\sqrt3$', 5, '7 - 2 = 5'], ['$(\\sqrt{10} + 1)(\\sqrt{10} - 1)$', 9, '10 - 1 = 9']], 'Saca parejas, resta iguales y usa el conjugado.', 'Busca el cuadrado escondido en cada raíz.'),
   ]);
 
-  // ============================================================================================= 5 · Sucesiones
-  leccion('alg-14', 'puente', [
-    M('El primero es **2** y suma siempre lo mismo. Mueve la diferencia para que el **sexto** sea **27**.', 'escalera', [['d', 1, 8, 'diferencia']], { d: 1 }, { d: 5 }, '$2 + 5 \\cdot 5 = 27$.', 'De la primera a la sexta hay cinco saltos.', { a: 2, n: 6, top: 42 }),
-    F('En 8, 14, 20, 26… pon la diferencia y el término **15**.', 'escalera', ['diferencia', 'término 15'], ['6', '92'], ['98', '90', '14'], '$8 + 14 \\cdot 6 = 92$.', 'Un salto menos que el puesto.', { a: 8, d: 6, n: 4, ver: [0, 1, 2, 3] }),
-    T('¿Cuáles son **aritméticas**?', [['3, 7, 11, 15', 1], ['2, 4, 8, 16', 0], ['9, 5, 1, −3', 1], ['1, 4, 9, 16', 0], ['½, 1, 1½, 2', 1]], 'Entre vecinos se suma siempre lo mismo.', 'Resta cada término del que sigue.'),
-    F('El tercero es 10 y el séptimo, 34. Pon los saltos, la diferencia y el primero.', 'recta', ['saltos', 'd', 'primero'], ['4', '6', '−2'], ['24', '7', '2'], '$24 \\div 4 = 6$ y $10 - 12 = -2$.', 'Del tercero al séptimo; luego dos saltos hacia atrás.', { r: [1, 9], paso: 1, pts: [3, 7] }),
-    F('¿En qué puesto está el **60** en 4, 11, 18, …? Pon los saltos y el puesto.', 'escalera', ['saltos', 'puesto'], ['8', '9'], ['7', '56', '10'], 'Faltan 56, de a siete.', 'Cuenta los saltos y recuerda el primero.', { a: 4, d: 7, n: 4, ver: [0, 1, 2] }),
-    S('Para $a_n = 5n - 2$, ¿cuáles son ciertas?', [['a₁ = 3', 1], ['la diferencia es −2', 0], ['a₁₀ = 48', 1], ['el 20 está en la lista', 0]], 'La diferencia es 5; $5n - 2 = 20$ no da entero.', 'Cambia n por cada puesto.'),
-    V('Extiende el puente con la respuesta.', -10, 50, [['$a_1 = 3$, $d = 4$: ¿$a_{10}$?', 39, '3 + 9 \\cdot 4 = 39'], ['20, 17, 14, …: ¿$a_{9}$?', -4, '20 - 8 \\cdot 3 = -4'], ['$a_5 = 22$, $d = 3$: ¿$a_1$?', 10, '22 - 12 = 10']], 'Primero más los saltos.', 'Cuenta saltos, no términos.'),
-  ]);
-  leccion('alg-14b', 'puente', [
-    F('$4 + 9 + 14 + \\cdots + 49$ tiene 10 términos. Pon primero más último y la suma.', 'escalera', ['1.º + último', 'suma'], ['53', '265'], ['530', '45', '490'], '$\\tfrac{10 \\cdot 53}{2} = 265$.', 'Diez columnas de ese alto, y la mitad.', { a: 4, d: 5, n: 6, ver: [0, 1, 2] }),
-    F('$12 + 15 + \\cdots + 60$. Pon los saltos, los términos y la suma.', 'texto', ['saltos', 'términos', 'suma'], ['16', '17', '612'], ['15', '576', '48'], '$\\tfrac{17 \\cdot 72}{2} = 612$.', 'De 12 a 60 de a tres; hay un término más que saltos.', { cap: '12, 15, 18, …, 60' }),
-    M('Siete términos en progresión aritmética van de **3** a **27**. Mueve la diferencia.', 'escalera', [['d', 1, 8, 'diferencia']], { d: 1 }, { d: 4 }, '$24 \\div 6 = 4$; y suman $7 \\cdot 15 = 105$.', 'Siete términos tienen seis saltos.', { a: 3, n: 7, top: 51 }),
-    T('¿Cuáles sumas dan **más de 100**?', [['1 + 2 + … + 14', 1], ['2 + 4 + … + 18', 0], ['10 con promedio 11', 1], ['1 + 3 + … + 19', 0]], 'La primera es 105; la tercera, 110.', 'Multiplica la cantidad por el promedio.'),
-    F('Los primeros **n** impares suman $n^2$. Pon cada suma.', 'cuadrado', ['1+3+5+7', 'primeros 9'], ['16', '81'], ['18', '17', '90'], '$4^2$ y $9^2$.', 'Cuenta cuántos impares son y eleva al cuadrado.', { s: 3 }),
-    S('¿Cuáles son ciertas sobre sumas aritméticas?', [['1 + 2 + … + 100 = 5050', 1], ['suma = promedio · cantidad', 1], ['de 5 a 25 de 5 en 5 hay 4 términos', 0], ['si d = 0, la suma es n · a₁', 1]], 'De 5 a 25 de cinco en cinco hay cinco.', 'Cuenta los términos con cuidado.'),
-    V('Extiende con la suma.', 0, 100, [['$1 + 2 + \\cdots + 12$', 78, '\\tfrac{12 \\cdot 13}{2} = 78'], ['$5 + 10 + 15 + 20 + 25$', 75, '5 \\cdot 15 = 75'], ['8 términos, de 2 a 16', 72, '\\tfrac{8 \\cdot 18}{2} = 72']], 'Cantidad por la suma de las puntas, a la mitad.', 'Suma el primero y el último.', 1),
-  ]);
-  leccion('alg-14c', 'puente', [
-    M('Empieza en **4** y el **tercero** es **100**. Mueve la razón.', 'escalera', [['d', 1, 6, 'razón']], { d: 1 }, { d: 5 }, '$4 \\cdot 5^2 = 100$.', 'Divide 100 entre 4: es la razón al cuadrado.', { geo: 1, a: 4, n: 3, top: 110 }),
-    F('En 3, 12, 48… pon la razón y el quinto término.', 'escalera', ['razón', 'quinto'], ['4', '768'], ['9', '192', '84'], '$3 \\cdot 4^4 = 768$.', 'Cuatro saltos hasta el quinto.', { geo: 1, a: 3, d: 4, n: 3, ver: [0, 1, 2] }),
-    T('¿Cuáles son **geométricas**?', [['5, 10, 20, 40', 1], ['5, 10, 15, 20', 0], ['81, 27, 9, 3', 1], ['2, −6, 18, −54', 1], ['1, 4, 9, 16', 0]], 'El cociente entre vecinos no cambia.', 'Divide cada término entre el anterior.'),
-    F('El segundo es 15 y el quinto, 405. Pon $r^3$, r y el primero.', 'recta', ['r³', 'r', 'primero'], ['27', '3', '5'], ['390', '9', '45'], '$405 \\div 15 = 27$.', 'Tres saltos multiplicando.', { r: [1, 6], paso: 1, pts: [2, 5] }),
-    F('Pon dos términos entre **7** y **56** para que la lista sea geométrica.', 'escalera', ['segundo', 'tercero'], ['14', '28'], ['21', '23', '39'], '$r^3 = 8$: razón 2.', 'De 7 a 56 se multiplica tres veces por lo mismo.', { geo: 1, a: 7, d: 2, n: 4, top: 60, ver: [0, 3] }),
-    S('¿Cuáles son ciertas en una geométrica?', [['con r = 1 todos son iguales', 1], ['con r negativa alternan de signo', 1], ['con 0 < r < 1 crecen', 0], ['aₙ = a₁ · rⁿ', 0]], 'El exponente es $n - 1$ y entre 0 y 1 se encogen.', 'Prueba con 8 y razón un medio.'),
-    V('Extiende con la respuesta.', -30, 70, [['$a_1 = 1$, $r = 4$: ¿$a_4$?', 64, '4^3 = 64'], ['$a_1 = 48$, $r = \\tfrac12$: ¿$a_5$?', 3, '48 \\div 16 = 3'], ['$a_1 = -3$, $r = -2$: ¿$a_4$?', 24, '-3 \\cdot (-8) = 24']], 'El primero por la razón a los saltos.', 'Multiplica un salto a la vez.'),
-  ]);
-  leccion('alg-14d', 'puente', [
-    F('$S = 5 + 10 + 20 + 40$. Multiplica por 2 y resta: pon el que sobra y S.', 'escalera', ['sobra', 'S'], ['80', '75'], ['40', '70', '150'], '$2S - S = 80 - 5$.', 'El siguiente sería 80; quita el primero.', { geo: 1, a: 5, d: 2, n: 4, ver: [0, 1, 2, 3] }),
-    F('$20 + 10 + 5 + \\cdots$ infinita. Pon r, $1 - r$ y la suma.', 'cinta', ['r', '1 − r', 'suma'], ['1/2', '1/2', '40'], ['2', '35', '30'], '$20 \\div \\tfrac12 = 40$.', 'El primero entre lo que le falta a r para 1.', { r: 0.5 }),
-    T('¿Cuáles series infinitas **tienen suma**?', [['9 + 3 + 1 + …', 1], ['1 + 2 + 4 + …', 0], ['8 − 4 + 2 − …', 1], ['5 + 5 + 5 + …', 0], ['1 + 0.1 + 0.01 + …', 1]], 'Cuando la razón está entre −1 y 1.', 'Halla la razón de cada una.'),
-    F('Pon cada decimal como fracción simplificada.', 'texto', ['0.777…', '0.1515…'], ['7/9', '5/33'], ['7/10', '15/100', '1/9'], '$\\tfrac{15}{99} = \\tfrac{5}{33}$.', 'El período sobre tantos nueves como cifras.', { cap: 'tantos nueves como cifras' }),
-    M('La suma infinita $a_1 + \\tfrac{a_1}{3} + \\cdots$ es **18**. Mueve el primero.', 'escalera', [['a', 1, 18, 'primero']], { a: 1 }, { a: 12 }, '$12 \\div \\tfrac23 = 18$.', 'La suma es el primero entre lo que le falta a la razón para llegar a 1.', { geo: 1, d: 1 / 3, n: 5, top: 18, ver: [] }),
-    S('¿Cuáles son ciertas sobre sumas geométricas?', [['1 + 2 + 4 + 8 = 15', 1], ['0.999… = 1', 1], ['si r = 1 la suma infinita es 1', 0], ['1/3 + 1/9 + 1/27 + … = 1/2', 1]], 'Con $r = 1$ los términos no se encogen: no hay suma.', 'En las infinitas, divide el primero entre 1 menos la razón.'),
-    V('Extiende con la suma.', 0, 64, [['$1 + 3 + 9 + 27$', 40, '\\tfrac{81 - 1}{2} = 40'], ['$12 + 6 + 3 + \\cdots$', 24, '12 \\div \\tfrac12 = 24'], ['$1 + 2 + 4 + \\cdots + 32$', 63, '64 - 1 = 63']], 'Multiplica y resta, o divide entre $1 - r$.', 'Piensa cuál sería el siguiente término.'),
-  ]);
-  leccion('alg-15', 'puente', [
-    F('$\\sum_{k=1}^{3}(5k - 2)$: pon los términos y la suma.', 'texto', ['k = 1', 'k = 2', 'k = 3', 'suma'], ['3', '8', '13', '24'], ['5', '30', '10'], '$3 + 8 + 13 = 24$.', 'Cambia k por cada número y suma.', { cap: 'Σ (5k − 2),  k de 1 a 3' }),
-    F('$\\sum_{k=1}^{20}(2k + 3)$. La suma de 1 a 20 es 210. Pon cada parte y el total.', 'texto', ['2 Σ k', 'Σ 3', 'total'], ['420', '60', '480'], ['210', '3', '423'], '$2 \\cdot 210 + 20 \\cdot 3$.', 'El 3 se suma veinte veces.', { cap: '2 Σ k + Σ 3' }),
-    T('¿Cuáles valen lo mismo que **2 + 4 + 6 + 8**?', [['Σ 2k, k de 1 a 4', 1], ['2 Σ k, k de 1 a 4', 1], ['Σ 2k, k de 0 a 4', 1], ['Σ k, k de 2 a 8', 0], ['Σ 2k, k de 1 a 8', 0]], 'Empezar en 0 solo agrega un cero.', 'Escribe los términos de cada una.'),
-    F('$\\sum_{k=1}^{6}\\left(\\tfrac1k - \\tfrac1{k+1}\\right)$: pon el que queda al principio, lo que se resta y la suma.', 'texto', ['queda', 'se resta', 'suma'], ['1', '1/7', '6/7'], ['1/6', '5/6', '0'], 'Los de en medio se cancelan.', 'Escribe los primeros términos y mira qué se cancela.', { cap: 'telescópica' }),
-    F('Pon cada factorial o producto.', 'texto', ['4!', '6!/5!', 'Π 2, 5 veces'], ['24', '6', '32'], ['10', '30', '120'], '$6! = 6 \\cdot 5!$ y $2^5 = 32$.', 'El factorial multiplica de 1 hasta el número.', { cap: 'Π multiplica' }),
-    S('¿Cuáles reglas de la sumatoria son ciertas?', [['Σ (aₖ + bₖ) = Σ aₖ + Σ bₖ', 1], ['Σ 5, k de 1 a 10, es 5', 0], ['Σ 3aₖ = 3 Σ aₖ', 1], ['Σ aₖbₖ = Σ aₖ · Σ bₖ', 0]], 'La suma se parte y el número sale; el producto no se parte.', 'Prueba con dos términos.'),
-    V('Extiende con el resultado.', 0, 60, [['$\\sum_{k=1}^{5} k$', 15, '\\tfrac{5 \\cdot 6}{2} = 15'], ['$\\sum_{k=1}^{4} k^2$', 30, '1 + 4 + 9 + 16 = 30'], ['$\\sum_{k=1}^{7} 8$', 56, '7 \\cdot 8 = 56']], 'Escribe los términos y suma.', 'Una constante se suma tantas veces como términos haya.'),
-  ]);
-
   // ============================================================================================= 6 · Polinomios
   leccion('alg-23a', 'tren', [
     M('Arma $(2x^2 + x) + (x^2 + 4x)$ con baldosas.', 'tiles', [['a', 0, 5, 'cuadrados'], ['b', 0, 8, 'barras']], { a: 1, b: 1 }, { a: 3, b: 5 }, '$3x^2 + 5x$.', 'Cuadrados con cuadrados y barras con barras.'),

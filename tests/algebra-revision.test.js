@@ -37,10 +37,11 @@ test('el archivo de la revisión va después del taller y está en el service wo
 test('mundos revisados: escenas propias, 7 u 8 juegos distintos y sin repetir juegos en el curso', () => {
   assert.ok(DONE.includes('conjuntos'));
   const seen = new Map();
-  for (const l of A.units.flatMap(u => u.lessons)) for (const g of games(l)) seen.set(g, [...(seen.get(g) || []), l.id]);
+  // Las del molde único (js/courses/algebra-molde.js) las cuida tests/molde.test.js.
+  for (const l of A.units.flatMap(u => u.lessons).filter(l => !l.molde)) for (const g of games(l)) seen.set(g, [...(seen.get(g) || []), l.id]);
   for (const w of DONE) {
     const u = unit(w);
-    for (const l of u.lessons) {
+    for (const l of u.lessons.filter(l => !l.molde)) {
       const gs = games(l);
       assert.ok(gs.length >= 7 && gs.length <= 8, `${l.id}: ${gs.length}`);
       assert.equal(new Set(gs).size, gs.length, `${l.id}: repetido`);

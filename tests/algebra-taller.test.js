@@ -17,8 +17,9 @@ test('Álgebra tiene 43 lecciones de siete u ocho juegos distintos, con pista y 
   assert.equal(units.length, 10);
   const lessons = units.flatMap(u => u.lessons);
   assert.equal(lessons.length, 43);
-  assert.equal(new Set(lessons.map(l => l.ex.at(-1).game)).size, lessons.length);
-  for (const l of lessons) {
+  const mias = lessons.filter(l => !l.molde);   // las del molde único: tests/molde.test.js
+  assert.equal(new Set(mias.map(l => l.ex.at(-1).game)).size, mias.length);
+  for (const l of mias) {
     assert.ok([7, 8].includes(l.ex.length), l.id);
     assert.equal(new Set(l.ex.map(e => e.game)).size, l.ex.length, l.id);
     for (const e of l.ex) {
