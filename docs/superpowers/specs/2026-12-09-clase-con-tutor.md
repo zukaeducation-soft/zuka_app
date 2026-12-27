@@ -1,5 +1,7 @@
 # Clase con tutor: Zuka más socrática y guiada (2026-12-09)
 
+> **Retirada de la app el 2026-12-26**: el usuario no quiere lecciones con aspecto de chat. La explicación vuelve a ser Explora.
+
 ## Qué pidió el usuario
 
 Reestructurar Zuka para que el enfoque sea **más socrático** y el aprendizaje **más guiado**, **reutilizando lo ya creado**, con

@@ -68,7 +68,7 @@ test('narración: letra por letra, con la voz del navegador y botón para callar
   assert.match(css, /\.tu-fig \{ position: relative; flex: 0 0 60%/, 'la figura ocupa la mayor parte de la pantalla');
 });
 
-test('three.js viene empaquetado en la app y se baja solo al abrir la clase', () => {
+test('three.js está en el repositorio y no se carga al abrir la app', () => {
   const v = path.join(ROOT, 'js/vendor/three.min.js');
   assert.ok(fs.existsSync(v), 'js/vendor/three.min.js');
   const src = fs.readFileSync(v, 'utf8');
@@ -77,11 +77,6 @@ test('three.js viene empaquetado en la app y se baja solo al abrir la clase', ()
   assert.ok(!html.includes('src="js/vendor/three.min.js"'), 'no se carga al abrir la app');
   const tres = fs.readFileSync(path.join(ROOT, 'js/tres.js'), 'utf8');
   assert.match(tres, /js\/vendor\/three\.min\.js/);
-  for (const f of ['js/habla.js', 'js/tres.js']) {
-    assert.ok(html.includes(`src="${f}"`), `${f} en index.html`);
-    assert.ok(html.indexOf(`src="${f}"`) < html.indexOf('src="js/tutor.js"'), `${f} antes de tutor.js`);
-  }
-  assert.ok(shell().length > 0);
 });
 
 test('sin WebGL o con «reducir movimiento» la clase sigue en 2D', () => {
@@ -90,12 +85,6 @@ test('sin WebGL o con «reducir movimiento» la clase sigue en 2D', () => {
   assert.match(src, /quieto\(\)/);
 });
 
-test('cada maqueta está registrada después de tres.js y antes de tutor.js', () => {
-  for (const f of maquetas) {
-    assert.ok(html.includes(`src="${f}"`), `${f} en index.html`);
-    assert.ok(html.indexOf(`src="${f}"`) > html.indexOf('src="js/tres.js"') && html.indexOf(`src="${f}"`) < html.indexOf('src="js/tutor.js"'), `${f} entre tres.js y tutor.js`);
-  }
-});
 
 for (const f of maquetas) {
   const mundo = f.replace(/^js\/tres-|\.js$/g, '');

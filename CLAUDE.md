@@ -261,7 +261,13 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   juegos `sc-` distintos; evaluación con una A–D y dos `sc-` por lección más las A–D viejas de `js/courses/preicfes-sc-repaso.js`;
   gimnasio en `js/gimnasio-icf-sc-<mundo>.js`. En el navegador, para probar, quitar `#landing` del todo (ocultarlo deja `#overlay`
   inerte por `tapa.js`).
-- **Clase con tutor: enfoque socrático y guiado** (pedido del 2026-12-09, con el texto «clase interactiva con tutor» y un ejemplo
+- **Las lecciones no tienen aspecto de chat** (pedido del 2026-12-26: «que sigan la interactividad que tuvo la app en lecciones
+  pasadas», no una conversación). La explicación de todas es **Explora** (`js/explora.js`): escena grande que se manipula, una frase,
+  «Tu turno». La clase con tutor, sus maquetas 3D (`TRES`) y la voz del navegador **ya no van en la app** (fuera de `index.html`, los
+  paquetes y `sw.js`; prueba en `tests/tutor.test.js`); los archivos `js/tutor*.js`, `js/tres*.js`, `js/habla.js` y `css/tutor.css`
+  siguen en el repositorio, sin uso. No proponer burbujas, «Sigue» de conversación ni un tutor que escribe. Una lección nueva **no**
+  lleva guion ni maqueta. Lo que sigue en este punto es historia.
+- **(Retirada el 2026-12-26) Clase con tutor: enfoque socrático y guiado** (pedido del 2026-12-09, con el texto «clase interactiva con tutor» y un ejemplo
   `tutor.html` del usuario; spec `2026-12-09-clase-con-tutor`, pruebas `tests/tutor.test.js`, robot `tests/robot-tutor.js`:
   `await __tutor.run(id, { falla: true, nivel, ancho, alto, deja, para })`). La explicación de una lección pasa a ser una
   **conversación**: figura fija arriba (las mismas escenas `XPD` de Explora) y abajo un tutor que escribe, **pregunta antes de

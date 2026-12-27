@@ -1,4 +1,5 @@
 // Clase con tutor (spec 2026-12-09-clase-con-tutor): la explicación como conversación socrática sobre las escenas de Explora.
+// RETIRADA de la app el 2026-12-26 (el usuario no quiere lecciones con aspecto de chat): los archivos siguen en el repositorio.
 // Aquí se prueba lo puro: cómo se arma el tramo, cómo responde una pregunta, el ánimo y las reglas de un guion.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -17,18 +18,13 @@ const EXPLORA = get(ctx, 'EXPLORA'), TUTOR = get(ctx, 'TUTOR');
 const tutorActos = get(ctx, 'tutorActos'), tutorResponde = get(ctx, 'tutorResponde'), tutorAnimo = get(ctx, 'tutorAnimo'), tutorRevisa = get(ctx, 'tutorRevisa');
 const EMOJI = /\p{Extended_Pictographic}/u;
 
-test('el tutor viene con la app: antes de player.js, con sus estilos, y makePlayer lo prueba primero', () => {
-  const sw = shell();
-  for (const f of ['js/tutor.js', ...guiones]) {
-    assert.ok(html.includes(`src="${f}"`), `${f} en index.html`);
-    assert.ok(html.indexOf(`src="${f}"`) < html.indexOf('src="js/player.js"'), `${f} antes de player.js`);
-    assert.ok(html.indexOf(`src="${f}"`) > html.indexOf('src="js/explora.js"'), `${f} después de explora.js`);
-  }
-  assert.ok(html.includes('href="css/tutor.css"') && sw.includes("'css/tutor.css'"), 'css/tutor.css en la página y en el service worker');
-  assert.ok(html.indexOf('css/tutor.css') < html.indexOf('css/marca-ui.css'), 'marca-ui.css sigue de última');
-  const player = fs.readFileSync(path.join(ROOT, 'js/player.js'), 'utf8');
-  const mp = player.slice(player.indexOf('const makePlayer'));
-  assert.ok(mp.indexOf('tutorPlayer(host, lesson, course, opts)') > 0 && mp.indexOf('tutorPlayer(') < mp.indexOf('exploraPlayer('), 'makePlayer: tutor, luego Explora');
+test('las lecciones no son un chat: ni el tutor ni su escenario ni su voz van en la app, y la explicación es Explora', () => {
+  const sw = shell(), lee = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  assert.ok(!/src="js\/(tutor|tres)(-[\w-]+)?\.js"|src="js\/habla\.js"|css\/tutor\.css/.test(html), 'fuera de index.html');
+  assert.ok(!/'js\/(tutor|tres)(-[\w-]+)?\.js'|css\/tutor\.css|three\.min/.test(sw), 'fuera de los paquetes y del service worker');
+  const mp = lee('js/player.js').split('const makePlayer')[1];
+  assert.ok(!mp.includes('tutorPlayer') && mp.includes('exploraPlayer(host, lesson, course, opts)'));
+  assert.ok(!/data-set="tutor"|tutor: true/.test(lee('js/app.js')), 'sin ajuste para encenderlo');
 });
 
 test('hay al menos una clase con tutor y cada una tiene su explicación de Explora', () => {
@@ -119,19 +115,11 @@ test('la revisión de guiones atrapa los errores típicos', () => {
   assert.match(tutorRevisa('x', { ...base([{ t: 'tres', ok: true }, { t: 'uno', pista: 'Mira cuánto cambia en cada paso.' }, { t: 'dos', pista: 'Cuenta otra vez los pasos que avanza.' }]), pasos: { 7: { antes: [{ di: 'Hola' }] } } }, def).join(), /no existe/);
 });
 
-test('Ajustes deja volver a la explicación clásica y el tutor no revive la IA ni quita vidas', () => {
-  const app = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8'), tutor = fs.readFileSync(path.join(ROOT, 'js/tutor.js'), 'utf8');
-  assert.match(app, /data-set="tutor"/);
-  assert.match(app, /tutor: true/);
+test('el tutor no revive la IA ni quita vidas', () => {
+  const tutor = fs.readFileSync(path.join(ROOT, 'js/tutor.js'), 'utf8');
   assert.ok(!/fetch\(|supabase|loseHeart|mide\(/.test(tutor), 'sin red, sin vidas, sin medida');
 });
 
-test('el tutor va con los paquetes que se piden al abrir el curso, y Tutorías sigue en el arranque', () => {
-  const lista = fs.readFileSync(path.join(ROOT, 'js/paquetes/lista.js'), 'utf8');
-  const arranque = [...lista.matchAll(/zuka-a\d+\.[0-9a-f]+\.js/g)].map(m => fs.readFileSync(path.join(ROOT, 'js/paquetes', m[0]), 'utf8')).join('\n');
-  assert.ok(arranque.includes('function renderTutorias'), 'js/tutorias.js no es del tutor: se queda en el arranque');
-  assert.ok(!arranque.includes('function tutorPlayer'), 'el motor del tutor no pesa en el arranque');
-});
 
 // --- lo que se trajo del método «profesor» (2026-12-09): pistas que crecen, diario de errores, otra explicación, rachas ---
 const tutorPistas = get(ctx, 'tutorPistas'), tutorPista = get(ctx, 'tutorPista'), tutorRepaso = get(ctx, 'tutorRepaso');
@@ -188,10 +176,6 @@ test('ritmo: el tutor deja leer según el largo y las explicaciones esperan «Si
   assert.match(src, /tu-sigue/);
 });
 
-test('todo el Preicfes va con clase con tutor: cada lección con explicación tiene su guion (pedido del 2026-12-09)', () => {
-  const faltan = Object.keys(EXPLORA).filter(id => id.startsWith('icf-') && !TUTOR[id]);
-  assert.deepEqual(faltan, []);
-});
 
 test('los guiones viajan con su curso, no en el paquete común', () => {
   const { plan } = require('../tools/empaquetar');
