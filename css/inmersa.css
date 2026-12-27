@@ -1,0 +1,101 @@
+/* Escenas en 3D y laboratorios dentro de la explicación (spec 2026-12-27-icfes-inmersivo): el escenario TRES (js/tres.js),
+   el paso «maqueta» (js/explora-maqueta.js) y el paso «inmersa» (js/explora-inmersa.js). */
+@keyframes inm-pop { from { opacity: 0; transform: translate(-50%, 8px); } }
+.tres { position: absolute; inset: 0; overflow: hidden; }
+.tres-lienzo { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.tres.plano .tres-lienzo { cursor: default; }   /* vista plana: no se gira (la mano y el agarre siguen) */
+.tres.agarra .tres-lienzo { cursor: grabbing; }
+.tres.mano .tres-lienzo { cursor: pointer; }
+.tres-lienzo:focus-visible { box-shadow: inset 0 0 0 2px var(--c-ink); }
+.tres-etqs { position: absolute; inset: 0; pointer-events: none; }
+.tres-etq { position: absolute; left: 0; top: 0; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap;
+  background: color-mix(in srgb, var(--card) 86%, transparent); color: var(--ink); font: 600 13px/1.2 var(--font);
+  border-left: 3px solid var(--etq, var(--c-ink)); will-change: transform; }
+.tres-etq.num { padding: 0; border: 0; background: none; font-weight: 500; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.tres-etq.grande { font-size: 16px; padding: 5px 12px; border-left-width: 4px; font-variant-numeric: tabular-nums; }
+.tres-etq.signo { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #fff; font: 700 22px/1 var(--font); text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.tres-etq.eje { padding: 0 2px; border: 0; background: none; font-style: italic; color: var(--mute); }
+.tres-dice { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: min(92%, 520px); padding: 8px 14px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--c-ink) 45%, var(--line)); background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink);
+  font-size: 14px; line-height: 1.35; text-align: center; animation: inm-pop .28s var(--mk-llega, ease-out); }
+.tres-mandos { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 6px; }
+.tres-mandos:empty { display: none; }
+/* Con teclado: un botón por pieza tocable, invisible hasta recibir el foco. */
+.tres-teclas { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 20px); pointer-events: none; }
+.tres-tecla { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tres-tecla:focus-visible { position: static; width: auto; height: auto; clip-path: none; min-height: 44px; padding: 8px 14px; border-radius: 12px; pointer-events: auto;
+  border: 1px solid var(--c-ink); background: var(--card); color: var(--ink); font: 600 14px/1.2 var(--font); outline: 2px solid var(--c-ink); outline-offset: 2px; }
+.tres-mando { display: grid; grid-template-columns: auto 1fr 3.2em; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 90%, transparent); font-size: 13px; font-weight: 600; color: var(--ink); }
+.tres-mando input { width: 100%; accent-color: var(--c-ink); min-height: 32px; }
+.tres-mando output { text-align: right; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.tres-mandos:not(:empty) ~ .tres-dice, .tres:has(.tres-mandos:not(:empty)) .tres-dice { bottom: 64px; }
+
+/* El fondo de una escena: un estudio con la luz de la marca. */
+.mq-caja, .inm-3d { position: relative; width: 100%; overflow: hidden; border-radius: 20px; border: 1px solid var(--line);
+  background: radial-gradient(90% 70% at 50% 18%, color-mix(in srgb, var(--z-cian) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--z-profundo) 74%, var(--z-azul)), color-mix(in srgb, var(--z-profundo) 82%, black)); }
+:root[data-theme="light"] .mq-caja, :root[data-theme="light"] .inm-3d {
+  background: radial-gradient(90% 70% at 50% 12%, white, transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--z-cian) 14%, white), color-mix(in srgb, var(--z-azul) 15%, white)); }
+.xp-stage.t-maqueta, .xp-stage.t-inmersa { width: 100%; max-width: none; gap: 12px; justify-items: stretch; }
+.t-maqueta ~ .xp-read:empty, .t-maqueta ~ .xp-nota:empty { display: none; }
+.mq-caja { height: clamp(300px, 52vh, 600px); }
+.mq-carga { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; color: var(--mute); font-size: 14px; text-align: center; }
+.mq-seguir { justify-self: center; min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--mute); font: 600 14px/1.2 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* Laboratorio: la escena, y al lado (o debajo) sus números, su gráfica y sus mandos. */
+.inm { --za: color-mix(in srgb, var(--z-azul) 58%, white); --zb: var(--z-cian); --zc: var(--z-turquesa); --zd: var(--z-lima); display: grid; gap: 10px; width: 100%; transition: opacity .25s; }
+:root[data-theme="light"] .inm { --za: var(--z-azul); --zb: color-mix(in srgb, var(--z-cian) 62%, black); --zc: color-mix(in srgb, var(--z-turquesa) 62%, black); --zd: color-mix(in srgb, var(--z-lima) 54%, black); }
+.inm .z-a { --zx: var(--za); } .inm .z-b { --zx: var(--zb); } .inm .z-c { --zx: var(--zc); } .inm .z-d { --zx: var(--zd); } .inm .z-gris { --zx: var(--mute); }
+.inm.xs-espera :is(.inm-lado, .inm-mandos) { opacity: .38; }
+.inm-izq { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.inm.sin3d .inm-izq { order: 1; }
+.inm-3d { aspect-ratio: var(--asp, 1.3); min-height: 190px; max-height: 38vh; }
+.inm-3d .tres-mandos { display: none; }
+.inm-lado { display: grid; gap: 8px; min-width: 0; transition: opacity .25s; }
+.inm-datos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.inm-datos span { display: grid; gap: 1px; min-width: 0; padding: 6px 9px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--zx); background: var(--card); text-align: left; }
+.inm-datos small { color: var(--mute); font: 500 12px/1.2 var(--font); }
+.inm-datos b { color: var(--ink); font: 700 clamp(14px, 4.2vw, 18px)/1.2 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inm-graf { display: block; width: 100%; max-width: 560px; justify-self: center; border-radius: 14px; border: 1px solid var(--line); background: var(--card); overflow: hidden; touch-action: pan-y; }
+.inm-rej { stroke: var(--line); stroke-width: .7; fill: none; opacity: .75; }
+.inm-eje { stroke: var(--mute); stroke-width: 1.3; fill: none; }
+.inm-t { fill: var(--mute); font: 500 9.5px var(--font); font-variant-numeric: tabular-nums; }
+.inm-n { fill: var(--ink); font: 600 10.5px var(--font); }
+.inm-r { fill: var(--zx, var(--ink)); font: 600 10.5px var(--font); }
+.inm-cur { fill: none; stroke: var(--zx); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.inm-cur.fan { stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .85; }
+.inm-area { fill: color-mix(in srgb, var(--zx) 22%, transparent); }
+.inm-meta { stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+.inm-pt { fill: var(--zx); stroke: var(--card); stroke-width: 2; pointer-events: none; }
+.inm-asa { cursor: grab; touch-action: none; outline: none; }
+.inm-asa .toque { fill: transparent; } .inm-asa .aro { fill: color-mix(in srgb, var(--zx) 26%, transparent); stroke: var(--zx); stroke-width: 1.4; } .inm-asa .bola { fill: var(--zx); stroke: var(--card); stroke-width: 1.5; }
+.inm-asa:focus-visible .aro { stroke-width: 3.4; }
+.inm-graf.drag .inm-asa { cursor: grabbing; }
+.inm-mandos { display: grid; gap: 2px 20px; transition: opacity .25s; }
+.inm-mando { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 48px; font: 600 14px/1.2 var(--font); color: var(--ink); text-align: left; }
+.inm-mando b { color: var(--zx); font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.inm-mando input { grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; background: none; -webkit-appearance: none; appearance: none; touch-action: pan-y; cursor: pointer; }
+.inm-mando input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--zx) var(--v, 0%), var(--line) var(--v, 0%)); }
+.inm-mando input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--zx) var(--v, 0%), var(--line) var(--v, 0%)); }
+.inm-mando input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; border: 3px solid var(--card); background: var(--zx); box-shadow: 0 0 0 1px var(--zx); }
+.inm-mando input::-moz-range-thumb { width: 19px; height: 19px; border-radius: 50%; border: 3px solid var(--card); background: var(--zx); box-shadow: 0 0 0 1px var(--zx); }
+.inm-mando input:focus-visible { outline: 2px solid var(--zx); outline-offset: 2px; border-radius: 8px; }
+.t-inmersa .xs-pre { width: 100%; max-width: 640px; justify-self: center; }
+.t-inmersa .xs-pre.dicha { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; }
+.t-inmersa .xs-pre.dicha p, .t-inmersa .xs-pre.dicha .xs-op:not(.on, .bien) { display: none; }
+.t-inmersa .xs-pre.dicha .xs-ops { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.t-inmersa .xs-pre.dicha .xs-ops::before { content: 'Tu predicción'; align-self: center; color: var(--mute); font: 500 13px/1.2 var(--font); }
+.t-inmersa .xs-pre.dicha .xs-op { flex: none; min-height: 0; padding: 6px 12px; font-size: 14px; }
+
+@media (min-width: 1000px) {
+  .explora .xp-stage.t-maqueta, .explora .xp-stage.t-inmersa { max-width: 1040px; }
+  .mq-caja { height: calc(54 * var(--dvh)); max-height: 640px; }
+  .inm:not(.sin3d) { grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); align-items: stretch; gap: 16px; }
+  .inm-izq { grid-template-rows: 1fr auto; }
+  .inm.sin3d .inm-izq { grid-template-rows: auto; }
+  .inm-3d { aspect-ratio: auto; max-height: none; min-height: calc(40 * var(--dvh)); }
+  .inm-mandos { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .inm-lado { align-content: start; }
+  .inm-datos b { font-size: clamp(14px, 1.5vw, 18px); }
+}

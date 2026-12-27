@@ -811,6 +811,7 @@ function xpReparte(def, ex) {
 // La lección como se recorre: los ejercicios en el orden de la ruta, la explicación partida (def.cortes) y cada parte
 // siguiente metida en la cola (`more`, content.js). Las demás lecciones salen igual.
 function xpRuta(l) {
+  if (typeof xpMaquetas === 'function') xpMaquetas(l.id);   // las escenas en 3D del mundo, como pasos (js/explora-maqueta.js)
   const def = EXPLORA[l.id];
   if (!def || l.lab || !(XP_RUTA.test(l.id) || def.practica) || !l.ex?.length) return l;   // con `practica` también (Aritmética rehecha, ids alg-)
   const ex = [], cortes = [], more = [];
@@ -879,7 +880,10 @@ function exploraPlayer(host, lesson, course, opts) {
   const keys = e => {
     if (!['Enter', ' ', 'ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
     e.stopPropagation();   // la lección no avanza con estas teclas
-    if (e.target.closest?.('.xp-stage') && e.target.onkeydown) e.target.onkeydown(e);   // pero la escena sí las recibe
+    if (!e.target.closest?.('.xp-stage')) return;   // pero la escena sí las recibe: lo enfocado o la figura que lo contiene
+    let q = e.target;
+    while (q && !q.onkeydown && !q.classList?.contains('xp-stage')) q = q.parentNode;
+    q?.onkeydown?.(e);
   };
   document.addEventListener('keydown', keys, true);
   const suelta = () => { document.removeEventListener('keydown', keys, true); lesEl?.classList.remove('has-explora'); };
