@@ -1,5 +1,7 @@
 # El molde único de una lección (2026-12-26)
 
+> Desde el 2026-12-27 el orden de la lección es el de `2026-12-27-clases-narradas.md` (la historia y la explicación van primero).
+
 Pedido del usuario: las clases no se sienten consistentes; estandarizarlas y que sean **muy interactivas**, sin aspecto de
 chat. Este es el molde de toda lección nueva o rehecha. Mundo modelo: **Sucesiones y Series** (Álgebra, `alg-14`, `alg-14b`,
 `alg-14c`, `alg-14d`, `alg-15`).

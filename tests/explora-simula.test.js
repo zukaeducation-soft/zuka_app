@@ -46,9 +46,11 @@ test('cada modelo dibuja, cuenta y responde en todos los valores de sus mandos',
       const c = M.calc(v), svg = M.dib(v, XPK, c), lee = M.lee(v, c), dice = M.dice(v, c);
       assert.ok(typeof svg === 'string' && svg.length > 80, `${n}: dibujo`);
       assert.ok(!/NaN|undefined|Infinity/.test(svg + lee + dice), `${n} con ${JSON.stringify(v)}: ${(svg + lee + dice).match(/.{30}(NaN|undefined|Infinity).{10}/)?.[0]}`);
-      assert.ok(dice.length > 10 && dice.length <= 110, `${n}: frase de ${dice.length} letras: ${dice}`);
-      for (const m of svg.matchAll(/ (?:y|cy|y1|y2)="(-?[\d.]+)"/g)) assert.ok(+m[1] >= -2 && +m[1] <= M.alto + 2, `${n}: se sale del alto (${m[1]}) con ${JSON.stringify(v)}`);
-      for (const m of svg.matchAll(/ (?:x|cx|x1|x2)="(-?[\d.]+)"/g)) assert.ok(+m[1] >= -2 && +m[1] <= 342, `${n}: se sale del ancho (${m[1]}) con ${JSON.stringify(v)}`);
+      if (Object.keys(M.mandos).length) assert.ok(dice.length > 10 && dice.length <= 110,   // las escenas de historia (sin mandos) llevan la frase en cada momento
+         `${n}: frase de ${dice.length} letras: ${dice}`);
+      const lona = svg.replace(/<g data-bio="" data-xk[^>]*>.*?<\/g>/g, '');   // una figura HIS se dibuja en sus propias coordenadas
+      for (const m of lona.matchAll(/ (?:y|cy|y1|y2)="(-?[\d.]+)"/g)) assert.ok(+m[1] >= -2 && +m[1] <= M.alto + 2, `${n}: se sale del alto (${m[1]}) con ${JSON.stringify(v)}`);
+      for (const m of lona.matchAll(/ (?:x|cx|x1|x2)="(-?[\d.]+)"/g)) assert.ok(+m[1] >= -2 && +m[1] <= 342, `${n}: se sale del ancho (${m[1]}) con ${JSON.stringify(v)}`);
     }
   }
 });

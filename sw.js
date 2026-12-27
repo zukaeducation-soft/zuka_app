@@ -8,7 +8,7 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v560';
+const VERSION = 'zuka-v561';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
@@ -17,15 +17,15 @@ const VERSION = 'zuka-v560';
 // al abrir el curso (y queda guardado para usarlo sin conexión). Al actualizar se renueva el de los cursos que ya estaban,
 // y esa renovación es parte de la instalación: activar sin ella borraría la copia y el curso dejaría de abrir sin conexión.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.0c3ffe39eb.js","js/paquetes/zuka-a2.5aa26399c2.js","js/paquetes/zuka-a3.f6c00a96f1.js","js/paquetes/zuka-a4.838f871aa0.js","js/paquetes/zuka-a5.6e9e291807.js","js/paquetes/zuka-a6.770778b993.js"];
-const DIFERIDOS = ["js/paquetes/zuka-comun.df46ede4a2.js","js/paquetes/zuka-comun2.5a50463931.js","js/paquetes/zuka-comun3.74b364dab2.js","js/paquetes/zuka-comun4.5b393def3b.js","js/paquetes/zuka-comun5.51615759ac.js","js/paquetes/zuka-aritmetica.3ce10416de.js","js/paquetes/zuka-aritmetica2.55c7e980c0.js","js/paquetes/zuka-algebra.426d2885a9.js","js/paquetes/zuka-trig.a48adf6b1a.js","js/paquetes/zuka-calc.c4225bec36.js","js/paquetes/zuka-geo.8847d67040.js","js/paquetes/zuka-geo2.5bdc3427e1.js","js/paquetes/zuka-euc.8a88ec47dc.js","js/paquetes/zuka-preuda.73b382d94f.js","js/paquetes/zuka-preuda2.67e65d75a8.js","js/paquetes/zuka-preicfes.c5ff1d5dd6.js","js/paquetes/zuka-preicfes2.a0f08569ec.js","js/paquetes/zuka-preicfes3.a5b4e994d4.js","js/paquetes/zuka-preicfes4.22a786b9bb.js","js/paquetes/zuka-preicfes5.b5d27e8980.js","js/paquetes/zuka-preicfes6.3c991f9f3c.js","js/paquetes/zuka-int.0c56043e70.js","js/paquetes/zuka-int2.19a655dd7c.js","js/paquetes/zuka-lin.4c279afa93.js","js/paquetes/zuka-lin2.7cfce17d89.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.0c3ffe39eb.js","js/paquetes/zuka-a2.5aa26399c2.js","js/paquetes/zuka-a3.1ffd5edb8f.js","js/paquetes/zuka-a4.838f871aa0.js","js/paquetes/zuka-a5.6e9e291807.js","js/paquetes/zuka-a6.770778b993.js"];
+const DIFERIDOS = ["js/paquetes/zuka-comun.df46ede4a2.js","js/paquetes/zuka-comun2.a9c024568e.js","js/paquetes/zuka-comun3.5b75fbd1f0.js","js/paquetes/zuka-comun4.94fde46f92.js","js/paquetes/zuka-comun5.4d3fd0fb18.js","js/paquetes/zuka-aritmetica.be20d58720.js","js/paquetes/zuka-algebra.d72412d772.js","js/paquetes/zuka-trig.a48adf6b1a.js","js/paquetes/zuka-calc.c4225bec36.js","js/paquetes/zuka-geo.8847d67040.js","js/paquetes/zuka-geo2.5bdc3427e1.js","js/paquetes/zuka-euc.8a88ec47dc.js","js/paquetes/zuka-preuda.73b382d94f.js","js/paquetes/zuka-preuda2.67e65d75a8.js","js/paquetes/zuka-preicfes.c5ff1d5dd6.js","js/paquetes/zuka-preicfes2.a0f08569ec.js","js/paquetes/zuka-preicfes3.a5b4e994d4.js","js/paquetes/zuka-preicfes4.22a786b9bb.js","js/paquetes/zuka-preicfes5.b5d27e8980.js","js/paquetes/zuka-preicfes6.3c991f9f3c.js","js/paquetes/zuka-int.0c56043e70.js","js/paquetes/zuka-int2.19a655dd7c.js","js/paquetes/zuka-lin.4c279afa93.js","js/paquetes/zuka-lin2.7cfce17d89.js"];
 const DATOS = ["js/paquetes/zuka-d-algebra.ee454d109f.js","js/paquetes/zuka-d-trig.f17c785fb8.js","js/paquetes/zuka-d-calc.6639ca28ed.js","js/paquetes/zuka-d-geo.424b268523.js","js/paquetes/zuka-d-euc.59af5e7d09.js","js/paquetes/zuka-d-preuda.1e13718bb4.js","js/paquetes/zuka-d-preicfes.20905c12fd.js","js/paquetes/zuka-d-otros.73b1161cd0.js","js/paquetes/zuka-d-int.2a41a05d14.js","js/paquetes/zuka-d-lin.000a4afcb6.js"];
 // </paquetes>
 const PAQUETES = 'zuka-paquetes-v1';
 const esPaquete = ruta => /\/js\/paquetes\/zuka-[\w-]+\.[0-9a-f]{10}\.js$/.test(ruta);
 const deCurso = url => (/zuka-(d-[a-z0-9]+)\.[0-9a-f]{10}\.js/.exec(url) || [])[1];
 const SHELL = [
-  './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/idioma.css', 'css/lectura-viva.css', 'css/sociales.css', 'css/sociales-mapas.css', 'css/explora.css', 'css/discontinuo.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css', 'css/marca-ui.css', 'css/diagnostico.css',
+  './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/idioma.css', 'css/lectura-viva.css', 'css/sociales.css', 'css/sociales-mapas.css', 'css/historias.css', 'css/explora.css', 'css/discontinuo.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css', 'css/marca-ui.css', 'css/diagnostico.css',
   'js/paquetes/lista.js',
   'icons/zuka-color-192.png', 'icons/zuka-color-512.png', 'icons/zuka-color-maskable-512.png', 'icons/zuka-color-apple-180.png', 'icons/zuka-color-favicon-48.png', 'icons/zuka-color-favicon.svg',
   'brand/pago-breb.png', 'brand/libros/1.webp', 'brand/libros/2.webp', 'brand/libros/3.webp', 'brand/libros/4.webp', 'brand/logo-light.svg', 'brand/logo-dark.svg', 'brand/cerebro.svg',

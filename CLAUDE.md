@@ -270,9 +270,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
 - **Molde único de lección** (pedido del 2026-12-26: «no hay una consistencia en la app», clases «muy interactivas»; spec
   `2026-12-26-molde-unico`, pruebas `tests/molde.test.js`, robot `tests/robot-molde.js`: `__molde.revisa()`, `__molde.galeria(id)` y
   `await __moldeJuega(id)`, que recorre la lección arrastrando y fallando una vez a propósito). Toda lección nueva o rehecha sigue el
-  mismo orden, sobre Explora: **El reto** (se mueve la escena antes de cualquier explicación) → 3 o 4 **ideas**, cada una «predice y
-  mueve» (`simHaz` con `predice`), explicación corta (`muestra` de 4 o 5 momentos) y uno o dos ejercicios → **El error común** →
-  **Un problema real** → juego en movimiento y zona de examen. Se arma con `xpMolde(id, { reto, ideas, error, problema, cierre })`
+  mismo orden, sobre Explora, y **desde el 2026-12-27 es una historia** (pedido: «primero la explicación de los conceptos y su conexión
+  con la realidad», «narradas mediante historia», «que usen los conceptos de otras clases»; spec `2026-12-27-clases-narradas`):
+  **La historia** (real, con una pregunta abierta) → **recuerda** (un paso que usa otra lección, `xpLazo(id, paso)`, «Lo viste en…») →
+  3 o 4 **ideas**, cada una explicación corta dentro de la historia (`simMira`), «predice y mueve» (`simHaz` con `predice`) y uno o dos
+  ejercicios → **Dónde aparece** (tres lugares reales o más, `hisVueltas`) → **El error común** → **Un problema real** y el final de la
+  historia → juego en movimiento y zona de examen. Nunca dos explicaciones seguidas; tres enlaces o más a lecciones anteriores; datos
+  comprobados. Dibujos con el kit `HIS` (`js/explora-historia.js`). Se arma con `xpMolde(id, { historia, recuerda, ideas, aparece, error,
+  problema, final, cierre })`
   (`js/explora-molde.js`) y `MOLDE.ejercicios(id, ex)` (`js/courses/algebra-molde.js`); los juegos son `XG.tacto`, `XG.ensayo` o
   `XG.suelta` y dan `errores`: con el molde, el primer fallo siempre enseña y deja reintentar (`activoEn`), y la escena nunca dibuja
   la respuesta buena. **Modelo: Sucesiones y Series de Álgebra** (`alg-14` a `alg-15`; `js/explora-alg-series.js`,

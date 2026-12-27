@@ -824,6 +824,12 @@ function xpTramo(def, t) {
   return [a, b];
 }
 
+// La etiqueta de un paso que usa otra lección: «Lo viste en «…»».
+function xpLazoDe(id) {
+  const l = (typeof COURSES === 'undefined' ? [] : COURSES).flatMap(c => c.units.flatMap(u => u.lessons)).find(q => q.id === id);
+  return l ? `Lo viste en «${l.title.split(':')[0]}»` : 'Lo que ya sabes';
+}
+
 function exploraPlayer(host, lesson, course, opts) {
   const def = EXPLORA[lesson.id];
   const tramo = (opts.clip || lesson.clip).xp;
@@ -890,7 +896,7 @@ function exploraPlayer(host, lesson, course, opts) {
 
   // El andamio: si la lección tiene explicaciones (`muestra`), guarda sus ideas (los conceptos); si no, las de cada paso.
   const conMuestra = def.pasos.some(p => p.tipo === 'muestra');
-  const ideas = () => def.pasos.filter((p, k) => hechos[k] && (conMuestra ? p.tipo === 'muestra' : p.tipo !== 'apuesta' && p.tipo !== 'cierre')).map(p => p.idea);
+  const ideas = () => def.pasos.filter((p, k) => hechos[k] && !p.relato && (conMuestra ? p.tipo === 'muestra' : p.tipo !== 'apuesta' && p.tipo !== 'cierre')).map(p => p.idea);
   function chrome() {
     const p = def.pasos[i];
     host.querySelectorAll('.xp-segs i').forEach((seg, c) => {
@@ -924,7 +930,7 @@ function exploraPlayer(host, lesson, course, opts) {
     if (typeof ATM !== 'undefined') ATM.mueve(root, i);
     const k = i, p = def.pasos[i], t = XP[p.tipo];   // k: este paso; una escena vieja no escribe en el paso que se ve ahora
     let s = estados[i] ?? t.ini(p);
-    $x('.xp-text').innerHTML = xpPalabras(p.texto, 22);
+    $x('.xp-text').innerHTML = (def.molde && p.conecta ? `<span class="xp-lazo">${xpLazoDe(p.conecta)}</span>` : '') + xpPalabras(p.texto, 22);
     XS.whoosh(dir);
     idea.lastElementChild.innerHTML = tex(p.idea); idea.classList.remove('gana');
     nota.textContent = '';

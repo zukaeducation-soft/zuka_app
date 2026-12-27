@@ -1,19 +1,24 @@
-// El molde único de una lección (spec 2026-12-26-molde-unico): toda explicación escrita con xpMolde tiene el mismo orden.
-//   El reto → de 3 a 4 ideas (predecir y mover, nombrar, practicar) → El error común → Un problema real → para terminar.
-// xpMolde(id, { reto: paso, ideas: [[título, paso con predice, explicación, ['juego', …]]…], error: paso, problema: paso, cierre })
+// El molde único de una lección, contado como una historia (specs 2026-12-26-molde-unico y 2026-12-27-clases-narradas).
+//   La historia (un caso real que deja una pregunta, y un paso con algo de otra lección) → 3 o 4 ideas (se explica dentro de la
+//   historia, luego se manipula, luego se practica) → Dónde aparece → El error común → Un problema real y el final de la historia.
+// xpMolde(id, { historia, recuerda, ideas: [[título, explicación, paso con predice, ['juego', …]]…], aparece, error, problema, final, cierre })
+// Un paso con `conecta: '<lección>'` usa lo aprendido en ella: sale la etiqueta «Lo viste en…» (js/explora.js).
+// Los pasos con `relato` cuentan la historia: su frase no entra al resumen del final, que solo guarda los conceptos.
 // Los ejercicios van intercalados (`practica`, xpRuta en explora.js): los de cada idea tras ella, «caza-error» tras el error
 // común y el resto (el juego en movimiento y la zona de examen) al final. Va después de explora-simula.js.
 function xpMolde(id, o) {
-  const caps = ['El reto', ...o.ideas.map(x => x[0]), 'El error común', 'Un problema real'], ult = caps.length - 1;
+  const caps = ['La historia', ...o.ideas.map(x => x[0]), 'Dónde aparece', 'El error común', 'Un problema real'], ult = caps.length - 1;
   EXPLORA[id] = {
     caps, molde: true,
     practica: { ...Object.fromEntries(o.ideas.map(([t, , , juegos]) => [t, juegos])), 'El error común': ['caza-error'] },
     pasos: [
-      { ...o.reto, cap: 0 },
-      ...o.ideas.flatMap(([, prueba, nombra], k) => [{ ...prueba, cap: k + 1 }, { ...nombra, cap: k + 1 }]),
+      { ...o.historia, cap: 0, relato: true }, { ...o.recuerda, cap: 0 },
+      ...o.ideas.flatMap(([, explica, prueba], k) => [{ ...explica, cap: k + 1 }, { ...prueba, cap: k + 1 }]),
+      { ...o.aparece, cap: ult - 2, relato: true },
       { ...o.error, cap: ult - 1 },
-      { ...o.problema, cap: ult },
+      { ...o.problema, cap: ult }, { ...o.final, cap: ult, relato: true },
       { cap: ult, tipo: 'cierre', clave: id, real: '', texto: 'Esto fue lo que construiste. Falta un juego en movimiento y dos preguntas como las del examen.', idea: o.cierre },
     ],
   };
 }
+const xpLazo = (leccion, paso) => ({ ...paso, conecta: leccion });

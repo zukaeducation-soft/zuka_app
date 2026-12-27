@@ -25,7 +25,7 @@ const VIVA = (() => {
   if (typeof document === 'undefined') return V;
 
   const quieto = () => typeof xpStill === 'function' && xpStill();
-  const clave = el => `${el.tagName}.${el.getAttribute('class') || ''}.${el.getAttribute('data-casa') ?? ''}.${el.getAttribute('data-slot') ?? ''}`;
+  const clave = el => `${el.tagName}.${el.getAttribute('class') || ''}.${el.getAttribute('data-casa') ?? ''}.${el.getAttribute('data-slot') ?? ''}.${el.getAttribute('data-xk') ?? ''}`;   // data-xk: el nombre de una figura, para no confundirla con otra
   const vivas = el => [...el.children].filter(n => !n.hasAttribute('data-xv-sale'));
   const FIJAS = /^(defs|clipPath|style|title)$/;
 

@@ -23,26 +23,42 @@ test('el mundo modelo entero tiene el molde', () => {
   assert.ok(L.every(Boolean));
 });
 
-test('el orden es siempre el mismo: reto, ideas (predecir y mover, nombrar), error común, problema, cierre', () => {
+test('el orden es siempre el mismo: historia, ideas (explicar, mover), dónde aparece, error común, problema y final de la historia', () => {
   for (const id of IDS) {
-    const d = EXPLORA[id], n = d.caps.length, P = c => d.pasos.filter(p => p.cap === c);
-    assert.equal(d.caps[0], 'El reto', id); assert.equal(d.caps.slice(-2).join(), 'El error común,Un problema real', id);
-    assert.ok(n - 3 >= 3 && n - 3 <= 4, `${id}: ${n - 3} ideas`);
-    assert.equal(P(0).length, 1); assert.notEqual(P(0)[0].tipo, 'muestra', `${id}: el reto se mueve`);
-    for (let c = 1; c < n - 2; c++) {
-      assert.equal(P(c).map(p => p.tipo).join(), 'simula,muestra', `${id} · ${d.caps[c]}`);
-      assert.ok(P(c)[0].predice, `${id} · ${d.caps[c]}: primero se predice`);
-    }
-    assert.ok(P(n - 2)[0].predice && P(n - 2)[0].tipo === 'simula', id);
-    assert.equal(P(n - 1).at(-1).tipo, 'cierre', id);
+    const d = EXPLORA[id], n = d.caps.length, tipos = c => d.pasos.filter(p => p.cap === c).map(p => p.tipo).join();
+    assert.equal(d.caps[0], 'La historia', id); assert.equal(d.caps.slice(-3).join(), 'Dónde aparece,El error común,Un problema real', id);
+    assert.ok(n - 4 >= 3 && n - 4 <= 4, `${id}: ${n - 4} ideas`);
+    assert.equal(tipos(0), 'muestra,simula', `${id}: la historia y un paso con algo ya aprendido`);
+    for (let c = 1; c < n - 3; c++) assert.equal(tipos(c), 'muestra,simula', `${id} · ${d.caps[c]}: primero se explica y luego se mueve`);
+    assert.equal(tipos(n - 3), 'muestra', id); assert.equal(tipos(n - 2), 'simula', id); assert.equal(tipos(n - 1), 'simula,muestra,cierre', id);
+    d.pasos.filter(p => p.tipo === 'simula').forEach(p => assert.ok(p.predice, `${id} «${p.texto}»: antes de mover se predice`));
+    assert.equal(d.pasos.filter(p => p.relato).length, 3, `${id}: la historia no entra al resumen final`);
   }
 });
 
-test('nadie mira más de veinte segundos sin hacer algo', () => {
+test('cada lección usa lo aprendido en otras: tres enlaces o más, a dos lecciones o más, siempre anteriores', () => {
+  const orden = ['aritmetica', 'algebra'].flatMap(c => get(ctx, 'COURSES').find(q => q.id === c).units.flatMap(u => u.lessons.map(l => l.id)));
+  for (const id of IDS) {
+    const d = EXPLORA[id], c = d.pasos.filter(p => p.conecta).map(p => p.conecta);
+    assert.ok(d.pasos[1].conecta, `${id}: el segundo paso recuerda otra lección`);
+    assert.ok(c.length >= 3 && new Set(c).size >= 2, `${id}: ${c.join()}`);
+    c.forEach(q => { assert.ok(orden.includes(q), `${id}: no existe ${q}`); assert.ok(orden.indexOf(q) < orden.indexOf(id), `${id}: ${q} va después`); assert.ok(get(ctx, 'xpLazoDe')(q).includes('«')); });
+  }
+});
+
+test('la historia se dibuja y las explicaciones se alcanzan a leer: 26 segundos o menos', () => {
   for (const id of IDS) EXPLORA[id].pasos.filter(p => p.tipo === 'muestra').forEach(p => {
     const s = p.momentos.reduce((t, m) => t + XP.muestra.pausa(m), 0) / 1000;
-    assert.ok(p.momentos.length >= 4 && p.momentos.length <= 5 && s <= 20, `${id} «${p.texto}»: ${s} s`);
+    assert.ok(p.momentos.length >= 4 && p.momentos.length <= 6 && s <= 26, `${id} «${p.texto}»: ${s} s`);
+    let v = { ...p.en.v };
+    for (const m of p.momentos) { const w = { ...v, ...(m.a || m.v || {}) }; for (const f of [0.3, 0.7, 1]) { const x = Object.fromEntries(Object.keys(w).map(k => [k, typeof w[k] === 'number' ? v[k] + (w[k] - v[k]) * f : w[k]])); assert.ok(!MALO.test(p.en.dib(x, K)), `${id} «${m.dice}»`); } v = w; }
   });
+});
+
+test('las figuras de una historia llevan nombre, para que una persona no se confunda con una cigarra al cambiar de momento', () => {
+  const HIS = get(ctx, 'HIS');
+  for (const k of ['persona', 'arbol', 'cigarra', 'ninfa', 'carro', 'tortuga', 'corredor']) assert.match(HIS[k](10, 10, 1), new RegExp(`^<g data-bio="" data-xk="${k}"`));
+  assert.match(fs.readFileSync(path.join(__dirname, '../js/explora-viva.js'), 'utf8'), /getAttribute\('data-xk'\)/);
 });
 
 test('la predicción tiene tres salidas y la escena nace sin resolver; la solución la cumple', () => {
@@ -159,9 +175,9 @@ test('TeX bien escrito: signos de peso en parejas y órdenes con su barra', () =
 
 test('los archivos van en su lugar y sin colores fijos', () => {
   const pos = f => html.indexOf(`src="${f}"`);
-  assert.ok(pos('js/explora-molde.js') > pos('js/explora-simula.js') && pos('js/explora-alg-series.js') > pos('js/explora-molde.js'));
+  assert.ok(pos('js/explora-molde.js') > pos('js/explora-historia.js') && pos('js/explora-historia.js') > pos('js/explora-simula.js') && pos('js/explora-alg-series.js') > pos('js/explora-molde.js'));
   assert.ok(pos('js/games/series-molde.js') > pos('js/games/tacto-kit.js') && pos('js/courses/algebra-molde.js') > pos('js/alg-practica-3.js') && pos('js/courses/algebra-molde.js') < pos('js/curso-aritmetica.js'));
-  ['js/explora-molde.js', 'js/explora-alg-series.js', 'js/games/series-molde.js', 'js/courses/algebra-molde.js'].forEach(f => assert.ok(!/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/.test(lee(f)), f));
+  ['js/explora-historia.js', 'js/explora-molde.js', 'js/explora-alg-series.js', 'js/games/series-molde.js', 'js/courses/algebra-molde.js'].forEach(f => assert.ok(!/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/.test(lee(f)), f));
 });
 
 test('al primer fallo no sale la cuenta de la clave, y cada aviso mira lo que hizo el estudiante', () => {

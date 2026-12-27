@@ -1,0 +1,20 @@
+/* Colores de las ilustraciones de historia (kit HIS, js/explora-historia.js). Van aparte porque son los de un dibujo de noche,
+   iguales en los dos temas; el resto de la explicación (css/explora.css) toma los suyos del tema. */
+/* ── Historias que abren y cierran una lección (js/explora-historia.js, spec 2026-12-27): ilustración plana, siempre de noche ── */
+.xd { --hi-1: #0c2c52; --hi-2: #17477a; --hi-t1: #22365e; --hi-t2: #1a2b4d; }
+.xd .hi { stroke: none; fill: #dcebfb; }
+.xd .hi.cielo { fill: var(--hi-1); } .xd .hi.luz { fill: #cfe6ff; opacity: .75; } .xd .hi.luna { fill: #ffd980; }
+.xd .hi.tierra { fill: var(--hi-t1); } .xd .hi.tierra2 { fill: var(--hi-t2); } .xd .hi.monte { fill: var(--hi-2); } .xd .hi.nieve { fill: #eaf4ff; }
+.xd .hi.sombra { fill: #04101f; opacity: .38; } .xd .hi.velo { fill: #04101f; opacity: .18; } .xd .hi.velo2 { fill: #ffffff; opacity: .2; }
+.xd .hi.hoja { fill: #0fbf8f; } .xd .hi.hoja2 { fill: #08906d; } .xd .hi.tronco { fill: #5b6d94; }
+.xd .hi.papel { fill: #f1f7ff; } .xd .hi.gris { fill: #8fa9cc; } .xd .hi.gris2 { fill: #3d5178; } .xd .hi.vidrio { fill: #a9ddff; }
+.xd .hi.piel1 { fill: #eab58c; } .xd .hi.piel2 { fill: #8d5b3f; } .xd .hi.pelo { fill: #101a30; }
+.xd .hi.tela1 { fill: #2f8bff; } .xd .hi.tela2 { fill: #0bb6d9; } .xd .hi.tela3 { fill: #12a37c; }
+.xd .hi.bicho { fill: #14203a; stroke: #8fc7ff; stroke-width: .8; } .xd .hi.ala { fill: #ffc65c; opacity: .85; } .xd .hi.ojo { fill: #ff6b4a; } .xd .hi.ninfa { fill: #d9b48a; }
+.xd .hi.oro { fill: #ffc65c; } .xd .hi.azul { fill: #38b6ff; } .xd .hi.lima { fill: #a6ee4e; } .xd .hi.faro { fill: #ffe9a8; opacity: .28; } .xd .hi.hueco { fill: #0a1730; }
+.xd .hi.li, .xd .hi.lin, .xd .hi.pierna, .xd .hi.brazo, .xd .hi.hebra1, .xd .hi.hebra2, .xd .hi.lio, .xd .hi.lia, .xd .hi.lil { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.xd .hi.li { stroke: #8fa9cc; stroke-width: 1.6; } .xd .hi.lin { stroke: #0a1730; stroke-width: 1.4; opacity: .6; } .xd .hi.lio { stroke: #ffc65c; stroke-width: 3; } .xd .hi.lia { stroke: #38b6ff; stroke-width: 3; } .xd .hi.lil { stroke: #a6ee4e; stroke-width: 3; }
+.xd .hi.pierna { stroke: #eab58c; stroke-width: 5; } .xd .hi.brazo { stroke-width: 6; } .xd .hi.brazo.tela1 { stroke: #2f8bff; } .xd .hi.brazo.tela2 { stroke: #0bb6d9; } .xd .hi.brazo.tela3 { stroke: #12a37c; }
+.xd .hi.hebra1 { stroke: #38b6ff; stroke-width: 2.4; } .xd .hi.hebra2 { stroke: #a6ee4e; stroke-width: 2.4; }
+.xd .hi.pun { stroke-dasharray: 4 5; stroke-width: 1.6; }
+.xd .xt.ht { fill: #eaf4ff; } .xd .xt.ht.hm { fill: #a9c4e4; } .xd .xt.ht.ho { fill: #ffd27a; } .xd .xt.ht.ha { fill: #7fd2ff; } .xd .xt.ht.hl { fill: #bdf56f; } .xd .xt.tinta { fill: #14305a; }
