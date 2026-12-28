@@ -278,7 +278,10 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   después de la explicación con la que hacen pareja; `xpMaquetas(id)` las mete al abrir, solo si hay 3D. El número de un acto cuenta los
   pasos **sin** los `inmersa`. Sin WebGL o con «reducir movimiento», el laboratorio queda en 2D y las maquetas no salen. Regla: 3D donde el
   espacio es la idea; lo que es un dibujo, en plano. Una escena 3D nueva se añade a `escena3d` de `tools/empaquetar.js` si su archivo no
-  sigue esos nombres. Siguen: mundos sin laboratorio (célula, herencia, ecosistemas, átomo, proporciones, probabilidad, sólidos).
+  sigue esos nombres. **Todas las lecciones de Ciencias
+  (44) tienen laboratorio** (pedido del mismo día: «aplica esta estructura inmersiva para todas las clases, comienza con las de
+  ciencias»; 35 nuevos en `js/explora-inmersa-cn2.js` a `-cn5.js`; `-cn2.js` va primero porque trae `INM.util`); la prueba lo exige
+  a toda lección de Ciencias. Siguen Matemáticas y Sociales del Preicfes y luego los demás cursos.
 - **Molde único de lección** (pedido del 2026-12-26: «no hay una consistencia en la app», clases «muy interactivas»; spec
   `2026-12-26-molde-unico`, pruebas `tests/molde.test.js`, robot `tests/robot-molde.js`: `__molde.revisa()`, `__molde.galeria(id)` y
   `await __moldeJuega(id)`, que recorre la lección arrastrando y fallando una vez a propósito). Toda lección nueva o rehecha sigue el

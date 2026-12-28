@@ -3258,9 +3258,10 @@ const INM = { mundos: {} };
     }
     s += '</g>';
     for (const c of g.curvas || []) if (c.n) { const [x, y] = c.en || c.p.at(-1); s += `<text class="inm-r z-${c.c}" x="${n1(Math.min(W - DER, m.X(x)))}" y="${n1(Math.max(TOP + 4, m.Y(y) - 6))}" text-anchor="${c.lado || 'end'}">${esc(c.n)}</text>`; }
+    const izq = q => m.X(q.x) > (MX + W - DER) / 2;
     for (const q of g.marcas || []) {
       if (q.y != null) s += `<path class="inm-meta" d="M${MX} ${n1(m.Y(q.y))}H${W - DER}"/><text class="inm-r" x="${W - DER}" y="${n1(m.Y(q.y) - 5)}" text-anchor="end">${esc(q.t || '')}</text>`;
-      if (q.x != null) s += `<path class="inm-meta" d="M${n1(m.X(q.x))} ${TOP}V${H - MY}"/><text class="inm-r" x="${n1(m.X(q.x) + 4)}" y="${TOP + 7}">${esc(q.t || '')}</text>`;
+      if (q.x != null) s += `<path class="inm-meta" d="M${n1(m.X(q.x))} ${TOP}V${H - MY}"/><text class="inm-r" x="${n1(m.X(q.x) + (izq(q) ? -4 : 4))}" y="${TOP + 7}"${izq(q) ? ' text-anchor="end"' : ''}>${esc(q.t || '')}</text>`;
     }
     return s;
   };
@@ -3319,7 +3320,7 @@ const INM = { mundos: {} };
   // Mete laboratorios en una lección ya escrita: { 'Capítulo': [pasos] }, al final del capítulo (después de su explicación).
   globalThis.inmSuma = (id, porCap) => { INM.lecciones = INM.lecciones || {}; const l = Object.values(porCap).flat(); (INM.lecciones[id] ||= []).push(...l); xpSuma(id, porCap); if (!(XP_SUMA[id] -= l.length)) delete XP_SUMA[id]; };   // XP_SUMA cuenta la otra práctica añadida; los laboratorios, INM.lecciones
 
-  XP.inmersa = { ...XP.simula, dice: (s, p) => (p.predice && s.pred == null ? 'Primero elige qué crees que va a pasar. Después lo compruebas.' : XP.simula.dice(s, p)) };
+  XP.inmersa = { ...XP.simula, lee: (s, p) => (p.predice && s.pred == null ? '' : p.lee(s.v)), dice: (s, p) => (p.predice && s.pred == null ? 'Primero elige qué crees que va a pasar. Después lo compruebas.' : XP.simula.dice(s, p)) };
 
   XPD.inmersa = (stage, p, s, api) => {
     const M = INM.mundos[p.mundo], pre = p.predice, con3d = typeof TRES !== 'undefined' && TRES.puede();
@@ -3408,10 +3409,10 @@ const INM = { mundos: {} };
         K = INM.piezas(T); c = M.monta(T, K, L, v, r) || {};
         T.cada(t => {
           const dt = antes == null ? 0 : Math.min(0.05, t - antes); antes = t;
-          if (sucio) { sucio = false; M.cambia?.(c, v, r, L); }
+          if (!T) return; if (sucio) { sucio = false; M.cambia?.(c, v, r, L); }
           if (!pre || s.pred != null) reloj += dt;
           const tt = FIN ? Math.min(FIN, reloj) : reloj;
-          M.cuadro?.(c, v, r, tt, dt, L);
+          try { M.cuadro?.(c, v, r, tt, dt, L); } catch (e) { console.warn('inmersa', p.mundo, e); return sin3(); }
           if (!FIN || reloj <= FIN + 0.1) vivas();
         });
       } catch (e) { console.warn('inmersa', p.mundo, e); sin3(); }
@@ -3772,6 +3773,815 @@ const INM = { mundos: {} };
   inmSuma('icf-cn-electrico-1', { Ohm: [inmHaz('ohm', 'La pila es de 3 V y la resistencia, de 4 Ω (el bombillo casi no resiste). Pon el **doble** de voltaje y el **doble** de resistencia.', { hasta: (r, v) => v.V === 6 && v.R === 8, sol: { V: 6, R: 8 }, predice: { q: 'Si se duplican el voltaje y la resistencia, ¿qué pasa con la corriente?', ops: ['Se duplica', 'Queda igual', 'Se hace cuatro veces mayor'], bien: 1, porque: 'El doble de empuje contra el doble de estorbo: 6 entre 8 da lo mismo que 3 entre 4.' } }, 'La inclinación de la recta depende de la resistencia: más ohmios, recta más acostada.')] });
   inmSuma('icf-cn-movimiento-3', { 'Caer igual': [inmHaz('tubo', 'Una pluma y una bola de acero se sueltan a 5 m. Cambia el **aire** hasta que lleguen **al mismo tiempo**.', { hasta: (r, v) => v.aire === 0, sol: { aire: 0 }, predice: { q: 'Si se saca todo el aire del tubo, ¿cuál llega primero?', ops: ['La bola, porque pesa más', 'La pluma, porque es liviana', 'Llegan juntas'], bien: 2, porque: 'Lo que demoraba a la pluma era el aire, no su peso.' } }, 'Sin aire las dos rectas de la gráfica son la misma: ganan 10 m/s cada segundo, sin importar la masa.')] });
   inmSuma('icf-cn-movimiento-1', { 'La gráfica cuenta un viaje': [inmHaz('viaje', 'Arrastra los puntos para que el carro avance a **20 m/s** dos segundos, se quede **quieto** dos y se devuelva a **10 m/s**.', { hasta: (r, v) => v.a === 40 && v.b === 40 && v.c === 20, sol: { a: 40, b: 40, c: 20 }, predice: { q: 'En la gráfica de posición hay un tramo horizontal. ¿Qué hace el carro ahí?', ops: ['Va a velocidad constante', 'Está quieto', 'Anda por terreno plano'], bien: 1, porque: 'El tiempo corre y la posición no cambia. La gráfica no dibuja la carretera.' } }, 'Inclinada hacia arriba: avanza. Horizontal: quieto. Hacia abajo: se devuelve.')] });
+})();
+;
+//#archivo js/explora-inmersa-cn2.js
+// Laboratorios inmersivos de Ciencias del Preicfes, segunda tanda: Indagación, Medir y Partículas (spec 2026-12-27-icfes-inmersivo).
+// Aquí van también las piezas que comparten las tandas -cn2 a -cn5: INM.util.
+(() => {
+  const N = INM.num, G = INM.mundos, az = INM.azar, zig = INM.zig;
+  const U = INM.util = {
+    // Acerca c[k] a x sin saltos.
+    va(c, k, x, dt, q = 6) { if (c[k] == null) c[k] = x; return c[k] += (x - c[k]) * (1 - Math.exp(-dt * q)); },
+    // Vaso de vidrio con su líquido: `nivel(h)` pone la altura del líquido. Devuelve también la malla para teñirla.
+    vaso(T, K, op = {}) {
+      const { r = 1, h = 2, en = [0, 0, 0], c = 'b' } = op, g = T.grupo({ en, dentro: op.dentro });
+      K.torno([[0, 0.02], [r, 0.02], [r, h], [r + 0.05, h + 0.05], [r - 0.06, h + 0.05], [r - 0.06, 0.1], [0, 0.1]], { c: 'b1', opac: 0.2, dentro: g, sombra: false });
+      const l = T.cilindro({ r: r - 0.09, h: 1, c, opac: op.opac || 0.55, dentro: g, sombra: false });
+      return { g, l, nivel(y) { l.visible = y > 0.01; l.scale.y = Math.max(0.01, y); l.position.y = 0.1 + y / 2; } };
+    },
+    // Personas de juego: cuerpo y cabeza en nubes (una sola llamada de dibujo por parte).
+    gente(T, K, n, op = {}) {
+      const e = op.esc || 1, b = K.nube(n, { caja: [0.34 * e, 0.55 * e, 0.24 * e] }), h = K.nube(n, { r: 0.17 * e });
+      return { pon(k, x, z, y = 0) { b.pon(k, x, y + 0.3 * e, z); h.pon(k, x, y + 0.76 * e, z); }, color(k, c) { b.color(k, c); h.color(k, c); }, lista() { b.lista(); h.lista(); } };
+    },
+    // Una planta en su matera: `alto(h)` la hace crecer.
+    planta(T, K, en, op = {}) {
+      const g = T.grupo({ en, esc: op.esc || 1 }); K.torno([[0, 0], [0.32, 0], [0.45, 0.6], [0.5, 0.6], [0.5, 0.7], [0.4, 0.7], [0.36, 0.55], [0, 0.55]], { c: op.c || 'n1', dentro: g, rugoso: 0.8 });
+      T.cilindro({ r: 0.4, h: 0.05, c: 'n3', en: [0, 0.6, 0], dentro: g, rugoso: 1 });
+      const t = T.cilindro({ r: 0.045, h: 1, c: 'd3', dentro: g }), hs = Array.from({ length: 9 }, (_, k) => { const o = T.grupo({ dentro: g }); T.esfera({ r: 0.24, c: k % 2 ? 'c' : 'd', esc: [1, 0.16, 0.5], en: [0.24, 0, 0], dentro: o }); return o; });
+      return { g, alto(h) { t.scale.y = Math.max(0.05, h); t.position.y = 0.6 + h / 2; hs.forEach((o, k) => { const y = 0.3 + k * 0.28; o.visible = y <= h + 0.05; o.position.y = 0.6 + Math.min(y, h); o.rotation.set(0, k * 2.4, 0.45); }); } };
+    },
+    // Columna que crece desde el piso (para comparar cantidades en la escena).
+    barra(T, en, c, w = 0.6) { const m = T.caja({ t: [w, 1, w], c, redondo: 0.06 }); return h => { h = Math.max(0.02, h); m.scale.y = h; m.position.set(en[0], (en[1] || 0) + h / 2, en[2] || 0); }; },
+    mezcla(K, a, b) { const A = K.col(a), B = K.col(b), M = A.clone(); return x => M.copy(A).lerp(B, Math.max(0, Math.min(1, x))); },
+  };
+
+  // ---- Dos materas: A es el control; en B se escoge qué cambiar. Solo si cambia una cosa se sabe qué la hizo crecer.
+  const crece = (agua, luz, abono) => 8 + 0.06 * agua + 1.2 * luz + 0.5 * abono, sig = (d, H) => H * d * d * (60 - 2 * d) / 8000;   // d de 0 a 20 días
+  G.materas = {
+    titulo: 'Dos plantas: la del grupo de control y la de la prueba', v: { agua: 150, luz: 9, abono: 10 }, dura: 5,
+    mandos: { agua: { n: 'Agua de B', u: 'mL', min: 50, max: 200, paso: 25, c: 'b' }, luz: { n: 'Luz de B', u: 'h', min: 3, max: 12, paso: 1, c: 'd' }, abono: { n: 'Abono de B', u: 'g', min: 0, max: 20, paso: 5, c: 'a' } },
+    calc: v => ({ A: crece(100, 6, 0), B: crece(v.agua, v.luz, v.abono), n: (v.agua !== 100) + (v.luz !== 6) + (v.abono > 0) }),
+    lee: (v, r) => `$${N(r.B)} - ${N(r.A)} = ${N(r.B - r.A).replace('−', '-')}\\ \\text{cm}$`,
+    dice: (v, r) => (r.n === 0 ? 'Las dos materas son iguales: no se prueba nada.' : r.n > 1 ? `Cambian ${r.n} cosas a la vez: no se sabe a cuál se debe la diferencia.` : `Solo cambia ${v.abono ? 'el abono' : v.agua !== 100 ? 'el agua' : 'la luz'}: la diferencia se debe a eso.`),
+    datos: (v, r, t) => { const d = Math.min(20, t * 4); return [{ n: 'Día', x: N(d, 0), c: 'c' }, { n: 'Planta A', x: `${N(sig(d, r.A))} cm`, c: 'b' }, { n: 'Planta B', x: `${N(sig(d, r.B))} cm`, c: 'a' }]; },
+    aspecto: 1.45, camara: { en: [1.5, 4, 11], mira: [0, 1.7, 0] },
+    monta(T, K) {
+      K.mesa(8.5, 4.6); const c = {}; c.a = U.planta(T, K, [-2.1, 0, 0]); c.b = U.planta(T, K, [2.1, 0, 0], { c: 'a' });
+      c.g = [-2.1, 2.1].map((x, i) => { const g = T.grupo({ en: [x, 0, 0] }); K.varilla([-1.2, 0, -0.6], [-1.2, 4.4, -0.6], 0.05, { dentro: g }); K.varilla([-1.2, 4.4, -0.6], [0, 4.4, 0], 0.05, { dentro: g }); T.cono({ r: 0.5, h: 0.5, c: 'gris', metal: 0.5, en: [0, 4.35, 0], dentro: g }); const f = T.cono({ r: 1, h: 3.4, c: 'oro', opac: 0.12, brillo: true, en: [0, 2.5, 0], dentro: g, sombra: false }); T.etiqueta(i ? 'B: prueba' : 'A: control', { en: [x, 0.25, 1.2] }); return f; });
+      c.v = [-0.9, 3.3].map(x => U.vaso(T, K, { r: 0.35, h: 1.2, en: [x, 0, 1.1] })); c.v[0].nivel(0.5);
+      c.ab = K.nube(40, { r: 0.05, c: 'blanco' }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const d = Math.min(20, t * 4); c.a.alto(sig(d, r.A) * 0.09); c.b.alto(sig(d, r.B) * 0.09);
+      c.g[0].material.opacity = 0.12; c.g[1].material.opacity = 0.02 * v.luz; c.v[1].nivel(U.va(c, 'ag', v.agua / 200, dt));
+      for (let k = 0; k < 40; k++) { const a = az(k, 1) * 6.28, q = 0.36 * Math.sqrt(az(k, 2)); c.ab.pon(k, 2.1 + q * Math.cos(a), 0.66, q * Math.sin(a), k < v.abono * 2 ? 1 : 0); } c.ab.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Días', de: 0, a: 20, paso: 5 }, y: { n: 'Altura (cm)', de: 0, a: 45, paso: 15 }, curvas: [{ p: INM.curva(d => sig(d, r.A), 0, 20), c: 'b', n: 'A', en: [20, r.A - 5] }, { p: INM.curva(d => sig(d, r.B), 0, 20), c: 'a', n: 'B' }], punto: (_, q, t) => { const d = Math.min(20, t * 4); return [[d, sig(d, q.A), 'b'], [d, sig(d, q.B), 'a']]; } }],
+  };
+
+  // ---- Medir muchas veces el tiempo de una bola que baja por una rampa: el promedio se asienta.
+  const RUIDO = [0.21, -0.12, 0.16, 0.05, -0.18, 0.11, -0.07, -0.14, 0.09, 0.02, -0.1, 0.13, -0.04, -0.16, 0.07, 0.03, -0.09, 0.12, -0.05, -0.04], MED = RUIDO.map(x => +(2 + x).toFixed(2));
+  const prom = n => MED.slice(0, n).reduce((a, x) => a + x, 0) / n, FIN = prom(20), firme = n => { let m = 0; for (let k = n; k <= 20; k++) m = Math.max(m, Math.abs(prom(k) - FIN)); return m; };
+  G.repetir = {
+    titulo: 'Una bola baja por una rampa y se cronometra', v: { n: 1 }, mandos: { n: { n: 'Medidas', u: '', min: 1, max: 20, paso: 1, c: 'a' } },
+    calc: v => ({ p: prom(v.n), f: firme(v.n), ult: MED[v.n - 1], min: Math.min(...MED.slice(0, v.n)), max: Math.max(...MED.slice(0, v.n)) }),
+    lee: (v, r) => (v.n === 1 ? `$${N(r.ult, 2)}\\ \\text{s}$ y nada más` : `Promedio de ${v.n}: $${N(r.p, 2)}\\ \\text{s}$`),
+    dice: (v, r) => (v.n === 1 ? 'Una sola medida: el dedo del cronómetro pudo adelantarse o atrasarse.' : r.f <= 0.03 ? 'Unas medidas salieron largas y otras cortas: en el promedio casi se cancelan. Ya no se mueve.' : 'El promedio todavía salta con cada medida nueva.'),
+    datos: (v, r) => [{ n: 'Última medida', x: `${N(r.ult, 2)} s`, c: 'b' }, { n: 'Promedio', x: `${N(r.p, 2)} s`, c: 'a' }, { n: 'Entre', x: `${N(r.min, 2)} y ${N(r.max, 2)} s`, c: 'c' }],
+    aspecto: 1.7, camara: { en: [2, 4.4, 10.5], mira: [0, 1.4, 0] },
+    monta(T, K) {
+      K.mesa(10, 5); const c = {}; T.caja({ t: [6.6, 0.14, 1], c: 'b1', en: [-1.2, 1.75, -1.2], rot: [0, 0, -0.32] }); T.caja({ t: [0.3, 2.8, 1], c: 'n1', en: [-4.2, 1.4, -1.2] }); T.caja({ t: [0.12, 0.9, 1.1], c: 'd', en: [2.1, 0.45, -1.2] });
+      c.bola = T.esfera({ r: 0.28, c: 'a', metal: 0.5 });
+      // recta de las medidas: cada una deja una ficha encima de su valor (en décimas)
+      for (let k = 0; k <= 6; k++) { const x = -3 + k; T.caja({ t: [0.04, 0.04, 0.4], c: 'gris', en: [x, 0.03, 1.4] }); T.etiqueta(N(1.7 + k / 10, 1), { en: [x, 0.05, 1.95], cls: 'num' }); }
+      c.f = K.nube(20, { r: 0.16, c: 'b' }); c.p = T.cono({ r: 0.16, h: 0.5, c: 'a', rot: [Math.PI, 0, 0] }); c.t0 = 0; return c;
+    },
+    cambia(c) { c.t0 = 0; },
+    cuadro(c, v, r, t, dt) {
+      c.t0 += dt; const u = Math.min(1, c.t0 / 1.1), s = u * u; c.bola.position.set(-4.1 + 5.9 * s, 2.98 - 1.955 * s, -1.2); c.bola.rotation.z = -s * 20;
+      const pila = {}; MED.forEach((m, k) => { const q = Math.round((m - 1.7) * 10), h = k < v.n ? (pila[q] = (pila[q] || 0) + 1) : 0; h ? c.f.pon(k, -3 + q, h * 0.31 - 0.13, 1.4) : c.f.pon(k, 0, -99, 0, 0); c.f.color(k, k === v.n - 1 ? 'd' : 'b'); }); c.f.lista();
+      c.p.position.set(U.va(c, 'x', -3 + (r.p - 1.7) * 10, dt), 2.3, 1.4);
+    },
+    grafs: (v, r) => [{ x: { n: 'Número de medidas', de: 0, a: 20, paso: 4 }, y: { n: 'Tiempo (s)', de: 1.7, a: 2.3, paso: 0.1 }, curvas: [{ p: MED.slice(0, v.n).map((m, k) => [k + 1, prom(k + 1)]), c: 'a' }], punto: () => [...MED.slice(0, v.n).map((m, k) => [k + 1, m, 'b']), [v.n, r.p, 'a']] }],
+  };
+
+  // ---- Un lápiz de 7.5 cm sobre una regla: el largo es la resta de las dos marcas.
+  G.regla = {
+    titulo: 'Un lápiz sobre una regla de 15 centímetros', v: { p: 0 }, mandos: { p: { n: 'Dónde empieza', u: 'cm', min: 0, max: 7, paso: 0.5, c: 'c' } },
+    calc: v => ({ fin: v.p + 7.5 }), lee: (v, r) => `$${N(r.fin)} - ${N(v.p)} = 7.5\\ \\text{cm}$`,
+    dice: v => (v.p ? 'La punta marca otro número, pero el lápiz es el mismo: el largo es la resta.' : 'Empieza en cero: solo aquí la marca de la punta es también el largo.'),
+    datos: (v, r) => [{ n: 'Empieza en', x: `${N(v.p)} cm`, c: 'c' }, { n: 'La punta marca', x: `${N(r.fin)} cm`, c: 'd' }, { n: 'Largo', x: '7.5 cm', c: 'a' }],
+    aspecto: 2.3, camara: { en: [0, 5, 8.5], mira: [0, 0.4, 0.2] },
+    monta(T, K, L) {
+      K.mesa(12, 4.4); const c = {}, X = x => -5.25 + x * 0.7; T.caja({ t: [11.4, 0.14, 1.5], c: 'blanco', en: [0, 0.07, 0.9], propia: 0.3, redondo: 0.1 });
+      for (let k = 0; k <= 150; k++) { const m = k % 10 === 0, h = m ? 0.55 : k % 5 ? 0.22 : 0.38; T.caja({ t: [m ? 0.035 : 0.018, 0.01, h], c: 'n', en: [X(k / 10), 0.146, 0.18 + h / 2], sombra: false, redondo: 0 }); }
+      for (let k = 0; k <= 15; k++) T.etiqueta(`${k}`, { en: [X(k), 0.15, 1.05], cls: 'num' });
+      const g = c.g = T.grupo(); const w = 7.5 * 0.7; T.cilindro({ r: 0.22, h: w - 1.05, c: 'oro', rot: [0, 0, Math.PI / 2], en: [0.4 + (w - 1.05) / 2, 0, 0], dentro: g }); T.cilindro({ r: 0.23, h: 0.4, c: 'a', rot: [0, 0, Math.PI / 2], en: [0.2, 0, 0], dentro: g });
+      T.cono({ r: 0.22, h: 0.65, c: 'blanco', rot: [0, 0, -Math.PI / 2], en: [w - 0.325, 0, 0], dentro: g }); T.cono({ r: 0.075, h: 0.22, c: 'n', rot: [0, 0, -Math.PI / 2], en: [w - 0.11, 0, 0], dentro: g });
+      c.l = [0, w].map(x => T.caja({ t: [0.03, 0.03, 0.9], c: x ? 'd' : 'c', en: [x, -0.05, 0.6], dentro: g, brillo: true, sombra: false }));
+      L.asa3(g, 'p', { eje: 'x', mapa: X }); c.X = X; g.position.set(X(0), 0.24, -0.25); return c;
+    },
+    cuadro(c, v, r, t, dt) { c.g.position.x = U.va(c, 'x', c.X(v.p), dt, 14); },
+    grafs: (v, r) => [{ x: { n: 'Dónde empieza (cm)', de: 0, a: 7, paso: 1 }, y: { n: 'Centímetros', de: 0, a: 15, paso: 5 }, curvas: [{ p: [[0, 7.5], [7, 14.5]], c: 'd', n: 'marca de la punta' }, { p: [[0, 7.5], [7, 7.5]], c: 'a', n: 'largo' }], asas: [{ k: 'p', en: [v.p, r.fin], c: 'd', de: x => x }], punto: () => [v.p, 7.5, 'a'] }],
+  };
+
+  // ---- La misma roca en cuatro mundos: la balanza de platos (masa) y el resorte (peso).
+  const LUG = [['la Luna', 1.6, 'gris'], ['Marte', 3.7, 'bad'], ['la Tierra', 10, 'a'], ['Júpiter', 25, 'oro']];
+  G.pesar = {
+    titulo: 'Una roca colgada de un resorte', v: { m: 10, i: 2 }, mandos: { m: { n: 'Masa', u: 'kg', min: 2, max: 20, paso: 2, c: 'c' }, i: { n: 'Lugar', u: '', min: 0, max: 3, paso: 1, c: 'a' } },
+    calc: v => ({ g: LUG[v.i][1], P: v.m * LUG[v.i][1], l: LUG[v.i][0] }), lee: (v, r) => `$${v.m} \\cdot ${N(r.g)} = ${N(r.P)}\\ \\text{N}$`,
+    dice: (v, r) => `En ${r.l} cada kilogramo pesa ${N(r.g)} N. La masa sigue siendo ${v.m} kg.`,
+    datos: (v, r) => [{ n: 'Lugar', x: r.l[0].toUpperCase() + r.l.slice(1), c: 'a' }, { n: 'Masa', x: `${v.m} kg`, c: 'c' }, { n: 'Peso', x: `${N(r.P)} N`, c: 'd' }],
+    aspecto: 1.15, camara: { en: [2.2, 3.6, 11.5], mira: [0, 2.7, 0] },
+    monta(T, K, L, v) {
+      const c = { s: [] }; T.piso({ y: -0.02 }); LUG.forEach(([, , col], k) => { const g = T.grupo(); T.cilindro({ r: 3.6, r2: 3.2, h: 0.4, c: col, en: [0, -0.2, 0], dentro: g, rugoso: 0.95 }); for (let j = 0; j < 16; j++) { const a = az(j, k) * 6.28, q = 1.4 + 1.9 * az(j, k + 5); T.esfera({ r: 0.1 + 0.16 * az(j, k + 9), c: col, esc: [1.4, 0.5, 1.2], en: [q * Math.cos(a), 0.02, q * Math.sin(a)], dentro: g, rugoso: 1 }); } if (k === 2) for (let j = 0; j < 40; j++) T.cono({ r: 0.05, h: 0.35, c: 'c', en: [3.1 * Math.cos(j * 0.157), 0.15, 3.1 * Math.sin(j * 0.157)], dentro: g }); c.s.push(g); });
+      K.varilla([-2, 0, -0.5], [-2, 6, -0.5], 0.09, { metal: 0.6 }); K.varilla([-2.05, 6, -0.5], [0.4, 6, -0.5], 0.09, { metal: 0.6 }); T.caja({ t: [0.5, 3.9, 0.06], c: 'blanco', en: [-1, 3.95, -0.5], propia: 0.3 });
+      for (let k = 0; k <= 5; k++) { T.caja({ t: [0.2, 0.03, 0.03], c: 'n', en: [-0.84, 5.1 - k * 0.6, -0.44] }); T.etiqueta(`${k * 100}`, { en: [-1.55, 5.1 - k * 0.6, -0.4], cls: 'num' }); }
+      c.r = Array.from({ length: 10 }, () => T.toro({ r: 0.22, grosor: 0.035, c: 'gris', metal: 0.7, rot: [Math.PI / 2, 0, 0] })); c.f = T.cono({ r: 0.1, h: 0.35, c: 'd', rot: [0, 0, Math.PI / 2] });
+      c.roca = T.grupo(); [[0, 0, 0, 0.6], [0.35, -0.15, 0.1, 0.4], [-0.3, 0.1, -0.1, 0.45], [0.05, -0.3, 0.2, 0.42]].forEach(([x, y, z, q]) => T.esfera({ r: q, c: 'n1', en: [x, y, z], dentro: c.roca, rugoso: 1, esc: [1, 0.85, 1] })); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      c.s.forEach((g, k) => { g.visible = k === v.i; }); const e = U.va(c, 'e', r.P, dt, 5) / 100 * 0.6, y = 5.1 - e;
+      c.r.forEach((o, k) => o.position.set(0.2, 5.95 - (5.95 - y) * (k + 0.5) / 10, -0.5)); c.f.position.set(-0.35, y, -0.4); const s = 0.55 + 0.45 * Math.cbrt(v.m / 20); c.roca.scale.setScalar(s * 0.8); c.roca.position.set(0.2, y - 0.55 * s, -0.5);
+    },
+    grafs: (v, r) => [{ x: { n: 'Masa (kg)', de: 0, a: 20, paso: 4 }, y: { n: 'Peso (N)', de: 0, a: 500, paso: 100 }, curvas: LUG.map(([n, g], k) => ({ p: [[0, 0], [20, 20 * g]], c: k === v.i ? 'a' : 'b', cls: k === v.i ? undefined : 'fan' })), asas: [{ k: 'm', en: [v.m, r.P], c: 'c', de: x => x }] }],
+  };
+
+  // ---- Dos tanques que se llenan: A ya tenía agua, B arranca vacío. Gana la pendiente, no el arranque.
+  const SEG = 0.6;   // segundos de pantalla por minuto
+  G.tanques = {
+    titulo: 'Dos tanques que se llenan', v: { q: 2 }, dura: 10 * SEG, mandos: { q: { n: 'Llave de B', u: 'L/min', min: 1, max: 6, paso: 0.5, c: 'a' } },
+    calc: v => ({ cruce: v.q > 2 ? 12 / (v.q - 2) : null }), lee: (v, r) => (r.cruce && r.cruce <= 10 ? `$12 + 2 \\cdot ${N(r.cruce)} ${Math.abs(+(12 + 2 * +N(r.cruce)).toFixed(3) - +(v.q * +N(r.cruce)).toFixed(3)) < 1e-6 ? '=' : '\\approx'} ${N(v.q)} \\cdot ${N(r.cruce)}$` : `$B = ${N(v.q)}\\cdot t,\\quad A = 12 + 2 \\cdot t$`),
+    dice: (v, r) => (v.q < 2 ? 'B sube más despacio que A: cada minuto queda más atrás.' : v.q === 2 ? 'Las dos rectas tienen la misma inclinación: la distancia no cambia.' : r.cruce > 10 ? 'B sube más rápido, pero en 10 minutos no alcanza.' : `B alcanza a A a los ${N(r.cruce)} minutos y desde ahí va arriba.`),
+    datos: (v, r, t) => { const m = Math.min(10, t / SEG); return [{ n: 'Tiempo', x: `${N(m)} min`, c: 'c' }, { n: 'Tanque A', x: `${N(12 + 2 * m, 0)} L`, c: 'b' }, { n: 'Tanque B', x: `${N(v.q * m, 0)} L`, c: 'a' }]; },
+    aspecto: 1.45, camara: { en: [1.2, 3.6, 10.5], mira: [0, 2.2, 0] },
+    monta(T, K) {
+      K.mesa(8, 4.4); const c = {}; c.t = [-1.9, 1.9].map((x, i) => { const u = U.vaso(T, K, { r: 1.15, h: 3.9, en: [x, 0, 0], c: i ? 'a' : 'b' }); K.varilla([x, 5, -1.4], [x, 5, 0], 0.13, { metal: 0.7 }); K.varilla([x, 5, 0], [x, 4.6, 0], 0.13, { metal: 0.7 }); T.toro({ r: 0.24, grosor: 0.06, c: i ? 'a' : 'b', en: [x, 5.25, -0.6] }); T.etiqueta(i ? 'B' : 'A', { en: [x, 4.4, 1.2], cls: 'grande' }); for (let k = 1; k <= 6; k++) T.caja({ t: [0.35, 0.025, 0.02], c: 'gris', en: [x + 0.95, 0.1 + k * 0.6, 0.68], sombra: false }); return u; });
+      c.h = [-1.9, 1.9].map((x, i) => T.cilindro({ r: 0.09, h: 1, c: i ? 'a1' : 'b1', opac: 0.7, sombra: false })); return c;
+    },
+    cuadro(c, v, r, t) { const m = Math.min(10, t / SEG), n = [12 + 2 * m, v.q * m]; n.forEach((L, i) => { const y = L * 0.06; c.t[i].nivel(y); const h = c.h[i], q = i ? v.q : 2; h.visible = m < 10; h.scale.set(0.5 + q * 0.22, 4.5 - y, 0.5 + q * 0.22); h.position.set(i ? 1.9 : -1.9, 0.1 + y + (4.5 - y) / 2, 0); }); },
+    grafs: v => [{ x: { n: 'Tiempo (min)', de: 0, a: 10, paso: 2 }, y: { n: 'Agua (L)', de: 0, a: 60, paso: 10 }, curvas: [{ p: [[0, 12], [10, 32]], c: 'b', n: 'A', en: [9.9, 33], }, { p: [[0, 0], [10, 10 * v.q]], c: 'a', cls: 'fan', n: 'B', en: [8.6, 8.6 * v.q + 2] }], viva: (_, r, t) => { const m = Math.min(10, t / SEG); return [{ p: [[0, 0], [m, v.q * m]], c: 'a' }]; }, punto: (_, r, t) => { const m = Math.min(10, t / SEG); return [[m, 12 + 2 * m, 'b'], [m, v.q * m, 'a']]; } }],
+  };
+
+  // ---- Una linterna y una pared de baldosas: al doble de lejos, cuatro veces el área.
+  G.linterna = {
+    titulo: 'Una linterna cuadrada frente a una pared', v: { d: 2 }, mandos: { d: { n: 'Distancia', u: 'm', min: 1, max: 7, paso: 1, c: 'a' } },
+    calc: v => ({ A: v.d * v.d }), lee: (v, r) => `$${v.d}^2 = ${r.A}$ baldosas de 1 m²`,
+    dice: v => (v.d === 2 ? 'A 2 m la luz cubre 2 por 2 baldosas.' : `La luz crece a lo ancho y a lo alto: ${v.d} por ${v.d}.`),
+    datos: (v, r) => [{ n: 'Distancia', x: `${v.d} m`, c: 'a' }, { n: 'Lado con luz', x: `${v.d} m`, c: 'b' }, { n: 'Área', x: `${r.A} m²`, c: 'd' }],
+    aspecto: 1.5, camara: { en: [8, 5.6, 9.5], mira: [0.2, 2.1, 0] },
+    monta(T, K, L) {
+      K.mesa(11, 6); const c = {}; c.b = K.nube(64, { caja: [0.07, 0.49, 0.49], c: 'n1' }); c.on = K.nube(64, { caja: [0.075, 0.49, 0.49], c: 'oro', brillo: true });
+      c.l = T.grupo({ en: [0, 0.6, 0] }); T.caja({ t: [0.9, 0.42, 0.42], c: 'a', en: [0.45, 0, 0], dentro: c.l }); T.caja({ t: [0.16, 0.56, 0.56], c: 'gris', metal: 0.6, en: [-0.05, 0, 0], dentro: c.l });
+      c.rayos = Array.from({ length: 4 }, () => T.cilindro({ r: 0.025, h: 1, c: 'oro', brillo: true, opac: 0.75, sombra: false })); c.h = K.halo('oro', 1.3, [0, 0, 0]); L.asa3(c.l, 'd', { eje: 'x', mapa: d => -4.4 + d * 1.25 }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const x = U.va(c, 'x', v.d, dt, 7), px = -4.4 + x * 1.25, y0 = 2.35;
+      for (let k = 0; k < 64; k++) { const i = k % 8, j = k >> 3, a = Math.floor((8 - v.d) / 2), on = i >= a && i < a + v.d && j >= a && j < a + v.d; const q = [k, -4.4, 0.4 + j * 0.54, (i - 3.5) * 0.54]; c.b.pon(...q, on ? 0 : 1); c.on.pon(...q, on ? 1 : 0); } c.b.lista(); c.on.lista();
+      const imp = v.d % 2 ? -0.27 : 0; c.l.position.set(px, y0 + imp, imp); c.h.position.set(px - 0.15, y0 + imp, imp);
+      c.rayos.forEach((o, k) => { const s = x * 0.27, A = [px - 0.12, y0 + imp, imp], B = [-4.35, y0 + imp + (k & 1 ? s : -s), imp + (k & 2 ? s : -s)], d = B.map((q, i) => q - A[i]), n = Math.hypot(...d); o.scale.y = n; o.position.set(...A.map((q, i) => q + d[i] / 2)); o.quaternion.setFromUnitVectors(o.position.clone().set(0, 1, 0), o.position.clone().set(...d).normalize()); });
+    },
+    grafs: (v, r) => [{ x: { n: 'Distancia (m)', de: 0, a: 7, paso: 1 }, y: { n: 'Área (baldosas)', de: 0, a: 50, paso: 10 }, curvas: [{ p: INM.curva(d => d * d, 0, 7), c: 'a' }], asas: [{ k: 'd', en: [v.d, r.A], c: 'a', de: x => x }] }],
+  };
+
+  // ---- Bolsas de moléculas: agua y dióxido de carbono. Los numeritos se multiplican.
+  const mol = (T, K, nA, cen, pun, colC, colP, ang) => { const a = K.nube(nA, { r: cen, c: colC }), b = K.nube(nA * 2, { r: pun, c: colP }); return { pon(k, x, y, z, g, s) { a.pon(k, x, y, z, s); for (const j of [0, 1]) { const w = g + (j ? ang : 0), q = cen + pun * 0.55; b.pon(2 * k + j, x + q * Math.cos(w), y + q * Math.sin(w), z + 0.1 * Math.sin(g * 2), s); } }, lista() { a.lista(); b.lista(); } }; };
+  G.bolsas = {
+    titulo: 'Moléculas de agua y de dióxido de carbono', v: { a: 1, b: 1 }, mandos: { a: { n: 'Moléculas de agua', u: '', min: 0, max: 8, paso: 1, c: 'b' }, b: { n: 'Moléculas de CO₂', u: '', min: 0, max: 6, paso: 1, c: 'a' } },
+    calc: v => ({ H: 2 * v.a, O: v.a + 2 * v.b, C: v.b }), lee: (v, r) => `$${v.a}H_2O + ${v.b}CO_2:\\quad O = ${v.a} + 2 \\cdot ${v.b} = ${r.O}$`,
+    dice: (v, r) => (v.a + v.b ? `Hay ${v.a + v.b} ${v.a + v.b === 1 ? 'molécula' : 'moléculas'} y ${r.H + r.O + r.C} átomos: cada molécula trae tres.` : 'La caja está vacía.'),
+    datos: (v, r) => [{ n: 'Hidrógeno', x: `${r.H}`, c: 'b' }, { n: 'Oxígeno', x: `${r.O}`, c: 'a' }, { n: 'Carbono', x: `${r.C}`, c: 'c' }],
+    aspecto: 1.4, camara: { en: [1.6, 3.6, 10], mira: [0, 2, 0] },
+    monta(T, K) { K.mesa(8.5, 4.4); T.caja({ t: [6.8, 3.7, 3], c: 'b1', opac: 0.1, en: [0, 1.95, 0], sombra: false, redondo: 0.04 }); return { a: mol(T, K, 8, 0.36, 0.23, 'a', 'blanco', 1.82), b: mol(T, K, 6, 0.33, 0.36, 'n1', 'a', Math.PI), s: Array(14).fill(0) }; },
+    cuadro(c, v, r, t, dt) {
+      const w = t * 0.12, P = (k, h) => [-2.6 + (k * 3 % 14 % 5) * 1.3 + 0.3 * Math.sin(w * 5 + k * 2), 0.75 + Math.floor(k * 3 % 14 / 5) * 1.15 + 0.22 * Math.sin(w * 6 + k * 3), 0.7 * Math.sin(w * 4 + k * 1.7), az(k, 7) * 6 + t * (0.4 + az(k, 8)) * h];
+      for (let k = 0; k < 14; k++) { const on = k < 8 ? k < v.a : k - 8 < v.b; c.s[k] += ((on ? 1 : 0) - c.s[k]) * (1 - Math.exp(-dt * 9)); k < 8 ? c.a.pon(k, ...P(k, 1), c.s[k]) : c.b.pon(k - 8, ...P(k, -1), c.s[k]); } c.a.lista(); c.b.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Moléculas de agua', de: 0, a: 8, paso: 2 }, y: { n: 'Átomos', de: 0, a: 20, paso: 5 }, curvas: [{ p: [[0, 0], [8, 16]], c: 'b', n: 'H', en: [7.7, 16] }, { p: [[0, 2 * v.b], [8, 8 + 2 * v.b]], c: 'a', n: 'O', en: [0.8, 2.5 + 2 * v.b] }], asas: [{ k: 'a', en: [v.a, r.O], c: 'a', de: x => x }], punto: () => [v.a, r.H, 'b'] }],
+  };
+
+  // ---- Agua turbia con arena, barro y sal; el filtro es un papel con poros. Lo disuelto pasa siempre.
+  const ARENA = [100, 260], BARRO = [20, 60], pasa = ([a, b], p) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  G.filtro = {
+    titulo: 'Un filtro de papel visto muy de cerca', v: { p: 300 }, mandos: { p: { n: 'Ancho del poro', u: 'µm', min: 5, max: 300, paso: 5, c: 'a' } },
+    calc: v => ({ ar: pasa(ARENA, v.p), ba: pasa(BARRO, v.p) }), lee: (v, r) => `Pasan: arena ${N(100 * r.ar, 0)} %, barro ${N(100 * r.ba, 0)} %, sal 100 %`,
+    dice: (v, r) => (r.ba === 0 ? 'Abajo solo cae agua salada, transparente. La sal está en partículas miles de veces más pequeñas que el poro.' : r.ar === 0 ? 'La arena ya se queda arriba, pero el barro todavía se cuela.' : 'El hueco es tan ancho que se cuelan granos de arena.'),
+    datos: (v, r) => [{ n: 'Arena que pasa', x: `${N(100 * r.ar, 0)} %`, c: 'd' }, { n: 'Barro que pasa', x: `${N(100 * r.ba, 0)} %`, c: 'c' }, { n: 'Sal que pasa', x: '100 %', c: 'b' }],
+    aspecto: 1.25, camara: { en: [2.2, 5.4, 10], mira: [0, 2.2, 0] },
+    monta(T, K) {
+      const c = {}; T.caja({ t: [6, 5, 3.4], c: 'b1', opac: 0.1, en: [0, 2.5, 0], sombra: false, redondo: 0.03 }); T.piso({ y: 0 }); T.etiqueta('papel', { en: [3.3, 2.5, 1.2] });
+      c.h = Array.from({ length: 21 }, () => K.varilla([0, 0, -1.7], [0, 0, 1.7], 0.11, { c: 'blanco', rugoso: 0.9 })); c.w = Array.from({ length: 13 }, () => K.varilla([-3, 0, 0], [3, 0, 0], 0.11, { c: 'blanco', rugoso: 0.9 }));
+      c.ar = K.nube(12, { r: 1, c: 'oro', rugoso: 0.9 }); c.ba = K.nube(40, { r: 1, c: 'n1', rugoso: 0.9 }); c.sal = K.nube(110, { r: 0.045, c: 'b' }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const p = U.va(c, 'p', v.p, dt), E = 0.0042, paso = Math.max(0.3, p * E + 0.22), n = c.h.length;   // E: unidades de escena por micrómetro
+      c.h.forEach((o, k) => { const x = (k - (n - 1) / 2) * paso; o.visible = Math.abs(x) < 3; o.position.set(x, 2.5, 0); }); c.w.forEach((o, k) => { const z = (k - 6) * paso; o.visible = Math.abs(z) < 1.7; o.position.set(0, 2.5, z); });
+      const cae = (nube, k, R, cabe, vel) => { const f = (az(k, 1) + t * vel) % 1, H = u => (cabe ? (Math.floor(u / paso) + 0.5) * paso : u), x = Math.max(-2.7, Math.min(2.7, H(-2.6 + 5.2 * az(k, 2)))), z = Math.max(-1.5, Math.min(1.5, H(-1.4 + 2.8 * az(k, 3)))); const y = cabe ? 4.9 - 4.7 * f : 2.5 + 0.13 + R + 0.6 * az(k, 4) * R * 4 + 0.05 * Math.sin(t * 2 + k); nube.pon(k, x, y, z, R); };
+      for (let k = 0; k < 12; k++) { const D = ARENA[0] + (ARENA[1] - ARENA[0]) * (k + 0.5) / 12; cae(c.ar, k, D * E / 2, D < v.p, 0.09); } for (let k = 0; k < 40; k++) { const D = BARRO[0] + (BARRO[1] - BARRO[0]) * (k + 0.5) / 40; cae(c.ba, k, D * E / 2, D < v.p, 0.07); }
+      for (let k = 0; k < 110; k++) c.sal.pon(k, -2.8 + 5.6 * az(k, 2) + 0.05 * Math.sin(t * 3 + k), 4.9 - 4.8 * ((az(k, 1) + t * 0.05) % 1), -1.6 + 3.2 * az(k, 3)); c.ar.lista(); c.ba.lista(); c.sal.lista();
+    },
+    grafs: v => [{ x: { n: 'Ancho del poro (µm)', de: 0, a: 300, paso: 50 }, y: { n: 'Pasa (%)', de: 0, a: 110, paso: 25 }, curvas: [{ p: [[0, 0], [100, 0], [260, 100], [300, 100]], c: 'd', n: 'arena', en: [190, 40], lado: 'start' }, { p: [[0, 0], [20, 0], [60, 100], [300, 100]], c: 'c', n: 'barro', en: [55, 60], lado: 'start' }, { p: [[0, 104], [300, 104]], c: 'b', n: 'sal', en: [300, 104] }], asas: [{ k: 'p', en: [v.p, 100 * pasa(ARENA, v.p)], c: 'd', de: x => x }], punto: (_, r) => [v.p, 100 * r.ba, 'c'] }],
+  };
+
+  // ---- Dos bloques iguales que se tocan: el calor pasa hasta empatar.
+  G.empate = {
+    titulo: 'Dos bloques de cobre que se tocan', v: { A: 60, B: 20 }, dura: 7, mandos: { A: { n: 'Bloque A al inicio', u: '°C', min: 0, max: 100, paso: 5, c: 'a' }, B: { n: 'Bloque B al inicio', u: '°C', min: 0, max: 100, paso: 5, c: 'c' } },
+    calc: v => ({ F: (v.A + v.B) / 2, D: (v.A - v.B) / 2 }), lee: (v, r) => `$(${v.A} + ${v.B}) \\div 2 = ${N(r.F)}\\ °\\text{C}$`,
+    dice: (v, r) => (v.A === v.B ? 'Están igual: ningún bloque le pasa calor neto al otro.' : `El calor pasa de ${v.A > v.B ? 'A hacia B' : 'B hacia A'} hasta que los dos quedan a ${N(r.F)} °C.`),
+    datos: (v, r, t) => { const e = Math.exp(-t * 0.75); return [{ n: 'Bloque A', x: `${N(r.F + r.D * e, 0)} °C`, c: 'a' }, { n: 'Bloque B', x: `${N(r.F - r.D * e, 0)} °C`, c: 'c' }, { n: 'Diferencia', x: `${N(Math.abs(2 * r.D * e), 0)} °C`, c: 'd' }]; },
+    aspecto: 1.7, camara: { en: [1.8, 4, 9.5], mira: [0, 1.4, 0] },
+    monta(T, K) { K.mesa(8.5, 4.6); const c = {}; [-1.55, 1.55].forEach((x, i) => { T.caja({ t: [3.05, 2.6, 2.1], c: i ? 'c1' : 'a1', opac: 0.14, en: [x, 1.35, 0], sombra: false, redondo: 0.05 }); T.etiqueta(i ? 'B' : 'A', { en: [x, 3.1, 0], cls: 'grande' }); }); c.p = K.nube(192, { r: 0.17 }); c.m = U.mezcla(K, 'b', 'bad'); c.fr = Array.from({ length: 3 }, (_, k) => T.flecha([-0.6, 0.7 + k * 0.7, 1.35], [0.6, 0.7 + k * 0.7, 1.35], { c: 'bad', r: 0.05, brillo: true })); return c; },
+    cuadro(c, v, r, t) {
+      const e = Math.exp(-t * 0.75), TA = r.F + r.D * e, TB = r.F - r.D * e, w = performance.now() / 1000; let k = 0;
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) for (let z = 0; z < 4; z++, k++) { const q = i < 4 ? TA : TB, a = 0.02 + q * 0.0011, x = (i < 4 ? -2.75 : 0.35) + (i % 4) * 0.8; c.p.pon(k, x + a * Math.sin(w * 23 + k * 7), 0.35 + j * 0.4 + a * Math.sin(w * 27 + k * 5), -0.75 + z * 0.5 + a * Math.cos(w * 25 + k * 3)); c.p.color(k, c.m(q / 100)); } c.p.lista();
+      const d = r.D * e; c.fr.forEach((f, i) => { f.visible = Math.abs(d) > 0.8; f.scale.setScalar(Math.min(1, 0.35 + Math.abs(d) / 40)); f.rotation.set(0, 0, d > 0 ? -Math.PI / 2 : Math.PI / 2); f.position.set((d > 0 ? -0.6 : 0.6), 0.7 + i * 0.7, 1.35); });
+    },
+    grafs: (v, r) => [{ x: { n: 'Tiempo (min)', de: 0, a: 7, paso: 1 }, y: { n: 'Temperatura (°C)', de: 0, a: 100, paso: 20 }, curvas: [{ p: INM.curva(t => r.F + r.D * Math.exp(-t * 0.75), 0, 7), c: 'a' }, { p: INM.curva(t => r.F - r.D * Math.exp(-t * 0.75), 0, 7), c: 'c' }], asas: [{ k: 'A', en: [0, v.A], c: 'a', de: (x, y) => y }, { k: 'B', en: [0, v.B], c: 'c', de: (x, y) => y }], punto: (_, q, t) => { const e = Math.exp(-t * 0.75); return [[t, q.F + q.D * e, 'a'], [t, q.F - q.D * e, 'c']]; } }],
+  };
+
+  // ------------------------------------------------------------------------------------------------------- las lecciones
+  const pre = (q, ops, bien, porque) => ({ q, ops, bien, porque });
+  inmSuma('icf-cn-indaga-1', { 'Más difícil: el grupo de control': [inmHaz('materas', 'A recibe 100 mL de agua, 6 h de luz y nada de abono. Ajusta B para probar **solo el abono**.', { hasta: (r, v) => r.n === 1 && v.abono > 0, sol: { agua: 100, luz: 6 }, predice: pre('B tiene más agua, más luz y abono, y creció más. ¿Fue por el abono?', ['Sí, porque creció más', 'No, el abono no sirve', 'Con esta prueba no se sabe'], 2, 'Cambiaron tres cosas a la vez. Cualquiera de ellas, o todas juntas, pudo ser la causa.') }, 'Prueba justa: el control y la prueba son iguales en todo, menos en lo que se quiere averiguar.')] });
+  inmSuma('icf-cn-indaga-2', { 'Repetir y medir bien': [inmHaz('repetir', 'Cronometra la bola más veces hasta que el **promedio** se asiente: que, aunque midas más, no se aleje más de **0.03 s**.', { hasta: r => r.f <= 0.03, sol: { n: 12 }, predice: pre('Mides el mismo recorrido veinte veces. ¿Qué pasa con los resultados?', ['Salen todos iguales', 'Salen parecidos, unos más largos y otros más cortos', 'Cada vez salen más largos'], 1, 'Toda medida trae un pequeño error. Unas veces por encima y otras por debajo.') }, 'Repetir no borra los errores: los reparte a los dos lados y el promedio se asienta.')] });
+  inmSuma('icf-cn-medir-1', { 'Desde cero: cuando no empieza en cero': [inmHaz('regla', 'Corre el **lápiz** hasta que la punta marque **12 cm** y mira qué pasa con su largo.', { hasta: r => r.fin === 12, sol: { p: 4.5 }, predice: pre('Un lápiz empieza en 3 cm y su punta marca 10.5 cm. ¿Cuánto mide?', ['10.5 cm', '7.5 cm', '13.5 cm'], 1, 'Entre la marca 3 y la 10.5 hay 7.5 centímetros. Los tres primeros no son del lápiz.') }, '$12 - 4.5 = 7.5$: la marca de la punta sube, el largo no cambia.')] });
+  inmSuma('icf-cn-medir-2', { 'El peso y la gravedad': [inmHaz('pesar', 'La roca es de 10 kg. Llévala a otro **lugar** o cambia su **masa** hasta que pese **37 N**.', { hasta: r => Math.abs(r.P - 37) < 0.01, sol: { i: 1 }, predice: pre('Llevas la roca de la Tierra a la Luna. ¿Qué cambia?', ['Su masa', 'Su peso', 'Las dos cosas'], 1, 'La roca tiene la misma materia en todas partes. Lo que cambia es la fuerza con que el lugar la atrae.') }, 'Cada recta es un lugar: la inclinación es su gravedad. La masa no cambió.')] });
+  inmSuma('icf-cn-medir-3', { 'Más difícil: comparar dos líneas': [inmHaz('tanques', 'A ya tiene 12 L y sube 2 L por minuto. B empieza vacío: abre su **llave** hasta que alcance a A justo a los **4 minutos**.', { hasta: r => r.cruce === 4, sol: { q: 5 }, predice: pre('A empieza con más agua que B. ¿Puede B terminar con más?', ['No, A lleva ventaja', 'Sí, si su línea es más inclinada', 'Solo si A se cierra'], 1, 'La inclinación dice cuánto sube cada minuto. Con más inclinación, la ventaja se acaba.') }, 'Donde se cruzan las líneas hay la misma agua: $12 + 2 \\cdot 4 = 5 \\cdot 4 = 20$ litros.')] });
+  inmSuma('icf-cn-medir-4', { 'Al cuadrado': [inmHaz('linterna', 'A 2 m la luz cubre 4 baldosas. Aleja la **linterna** hasta que cubra **9 veces más**.', { hasta: r => r.A === 36, sol: { d: 6 }, predice: pre('Si la linterna se pone al doble de distancia, ¿cuántas baldosas alumbra?', ['El doble', 'El triple', 'Cuatro veces más'], 2, 'La luz crece el doble a lo ancho y el doble a lo alto: dos por dos.') }, 'El triple de distancia, $3^2 = 9$ veces el área: de 4 a 36. La curva sube cada vez más rápido.')] });
+  inmSuma('icf-cn-particulas-1', { 'Varias moléculas': [inmHaz('bolsas', 'Pon moléculas de agua y de CO₂ hasta reunir **10 átomos de hidrógeno** y **11 de oxígeno**.', { hasta: r => r.H === 10 && r.O === 11, sol: { a: 5, b: 3 }, predice: pre('En $3H_2O$, ¿cuántos átomos de hidrógeno hay?', ['2', '3', '6'], 2, 'Son tres moléculas y cada una trae dos hidrógenos: tres por dos.') }, 'El hidrógeno solo viene en el agua: 5 moléculas. Dan 5 oxígenos y los otros 6 vienen de 3 de CO₂.')] });
+  inmSuma('icf-cn-particulas-2', { 'Paso a paso: lo disuelto pasa el filtro': [inmHaz('filtro', 'El agua trae arena, barro y sal disuelta. Cierra los **poros** hasta que no se cuele nada de arena **ni de barro**.', { hasta: r => r.ar === 0 && r.ba === 0, sol: { p: 20 }, predice: pre('Con un filtro de papel muy fino, ¿se puede sacar la sal disuelta?', ['Sí, si el papel es bien fino', 'No, la sal pasa con el agua', 'Se queda la mitad'], 1, 'Disuelta, la sal queda en partículas sueltas, miles de veces más pequeñas que los poros del papel.') }, 'Filtrar separa por tamaño. Para sacar lo disuelto hay que evaporar el agua.')] });
+  inmSuma('icf-cn-particulas-3', { 'Hasta empatar': [inmHaz('empate', 'Los bloques son iguales. Cambia sus temperaturas para que terminen a **50 °C** y el calor pase **de B hacia A**.', { hasta: (r, v) => r.F === 50 && v.B > v.A, sol: { A: 20, B: 80 }, predice: pre('Un bloque a 60 °C toca a otro igual, a 20 °C. ¿A cuánto terminan?', ['Los dos a 80 °C', 'Los dos a 40 °C', 'Uno a 20 °C y el otro a 60 °C'], 1, 'Uno baja lo mismo que el otro sube, hasta que quedan iguales: en la mitad del camino.') }, 'Las dos curvas se acercan rápido al principio y lento al final. Cuando se juntan, ya no pasa calor.')] });
+})();
+;
+//#archivo js/explora-inmersa-cn3.js
+// Laboratorios inmersivos de Ciencias del Preicfes, tercera tanda: Dentro de la célula, La célula y Herencia (spec 2026-12-27-icfes-inmersivo).
+(() => {
+  const N = INM.num, G = INM.mundos, az = INM.azar, zig = INM.zig, U = INM.util;
+
+  // ---- Un microscopio que acerca: cada paso, el campo mide la mitad.
+  const COSAS = [['cabello', 80], ['célula de cebolla', 50], ['glóbulo rojo', 7], ['bacteria', 2], ['virus', 0.1]];
+  const campo = z => 200 / 2 ** z, um = x => `${N(x, x < 1 ? 2 : x < 10 ? 1 : 0)} µm`;
+  G.microscopio = {
+    titulo: 'Un microscopio que se acerca cada vez más', v: { z: 0 }, mandos: { z: { n: 'Acercamientos', u: '', min: 0, max: 10, paso: 1, c: 'a' } },
+    calc: v => ({ w: campo(v.z), x: 2 ** v.z }), lee: (v, r) => `$200 \\div 2^{${v.z}} = ${N(r.w, 2)}\\ \\text{µm}$ de campo`,
+    dice: (v, r) => { const q = COSAS.filter(([, d]) => d <= r.w && d >= r.w / 20).map(x => x[0]); return (q.length ? `En este campo se reconoce: ${q.join(', ')}.` : 'Lo grande ya no cabe en el campo y lo pequeño todavía es un punto.') + (v.z >= 8 ? ' Con luz ya no se ve tan pequeño: es un microscopio electrónico.' : ''); },
+    datos: (v, r) => [{ n: 'Ancho del campo', x: um(r.w), c: 'a' }, { n: 'Más cerca', x: `${N(r.x, 0)} ${r.x === 1 ? 'vez' : 'veces'}`, c: 'c' }, { n: 'El virus ocupa', x: `${N(10 / r.w, r.w > 10 ? 2 : 0)} %`, c: 'd' }],
+    aspecto: 1.3, camara: { en: [0, 1.4, 10.5], mira: [0, 0, 0] },
+    monta(T, K) {
+      const c = { g: [] }; T.toro({ r: 4.1, grosor: 0.12, c: 'gris', metal: 0.6, en: [0, 0, -0.4] });
+      const P = [[-0.45, 0, 0], [0.12, 0, 0], [0, 0.1, 0], [0, -0.1, 0], [0, 0, 0]];   // su lugar, en tamaños propios
+      COSAS.forEach(([n, d], k) => {
+        const o = T.grupo(), I = T.grupo({ dentro: o, en: P[k] });
+        if (k === 0) { T.cilindro({ r: 0.5, h: 9, c: 'n1', dentro: I, rugoso: 0.9, sombra: false }); for (let j = 0; j < 16; j++) T.toro({ r: 0.505, grosor: 0.018, c: 'gris', rot: [Math.PI / 2 + 0.12, 0, 0], en: [0, -3.8 + j * 0.5, 0], dentro: I, sombra: false }); }
+        if (k === 1) { T.caja({ t: [1, 0.7, 0.5], c: 'd1', opac: 0.28, dentro: I, sombra: false }); T.esfera({ r: 0.13, c: 'a', en: [-0.25, 0.1, 0.05], dentro: I }); }
+        if (k === 2) K.torno([[0, 0.05], [0.2, 0.07], [0.38, 0.14], [0.48, 0.1], [0.5, 0], [0.48, -0.1], [0.38, -0.14], [0.2, -0.07], [0, -0.05]], { c: 'bad', dentro: I, rot: [1.1, 0, 0.3] });
+        if (k === 3) { T.cilindro({ r: 0.2, h: 0.6, c: 'c', dentro: I, rot: [0, 0, 1.2] }); for (const s of [-1, 1]) T.esfera({ r: 0.2, c: 'c', en: [s * 0.28, -s * 0.108, 0], dentro: I }); }
+        if (k === 4) { T.esfera({ r: 0.36, c: 'a', dentro: I }); for (let j = 0; j < 24; j++) { const y = 1 - 2 * (j + 0.5) / 24, q = Math.sqrt(1 - y * y), a = j * 2.4; T.esfera({ r: 0.055, c: 'b', en: [0.44 * q * Math.cos(a), 0.44 * y, 0.44 * q * Math.sin(a)], dentro: I }); } }
+        o.userData.e = T.etiqueta(n, { obj: o, off: [0, 0, 0] }); c.g.push([o, d, I]);
+        // Cada cosa se dibuja encima de la que es más grande, y la que ya no cabe se desvanece: así ninguna tapa a otra.
+        let primera = true; c.m = c.m || []; c.m[k] = []; o.traverse(m => { if (!m.isMesh) return; m.renderOrder = k + 1; m.material.transparent = true; c.m[k].push([m.material, m.material.opacity]); if (primera) { primera = false; m.frustumCulled = false; m.onBeforeRender = q => q.clearDepth(); } });
+      }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const z = U.va(c, 'z', v.z, dt, 4), w = 200 / 2 ** z;
+      c.g.forEach(([o, d, I], k) => { const s = d / w * 8, op = Math.max(0, Math.min(1, (18 - s) / 9)); o.visible = s > 0.04 && op > 0; o.scale.setScalar(s); I.rotation.y = k > 1 ? t * 0.3 : 0; c.m[k].forEach(([m, x]) => { m.opacity = x * op; }); const e = o.userData.e; e.ver(s > 0.25 && s < 9); e.off = [0, Math.min(3.4, s * 0.55 + 0.25), 0]; });
+    },
+    grafs: (v, r) => [{ x: { n: 'Acercamientos', de: 0, a: 10, paso: 1 }, y: { n: 'Campo (µm)', de: 0, a: 200, paso: 50 }, curvas: [{ p: INM.curva(campo, 0, 10), c: 'a' }], asas: [{ k: 'z', en: [v.z, r.w], c: 'a', de: x => x }] }],
+  };
+
+  // ---- Una mitocondria trabajando: más esfuerzo, más oxígeno, más CO₂. Persona de unos 60 kg.
+  const VO = [[0, 0.2], [3, 0.5], [6, 0.8], [9, 2], [12, 2.6]], gasto = s => { const i = Math.min(3, Math.floor(s / 3)), [a, p] = VO[i], [b, q] = VO[i + 1]; return p + (q - p) * (s - a) / (b - a); };
+  G.mitocondria = {
+    titulo: 'Una mitocondria de un músculo, por dentro', v: { s: 0 }, mandos: { s: { n: 'Rapidez del corredor', u: 'km/h', min: 0, max: 12, paso: 1, c: 'd' } },
+    calc: v => ({ o: gasto(v.s), veces: gasto(v.s) / 0.2 }), lee: (v, r) => `$${N(r.o, 1)} \\div 0.2 = ${N(r.veces, 1)}$ veces el reposo`,
+    dice: (v, r) => (v.s === 0 ? 'En reposo la mitocondria no para: respiras hasta dormido.' : v.s <= 6 ? 'Caminando, el músculo pide más ATP y la mitocondria gasta más oxígeno.' : 'Corriendo entra mucho más oxígeno y sale mucho más CO₂: por eso jadeas.'),
+    datos: (v, r) => [{ n: 'Oxígeno', x: `${N(r.o, 1)} L/min`, c: 'b' }, { n: 'CO₂ que sale', x: `${N(r.o, 1)} L/min`, c: 'n' }, { n: 'Frente al reposo', x: `${N(r.veces, 1)} veces`, c: 'd' }],
+    aspecto: 1.7, camara: { en: [0.6, 3.6, 10], mira: [0, 0.2, 0] },
+    monta(T, K) {
+      const c = {}; T.esfera({ r: 1, c: 'a', opac: 0.16, esc: [3.3, 1.75, 1.6], sombra: false }); T.esfera({ r: 1, c: 'c', opac: 0.2, esc: [3.05, 1.52, 1.4], sombra: false });
+      for (let k = 0; k < 6; k++) { const x = -2.1 + k * 0.84, h = 1.15 * Math.sqrt(1 - (x / 3.1) ** 2), s = k % 2 ? 1 : -1; T.caja({ t: [0.24, h * 1.7, 1.5], c: 'c', opac: 0.75, en: [x, s * h * 0.38, -0.1], redondo: 0.45 }); }
+      c.o = K.nube(36, { r: 0.1, c: 'b' }); c.o2 = K.nube(36, { r: 0.1, c: 'b' }); c.co = K.nube(36, { r: 0.1, c: 'gris' }); c.atp = K.nube(48, { r: 0.12, c: 'oro', brillo: true }); c.f = 0;
+      T.etiqueta('O₂', { en: [-4.3, 1.3, 0] }); T.etiqueta('CO₂', { en: [4.3, 1.3, 0] }); T.etiqueta('ATP', { en: [0, -2.4, 0] }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const q = U.va(c, 'q', r.o, dt), n = Math.round(4 + q * 12); c.f += dt * (0.12 + q * 0.14);
+      for (let k = 0; k < 36; k++) { const u = (az(k, 1) + c.f) % 1, y = -0.8 + 1.6 * az(k, 2), z = -0.7 + 1.4 * az(k, 3), on = k < n ? 1 : 0, x = -4.6 + 4.4 * u; c.o.pon(k, x, y, z, on); c.o2.pon(k, x + 0.15, y + 0.08, z, on); c.co.pon(k, 0.3 + 4.3 * u, -y, z, on); }
+      for (let k = 0; k < 48; k++) { const u = (az(k, 4) + c.f * 1.2) % 1; c.atp.pon(k, -2.2 + 4.4 * az(k, 5), -0.4 - 2 * u, 0.9 * (az(k, 6) - 0.3), k < n * 1.33 ? 1 - 0.5 * u : 0); } for (const k of ['o', 'o2', 'co', 'atp']) c[k].lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Rapidez (km/h)', de: 0, a: 12, paso: 3 }, y: { n: 'Oxígeno (L/min)', de: 0, a: 3, paso: 0.5 }, curvas: [{ p: VO, c: 'b' }], asas: [{ k: 's', en: [v.s, r.o], c: 'b', de: x => x }] }],
+  };
+
+  // ---- Una planta acuática que suelta burbujas: primero manda la luz y después lo que falta (CO₂).
+  const TOPE = { 1: 24, 2: 36, 3: 42 }, burb = (L, c) => Math.min(0.6 * L, TOPE[c]);
+  G.burbujas = {
+    titulo: 'Una planta de acuario frente a una lámpara', v: { L: 20, c: 1 }, mandos: { L: { n: 'Luz', u: '%', min: 0, max: 100, paso: 5, c: 'd' }, c: { n: 'CO₂ en el agua', u: 'veces', min: 1, max: 3, paso: 1, c: 'a' } },
+    calc: v => ({ b: burb(v.L, v.c), tope: TOPE[v.c], llena: 0.6 * v.L >= TOPE[v.c] }), lee: (v, r) => `Burbujas por minuto: $${N(r.b, 0)}$ de un tope de $${r.tope}$`,
+    dice: (v, r) => (v.L === 0 ? 'A oscuras no hay fotosíntesis: no salen burbujas.' : r.llena ? 'Ya sobra luz: ahora el ritmo lo pone el CO₂.' : 'Falta luz: con un poco más, más burbujas.'),
+    datos: (v, r) => [{ n: 'Burbujas', x: `${N(r.b, 0)} por min`, c: 'b' }, { n: 'Luz', x: `${v.L} %`, c: 'd' }, { n: 'Lo que manda', x: r.llena ? 'el CO₂' : 'la luz', c: 'a' }],
+    aspecto: 1.45, camara: { en: [1.4, 3.6, 10], mira: [0.2, 1.8, 0] },
+    monta(T, K) {
+      K.mesa(8.6, 4.4); const c = {}; c.v = U.vaso(T, K, { r: 1.5, h: 3.7, en: [1.3, 0, 0], opac: 0.25 }); c.v.nivel(3.3);
+      for (let j = 0; j < 5; j++) { const x = 0.7 + j * 0.3, z = 0.35 * Math.sin(j * 2), h = 1.7 + 0.6 * az(j, 1); T.tubo([[x, 0.1, z], [x + 0.08, h / 2, z + 0.1], [x - 0.03, h, z]], { c: 'c3', r: 0.04 }); for (let k = 0; k < 9; k++) { const y = 0.35 + k * h / 9.5, a = k * 2.1 + j; T.esfera({ r: 0.2, c: k % 2 ? 'c' : 'd', esc: [1, 0.18, 0.38], rot: [0, a, 0.4], en: [x + 0.16 * Math.cos(a), y, z - 0.16 * Math.sin(a)] }); } }
+      K.varilla([-3.2, 0, 0], [-3.2, 2.4, 0], 0.08, { metal: 0.6 }); T.cono({ r: 0.75, h: 0.9, c: 'a', en: [-2.9, 2.5, 0], rot: [0, 0, 1.75] }); c.h = K.halo('oro', 1, [-2.45, 2.4, 0]); c.haz = T.cono({ r: 1.4, h: 3.4, c: 'oro', opac: 0.1, brillo: true, en: [-0.95, 2.15, 0], rot: [0, 0, 1.65], sombra: false });
+      c.b = K.nube(50, { r: 0.09, c: 'blanco' }); c.co = K.nube(36, { r: 0.055, c: 'gris' }); c.f = 0; return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const L = U.va(c, 'L', v.L / 100, dt), b = U.va(c, 'q', r.b, dt); c.h.scale.setScalar(0.3 + 2.4 * L); c.h.visible = L > 0.02; c.haz.material.opacity = 0.2 * L; c.f += dt * 0.28;
+      for (let k = 0; k < 50; k++) { const u = (az(k, 1) + c.f) % 1, x = 0.7 + 1.2 * az(k, 2), y = 1.2 + 2.2 * u; c.b.pon(k, x + 0.06 * Math.sin(u * 20 + k), y, -0.3 + 0.6 * az(k, 3), k < b * 1.15 ? 0.5 + 0.7 * u : 0); }
+      for (let k = 0; k < 36; k++) { const a = az(k, 4) * 6.28 + t * 0.1, q = 1.2 * Math.sqrt(az(k, 5)); c.co.pon(k, 1.3 + q * Math.cos(a), 0.3 + 2.8 * zig(az(k, 6) + t * 0.03), q * Math.sin(a), k < v.c * 12 ? 1 : 0); } c.b.lista(); c.co.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Luz (%)', de: 0, a: 100, paso: 20 }, y: { n: 'Burbujas por minuto', de: 0, a: 50, paso: 10 }, curvas: [1, 2, 3].map(k => ({ p: [[0, 0], [TOPE[k] / 0.6, TOPE[k]], [100, TOPE[k]]], c: k === v.c ? 'a' : 'b', cls: k === v.c ? undefined : 'fan', n: `CO₂ × ${k}`, en: [100, TOPE[k] + (k === 3 ? 1.5 : 0)] })), asas: [{ k: 'L', en: [v.L, r.b], c: 'a', de: x => x }] }],
+  };
+
+  // ---- Una enzima de la saliva: su bolsillo solo encaja si no hace demasiado calor ni hay mucha acidez.
+  const fT = T => (T <= 37 ? 2 ** ((T - 37) / 10) : Math.max(0, 1 - ((T - 37) / 23) ** 2)), fP = p => Math.max(0, 1 - ((p - 7) / 3) ** 2);
+  G.enzima = {
+    titulo: 'Una enzima de la saliva que corta almidón', v: { T: 10, p: 5 }, mandos: { T: { n: 'Temperatura', u: '°C', min: 0, max: 80, paso: 1, c: 'd' }, p: { n: 'pH', u: '', min: 3, max: 11, paso: 0.5, c: 'a' } },
+    calc: v => ({ e: 100 * fT(v.T) * fP(v.p), rota: Math.min(1, Math.max(0, (v.T - 40) / 20) + Math.min(1, Math.abs(v.p - 7) / 3) ** 2) }), lee: (v, r) => `Trabaja al $${N(r.e, 0)}\\,\\%$ de su máximo`,
+    dice: (v, r) => (v.T >= 60 ? 'El calor la deformó: el almidón ya no encaja. Esa ya no se arregla: cada prueba usa una enzima nueva.' : r.e >= 90 ? 'Encaja y choca seguido con el almidón: trabaja a tope.' : fP(v.p) < fT(v.T) ? `El medio está ${fP(v.p) < 0.6 ? 'muy' : 'algo'} ${v.p < 7 ? 'ácido' : 'básico'} para ella: su bolsillo cambia de forma.` : v.T < 37 ? 'Encaja bien, pero con frío todo se mueve despacio.' : 'Pasó de su punto: el bolsillo empieza a deformarse.'),
+    datos: (v, r) => [{ n: 'Actividad', x: `${N(r.e, 0)} %`, c: 'c' }, { n: 'Temperatura', x: `${v.T} °C`, c: 'd' }, { n: 'pH', x: N(v.p), c: 'a' }],
+    aspecto: 1.35, camara: { en: [1.2, 3, 9.5], mira: [0, 0.6, 0] },
+    monta(T, K) {
+      const c = { b: [] }; for (let k = 0; k < 46; k++) { const a = 0.75 + (k % 23) / 22 * 4.78, j = k >= 23, q = 1.55 + 0.35 * az(k, 1); c.b.push({ m: T.esfera({ r: 0.42 + 0.16 * az(k, 2), c: j ? 'c' : 'c3', rugoso: 0.6 }), p: [q * Math.sin(a), q * Math.cos(a) - 0.1, j ? 0.35 : -0.35], d: [az(k, 3) - 0.5, az(k, 4) - 0.5, az(k, 5) - 0.5] }); }
+      c.s = K.nube(4, { r: 0.4, c: 'a' }); c.l = K.nube(24, { r: 0.24, c: 'a1' }); c.f = 0; return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const q = U.va(c, 'q', r.rota, dt, 4); c.f += dt * (0.02 + 0.5 * r.e / 100); const tem = (0.015 + v.T * 0.0007);
+      c.b.forEach((b, k) => b.m.position.set(b.p[0] * (1 - 0.32 * q) + b.d[0] * 2.3 * q + tem * Math.sin(t * 9 + k), b.p[1] * (1 - 0.32 * q) + b.d[1] * 2.3 * q + tem * Math.sin(t * 11 + k * 2), b.p[2] + b.d[2] * q));
+      const u = c.f % 1, roto = r.e < 1, y = roto ? 3 + 0.2 * Math.sin(t * 2) : u < 0.4 ? 3.6 - 3.1 * (u / 0.4) : u < 0.55 ? 0.5 : 0.5 + 3.4 * ((u - 0.55) / 0.45), sep = roto || u < 0.5 ? 0 : (u - 0.5) * 3.4;
+      for (let k = 0; k < 4; k++) c.s.pon(k, (k - 1.5) * 0.42 + (k < 2 ? -sep : sep), y, 0, 0.75); c.s.lista(); for (let k = 0; k < 24; k++) { const w = c.f * 0.4 + az(k, 7); c.l.pon(k, -4 + 8 * zig(w), 2.4 + 1.8 * az(k, 8), -2 + 3 * az(k, 9), 0.6); } c.l.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Temperatura (°C)', de: 0, a: 80, paso: 20 }, y: { n: 'Actividad (%)', de: 0, a: 100, paso: 25 }, curvas: [{ p: INM.curva(T => 100 * fT(T), 0, 80), c: 'd', cls: 'fan' }, { p: INM.curva(T => 100 * fT(T) * fP(v.p), 0, 80), c: 'd' }], asas: [{ k: 'T', en: [v.T, r.e], c: 'd', de: x => x }] },
+      { x: { n: 'pH', de: 3, a: 11, paso: 1 }, y: { n: 'Actividad (%)', de: 0, a: 100, paso: 25 }, curvas: [{ p: INM.curva(p => 100 * fT(v.T) * fP(p), 3, 11), c: 'a' }], asas: [{ k: 'p', en: [v.p, r.e], c: 'a', de: x => x }] }],
+  };
+
+  // ---- Una célula en forma de cubo: el alimento entra por la membrana y alcanza 1.5 µm.
+  const come = L => (L <= 3 ? 1 : 1 - ((L - 3) / L) ** 3);
+  G.cubocelula = {
+    titulo: 'Una célula en forma de cubo, cortada por la mitad', v: { L: 8 }, mandos: { L: { n: 'Lado de la célula', u: 'µm', min: 1, max: 8, paso: 1, c: 'a' } },
+    calc: v => ({ A: 6 * v.L ** 2, V: v.L ** 3, q: 6 / v.L, f: come(v.L) }), lee: (v, r) => `$${r.A} \\div ${r.V} = ${N(r.q, 2)}$ de membrana por cada µm³`,
+    dice: (v, r) => (r.f === 1 ? (v.L === 3 ? 'El alimento llega justo hasta el centro. Un poco más grande y el centro pasa hambre.' : 'Le sobra membrana: todo el interior se alimenta.') : `El centro queda lejos de la membrana: ${N(100 - 100 * r.f, 0)} % del interior no recibe alimento.`),
+    datos: (v, r) => [{ n: 'Membrana', x: `${r.A} µm²`, c: 'c' }, { n: 'Interior', x: `${r.V} µm³`, c: 'a' }, { n: 'Alimentado', x: `${N(100 * r.f, 0)} %`, c: 'd' }],
+    aspecto: 1.2, camara: { en: [5, 4.6, 9], mira: [0, 1.9, 0] },
+    monta(T, K) { K.mesa(7, 6); const c = {}; c.m = T.caja({ t: [1, 1, 0.5], c: 'c', opac: 0.3, redondo: 0.02, sombra: false }); c.a = T.caja({ t: [1, 1, 0.5], c: 'd', opac: 0.55, redondo: 0.02 }); c.h = T.caja({ t: [1, 1, 0.5], c: 'n', redondo: 0.02 }); c.p = K.nube(70, { r: 0.07, c: 'oro' }); return c; },
+    cuadro(c, v, r, t, dt) {
+      const L = U.va(c, 'L', v.L, dt) * 0.48, d = 1.5 * 0.48, H = Math.max(0, L - 2 * d), y = 0.05 + L / 2; c.m.scale.set(L, L, L); c.m.position.set(0, y, 0); c.a.scale.set(L * 0.985, L * 0.985, L * 0.985); c.a.position.set(0, y, -0.02);
+      c.h.visible = H > 0.02; c.h.scale.set(Math.max(0.01, H), Math.max(0.01, H), Math.max(0.01, H + 2 * d) * 0.5); c.h.position.set(0, y, L * 0.125 + 0.02);
+      for (let k = 0; k < 70; k++) { const l = k % 4, u = (az(k, 1) + t * 0.18) % 1, s = (az(k, 2) - 0.5) * L, q = L / 2 + 0.7 - u * (0.7 + Math.min(d, L / 2)); c.p.pon(k, l === 0 ? q : l === 1 ? -q : s, y + (l === 2 ? q : l === 3 ? -Math.min(q, L / 2) : s), L * 0.25 + 0.04, l === 3 && q > L / 2 ? 0 : 1); } c.p.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Lado (µm)', de: 0, a: 8, paso: 1 }, y: { n: 'Alimentado (%)', de: 0, a: 105, paso: 25 }, curvas: [{ p: INM.curva(L => 100 * come(L), 0.5, 8), c: 'd' }], asas: [{ k: 'L', en: [v.L, 100 * r.f], c: 'd', de: x => x }] }, { x: { n: 'Lado (µm)', de: 0, a: 8, paso: 1 }, y: { n: 'Crecen distinto', de: 0, a: 550, paso: 100 }, curvas: [{ p: INM.curva(L => 6 * L * L, 0, 8), c: 'c', n: 'membrana', en: [5.4, 235] }, { p: INM.curva(L => L ** 3, 0, 8), c: 'a', n: 'interior', en: [7.3, 480] }], punto: () => [[v.L, r.A, 'c'], [v.L, r.V, 'a']] }],
+  };
+
+  // ---- Un tubo del riñón: cuánta agua devuelve a la sangre según lo que tomaste y sudaste. 25 g de urea al día.
+  G.rinon = {
+    titulo: 'Un tubo del riñón junto a un vaso de sangre', v: { t: 2, s: 1.5 }, mandos: { t: { n: 'Agua que tomas', u: 'L/día', min: 1, max: 5, paso: 0.25, c: 'b' }, s: { n: 'Sudor', u: 'L/día', min: 0, max: 3, paso: 0.5, c: 'd' } },
+    calc: v => { const o = Math.max(0.5, v.t - v.s); return { o, falta: Math.max(0, 0.5 - (v.t - v.s)), c: 25 / o }; }, lee: (v, r) => `$25\\ \\text{g} \\div ${N(r.o, 2)}\\ \\text{L} = ${N(r.c, 1)}\\ \\text{g/L}$`,
+    dice: (v, r) => (r.falta ? `Al cuerpo le ${r.falta === 1 ? 'falta' : 'faltan'} ${N(r.falta, 2)} L: el riñón ahorra al máximo, pero no puede orinar menos de medio litro.` : r.c > 25 ? 'Hay poca agua: el riñón la devuelve a la sangre y la orina sale oscura.' : 'Sobra agua: el riñón la deja salir y la orina es clara.'),
+    datos: (v, r) => [{ n: 'Orina', x: `${N(r.o, 2)} L/día`, c: 'b' }, { n: 'Urea en la orina', x: `${N(r.c, 0)} g/L`, c: 'a' }, { n: 'Agua que falta', x: `${N(r.falta, 2)} L`, c: 'd' }],
+    aspecto: 1.4, camara: { en: [0.8, 3, 10.5], mira: [0, 1.9, 0] },
+    monta(T, K) {
+      const c = {}; T.piso({ y: 0 }); const tubo = [[-3, 4.1, 0], [-1.2, 4.1, 0], [-0.8, 3.6, 0], [-0.8, 1.1, 0], [-0.3, 0.6, 0], [0.2, 1.1, 0], [0.2, 3.4, 0], [0.8, 4, 0], [1.6, 3.7, 0], [1.8, 3, 0], [1.8, 1.9, 0]]; c.k = new T.THREE.CatmullRomCurve3(tubo.map(p => new T.THREE.Vector3(...p)));
+      T.tubo(tubo, { c: 'oro', opac: 0.25, r: 0.27, sombra: false }); T.tubo([[-3, 2.6, -0.9], [-1, 2.4, -0.9], [0.8, 2.6, -0.9], [3, 2.4, -0.9]], { c: 'bad', opac: 0.35, r: 0.42, sombra: false }); T.etiqueta('sangre', { en: [-3, 3, -0.9] }); T.etiqueta('tubo del riñón', { en: [-2.4, 4.6, 0] });
+      c.v = U.vaso(T, K, { r: 0.75, h: 1.6, en: [1.8, 0.02, 0], c: 'oro' }); c.a = K.nube(90, { r: 0.085, c: 'b' }); c.u = K.nube(26, { r: 0.1, c: 'oro' }); c.m = U.mezcla(K, 'blanco', 'oro'); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const o = U.va(c, 'o', r.o, dt), P = new c.k.points[0].constructor(), sale = Math.min(1, 0.1 + o / 5); c.v.nivel(0.1 + o * 0.28); c.v.l.material.color.copy(c.m(U.va(c, 'cc', r.c / 40, dt)));
+      for (let k = 0; k < 90; k++) { const u = (az(k, 1) + t * 0.07) % 1, z = 0.35 + 0.35 * az(k, 2), vuelve = az(k, 3) > sale && u > z; c.k.getPointAt(Math.min(u, vuelve ? z : 1), P); const w = vuelve ? Math.min(1, (u - z) * 6) : 0, dx = (az(k, 4) - 0.5) * 0.3, dy = (az(k, 5) - 0.5) * 0.3; c.a.pon(k, P.x + dx + w * 0.9 + (vuelve ? (u - z) * 2.4 : 0), P.y + dy + (2.5 - P.y) * w, -0.9 * w + dy * 0.6, 1); }
+      for (let k = 0; k < 26; k++) { c.k.getPointAt((az(k, 6) + t * 0.07) % 1, P); c.u.pon(k, P.x + (az(k, 7) - 0.5) * 0.25, P.y + (az(k, 8) - 0.5) * 0.25, 0.1); } c.a.lista(); c.u.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Agua que tomas (L/día)', de: 1, a: 5, paso: 1 }, y: { n: 'Urea (g/L)', de: 0, a: 55, paso: 10 }, curvas: [{ p: INM.curva(x => 25 / Math.max(0.5, x - v.s), 1, 5, 100), c: 'a' }], asas: [{ k: 't', en: [v.t, r.c], c: 'a', de: x => x }] }],
+  };
+
+  // ---- La doble hélice: cuánto hay de una base dice cuánto hay de las otras tres.
+  G.helice = {
+    titulo: 'Un tramo de ADN de 40 pares de bases', v: { A: 10 }, mandos: { A: { n: 'Adenina', u: '%', min: 5, max: 45, paso: 5, c: 'a' } },
+    calc: v => ({ T: v.A, G: 50 - v.A, C: 50 - v.A, pares: v.A * 0.8, p2: v.A * 0.8 * 2 + (40 - v.A * 0.8) * 3 }), lee: (v, r) => `$${v.A} + ${r.T} + ${r.G} + ${r.C} = 100\\,\\%$`,
+    dice: (v, r) => `Hay ${N(r.pares, 0)} pares A–T y ${N(40 - r.pares, 0)} pares G–C: donde hay una, enfrente está su pareja.`,
+    datos: (v, r) => [{ n: 'A y T', x: `${v.A} % y ${v.A} %`, c: 'a' }, { n: 'G y C', x: `${r.G} % y ${r.G} %`, c: 'd' }, { n: 'Puentes de H', x: `${N(r.p2, 0)}`, c: 'c' }],
+    aspecto: 0.95, camara: { en: [0, 1, 13], mira: [0, 0, 0] },
+    monta(T, K) {
+      const c = { T, g: T.grupo({ rot: [0, 0, 0.18] }), q: [] }, h = (k, s) => { const a = k * 0.3 + (s ? Math.PI : 0); return [1.5 * Math.cos(a), -3.9 + k * 0.2, -1.5 * Math.sin(a)]; };
+      for (const s of [0, 1]) T.tubo(Array.from({ length: 40 }, (_, k) => h(k, s)), { c: s ? 'b' : 'n1', r: 0.13, dentro: c.g, seg: 200 });
+      for (let k = 0; k < 40; k++) { const a = h(k, 0), b = h(k, 1), m = a.map((x, i) => (x + b[i]) / 2), P = f => a.map((x, i) => x + (b[i] - x) * f); c.q.push({ i: K.varilla(a, P(0.47), 0.085, { c: 'a', dentro: c.g }), d: K.varilla(P(0.53), b, 0.085, { c: 'b', dentro: c.g }), o: az(k, 3), m }); }
+      c.or = c.q.map((_, k) => k).sort((x, y) => c.q[x].o - c.q[y].o); c.et = ['A–T', 'G–C'].map((t, i) => T.etiqueta(t, { en: [i ? 2.7 : -2.7, 3.6, 0], c: i ? 'd' : 'a' })); return c;
+    },
+    cambia(c, v, r) { const n = Math.round(r.pares); c.or.forEach((k, j) => { const at = j < n, giro = az(k, 5) > 0.5, q = c.q[k], [x, y] = at ? ['a', 'b'] : ['d', 'oro']; [[q.i, giro ? y : x], [q.d, giro ? x : y]].forEach(([m, t]) => { c.tin ||= {}; const z = c.tin[t] ||= new m.material.color.constructor(c.T.tinta(t)); m.material.color.copy(z); m.material.emissive.copy(z); }); }); },
+    cuadro(c, v, r, t, dt) { c.g.rotation.y += dt * 0.35; },
+    grafs: (v, r) => [{ x: { n: 'Adenina (%)', de: 0, a: 50, paso: 10 }, y: { n: 'Las otras (%)', de: 0, a: 50, paso: 10 }, curvas: [{ p: [[0, 0], [50, 50]], c: 'b', n: 'T', en: [47, 45] }, { p: [[0, 50], [50, 0]], c: 'd', n: 'G y C', en: [11, 45] }], asas: [{ k: 'A', en: [v.A, r.T], c: 'b', de: x => x }], punto: () => [v.A, r.G, 'd'] }],
+  };
+
+  // ---- Guisantes de un cruce Aa × Aa: con pocos, cualquier cosa; con muchos, casi una cuarta parte.
+  const GUI = Array.from({ length: 400 }, (_, k) => az(k + 11, 7) < 0.25), ACU = GUI.reduce((a, x) => (a.push((a.at(-1) || 0) + x), a), []), pct = n => 100 * ACU[n - 1] / n;
+  G.guisantes = {
+    titulo: 'La cosecha de un cruce Aa × Aa', v: { n: 4 }, mandos: { n: { n: 'Guisantes contados', u: '', min: 4, max: 400, paso: 4, c: 'a' } },
+    calc: v => { let m = 0; for (let k = v.n; k <= 400; k++) m = Math.max(m, Math.abs(pct(k) - 25)); return { v: ACU[v.n - 1], p: pct(v.n), m }; }, lee: (v, r) => `$${r.v} \\div ${v.n} = ${N(r.p, 1)}\\,\\%$ verdes`,
+    dice: (v, r) => (v.n < 20 ? 'Con tan pocos, un guisante más o menos cambia todo el porcentaje.' : r.m <= 3 ? 'Ya no se aleja: ronda el 25 % del cuadro.' : 'Todavía sube y baja bastante.'),
+    datos: (v, r) => [{ n: 'Amarillos', x: `${v.n - r.v}`, c: 'a' }, { n: 'Verdes (aa)', x: `${r.v}`, c: 'c' }, { n: 'Verdes', x: `${N(r.p, 1)} %`, c: 'd' }],
+    aspecto: 1.5, camara: { en: [0, 7.5, 7.6], mira: [0, 0, 0.2] },
+    monta(T, K) { K.mesa(9, 6.2); T.caja({ t: [8.4, 0.12, 5.6], c: 'blanco', en: [0, 0.06, 0], propia: 0.25, redondo: 0.3 }); const c = { p: K.nube(400, { r: 0.13 }), y: Array(400).fill(3) }; GUI.forEach((g, k) => c.p.color(k, g ? 'c3' : 'oro')); return c; },
+    cuadro(c, v, r, t, dt) { for (let k = 0; k < 400; k++) { const on = k < v.n; c.y[k] = on ? Math.max(0.25, c.y[k] - dt * (5 + 4 * az(k, 1))) : 3; const i = k % 25, j = Math.floor(k / 25); c.p.pon(k, -3.84 + i * 0.32, c.y[k], -2.4 + j * 0.32, on ? 1 : 0); } c.p.lista(); },
+    grafs: (v, r) => [{ x: { n: 'Guisantes contados', de: 0, a: 400, paso: 100 }, y: { n: 'Verdes (%)', de: 0, a: 60, paso: 20 }, curvas: [{ p: Array.from({ length: Math.ceil(v.n / 2) }, (_, k) => [2 * k + 2, Math.min(60, pct(2 * k + 2))]), c: 'c' }], marcas: [{ y: 25, t: 'lo que dice el cuadro' }], asas: [{ k: 'n', en: [v.n, Math.min(60, r.p)], c: 'c', de: x => x }] }],
+  };
+
+  // ---- Barajar cromosomas: cada par se acomoda al azar, y cada par más duplica las combinaciones.
+  G.baraja = {
+    titulo: 'Los pares de cromosomas antes de separarse', v: { n: 1 }, mandos: { n: { n: 'Pares de cromosomas', u: '', min: 1, max: 8, paso: 1, c: 'a' } },
+    calc: v => ({ g: 2 ** v.n }), lee: (v, r) => `$2^{${v.n}} = ${r.g}$ gametos distintos`, dice: (v, r) => (v.n === 1 ? 'Un solo par tiene dos maneras de acomodarse.' : `Cada par elige lado por su cuenta: ${Array(Math.min(4, v.n)).fill(2).join(' · ')}${v.n > 4 ? ' · …' : ''} da ${r.g}.`),
+    datos: (v, r) => [{ n: 'Pares', x: `${v.n}`, c: 'a' }, { n: 'Gametos distintos', x: `${r.g}`, c: 'c' }, { n: 'Humanos: 23 pares', x: '8 millones', c: 'd' }],
+    aspecto: 1.35, camara: { en: [0, 2.4, 10.5], mira: [0, 0, 0] },
+    monta(T, K) {
+      const c = { p: [], ha: [] }; T.esfera({ r: 3.9, c: 'b1', opac: 0.1, esc: [1.25, 1, 0.5], sombra: false }); for (const s of [-1, 1]) { T.esfera({ r: 0.2, c: 'oro', en: [4.3 * s, 0, 0] }); }
+      for (let k = 0; k < 8; k++) { const g = T.grupo(), h = 0.62 - k * 0.035; for (const s of [-1, 1]) for (const z of [-1, 1]) { K.varilla([s * 0.42 + z * 0.12, h, 0], [s * 0.42 - z * 0.12, -h, 0], 0.105, { c: s < 0 ? 'a' : 'c', dentro: g }); for (const e of [-1, 1]) T.esfera({ r: 0.105, c: s < 0 ? 'a' : 'c', en: [s * 0.42 + z * e * 0.12, e * h, 0], dentro: g }); } c.p.push({ g, a: 0, s: k % 2 }); for (const s of [-1, 1]) c.ha.push([K.varilla([4.3 * s, 0, 0], [0.5 * s, 1, 0], 0.012, { c: 'gris', opac: 0.6, sombra: false }), s, k]); }
+      T.etiqueta('azules: de la madre', { en: [-2.2, 3.8, 0], c: 'a' }); T.etiqueta('verdes: del padre', { en: [2.2, 3.8, 0], c: 'c' }); c.t = 0; return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      c.t += dt; if (c.t > 1.7) { c.t = 0; c.b = (c.b || 0) + 1; c.p.forEach((p, k) => { p.s = az(k + c.b * 9, 3) > 0.5 ? 1 : 0; }); }
+      const esc = v.n > 5 ? 0.72 : 0.95, alto = v.n > 5 ? 0.86 : 1.15; c.p.forEach((p, k) => { p.a += (p.s * Math.PI - p.a) * (1 - Math.exp(-dt * 6)); p.g.visible = k < v.n; p.g.rotation.y = p.a; p.g.scale.set(esc, esc * (v.n > 5 ? 0.62 : 0.8), esc); p.g.position.y = (k - (v.n - 1) / 2) * -alto; });
+      c.ha.forEach(([m, s, k]) => { m.visible = k < v.n; const y = (k - (v.n - 1) / 2) * -alto, A = m.position.clone().set(4.3 * s, 0, 0), B = m.position.clone().set(0.4 * s, y, 0), d = B.clone().sub(A), n = d.length(); m.scale.y = n / m.geometry.parameters.height; m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(m.position.clone().set(0, 1, 0), d.normalize()); });
+    },
+    grafs: (v, r) => [{ x: { n: 'Pares de cromosomas', de: 0, a: 8, paso: 1 }, y: { n: 'Gametos distintos', de: 0, a: 260, paso: 50 }, curvas: [{ p: Array.from({ length: 9 }, (_, k) => [k, 2 ** k]), c: 'c' }], asas: [{ k: 'n', en: [v.n, r.g], c: 'c', de: x => x }] }],
+  };
+
+  // ---- Pinzones y semillas: la población cambia porque unos dejan más crías, no porque a nadie le crezca el pico.
+  const pico = (s, g) => 9 + (s - 9) * (1 - 0.72 ** g), CAMP = m => x => 100 * Math.exp(-((x - m) ** 2) / 1.28) / 2.005;   // desviación 0.8 mm
+  G.pinzones = {
+    titulo: 'Una población de pinzones y las semillas de su isla', v: { s: 9, g: 0 }, mandos: { s: { n: 'Pico que mejor abre las semillas', u: 'mm', min: 8, max: 13, paso: 1, c: 'd' }, g: { n: 'Generaciones', u: '', min: 0, max: 10, paso: 1, c: 'a' } },
+    calc: v => ({ m: pico(v.s, v.g) }), lee: (v, r) => `Pico medio: de $9$ a $${N(r.m, 1)}\\ \\text{mm}$`,
+    dice: (v, r) => (v.s === 9 ? 'Las semillas son las de siempre: el pico medio se queda igual.' : v.g === 0 ? 'Cambiaron las semillas, pero todavía no han nacido crías.' : `Los de pico ${v.s > 9 ? 'grueso' : 'fino'} comieron mejor y dejaron más crías con ese pico. Ningún adulto cambió.`),
+    datos: (v, r) => [{ n: 'Pico medio', x: `${N(r.m, 1)} mm`, c: 'a' }, { n: 'Generaciones', x: `${v.g}`, c: 'c' }, { n: 'Semilla pide', x: `${v.s} mm`, c: 'd' }],
+    aspecto: 1.6, camara: { en: [1.6, 3.4, 10], mira: [0, 1.2, 0] },
+    monta(T, K) {
+      K.mesa(9.6, 5); const c = { p: [] };
+      for (let k = 0; k < 9; k++) { const i = k % 5, j = k < 5 ? 0 : 1, g = T.grupo({ en: [(i - (j ? 1.5 : 2)) * 1.85, 0.75 + (j ? 0.5 : 0), j ? -1.4 : 0.1], rot: [0, -0.65 + 0.3 * az(k, 2), 0] }), col = ['n1', 'gris'][k % 2]; T.esfera({ r: 0.5, c: col, esc: [1.15, 0.95, 0.9], dentro: g }); T.esfera({ r: 0.34, c: col, en: [0.38, 0.55, 0], dentro: g }); T.esfera({ r: 0.05, c: 'blanco', en: [0.55, 0.66, 0.24], dentro: g, brillo: true }); T.caja({ t: [0.6, 0.08, 0.28], c: 'n', en: [-0.72, 0.05, 0], rot: [0, 0, -0.25], dentro: g }); for (const z of [-0.14, 0.14]) K.varilla([0, -0.4, z], [0.04, -0.75 - (j ? 0.5 : 0), z], 0.03, { c: 'oro', dentro: g }); const b = T.cono({ r: 0.2, h: 0.5, c: 'oro', rot: [0, 0, -Math.PI / 2 - 0.12], en: [0.85, 0.52, 0], dentro: g }); c.p.push({ g, b, d: (k - 4) * 0.3 }); }
+      c.sem = K.nube(60, { r: 0.1, c: 'd' }); c.m = 9; c.u = 1; return c;
+    },
+    cuadro(c, v, r, t, dt) {   // al pasar generaciones salen unos pájaros y entran otros, con su pico ya hecho: a ninguno le crece
+      const s = U.va(c, 's', v.s, dt, 4); if (c.u >= 1 && r.m !== c.m) c.u = 0; if (c.u < 1) { const a = c.u; c.u = Math.min(1, a + dt * 1.6); if (a < 0.5 && c.u >= 0.5) c.m = r.m; } const ve = Math.max(0.001, Math.abs(1 - 2 * c.u));
+      c.p.forEach(p => { p.g.scale.setScalar(ve); const q = (c.m + p.d) / 9; p.b.scale.set(q ** 2.4, 1 + (q - 1) * 0.5, q ** 2.4); }); for (let k = 0; k < 60; k++) c.sem.pon(k, -4.4 + 8.8 * az(k, 1), 0.06 + 0.06 * (s / 9), 1 + 1.2 * az(k, 2), (s / 9) ** 2.2); c.sem.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Grosor del pico (mm)', de: 6, a: 15, paso: 1 }, y: { n: 'Pinzones (%)', de: 0, a: 60, paso: 20 }, curvas: [{ p: INM.curva(CAMP(9), 6, 15, 90), c: 'b', cls: 'fan', n: 'al inicio', en: [8.6, 52] }, { p: INM.curva(CAMP(r.m), 6, 15, 90), c: 'a', cls: 'area' }, { p: INM.curva(CAMP(r.m), 6, 15, 90), c: 'a' }], punto: () => [r.m, CAMP(r.m)(r.m), 'a'] }],
+  };
+
+  // ------------------------------------------------------------------------------------------------------- las lecciones
+  const pre = (q, ops, bien, porque) => ({ q, ops, bien, porque });
+  inmSuma('icf-cn-organelos-1', { 'Paso a paso: qué tan pequeño es': [inmHaz('microscopio', 'Acércate paso a paso hasta que el **virus**, de 0.1 µm, ocupe al menos la **cuarta parte** del campo.', { hasta: r => 0.1 / r.w >= 0.25, sol: { z: 9 }, predice: pre('Cuando el virus se ve grande, ¿qué pasa con la célula de cebolla?', ['Se ve entera, muy grande', 'Ya no cabe en el campo', 'Se ve del mismo tamaño'], 1, 'La célula mide 50 µm: unas 500 veces más que el virus. El campo ya es mucho más pequeño que ella.') }, 'Célula, bacteria y virus no son «igual de chiquitos»: entre la célula de cebolla y el virus hay unas 500 veces.')] });
+  inmSuma('icf-cn-organelos-2', { 'Más esfuerzo, más respiración': [inmHaz('mitocondria', 'En reposo se gastan 0.2 L de oxígeno por minuto. Sube la **rapidez** hasta que el gasto sea **10 veces** mayor.', { hasta: r => Math.abs(r.veces - 10) < 0.01, sol: { s: 9 }, predice: pre('Al correr entra más oxígeno a las mitocondrias. ¿Qué pasa con el CO₂ que sale?', ['También aumenta', 'Queda igual', 'Disminuye'], 0, 'La misma reacción que gasta el oxígeno produce el CO₂: si una va más rápido, la otra también.') }, 'De caminar a correr la línea se empina: el músculo pide ATP y la mitocondria responde.')] });
+  inmSuma('icf-cn-organelos-3', { 'Paso a paso: contar burbujas': [inmHaz('burbujas', 'Consigue **36 burbujas por minuto o más**. Prueba primero solo con la luz.', { hasta: r => r.b >= 36, sol: { L: 60, c: 2 }, predice: pre('Ya hay mucha luz y sigues subiéndola. ¿Qué pasa con las burbujas?', ['Siguen aumentando igual', 'Llegan a un tope', 'Se acaban'], 1, 'Cuando sobra luz, falta otra cosa: el CO₂. La planta no puede ir más rápido.') }, 'La parte inclinada la manda la luz; la parte plana, el CO₂. Para subir hay que dar lo que falta.')] });
+  inmSuma('icf-cn-organelos-4', { 'El calor y la acidez': [inmHaz('enzima', 'Busca la temperatura y el **pH** en que esta enzima de la saliva trabaja al **90 % o más**.', { hasta: r => r.e >= 90, sol: { T: 37, p: 7 }, predice: pre('Si calentar de 10 a 37 °C la acelera, ¿qué pasa a 80 °C?', ['Va todavía más rápido', 'Se deforma y deja de trabajar', 'Queda igual que a 37 °C'], 1, 'El calor también sacude a la enzima: pierde su forma y el almidón ya no encaja.') }, 'Cerca de 37 °C y pH 7, como en la boca. En el ácido del estómago esta enzima deja de cortar.')] });
+  inmSuma('icf-cn-celula-1', { 'Difusión: de donde hay más a donde hay menos': [inmHaz('cubocelula', 'En este modelo, el alimento se difunde solo 1.5 µm hacia adentro. Busca la célula **más grande** en la que llega a **todo** el interior.', { hasta: (r, v) => v.L === 3, sol: { L: 3 }, predice: pre('Si el lado de la célula se duplica, ¿cuánto crece su interior?', ['El doble', 'Cuatro veces', 'Ocho veces'], 2, 'El interior crece dos por dos por dos. La membrana crece solo cuatro veces: no alcanza.') }, 'Al crecer, el interior le gana a la membrana. Por eso las células son pequeñas y se dividen.')] });
+  inmSuma('icf-cn-celula-2', { 'Más difícil: el riñón y el agua': [inmHaz('rinon', 'Hoy sudaste 1.5 L. **Toma agua** hasta que la orina tenga **20 g de urea por litro o menos**.', { mueve: ['t'], hasta: r => r.c <= 20, sol: { t: 2.75 }, predice: pre('Sudas mucho y tomas lo mismo de siempre. ¿Cómo sale la orina?', ['Más clara', 'Más oscura y poca', 'Igual'], 1, 'El riñón devuelve agua a la sangre para no perderla. La misma urea sale en menos agua.') }, 'La urea es la misma, 25 g. Lo que el riñón ajusta es el agua, y así la sangre se mantiene estable.')] });
+  inmSuma('icf-cn-celula-3', { 'Las cuatro bases y sus parejas': [inmHaz('helice', 'Mueve la **adenina** hasta que la **guanina** sea el **20 %** de las bases, casi como en el ADN humano.', { hasta: r => r.G === 20, sol: { A: 30 }, predice: pre('En un ADN la adenina es el 10 %. ¿Cuánta timina hay?', ['10 %', '40 %', 'No se puede saber'], 0, 'Frente a cada A siempre hay una T: hay las mismas de una que de la otra.') }, 'A con T y G con C: basta con saber una para conocer las cuatro. $30 + 30 + 20 + 20 = 100$.')] });
+  inmSuma('icf-cn-herencia-1', { 'Lo que se espera': [inmHaz('guisantes', 'El cuadro de Aa × Aa dice 25 % de verdes. Cuenta más **guisantes** hasta que el porcentaje ya no se aleje más de **3 puntos**.', { hasta: r => r.m <= 3, sol: { n: 200 }, predice: pre('El cuadro dice 1 de cada 4. En una vaina con 4 guisantes, ¿hay siempre un verde?', ['Sí, siempre uno', 'No, puede haber ninguno, uno o varios', 'Nunca hay verdes'], 1, 'Cada guisante es un sorteo aparte. La cuarta parte se nota cuando son muchos.') }, 'El cuadro da la probabilidad de cada hijo. Con muchos, el porcentaje se acerca a ella.')] });
+  inmSuma('icf-cn-herencia-2', { 'Barajar: por qué cada gameto es distinto': [inmHaz('baraja', 'Cada par se acomoda al azar. Pon los **pares** que hacen falta para tener **64 gametos distintos**.', { hasta: r => r.g === 64, sol: { n: 6 }, predice: pre('Con 3 pares hay 8 gametos distintos. ¿Cuántos hay con 4?', ['9', '12', '16'], 2, 'El par nuevo tiene dos maneras de acomodarse, y cada una va con las ocho de antes.') }, 'Cada par duplica las combinaciones: $2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 64$. Por eso los hermanos no son iguales.')] });
+  inmSuma('icf-cn-herencia-3', { 'La población cambia': [inmHaz('pinzones', 'Una sequía deja semillas grandes. Cambia las **semillas** y deja pasar **generaciones** hasta que el pico medio sea de **11 mm o más**.', { hasta: r => r.m >= 11, sol: { s: 12, g: 4 }, predice: pre('Solo quedan semillas duras. ¿Qué le pasa a cada pinzón adulto?', ['El pico le crece para abrirlas', 'Su pico no cambia; unos comen mejor que otros', 'Aprende a tener el pico grueso'], 1, 'El pico viene de nacimiento. Los que ya lo tenían grueso comen mejor y dejan más crías.') }, 'La curva entera se corrió: cambió la población, no cada pinzón.')] });
+})();
+;
+//#archivo js/explora-inmersa-cn4.js
+// Laboratorios inmersivos de Ciencias del Preicfes, cuarta tanda: Fuerzas, Materia, Ecosistemas, Calor y Átomo (spec 2026-12-27-icfes-inmersivo).
+(() => {
+  const N = INM.num, G = INM.mundos, az = INM.azar, zig = INM.zig, U = INM.util, RAD = Math.PI / 180;
+
+  // ---- Dos cuerdas halan una caja: la suma depende del ángulo entre ellas.
+  G.cuerdas = {
+    titulo: 'Dos cuerdas que halan la misma caja', v: { a: 0 }, mandos: { a: { n: 'Ángulo entre las cuerdas', u: '°', min: 0, max: 180, paso: 10, c: 'd' } },
+    calc: v => ({ R: Math.sqrt(9 + 16 + 24 * Math.cos(v.a * RAD)) }), lee: (v, r) => (v.a === 0 ? '$3 + 4 = 7\\ \\text{N}$' : v.a === 180 ? '$4 - 3 = 1\\ \\text{N}$' : v.a === 90 ? '$\\sqrt{3^2 + 4^2} = 5\\ \\text{N}$' : `La suma es de $${N(r.R, 1)}\\ \\text{N}$`),
+    dice: v => (v.a === 0 ? 'Halan hacia el mismo lado: las fuerzas se suman completas.' : v.a === 180 ? 'Halan en sentidos contrarios: se restan.' : v.a < 90 ? 'Halan casi hacia el mismo lado: se aprovecha buena parte de cada una.' : v.a === 90 ? 'En ángulo recto forman un triángulo de 3, 4 y 5.' : 'Cada una le quita a la otra parte de su esfuerzo.'),
+    datos: (v, r) => [{ n: 'Cuerda A', x: '3 N', c: 'a' }, { n: 'Cuerda B', x: '4 N', c: 'c' }, { n: 'Fuerza neta', x: `${N(r.R, 1)} N`, c: 'd' }],
+    aspecto: 1.35, camara: { en: [0, 8.2, 6.8], mira: [0.6, 0.2, 0] },
+    monta(T, K) {
+      K.mesa(10, 7); const c = { T, f: null }; T.caja({ t: [1.1, 0.8, 1.1], c: 'n1', en: [0, 0.42, 0], redondo: 0.1 }); T.toro({ r: 0.16, grosor: 0.05, c: 'gris', metal: 0.7, en: [0, 0.9, 0], rot: [Math.PI / 2, 0, 0] });
+      c.pe = ['a', 'c'].map(col => { const g = T.grupo(); T.cilindro({ r: 0.2, r2: 0.28, h: 0.8, c: col, en: [0, 0.45, 0], dentro: g }); T.esfera({ r: 0.2, c: 'oro', en: [0, 1.05, 0], dentro: g }); return g; }); return c;
+    },
+    cambia(c, v, r) {
+      if (c.f) c.f.forEach(o => c.T.quita(o)); const y = 0.95, b = v.a * RAD, e = 0.52, A = [3 * e, 0], B = [4 * e * Math.cos(b), -4 * e * Math.sin(b)], S = [A[0] + B[0], A[1] + B[1]];
+      // se gira todo para que la fuerza total apunte siempre a la derecha
+      const g = Math.atan2(S[1], S[0]), R = ([x, z]) => [x * Math.cos(g) + z * Math.sin(g), y, z * Math.cos(g) - x * Math.sin(g)], P = R(A), Q = R(B), W = R(S), sep = v.a === 0 ? 0.22 : 0;
+      c.f = [c.T.flecha([0, y, -sep], [P[0], y, P[2] - sep], { c: 'a', r: 0.07 }), c.T.flecha([0, y, sep], [Q[0], y, Q[2] + sep], { c: 'c', r: 0.07 }), c.T.flecha([0, y + 0.12, 0], [W[0], y + 0.12, W[2]], { c: 'd', r: 0.1, brillo: true })];
+      if (v.a % 180) c.f.push(c.T.linea([P, W], { c: 'gris', r: 0.02 }), c.T.linea([Q, W], { c: 'gris', r: 0.02 }));
+      [P, Q].forEach((p, i) => { const q = (3 + i + 1.9) / (3 + i) * (v.a === 0 && i ? 1.12 : 1); const z = i ? sep : -sep, e = [p[0] * q, y, p[2] * q + z * 2]; c.pe[i].position.set(e[0], 0, e[2]); c.f.push(c.T.linea([[0, y, z], e], { c: 'oro', r: 0.025 })); });
+    },
+    grafs: (v, r) => [{ x: { n: 'Ángulo (°)', de: 0, a: 180, paso: 30 }, y: { n: 'Fuerza neta (N)', de: 0, a: 8, paso: 1 }, curvas: [{ p: INM.curva(a => Math.sqrt(25 + 24 * Math.cos(a * RAD)), 0, 180), c: 'd' }], asas: [{ k: 'a', en: [v.a, r.R], c: 'd', de: x => x }] }],
+  };
+
+  // ---- Separar alcohol y agua: la columna deja pasar solo lo que ya hierve a su temperatura. Modelo simple.
+  G.destila = {
+    titulo: 'Un destilador: balón, columna y tubo frío', v: { T: 60 }, dura: 6, mandos: { T: { n: 'Temperatura de la columna', u: '°C', min: 60, max: 110, paso: 5, c: 'd' } },
+    calc: v => ({ al: v.T >= 78, ag: v.T >= 100 }), lee: (v, r) => `Alcohol: $78\\ °\\text{C}$. Agua: $100\\ °\\text{C}$. Columna: $${v.T}\\ °\\text{C}$`,
+    dice: (v, r) => (!r.al ? 'Todavía no hierve ninguno de los dos: el vaso sigue vacío.' : r.ag ? 'Hierven los dos: en el vaso se vuelven a mezclar.' : 'Solo el alcohol se hace vapor. En el tubo frío vuelve a ser líquido y cae al vaso.'),
+    datos: (v, r, t) => { const f = Math.min(1, t / 6); return [{ n: 'Alcohol en el vaso', x: `${N(r.al ? 40 * f : 0, 0)} mL`, c: 'a' }, { n: 'Agua en el vaso', x: `${N(r.ag ? 60 * f : 0, 0)} mL`, c: 'b' }, { n: 'Columna', x: `${v.T} °C`, c: 'd' }]; },
+    aspecto: 1.45, camara: { en: [1, 4, 11], mira: [0, 2.3, 0] },
+    monta(T, K) {
+      K.mesa(9.5, 4.4); const c = {}, x = -2.6; K.torno([[0, 0], [0.7, 0.1], [1.15, 0.7], [1.1, 1.3], [0.6, 1.85], [0.3, 2.1], [0.3, 4.1], [0.36, 4.15]], { c: 'b1', opac: 0.2, en: [x, 0.7, 0], sombra: false });
+      T.toro({ r: 0.95, grosor: 0.05, c: 'gris', metal: 0.7, rot: [Math.PI / 2, 0, 0], en: [x, 0.95, 0] }); for (let k = 0; k < 3; k++) K.varilla([x + 0.95 * Math.cos(k * 2.1), 0.95, 0.95 * Math.sin(k * 2.1)], [x + 1.1 * Math.cos(k * 2.1), 0, 1.1 * Math.sin(k * 2.1)], 0.05, { metal: 0.6 });
+      c.liq = T.esfera({ r: 1, c: 'c', opac: 0.55, en: [x, 1.35, 0], sombra: false }); T.cilindro({ r: 0.25, h: 0.35, c: 'n', en: [x, 0.17, 0] }); c.fl = [0, 1, 2].map(k => T.cono({ r: 0.14, h: 0.45, c: 'a1', brillo: true, opac: 0.7, en: [x + (k - 1) * 0.12, 0.5, 0], sombra: false }));
+      T.tubo([[x, 4.6, 0], [x + 0.5, 4.55, 0], [2, 2.3, 0], [2.45, 1.95, 0]], { c: 'b1', opac: 0.35, r: 0.14, sombra: false }); T.cilindro({ r: 0.36, h: 2.7, c: 'b', opac: 0.25, en: [0.2, 3.35, 0], rot: [0, 0, 0.92], sombra: false }); T.etiqueta('agua fría', { en: [0.9, 4.1, 0] });
+      c.v = U.vaso(T, K, { r: 0.75, h: 1.6, en: [2.5, 0, 0], c: 'a' }); K.varilla([x, 3.4, 0.3], [x, 4.9, 0.3], 0.06, { c: 'blanco' }); c.ter = K.varilla([x, 3.4, 0.32], [x, 4.4, 0.32], 0.045, { c: 'bad' });
+      c.a = K.nube(40, { r: 0.09, c: 'a' }); c.g = K.nube(40, { r: 0.09, c: 'b' }); c.dentro = K.nube(50, { r: 0.08 }); for (let k = 0; k < 50; k++) c.dentro.color(k, k < 20 ? 'a' : 'b'); return c;
+    },
+    cuadro(c, v, r, t) {
+      const f = Math.min(1, t / 6), x = -2.6, w = performance.now() / 1000, P = q => (q < 0.45 ? [x, 1.6 + 6.6 * q, 0] : q < 0.9 ? [x + 0.3 + (q - 0.45) * 10.6, 4.55 - (q - 0.45) * 5.7, 0] : [2.45, 1.95 - (q - 0.9) * 13, 0]);
+      const cu = (nube, on, s) => { for (let k = 0; k < 40; k++) { const q = (az(k, s) + w * 0.13) % 1, vivo = on && f < 1 && q < f * 6, p = P(q), j = q < 0.9 ? 0.12 : 0.02; nube.pon(k, p[0] + j * (az(k, s + 1) - 0.5) * 2, p[1] + j * (az(k, s + 2) - 0.5) * 2, j * (az(k, s + 3) - 0.5) * 2, vivo ? (q > 0.45 ? 0.75 : 1) : 0); } nube.lista(); }; cu(c.a, r.al, 1); cu(c.g, r.ag, 11);
+      const que = 1 - (r.al ? 0.4 * f : 0) - (r.ag ? 0.6 * f : 0); c.liq.scale.setScalar(Math.max(0.05, Math.cbrt(que) * 0.95)); c.liq.position.y = 0.8 + 0.72 * Math.cbrt(Math.max(0.001, que)); c.v.nivel(0.001 + ((r.al ? 0.4 : 0) + (r.ag ? 0.6 : 0)) * f * 1.35);
+      for (let k = 0; k < 50; k++) { const q = k < 20 ? (r.al ? f : 0) : (r.ag ? f : 0), on = az(k, 9) >= q, a = az(k, 5) * 6.28 + w * 0.4, R = 0.75 * Math.cbrt(que) * Math.sqrt(az(k, 6)); c.dentro.pon(k, x + R * Math.cos(a), c.liq.position.y + (az(k, 7) - 0.5) * 0.9 * Math.cbrt(que) + 0.04 * Math.sin(w * 6 + k), R * Math.sin(a) * 0.8, on ? 1 : 0); } c.dentro.lista();
+      const h = (v.T - 40) / 70; c.ter.scale.y = h; c.ter.position.y = 3.4 + h / 2; c.fl.forEach((o, k) => { o.scale.y = 0.5 + h + 0.15 * Math.sin(w * 15 + k * 2); });
+    },
+    grafs: (v, r) => [{ x: { n: 'Tiempo (min)', de: 0, a: 6, paso: 1 }, y: { n: 'En el vaso (mL)', de: 0, a: 60, paso: 20 }, curvas: [{ p: [[0, 0], [6, r.al ? 40 : 0]], c: 'a', cls: 'fan', n: 'alcohol', en: [5.9, r.al ? 38 : 8] }, { p: [[0, 0], [6, r.ag ? 60 : 0]], c: 'b', cls: 'fan', n: 'agua', en: [r.ag ? 4.6 : 4.2, r.ag ? 52 : 1] }], viva: (_, q, t) => { const f = Math.min(6, t); return [{ p: [[0, 0], [f, q.al ? 40 * f / 6 : 0]], c: 'a' }, { p: [[0, 0], [f, q.ag ? 10 * f : 0]], c: 'b' }]; }, punto: (_, q, t) => { const f = Math.min(6, t); return [[f, q.al ? 40 * f / 6 : 0, 'a'], [f, q.ag ? 10 * f : 0, 'b']]; } }],
+  };
+
+  // ---- Nitrato de potasio en 100 g de agua: al enfriar, lo que ya no cabe se vuelve cristal.
+  const SOL = [[0, 13], [10, 21], [20, 32], [30, 46], [40, 64], [50, 85], [60, 110]], cabe = T => { const i = Math.min(5, Math.floor(T / 10)), [a, p] = SOL[i], [, q] = SOL[i + 1]; return p + (q - p) * (T - a) / 10; };
+  G.cristales = {
+    titulo: 'Un vaso donde nacen cristales', v: { T: 60, g: 110 }, mandos: { T: { n: 'Temperatura', u: '°C', min: 0, max: 60, paso: 10, c: 'd' }, g: { n: 'Nitrato que echaste', u: 'g', min: 10, max: 110, paso: 10, c: 'a' } },
+    calc: v => { const s = cabe(v.T), d = Math.min(s, v.g); return { s, d, c: v.g - d }; }, lee: (v, r) => `$${v.g} - ${N(r.d, 0)} = ${N(r.c, 0)}\\ \\text{g}$ de cristales`,
+    dice: (v, r) => (r.c > 0 ? 'Lo que no cabe disuelto se junta y forma cristales. La disolución queda saturada.' : r.d < r.s ? `Todo está disuelto y todavía cabrían ${N(r.s - r.d, 0)} g más.` : 'Está justo en el límite: saturada y sin cristales.'),
+    datos: (v, r) => [{ n: 'Caben', x: `${N(r.s, 0)} g`, c: 'b' }, { n: 'Disuelto', x: `${N(r.d, 0)} g`, c: 'a' }, { n: 'Cristales', x: `${N(r.c, 0)} g`, c: 'c' }],
+    aspecto: 1.15, camara: { en: [1.6, 3.8, 9.2], mira: [0, 1.9, 0] },
+    monta(T, K) {
+      K.mesa(6.5, 5); const c = { q: [] }; c.v = U.vaso(T, K, { r: 1.9, h: 3.7, c: 'b', opac: 0.3 }); c.v.nivel(3); c.p = K.nube(110, { r: 0.07, c: 'a' });
+      for (let k = 0; k < 40; k++) { const a = az(k, 1) * 6.28, q = 1.45 * Math.sqrt(az(k, 2)), g = T.grupo({ en: [q * Math.cos(a), 0.15, q * Math.sin(a)], rot: [(az(k, 3) - 0.5) * 1.3, az(k, 4) * 3, (az(k, 5) - 0.5) * 1.3] }); T.cilindro({ r: 0.1, h: 0.6, c: 'c', opac: 0.9, en: [0, 0.3, 0], dentro: g, rugoso: 0.1 }); T.cono({ r: 0.1, h: 0.18, c: 'c1', en: [0, 0.69, 0], dentro: g, rugoso: 0.1 }); c.q.push({ g, s: 0 }); }
+      c.hi = T.grupo(); for (let k = 0; k < 9; k++) T.caja({ t: [0.5, 0.5, 0.5], c: 'b1', opac: 0.5, redondo: 0.2, rot: [k, k * 2, 0], en: [2.35 * Math.cos(k * 0.7), 0.25, 2.35 * Math.sin(k * 0.7)], dentro: c.hi }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const n = r.c / 97 * 40; c.q.forEach((q, k) => { const m = Math.max(0, Math.min(1, n - k)); q.s += (m - q.s) * (1 - Math.exp(-dt * 2.5)); q.g.visible = q.s > 0.02; q.g.scale.setScalar(Math.max(0.01, q.s * (0.8 + 0.7 * az(k, 6)))); });
+      const u = 0.3 + v.T / 60; for (let k = 0; k < 110; k++) { const a = az(k, 7) * 6.28 + t * 0.12 * u, q = 1.65 * Math.sqrt(az(k, 8)); c.p.pon(k, q * Math.cos(a), 0.3 + 2.6 * zig(az(k, 9) + t * 0.03 * u), q * Math.sin(a), k < r.d ? 1 : 0); } c.p.lista(); c.hi.visible = v.T < 30;
+    },
+    grafs: (v, r) => [{ x: { n: 'Temperatura (°C)', de: 0, a: 60, paso: 10 }, y: { n: 'Gramos en 100 g de agua', de: 0, a: 120, paso: 20 }, curvas: [{ p: SOL, c: 'b', n: 'lo que cabe', en: [50, 92] }, { p: [[v.T, r.d], [v.T, v.g]], c: 'c' }], asas: [{ k: 'T', en: [v.T, v.g], c: 'd', de: x => x }], punto: () => [v.T, r.d, 'a'] }],
+  };
+
+  // ---- Pumas, venados y pasto: quitar al de arriba llega hasta el de abajo. Modelo simple.
+  G.cascada = {
+    titulo: 'Un páramo con pumas, venados y pasto', v: { p: 0 }, mandos: { p: { n: 'Pumas', u: '', min: 0, max: 10, paso: 1, c: 'a' } },
+    calc: v => ({ v: 140 - 12 * v.p, pa: 100 - 0.6 * (140 - 12 * v.p) }), lee: (v, r) => `${v.p} ${v.p === 1 ? 'puma' : 'pumas'} → ${r.v} venados → ${N(r.pa, 0)} % de pasto`,
+    dice: (v, r) => (v.p <= 2 ? 'Casi sin pumas los venados se multiplican y pelan el pasto.' : r.pa < 70 ? 'Con más pumas hay menos venados, y el pasto empieza a volver.' : 'Los pumas no comen pasto, pero lo cuidan: mantienen a raya a los venados.'),
+    datos: (v, r) => [{ n: 'Pumas', x: `${v.p}`, c: 'a' }, { n: 'Venados', x: `${r.v}`, c: 'd' }, { n: 'Suelo con pasto', x: `${N(r.pa, 0)} %`, c: 'c' }],
+    aspecto: 1.7, camara: { en: [1, 6, 10], mira: [0, 0.3, 0] },
+    monta(T, K) {
+      T.caja({ t: [11, 0.4, 6.6], c: 'n1', en: [0, -0.22, 0], rugoso: 1, redondo: 0.2 }); const c = {}; c.h = K.nube(1500, { caja: [0.035, 0.3, 0.035], c: 'c', rugoso: 1, sombra: false }); for (let k = 0; k < 1500; k++) c.h.color(k, k % 3 ? 'c' : 'd3'); c.s = Array(1500).fill(0);
+      const bicho = (col, e, puma) => { const g = T.grupo({ esc: e }); T.esfera({ r: 0.34, c: col, esc: [1.55, 0.85, 0.75], en: [0, 0.75, 0], dentro: g, rugoso: 0.9 }); T.esfera({ r: 0.2, c: col, esc: [1.15, 1, 0.85], en: [0.66, puma ? 0.92 : 1.28, 0], dentro: g, rugoso: 0.9 }); if (!puma) K.varilla([0.38, 0.85, 0], [0.62, 1.25, 0], 0.11, { c: col, dentro: g }); for (const x of [-0.3, 0.3]) for (const z of [-0.14, 0.14]) K.varilla([x, 0.7, z], [x, 0, z], puma ? 0.075 : 0.05, { c: col, dentro: g }); for (const z of [-0.12, 0.12]) T.cono({ r: 0.06, h: puma ? 0.12 : 0.24, c: col, en: [0.58, (puma ? 1.1 : 1.48), z], rot: [z * 4, 0, 0], dentro: g }); if (puma) T.tubo([[-0.5, 0.8, 0], [-0.85, 0.6, 0], [-1.1, 0.85, 0]], { c: col, r: 0.05, dentro: g }); return g; };
+      // Un animal por especie y copias de cada pieza: así toda la manada son unas pocas llamadas de dibujo.
+      const M4 = T.THREE.Matrix4, manada = (g, n) => { g.updateMatrixWorld(true); const inv = new M4().copy(g.matrixWorld).invert(), L = [], e = g.scale.x, m4 = new M4(), q = new M4(); g.traverse(m => { if (!m.isMesh) return; const I = new T.THREE.InstancedMesh(m.geometry, m.material, n); I.frustumCulled = false; L.push([I, new M4().multiplyMatrices(inv, m.matrixWorld)]); }); L.forEach(([I]) => T.pon(I, {})); g.visible = false;
+        return { n, pon(k, x, z, giro, si) { m4.makeRotationY(giro).scale(new T.THREE.Vector3(e, e, e).multiplyScalar(si ? 1 : 0)).setPosition(x, 0, z); L.forEach(([I, b]) => I.setMatrixAt(k, q.multiplyMatrices(m4, b))); }, lista() { L.forEach(([I]) => { I.instanceMatrix.needsUpdate = true; }); } }; };
+      c.v = manada(bicho('oro', 0.5, false), 35); c.u = manada(bicho('gris', 0.62, true), 10); return c;   // cada venado de la escena vale por 4
+    },
+    cuadro(c, v, r, t, dt) {
+      const pa = U.va(c, 'pa', r.pa, dt, 2.5) / 100; for (let k = 0; k < 1500; k++) { const m = az(k, 3) < pa ? 0.7 + 0.6 * az(k, 4) : 0; c.s[k] += (m - c.s[k]) * (1 - Math.exp(-dt * 3)); c.h.pon(k, -5.3 + 10.6 * az(k, 1), 0.1 * c.s[k], -3.1 + 6.2 * az(k, 2), c.s[k]); } c.h.lista();
+      const anda = (L, n, s, vel) => { for (let k = 0; k < L.n; k++) { const x = zig(az(k, s) + t * vel * (0.5 + az(k, s + 2))), z = az(k, s + 1), f = az(k, s) + t * vel * (0.5 + az(k, s + 2)); L.pon(k, -5 + 10 * x, -2.9 + 5.8 * z + 0.2 * Math.sin(t * 0.6 + k), f - Math.floor(f) < 0.5 ? 0 : Math.PI, k < n); } L.lista(); }; anda(c.v, Math.round(r.v / 4), 5, 0.012); anda(c.u, v.p, 9, 0.02);
+    },
+    grafs: (v, r) => [{ x: { n: 'Pumas', de: 0, a: 10, paso: 2 }, y: { n: 'Venados y pasto (%)', de: 0, a: 150, paso: 50 }, curvas: [{ p: [[0, 140], [10, 20]], c: 'd', n: 'venados', en: [0.6, 138], lado: 'start' }, { p: [[0, 16], [10, 88]], c: 'c', n: 'pasto', en: [9.9, 92] }], asas: [{ k: 'p', en: [v.p, r.pa], c: 'c', de: x => x }], punto: () => [v.p, r.v, 'd'] }],
+  };
+
+  // ---- El CO₂ del aire como una cuenta: lo que entra y lo que sacan bosques y mares. 1 ppm son unas 7.8 Gt de CO₂.
+  const ppm = (v, a) => 420 + (v.e - v.s) / 7.8 * a;
+  G.balance = {
+    titulo: 'La Tierra y el CO₂ de su aire', v: { e: 40, s: 20 }, dura: 6, mandos: { e: { n: 'CO₂ que se emite', u: 'Gt/año', min: 0, max: 60, paso: 5, c: 'a' }, s: { n: 'Lo que retiran bosques y mares', u: 'Gt/año', min: 10, max: 25, paso: 5, c: 'c' } },
+    calc: v => ({ q: v.e - v.s, f: ppm(v, 50) }), lee: (v, r) => `$${v.e} - ${v.s} = ${String(r.q)}\\ \\text{Gt}$ cada año`,
+    dice: (v, r) => (r.q > 0 ? `Entra más de lo que sale: en 50 años habría ${N(r.f, 0)} partes por millón.` : r.q < 0 ? `Sale más de lo que entra: en 50 años bajaría a ${N(r.f, 0)}.` : 'Entra lo mismo que sale: la cantidad en el aire queda igual.'),
+    datos: (v, r, t) => { const a = Math.min(50, t / 6 * 50); return [{ n: 'Año', x: `${N(a, 0)}`, c: 'c' }, { n: 'CO₂ en el aire', x: `${N(ppm(v, a), 0)} ppm`, c: 'a' }, { n: 'Balance al año', x: `${N(r.q, 0)} Gt`, c: 'd' }]; },
+    aspecto: 1.25, camara: { en: [0, 3.4, 10.5], mira: [0, 0.3, 0] },
+    monta(T, K) {
+      const c = { g: T.grupo() }, V = T.THREE.Vector3; T.esfera({ r: 2.2, c: 'a', dentro: c.g, rugoso: 0.35 }); const en = (la, lo, r) => [r * Math.cos(la) * Math.cos(lo), r * Math.sin(la), r * Math.cos(la) * Math.sin(lo)];
+      // manchas de tierra firme (inventadas), bosques y fábricas
+      c.arb = []; [[0.2, 0.3, 0.95], [0.75, 1.2, 0.8], [-0.5, 1.7, 0.7], [0.4, 3.1, 1], [-0.25, 4.2, 0.85], [0.85, 4.9, 0.8], [-0.8, 5.6, 0.6]].forEach(([la, lo, s], k) => {
+        const m = T.esfera({ r: s, c: 'c3', dentro: c.g, rugoso: 1, esc: [1, 1, 0.16] }); m.position.set(...en(la, lo, 2.16)); m.lookAt(new V(...en(la, lo, 9)));
+        for (let j = 0; j < 7; j++) { const a = la + (az(j, k) - 0.5) * s * 0.55, b = lo + (az(j, k + 9) - 0.5) * s * 0.55, p = en(a, b, 2.3), fab = j === 0, o = T.grupo({ dentro: c.g, en: p }); o.quaternion.setFromUnitVectors(new V(0, 1, 0), new V(...p).normalize()); if (fab) { T.caja({ t: [0.26, 0.2, 0.2], c: 'gris', en: [0, 0.08, 0], dentro: o }); T.cilindro({ r: 0.045, h: 0.4, c: 'gris', en: [0.06, 0.25, 0], dentro: o }); (c.fab ||= []).push(p); } else { T.cono({ r: 0.12, h: 0.34, c: 'd', en: [0, 0.16, 0], dentro: o }); c.arb.push(p); } }
+      });
+      c.co = K.nube(420, { r: 0.045, c: 'blanco', sombra: false }); c.su = K.nube(60, { r: 0.05, c: 'oro', dentro: c.g, sombra: false }); c.ba = K.nube(40, { r: 0.05, c: 'c1', dentro: c.g, sombra: false }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const w = performance.now() / 1000, n = Math.max(0, Math.min(420, (ppm(v, Math.min(50, t / 6 * 50)) - 250) * 1.02)); c.g.rotation.y = w * 0.12;
+      for (let k = 0; k < 420; k++) { const y = 1 - 2 * (k * 0.618034 % 1), q = Math.sqrt(1 - y * y), a = k * 2.4 + w * (0.05 + 0.05 * az(k, 1)), R = 2.75 + 0.5 * az(k, 2); c.co.pon(k, R * q * Math.cos(a), R * y, R * q * Math.sin(a), k < n ? 1 : 0); } c.co.lista();
+      const va = (nube, L, m, sube) => { for (let k = 0; k < nube.n; k++) { const p = L[k % L.length], u = (az(k, 5) + w * 0.4) % 1, f = 1 + 0.28 * (sube ? u : 1 - u) + 0.05; nube.pon(k, p[0] * f, p[1] * f, p[2] * f, k < m ? 1 : 0); } nube.lista(); }; va(c.su, c.fab, v.e, true); va(c.ba, c.arb, v.s * 1.6, false);
+    },
+    grafs: v => [{ x: { n: 'Años', de: 0, a: 50, paso: 10 }, y: { n: 'CO₂ (ppm)', de: 250, a: 750, paso: 100 }, curvas: [{ p: [[0, 420], [50, ppm(v, 50)]], c: 'a', cls: 'fan' }], marcas: [{ y: 420, t: 'hoy' }], viva: (_, r, t) => { const a = Math.min(50, t / 6 * 50); return [{ p: [[0, 420], [a, ppm(v, a)]], c: 'a' }]; }, punto: (_, r, t) => { const a = Math.min(50, t / 6 * 50); return [a, ppm(v, a), 'a']; } }],
+  };
+
+  // ---- Conejos en una isla: crecen o bajan hasta los que la comida alcanza a mantener (0.2 kg diarios cada uno).
+  const cone = (v, t) => { const K = v.f / 0.2; return K / (1 + (K / v.n - 1) * Math.exp(-0.5 * t)); };
+  G.isla = {
+    titulo: 'Conejos en una isla con pasto', v: { n: 50, f: 90 }, dura: 6, mandos: { n: { n: 'Conejos al inicio', u: '', min: 50, max: 500, paso: 50, c: 'a' }, f: { n: 'Pasto que crece al día', u: 'kg', min: 20, max: 100, paso: 10, c: 'c' } },
+    calc: v => ({ K: v.f / 0.2 }), lee: (v, r) => `$${v.f} \\div 0.2 = ${N(r.K, 0)}$ conejos`,
+    dice: (v, r) => (v.n < r.K * 0.999 ? `Hay comida de sobra: nacen más de los que mueren hasta llegar a unos ${N(r.K, 0)}.` : v.n > r.K * 1.001 ? `La comida no alcanza: mueren más de los que nacen hasta quedar unos ${N(r.K, 0)}.` : 'Nacen tantos como mueren: la población no cambia.'),
+    datos: (v, r, t) => { const a = Math.min(12, t * 2); return [{ n: 'Mes', x: `${N(a, 0)}`, c: 'c' }, { n: 'Conejos', x: `${N(cone(v, a), 0)}`, c: 'a' }, { n: 'La isla sostiene', x: `${N(r.K, 0)}`, c: 'd' }]; },
+    aspecto: 1.5, camara: { en: [0.5, 5.6, 9], mira: [0, 0.1, 0] },
+    monta(T, K) {
+      const c = {}; T.cilindro({ r: 5.6, h: 0.1, c: 'a', opac: 0.5, en: [0, -0.32, 0], sombra: false }); T.cilindro({ r: 4.2, r2: 4.5, h: 0.5, c: 'oro', en: [0, -0.25, 0], rugoso: 1 }); T.cilindro({ r: 3.9, h: 0.1, c: 'c3', en: [0, 0, 0], rugoso: 1 });
+      c.h = K.nube(700, { caja: [0.035, 0.24, 0.035], c: 'd', rugoso: 1, sombra: false }); c.b = K.nube(50, { r: 0.2, c: 'blanco' }); c.k = K.nube(50, { r: 0.13, c: 'blanco' }); c.o = K.nube(100, { caja: [0.05, 0.2, 0.035], c: 'blanco' }); c.s = Array(50).fill(0); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const f = U.va(c, 'f', v.f, dt), n = cone(v, Math.min(12, t * 2)) / 10, w = performance.now() / 1000; for (let k = 0; k < 700; k++) { const a = az(k, 1) * 6.28, q = 3.8 * Math.sqrt(az(k, 2)); c.h.pon(k, q * Math.cos(a), 0.14, q * Math.sin(a), k < f * 7 ? 0.6 + 0.6 * az(k, 3) : 0); } c.h.lista();
+      for (let k = 0; k < 50; k++) { c.s[k] += ((k < n ? 1 : 0) - c.s[k]) * (1 - Math.exp(-dt * 6)); const a = k * 2.4 + 0.15 * Math.sin(w * 0.3 + k), q = 3.5 * Math.sqrt((k + 0.6) / 50), y = 0.2 + 0.22 * Math.max(0, Math.sin(w * 5 + k * 2)) * (az(k, Math.floor(w * 0.6)) > 0.6 ? 1 : 0), x = q * Math.cos(a), z = q * Math.sin(a), s = c.s[k]; c.b.pon(k, x, y, z, s); c.k.pon(k, x + 0.2, y + 0.17, z, s); for (const j of [0, 1]) c.o.pon(2 * k + j, x + 0.18, y + 0.36, z + (j ? 0.06 : -0.06), s); } c.b.lista(); c.k.lista(); c.o.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Meses', de: 0, a: 12, paso: 2 }, y: { n: 'Conejos', de: 0, a: 500, paso: 100 }, curvas: [{ p: INM.curva(t => cone(v, t), 0, 12), c: 'a' }], marcas: [{ y: r.K, t: r.K < 500 ? 'lo que la isla sostiene' : '' }], asas: [{ k: 'n', en: [0, v.n], c: 'a', de: (x, y) => y }], punto: (_, q, t) => [Math.min(12, t * 2), cone(v, Math.min(12, t * 2)), 'a'] }],
+  };
+
+  // ---- 100 g de agua, de aceite y de hierro reciben la misma energía. Calores en J por gramo y grado.
+  const CAL = [['Agua', 4.2, 'b'], ['Aceite', 2, 'oro'], ['Hierro', 0.45, 'gris']];
+  G.calienta3 = {
+    titulo: 'Agua, aceite y hierro con la misma energía', v: { E: 0 }, mandos: { E: { n: 'Energía para cada uno', u: 'kJ', min: 0, max: 4.5, paso: 0.5, c: 'd' } },
+    calc: v => ({ T: CAL.map(([, k]) => 20 + v.E * 10 / k) }), lee: (v, r) => `Aceite: $${N(v.E * 1000, 0)} \\div (100 \\cdot 2) = ${N(v.E * 5)}\\ °\\text{C}$ más`,
+    dice: (v, r) => (v.E === 0 ? 'Los tres están a 20 °C y pesan lo mismo: 100 gramos.' : `Con la misma energía, el hierro va en ${N(r.T[2], 0)} °C y el agua apenas en ${N(r.T[0], 0)} °C.`),
+    datos: (v, r) => CAL.map(([n, , c], k) => ({ n, x: `${N(r.T[k], 0)} °C`, c: ['b', 'd', 'a'][k] })),
+    aspecto: 1.7, camara: { en: [1, 3.6, 10.5], mira: [0, 1.8, 0] },
+    monta(T, K) {
+      K.mesa(10, 4.4); const c = { t: [], f: [] }; CAL.forEach(([n, , col], k) => { const x = (k - 1) * 3; T.caja({ t: [1.9, 0.3, 1.7], c: 'n', metal: 0.4, en: [x, 0.15, 0] }); c.f.push(T.cilindro({ r: 0.72, h: 0.05, c: 'bad', brillo: true, en: [x, 0.32, 0] })); if (k < 2) { const u = U.vaso(T, K, { r: 0.78, h: 1.6, en: [x, 0.35, 0], c: col }); u.nivel(k ? 1.12 : 1.02); } else T.caja({ t: [0.62, 0.62, 0.62], c: 'gris', metal: 0.7, en: [x, 0.67, 0] }); T.etiqueta(n, { en: [x, 0.2, 1.2] }); K.varilla([x + 0.5, 0.75, 0], [x + 0.5, 3.9, 0], 0.11, { c: 'blanco', opac: 0.35, sombra: false }); T.esfera({ r: 0.17, c: 'bad', en: [x + 0.5, 0.8, 0] }); c.t.push(T.cilindro({ r: 0.065, h: 1, c: 'bad' })); }); return c;
+    },
+    cuadro(c, v, r, t, dt) { r.T.forEach((q, k) => { const h = 0.2 + U.va(c, 'h' + k, q, dt, 3) * 0.024; c.t[k].scale.y = h; c.t[k].position.set((k - 1) * 3 + 0.5, 0.8 + h / 2, 0); }); const e = U.va(c, 'e', v.E / 4.5, dt); c.f.forEach(o => { o.material.emissiveIntensity = 0.1 + e; }); },
+    grafs: (v, r) => [{ x: { n: 'Energía (kJ)', de: 0, a: 4.5, paso: 0.5 }, y: { n: 'Temperatura (°C)', de: 0, a: 125, paso: 25 }, curvas: CAL.map(([n, k], i) => ({ p: [[0, 20], [4.5, 20 + 45 / k]], c: ['b', 'd', 'a'][i], n: n.toLowerCase(), en: [i === 2 ? 3.9 : 4.45, i === 2 ? 108 : i ? 20 + 45 / k + 6 : 8] })), asas: [{ k: 'E', en: [v.E, r.T[1]], c: 'd', de: x => x }], punto: () => [[v.E, r.T[0], 'b'], [v.E, r.T[2], 'a']] }],
+  };
+
+  // ---- El átomo de hidrógeno: bajar de un nivel a otro suelta luz de un solo color.
+  const niv = n => -13.6 / n ** 2, COLOR = l => [[380, '#7a2bff'], [440, '#3a3cff'], [490, '#00c8e8'], [520, '#20d050'], [580, '#ffd400'], [620, '#ff8a00'], [700, '#ff2a2a']].find(([x]) => l <= x)?.[1] || '#ff2a2a', nom = l => (l < 380 ? 'ultravioleta, invisible' : l > 700 ? 'infrarroja, invisible' : l < 440 ? 'violeta' : l < 480 ? 'azul' : l < 510 ? 'azul verdosa' : 'roja');
+  G.niveles = {
+    titulo: 'Un átomo de hidrógeno que suelta luz', v: { i: 3, f: 1 }, mandos: { i: { n: 'Nivel de salida', u: '', min: 2, max: 6, paso: 1, c: 'a' }, f: { n: 'Nivel de llegada', u: '', min: 1, max: 5, paso: 1, c: 'c' } },
+    calc: v => { const E = niv(v.i) - niv(v.f); return { E, l: E > 0 ? 1240 / E : null }; }, lee: (v, r) => (r.l ? `$E = ${N(r.E, 2)}\\ \\text{eV}$, onda de $${N(r.l, 0)}\\ \\text{nm}$` : 'No baja: no sale luz'),
+    dice: (v, r) => (!r.l ? (v.i === v.f ? 'Se queda en su nivel: ni recibe ni suelta energía.' : 'Para subir de nivel el electrón tiene que recibir energía, no soltarla.') : `Cae del nivel ${v.i} al ${v.f} y suelta una luz ${nom(r.l)}.`),
+    datos: (v, r) => [{ n: 'Salto', x: `${v.i} → ${v.f}`, c: 'a' }, { n: 'Energía', x: r.l ? `${N(r.E, 2)} eV` : '0 eV', c: 'd' }, { n: 'Luz', x: r.l ? nom(r.l).split(',')[0] : 'ninguna', c: 'c' }],
+    aspecto: 1.35, camara: { en: [0, 5.5, 9.5], mira: [0, 0, 0] },
+    monta(T, K) {
+      const c = { a: [], t: 0, K }; for (let n = 1; n <= 6; n++) { c.a.push(T.toro({ r: 0.55 + n * 0.58, grosor: 0.022, c: 'b', rot: [Math.PI / 2, 0, 0], sombra: false })); T.etiqueta(`${n}`, { en: [-(0.55 + n * 0.58), 0, 0], cls: 'num' }); }
+      T.esfera({ r: 0.28, c: 'bad' }); T.etiqueta('+', { en: [0, 0, 0], cls: 'signo' }); c.e = T.esfera({ r: 0.17, c: 'a', brillo: true }); c.h = K.halo('b', 1, [0, 0, 0]); c.o = K.rastro(70, { r: 0.055, c: 'blanco', brillo: true }); return c;
+    },
+    cambia(c, v, r) { c.t = 0; c.inv = r.l && (r.l < 380 || r.l > 700); const k = r.l ? c.inv ? c.K.col('gris') : new c.e.material.color.constructor(COLOR(r.l)) : null; if (k) { for (let i = 0; i < 70; i++) c.o.color(i, k); c.h.material.color.copy(k); } c.a.forEach((o, n) => { o.scale.setScalar(1); o.material.emissiveIntensity = n + 1 === v.i || n + 1 === v.f ? 0.9 : 0.12; }); },
+    cuadro(c, v, r, t, dt) {
+      c.t = (c.t + dt) % 4; const R = n => 0.55 + n * 0.58, cae = Math.min(1, Math.max(0, (c.t - 1.2) / 0.25)), n = r.l ? v.i + (v.f - v.i) * cae : v.i, a = t * 2.2; c.e.position.set(R(n) * Math.cos(a), 0, R(n) * Math.sin(a));
+      const s = (c.t - 1.4) * 4.2, on = r.l && s > 0; c.h.visible = on && c.t < 1.9; if (!on) c.g0 = null; else if (!c.g0) c.g0 = [c.e.position.x, c.e.position.z, a]; c.h.position.copy(c.e.position); c.h.scale.setScalar(Math.max(0.01, 1.8 - (c.t - 1.4) * 3));
+      const L = r.l ? Math.max(0.22, Math.min(1.1, r.l / 700)) : 1; c.o.pinta(on ? Array.from({ length: 70 }, (_, k) => { const d = s - k * 0.04; if (d < 0 || (c.inv && k % 6 > 1)) return [0, -99, 0]; return [c.g0[0] + d * Math.cos(c.g0[2]), 0.28 * Math.sin(k * 0.04 / L * 6.28) * Math.sin(Math.min(1, k / 69) * Math.PI), c.g0[1] + d * Math.sin(c.g0[2])]; }) : []);
+    },
+    grafs: (v, r) => [{ x: { n: 'Nivel', de: 0, a: 6.5, paso: 1 }, y: { n: 'Energía (eV)', de: -14, a: 0, paso: 2 }, curvas: [...[1, 2, 3, 4, 5, 6].map(n => ({ p: [[n - 0.35, niv(n)], [n + 0.35, niv(n)]], c: n === v.i ? 'a' : n === v.f ? 'c' : 'b', cls: n === v.i || n === v.f ? undefined : 'fan' })), { p: [[v.i, niv(v.i)], [v.f, niv(v.i)], [v.f, niv(v.f)]], c: 'd' }], punto: () => [[v.i, niv(v.i), 'a'], [v.f, niv(v.f), 'c']] }],
+  };
+
+  // ---- Un cristal de sal: al correr una capa, quedan frente a frente cargas iguales y se parte.
+  G.redsal = {
+    titulo: 'Un cristal de sal de cocina, ion por ion', v: { d: 0 }, mandos: { d: { n: 'Iones que se corre la capa', u: '', min: 0, max: 2, paso: 0.25, c: 'a' } },
+    calc: v => ({ F: Math.cos(Math.PI * v.d), rota: Math.abs(v.d - 1) < 0.3 }), lee: (v, r) => (r.F > 0.01 ? `Se atraen: $${N(100 * r.F, 0)}\\,\\%$` : r.F < -0.01 ? `Se repelen: $${N(-100 * r.F, 0)}\\,\\%$` : 'Ni se atraen ni se repelen'),
+    dice: v => (v.d === 0 || v.d === 2 ? 'Frente a cada ion positivo hay uno negativo: las capas se atraen.' : v.d === 1 ? 'Positivo frente a positivo y negativo frente a negativo: la capa salta y el cristal se parte.' : Math.abs(v.d - 1) < 0.5 ? 'Las cargas iguales quedan más cerca: ahora se empujan.' : v.d < 1 ? 'La atracción se debilita.' : 'Las cargas contrarias se vuelven a acercar.'),
+    datos: (v, r) => [{ n: 'Corrimiento', x: `${N(v.d, 2)} ${v.d === 1 ? 'ion' : 'iones'}`, c: 'a' }, { n: 'Entre las capas', x: r.F > 0.01 ? 'se atraen' : r.F < -0.01 ? 'se repelen' : 'nada', c: 'c' }, { n: 'El cristal', x: r.rota ? 'se parte' : 'aguanta', c: 'd' }],
+    aspecto: 1.35, camara: { en: [3.4, 3.8, 10], mira: [0.4, 1.7, 0] },
+    monta(T, K, L) {
+      const c = { a: T.grupo() }; T.piso({ y: -0.45 }); const pone = (g, y) => { for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 4; k++) { const na = (i + j + k + y) % 2 === 0; T.esfera({ r: na ? 0.3 : 0.45, c: na ? 'a' : 'c', en: [(i - 2.5) * 0.78, (y + j) * 0.78, (k - 1.5) * 0.78], dentro: g }); if (k === 3) T.etiqueta(na ? '+' : '−', { obj: g, off: [(i - 2.5) * 0.78, (y + j) * 0.78, 1.65], cls: 'signo' }); } };
+      pone(T.grupo(), 0); pone(c.a, 2); L.asa3(c.a, 'd', { eje: 'x', mapa: d => d * 0.78 }); return c;
+    },
+    cuadro(c, v, r, t, dt) { c.a.position.x = U.va(c, 'x', v.d * 0.78, dt, 10); c.a.position.y = U.va(c, 'y', r.F < 0 ? -r.F * 1.1 : 0, dt, 5); c.a.rotation.z = U.va(c, 'r', r.F < 0 ? r.F * 0.1 : 0, dt, 5); },
+    grafs: (v, r) => [{ x: { n: 'Corrimiento (iones)', de: 0, a: 2, paso: 0.5 }, y: { n: 'Atracción (%)', de: -110, a: 110, paso: 50 }, curvas: [{ p: INM.curva(d => 100 * Math.cos(Math.PI * d), 0, 2), c: 'a' }], asas: [{ k: 'd', en: [v.d, 100 * r.F], c: 'a', de: x => x }] }],
+  };
+
+  // ------------------------------------------------------------------------------------------------------- las lecciones
+  const pre = (q, ops, bien, porque) => ({ q, ops, bien, porque });
+  inmSuma('icf-cn-movimiento-2', { 'Paso a paso: de las fuerzas a la aceleración': [inmHaz('cuerdas', 'Una cuerda hala con 3 N y otra con 4 N. Abre el **ángulo** hasta que entre las dos hagan **5 N**.', { hasta: (r, v) => v.a === 90, sol: { a: 90 }, predice: pre('Dos cuerdas halan una caja, con 3 N y con 4 N. ¿Cuánto hacen juntas?', ['Siempre 7 N', 'Depende de hacia dónde halen', 'Siempre 3.5 N'], 1, 'Las fuerzas tienen dirección. Hacia el mismo lado dan 7 N; una contra la otra, solo 1 N.') }, 'Entre 7 N y 1 N cabe todo: la fuerza neta depende del ángulo, no solo de los números.')] });
+  inmSuma('icf-cn-materia-2', { 'Busca la diferencia': [inmHaz('destila', 'Hay 40 mL de alcohol y 60 mL de agua revueltos. Ajusta la **columna** para que al vaso llegue **solo el alcohol**.', { hasta: r => r.al && !r.ag, sol: { T: 85 }, predice: pre('El alcohol hierve a 78 °C y el agua a 100 °C. ¿Cuál sale primero?', ['El agua, porque hay más', 'El alcohol', 'Los dos a la vez'], 1, 'Se hace vapor primero el que hierve a menor temperatura. La cantidad no manda.') }, 'Los separa una diferencia: su punto de ebullición. En la vida real siempre se cuela un poco de agua.')] });
+  inmSuma('icf-cn-materia-3', { 'Más difícil: leer la curva y enfriar': [inmHaz('cristales', 'En 100 g de agua a 60 °C hay 110 g de nitrato de potasio disueltos. **Enfría** hasta que aparezcan **78 g** de cristales.', { mueve: ['T'], hasta: r => Math.abs(r.c - 78) < 0.01, sol: { T: 20 }, predice: pre('El agua caliente está llena de nitrato disuelto. ¿Qué pasa al enfriarla?', ['Cabe más nitrato', 'Una parte se vuelve cristal', 'El nitrato se evapora'], 1, 'En agua fría cabe menos. Lo que ya no cabe se junta y aparece en el fondo.') }, 'A 20 °C solo caben 32 g: $110 - 32 = 78$. La distancia entre el punto y la curva son los cristales.')] });
+  inmSuma('icf-cn-ecosistemas-1', { 'Mover un eslabón': [inmHaz('cascada', 'En este páramo ya no hay pumas. Devuélvelos **uno a uno** hasta que el pasto cubra al menos el **70 %** del suelo.', { hasta: r => r.pa >= 70, sol: { p: 8 }, predice: pre('Los pumas no comen pasto. Si desaparecen, ¿qué le pasa al pasto?', ['Nada', 'Hay más pasto', 'Hay menos pasto'], 2, 'Sin pumas hay más venados, y los venados sí comen pasto.') }, 'Mover un eslabón mueve toda la cadena, también a los que no se comen entre sí.')] });
+  inmSuma('icf-cn-ecosistemas-2', { 'El carbono guardado': [inmHaz('balance', 'Cada año se emiten 40 gigatoneladas (miles de millones de toneladas) de CO₂ y salen 20. Mueve los mandos hasta que lo que hay en el aire **quede igual**.', { hasta: r => r.q === 0, sol: { e: 20 }, predice: pre('Se emite un poco menos, pero todavía más de lo que sale. ¿Qué hace el CO₂ del aire?', ['Baja', 'Se queda igual', 'Sigue subiendo, más despacio'], 2, 'Es como una tina: si entra más de lo que sale, el nivel sube, aunque abras menos la llave.') }, 'Para que no suba no basta con emitir menos que antes: lo que entra debe igualar a lo que sale.')] });
+  inmSuma('icf-cn-ecosistemas-3', { 'El límite': [inmHaz('isla', 'Cada conejo come 0.2 kg al día. Haz que la población **baje** hasta quedarse en unos **300**.', { hasta: (r, v) => Math.abs(r.K - 300) < 0.01 && v.n > 300, sol: { n: 500, f: 60 }, predice: pre('En una isla donde caben 300 conejos sueltan 500. ¿Qué pasa?', ['Siguen creciendo', 'Bajan hasta unos 300', 'Mueren todos'], 1, 'La comida no alcanza para 500. Mueren más de los que nacen, hasta que vuelve a alcanzar.') }, 'Desde abajo o desde arriba, la curva termina en el mismo número: el que la comida sostiene.')] });
+  inmSuma('icf-cn-energia-2', { 'Unos cuestan más': [inmHaz('calienta3', 'Hay 100 g de cada uno, a 20 °C. Dales la misma **energía** hasta que el **aceite** llegue a **40 °C**.', { hasta: r => Math.abs(r.T[1] - 40) < 0.01, sol: { E: 4 }, predice: pre('Agua, aceite y hierro reciben la misma energía. ¿Cuál se calienta más?', ['El agua', 'El hierro', 'Los tres igual'], 1, 'Cada gramo de hierro necesita muy poca energía para subir un grado. El agua necesita casi diez veces más.') }, 'Recta más acostada, más energía por grado. Por eso el mar tarda en calentarse y en enfriarse.')] });
+  inmSuma('icf-cn-atomo-1', { 'Niveles de energía: de dónde sale la luz': [inmHaz('niveles', 'Cambia los niveles hasta que el hidrógeno suelte luz **azul verdosa**, de 486 nm. El eV mide energía; un nm es la millonésima parte de un milímetro.', { hasta: r => !!r.l && Math.abs(r.l - 486) < 2, sol: { i: 4, f: 2 }, predice: pre('¿Cuándo suelta luz un electrón?', ['Al bajar a un nivel de menor energía', 'Al subir de nivel', 'Todo el tiempo, mientras gira'], 0, 'Al bajar le sobra energía, y esa energía sale convertida en luz.') }, 'Cada salto da un solo color. Por eso la luz de cada elemento es como su huella.')] });
+  inmSuma('icf-cn-atomo-2', { Entregar: [inmHaz('redsal', 'Un golpe **corre** la capa de arriba. Muévela hasta que queden frente a frente **cargas iguales**.', { hasta: (r, v) => v.d === 1, sol: { d: 1 }, predice: pre('Le das un golpe a un grano de sal. ¿Qué hace?', ['Se dobla, como un alambre', 'Se parte', 'Se estira'], 1, 'Al correrse una capa, los iones iguales quedan de frente y se empujan.') }, 'La misma red que la hace dura la hace frágil: basta correr un ion para que la atracción sea repulsión.')] });
+})();
+;
+//#archivo js/explora-inmersa-cn5.js
+// Laboratorios inmersivos de Ciencias del Preicfes, quinta tanda: Ácidos, Luz, Disoluciones, Imanes y Ciencia en la vida (spec 2026-12-27-icfes-inmersivo).
+(() => {
+  const N = INM.num, G = INM.mundos, az = INM.azar, zig = INM.zig, U = INM.util, RAD = Math.PI / 180;
+
+  // ---- 50 mL de ácido fuerte 0.1 mol/L y una bureta con base igual de concentrada: el pH salta cerca de 7.
+  const pH = V => { const n = 5 - 0.1 * V, T = 50 + V; return Math.abs(n) < 1e-9 ? 7 : n > 0 ? -Math.log10(n / T) : 14 + Math.log10(-n / T); };   // n en milimoles
+  G.titula = {
+    titulo: 'Una bureta que gotea base sobre un ácido', v: { V: 0 }, mandos: { V: { n: 'Base agregada', u: 'mL', min: 0, max: 80, paso: 1, c: 'a' } },
+    calc: v => ({ p: pH(v.V) }), lee: (v, r) => `$${v.V}$ mL de base, $\\text{pH} = ${N(r.p, 1)}$`,
+    dice: (v, r) => (v.V === 50 ? 'Cada H⁺ encontró su OH⁻: solo queda agua con sal.' : v.V === 0 ? 'Solo hay ácido: el jugo de repollo se ve rojo.' : v.V < 45 ? 'La base se va gastando, pero todavía sobra mucho ácido: el pH casi no se mueve.' : v.V < 50 ? 'Queda poquísimo ácido: unas gotas más y el pH salta.' : 'Se pasó: ahora sobra base.'),
+    datos: (v, r) => [{ n: 'pH', x: N(r.p, 1), c: 'a' }, { n: v.V > 50 ? 'Sobra base' : 'Sobra ácido', x: `${N(Math.abs(5 - 0.1 * v.V), 1)} mmol`, c: 'c' }, { n: 'Mezcla', x: v.V === 50 ? 'neutra' : v.V < 50 ? 'ácida' : 'básica', c: 'd' }],
+    aspecto: 1, camara: { en: [1.6, 3.8, 11], mira: [0, 2.8, 0] },
+    monta(T, K) {
+      K.mesa(6.4, 4.6); const c = {}; K.torno([[0, 0.02], [1.5, 0.02], [1.45, 0.2], [0.55, 1.75], [0.45, 2], [0.45, 2.45], [0.52, 2.5]], { c: 'b1', opac: 0.2, sombra: false }); c.l = K.torno([[0, 0.08], [1.4, 0.08], [1.36, 0.22], [0.98, 0.8], [0, 0.8]], { c: 'c', opac: 0.75, sombra: false });
+      K.varilla([-2.2, 0, -0.4], [-2.2, 6, -0.4], 0.08, { metal: 0.6 }); K.varilla([-2.2, 4.4, -0.4], [0, 4.4, 0], 0.06, { metal: 0.6 }); T.cilindro({ r: 0.21, h: 2.9, c: 'b1', opac: 0.22, en: [0, 4.55, 0], sombra: false }); c.b = T.cilindro({ r: 0.17, h: 1, c: 'a', opac: 0.7 }); T.caja({ t: [0.6, 0.12, 0.14], c: 'oro', en: [0, 3.02, 0] }); T.cono({ r: 0.1, h: 0.4, c: 'b1', rot: [Math.PI, 0, 0], en: [0, 2.8, 0] });
+      for (let k = 0; k <= 8; k += 2) T.etiqueta(`${k * 10}`, { en: [0.5, 5.9 - k * 0.33, 0], cls: 'num' }); c.g = K.nube(4, { r: 0.07, c: 'a' }); c.h = K.nube(60, { r: 0.075, c: 'bad' }); c.o = K.nube(40, { r: 0.075, c: 'b' });
+      c.tin = [['#ff3b5c', 0], ['#ff6a8a', 3], ['#b05ad8', 6], ['#8a5be0', 7], ['#3aa0e0', 8.5], ['#20c080', 11], ['#a8d820', 13]].map(([h, p]) => [new T.THREE.Color(h), p]); c.x = new T.THREE.Color(); return c;   // jugo de repollo morado
+    },
+    cuadro(c, v, r, t, dt) {
+      const w = performance.now() / 1000, y = U.va(c, 'y', v.V, dt), p = U.va(c, 'p', r.p, dt), h = 2.8 - y * 0.033; c.b.scale.y = Math.max(0.05, h); c.b.position.set(0, 3.12 + h / 2, 0); c.l.scale.y = 1 + y * 0.0035;
+      const i = Math.max(0, c.tin.findIndex(([, q]) => q >= p) - 1), [A, a] = c.tin[i], [B, b] = c.tin[Math.min(c.tin.length - 1, i + 1)]; c.x.copy(A).lerp(B, b > a ? Math.min(1, Math.max(0, (p - a) / (b - a))) : 0); c.l.material.color.copy(c.x); c.l.material.emissive.copy(c.x);
+      const cae = Math.abs(v.V - y) > 0.3; for (let k = 0; k < 4; k++) { const u = (w * 1.8 + k / 4) % 1; c.g.pon(k, 0, 2.6 - 1.9 * u * u, 0, cae ? 1 : 0); } c.g.lista();
+      const nube = (q, n, s) => { for (let k = 0; k < q.n; k++) { const a = az(k, s) * 6.28 + w * 0.3, R = 1.05 * Math.sqrt(az(k, s + 1)); q.pon(k, R * Math.cos(a), 0.18 + 0.5 * zig(az(k, s + 2) + w * 0.06), R * Math.sin(a), k < n ? 1 : 0); } q.lista(); }; nube(c.h, v.V < 50 ? Math.ceil((50 - v.V) * 1.2) : 0, 1); nube(c.o, v.V > 50 ? Math.ceil((v.V - 50) * 1.3) : 0, 5);
+    },
+    grafs: (v, r) => [{ x: { n: 'Base agregada (mL)', de: 0, a: 80, paso: 10 }, y: { n: 'pH', de: 0, a: 14, paso: 2 }, curvas: [{ p: Array.from({ length: 321 }, (_, k) => [k / 4, pH(k / 4)]), c: 'a' }], marcas: [{ y: 7, t: 'neutro' }], asas: [{ k: 'V', en: [v.V, r.p], c: 'a', de: x => x }] }],
+  };
+
+  // ---- Una linterna bajo el agua: pasado cierto ángulo la luz ya no sale.
+  const MED = [['agua', 1.33], ['vidrio', 1.5]], lim = n => Math.asin(1 / n) / RAD, sale = (a, n) => { const s = n * Math.sin(a * RAD); return s >= 1 ? null : Math.asin(s) / RAD; };
+  G.pecera = {
+    titulo: 'Un rayo que sale del agua', v: { a: 20, m: 0 }, mandos: { a: { n: 'Ángulo con la normal', u: '°', min: 0, max: 80, paso: 1, c: 'a' }, m: { n: 'Material de abajo (agua, vidrio)', u: '', min: 0, max: 1, paso: 1, c: 'c' } },
+    calc: v => ({ s: sale(v.a, MED[v.m][1]), l: lim(MED[v.m][1]), n: MED[v.m][1] }), lee: (v, r) => (r.s == null ? `$${N(r.n, 2)} \\cdot \\operatorname{sen} ${v.a}° > 1$: no hay salida` : `Entra a $${v.a}°$ y sale a $${N(r.s, 0)}°$`),
+    dice: (v, r) => (r.s == null ? `Pasó del ángulo límite: toda la luz rebota y se queda en el ${MED[v.m][0]}.` : v.a === 0 ? 'De frente a la superficie, la luz sale derecho.' : 'Una parte rebota y otra sale al aire, más lejos de la normal.'),
+    datos: (v, r) => [{ n: 'Abajo hay', x: MED[v.m][0], c: 'c' }, { n: 'Llega a', x: `${v.a}°`, c: 'a' }, { n: 'Sale a', x: r.s == null ? 'no sale' : `${N(r.s, 0)}°`, c: 'd' }],
+    aspecto: 1.35, camara: { en: [0.8, 2.4, 11], mira: [0, -0.2, 0] },
+    monta(T, K) {
+      const c = {}; T.caja({ t: [8, 3.6, 3], c: 'b', opac: 0.22, en: [0, -1.8, 0], sombra: false, redondo: 0.02 }); c.sup = K.superficie({ t: [8, 3], n: [40, 12], c: 'b1', opac: 0.35, colores: false, sombra: false }); T.piso({ y: -3.65 });
+      for (let k = 0; k < 9; k++) K.varilla([0, -2.4 + k * 0.6, 0], [0, -2.1 + k * 0.6, 0], 0.018, { c: 'gris', sombra: false }); T.etiqueta('normal', { en: [0, 3, 0] }); c.l = T.grupo(); T.cilindro({ r: 0.2, h: 0.9, c: 'n', metal: 0.4, en: [0, -0.5, 0], dentro: c.l }); T.cilindro({ r: 0.28, r2: 0.2, h: 0.25, c: 'oro', dentro: c.l });
+      const rayo = o => T.cilindro({ r: 0.05, h: 1, c: 'd', brillo: true, opac: o, sombra: false }); c.r = [rayo(1), rayo(1), rayo(1)]; c.h = K.halo('d', 1, [0, 0, 0]); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const a = U.va(c, 'a', v.a, dt, 10) * RAD, L = 2.6, pon = (m, dx, dy, n) => { m.scale.y = n; m.position.set(dx * n / 2, dy * n / 2, 0); m.quaternion.setFromUnitVectors(m.position.clone().set(0, 1, 0), m.position.clone().set(dx, dy, 0).normalize()); m.position.set(dx * n / 2, dy * n / 2, 0); };
+      pon(c.r[0], -Math.sin(a), -Math.cos(a), L); pon(c.r[1], Math.sin(a), -Math.cos(a), L * 1.05); c.r[1].material.opacity = r.s == null ? 1 : 0.12 + 0.25 * (v.a / r.l) ** 6; c.r[2].visible = r.s != null; if (r.s != null) { const b = r.s * RAD; pon(c.r[2], Math.sin(b), Math.cos(b), 3.4); c.r[2].material.opacity = 1 - 0.6 * (v.a / r.l) ** 8; }
+      c.l.position.set(-Math.sin(a) * L, -Math.cos(a) * L, 0); c.l.rotation.z = -a; c.h.position.set(0, 0, 0); c.h.scale.setScalar(0.9 + 0.1 * Math.sin(t * 5)); c.sup.userData.pinta((x, z) => 0.025 * Math.sin(x * 2 + t * 1.6) * Math.cos(z * 2 + t));
+    },
+    grafs: (v, r) => { const L = Math.min(80, r.l); return [{ x: { n: 'Llega (°)', de: 0, a: 80, paso: 10 }, y: { n: 'Sale (°)', de: 0, a: 95, paso: 30 }, curvas: [{ p: [...INM.curva(a => sale(a, r.n) ?? 90, 0, L - 0.05, 90), [L, 90]], c: 'd' }], marcas: [{ x: r.l, t: 'de aquí en adelante no sale' }], asas: [{ k: 'a', en: [v.a, r.s ?? 90], c: 'a', de: x => x }] }]; },
+  };
+
+  // ---- Dos jarras de jugo, una fuerte y otra suave, se vacían en una grande.
+  const JF = 60, JS = 10;
+  G.jarras = {
+    titulo: 'Dos jarras que se mezclan en una', v: { a: 1, b: 1 }, mandos: { a: { n: 'De la fuerte (60 g/L)', u: 'L', min: 0, max: 5, paso: 0.5, c: 'a' }, b: { n: 'De la suave (10 g/L)', u: 'L', min: 0.5, max: 5, paso: 0.5, c: 'c' } },
+    calc: v => ({ V: v.a + v.b, g: JF * v.a + JS * v.b, c: (JF * v.a + JS * v.b) / (v.a + v.b) }), lee: (v, r) => `$(${N(JF * v.a)} + ${N(JS * v.b)}) \\div ${N(r.V)} = ${N(r.c)}\\ \\text{g/L}$`,
+    dice: (v, r) => (v.a === v.b ? 'A partes iguales, queda justo en la mitad entre 10 y 60.' : v.a > v.b ? 'Hay más de la fuerte: la mezcla se le parece más.' : 'Hay más de la suave: la mezcla queda más cerca de 10.'),
+    datos: (v, r) => [{ n: 'Litros', x: `${N(r.V)} L`, c: 'b' }, { n: 'Panela', x: `${N(r.g)} g`, c: 'a' }, { n: 'Concentración', x: `${N(r.c)} g/L`, c: 'd' }],
+    aspecto: 1.45, camara: { en: [0.6, 3.6, 10], mira: [0, 1.7, 0] },
+    monta(T, K) {
+      K.mesa(8.8, 4.4); const fu = K.col('oro').multiplyScalar(0.62), cl = K.col('blanco'), mz = cl.clone(), c = { m: x => mz.copy(cl).lerp(fu, x) }; c.v = [[-3, 0.8, 'fuerte'], [3, 0.8, 'suave'], [0, 1.35, 'mezcla']].map(([x, r, n]) => { const u = U.vaso(T, K, { r, h: 3.2, en: [x, 0, 0], opac: 0.8 }); T.etiqueta(n, { en: [x, 3.6, 0] }); return u; });
+      c.p = [-1, 1].map(() => K.nube(60, { r: 0.075, c: 'd3' })); c.q = K.nube(110, { r: 0.075, c: 'd3' }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const a = U.va(c, 'a', v.a, dt), b = U.va(c, 'b', v.b, dt), H = 0.56, h3 = (a + b) * 0.178; c.v[0].nivel(a * H); c.v[1].nivel(b * H); c.v[2].nivel(h3); [60, 10, U.va(c, 'c', r.c, dt)].forEach((g, k) => { const x = c.m((g / 60) ** 0.65); c.v[k].l.material.color.copy(x); c.v[k].l.material.emissive.copy(x); });
+      const llena = (q, n, x, R, h, s) => { for (let k = 0; k < q.n; k++) { const w = az(k, s) * 6.28 + t * 0.2, u = R * (0.8 + 0.22 * az(k, s + 1)); q.pon(k, x + u * Math.cos(w), 0.2 + Math.max(0, h - 0.15) * zig(az(k, s + 2) + t * 0.02), u * Math.sin(w), k < n && h > 0.05 ? 1 : 0); } q.lista(); };   // pegadas al vidrio, para que se vean
+      llena(c.p[0], a * JF / 5, -3, 0.72, a * H, 1); llena(c.p[1], b * JS / 5, 3, 0.72, b * H, 5); llena(c.q, r.g / 5, 0, 1.24, h3, 9);
+    },
+    grafs: (v, r) => [{ x: { n: 'De la fuerte (L)', de: 0, a: 5, paso: 1 }, y: { n: 'Mezcla (g/L)', de: 0, a: 70, paso: 10 }, curvas: [{ p: INM.curva(x => (JF * x + JS * v.b) / (x + v.b), 0, 5), c: 'd' }], marcas: [{ y: 60, t: 'la fuerte' }, { y: 10, t: 'la suave' }], asas: [{ k: 'a', en: [v.a, r.c], c: 'd', de: x => x }] }],
+  };
+
+  // ---- Un electroimán: vueltas de alambre por corriente. Un clip cada 20 (vueltas por amperio).
+  G.electroiman = {
+    titulo: 'Un electroimán que levanta clips', v: { I: 1, N: 40 }, mandos: { I: { n: 'Corriente', u: 'A', min: 0, max: 5, paso: 0.5, c: 'd' }, N: { n: 'Vueltas de alambre', u: '', min: 20, max: 100, paso: 20, c: 'a' } },
+    calc: v => ({ k: v.N * v.I / 20 }), lee: (v, r) => `$${v.N} \\cdot ${N(v.I)} \\div 20 = ${N(r.k)}$${r.k % 1 ? `: levanta ${Math.floor(r.k)}` : ' clips'}`,
+    dice: (v, r) => (v.I === 0 ? 'Sin corriente no hay imán: se caen todos los clips.' : r.k < 5 ? 'Un imán débil: pocas vueltas o poca corriente.' : 'Cada vuelta suma su parte de campo, y todas crecen con la corriente.'),
+    datos: (v, r) => [{ n: 'Corriente', x: `${N(v.I)} A`, c: 'd' }, { n: 'Vueltas', x: `${v.N}`, c: 'a' }, { n: 'Clips que levanta', x: `${Math.floor(r.k)}`, c: 'c' }],
+    aspecto: 1.2, camara: { en: [2, 3.4, 10.5], mira: [0, 2.3, 0] },
+    monta(T, K) {
+      K.mesa(7.4, 4.6); const c = { b: [], T, K }; T.cilindro({ r: 0.42, h: 3, c: 'gris', metal: 0.7, en: [0, 3.9, 0] }); T.cilindro({ r: 0.62, h: 0.18, c: 'gris', metal: 0.7, en: [0, 5.4, 0] }); K.varilla([-2.6, 0, -0.8], [-2.6, 5.9, -0.8], 0.09, { metal: 0.6 }); K.varilla([-2.6, 5.9, -0.8], [0, 5.5, 0], 0.07, { metal: 0.6 });
+      for (let k = 0; k < 20; k++) c.b.push(T.toro({ r: 0.49, grosor: 0.055, c: 'oro', metal: 0.5, rot: [Math.PI / 2 + 0.06, 0, 0], en: [0, 5.15 - k * 0.128, 0] }));   // cada aro, 5 vueltas
+      T.caja({ t: [1.1, 0.8, 0.7], c: 'a', en: [2.6, 0.4, 0] }); K.varilla([2.4, 0.8, 0], [2.4, 1, 0], 0.07, { c: 'bad' }); K.varilla([2.8, 0.8, 0], [2.8, 1, 0], 0.07, { c: 'n' }); T.tubo([[2.4, 1, 0], [2.2, 3.4, 0.2], [1.3, 5.2, 0.1], [0.5, 5.15, 0]], { c: 'bad', r: 0.035 });
+      c.cab = T.grupo(); c.li = Array.from({ length: 6 }, (_, k) => { const a = k * 1.047, s = 1.5, q = [[0.25, 5.4, 0], [1.1, 6.1, 0], [1.9, 5, 0], [2, 3.4, 0], [1.4, 2.1, 0], [0.3, 2.3, 0]].map(([x, y]) => [x * s * Math.cos(a) * 0.8, y, x * s * Math.sin(a) * 0.8]); return T.tubo(q, { c: 'b', r: 0.022, brillo: true, opac: 0.7, sombra: false }); });
+      c.k = Array.from({ length: 25 }, (_, k) => { const g = T.grupo(); T.tubo([[0, 0.26, 0], [0.1, 0.22, 0], [0.1, -0.2, 0], [0, -0.26, 0], [-0.1, -0.2, 0], [-0.1, 0.12, 0], [-0.03, 0.17, 0], [0.04, 0.12, 0], [0.04, -0.12, 0]], { c: k % 3 ? 'gris' : 'c', r: 0.026, dentro: g, seg: 40, metal: 0.4 }); return { g, y: 0.06 }; }); return c;
+    },
+    cambia(c, v) { if (c.cable) c.T.quita(c.cable); const y = 5.15 - (v.N / 5 - 1) * 0.128; c.cable = c.T.tubo([[0.5, y, 0], [1.7, y - 0.3, 0.3], [2.75, 2.2, 0.2], [2.8, 1, 0]], { c: 'n', r: 0.035 }); },
+    cuadro(c, v, r, t, dt) {
+      c.b.forEach((o, k) => { o.visible = k < v.N / 5; o.material.emissiveIntensity = 0.12 + 0.1 * v.I * (0.7 + 0.3 * Math.sin(t * 8 - k)); }); const f = U.va(c, 'f', Math.min(1, r.k / 25), dt); c.li.forEach(o => { o.visible = f > 0.01; o.material.opacity = 0.12 + 0.85 * f; });
+      c.k.forEach((q, k) => { const on = k < Math.floor(r.k), a = k % 5 * 1.257 + Math.floor(k / 5) * 0.5, piso = Math.floor(k / 5); const ty = on ? 2.12 - piso * 0.4 : 0.06, R = on ? 0.27 : 0.5 + 1.2 * az(k, 1); q.y += (ty - q.y) * (1 - Math.exp(-dt * (on ? 7 : 9))); q.r = (q.r ?? R) + (R - (q.r ?? R)) * (1 - Math.exp(-dt * 7)); const b = on ? a : az(k, 2) * 6.28; q.a = (q.a ?? b) + (b - (q.a ?? b)) * (1 - Math.exp(-dt * 7)); const aire = Math.min(1, q.y / 1); q.g.position.set(q.r * Math.cos(q.a), q.y, q.r * Math.sin(q.a)); q.g.rotation.set((1 - aire) * Math.PI / 2, on ? a : 0, (1 - aire) * az(k, 3) * 3); });
+    },
+    grafs: (v, r) => [{ x: { n: 'Corriente (A)', de: 0, a: 5, paso: 1 }, y: { n: 'Clips', de: 0, a: 25, paso: 5 }, curvas: [20, 40, 60, 80, 100].map(n => ({ p: [[0, 0], [5, n / 4]], c: n === v.N ? 'a' : 'b', cls: n === v.N ? undefined : 'fan', n: n === v.N ? `${n} vueltas` : undefined, en: [4.2, n * 0.21 + 0.6] })), asas: [{ k: 'I', en: [v.I, r.k], c: 'a', de: x => x }] }],
+  };
+
+  // ---- Un contagio en un pueblo de 100: cuántos enferman a la vez según los vacunados. Cada enfermo contagiaría a 3.
+  const brotes = {};
+  function brote(q) {   // [susceptibles, enfermos, ya pasaron] por día, de 100
+    if (brotes[q]) return brotes[q]; let s = 99 - q, i = 1, z = 0; const L = [[s, i, z]]; for (let d = 0; d < 80; d++) { for (let k = 0; k < 10; k++) { const n = 0.3 * s * i / 100 * 0.1, f = 0.1 * i * 0.1; s -= n; i += n - f; z += f; } L.push([s, i, z]); } for (let k = 0; k < 6000; k++) { const n = 0.03 * s * i / 100; s -= n; i += n - 0.01 * i; } L.fin = 100 - q - s; return brotes[q] = L;
+  }
+  const dia = t => Math.min(80, t / 7 * 80), en = (L, d) => { const i = Math.min(79, Math.floor(d)), f = d - i; return L[i].map((x, k) => x + (L[i + 1][k] - x) * f); };
+  G.pueblo = {
+    titulo: 'Un pueblo de 100 personas y un virus', v: { q: 0 }, dura: 7, mandos: { q: { n: 'Vacunados', u: 'de 100', min: 0, max: 90, paso: 5, c: 'c' } },
+    calc: v => { const L = brote(v.q); return { L, pico: Math.max(...L.map(x => x[1])), z: L.fin }; }, lee: (v, r) => `Pico: $${N(r.pico, 0)}$ ${N(r.pico, 0) === '1' ? 'enfermo' : 'enfermos'} el mismo día`,
+    dice: (v, r) => { const sin = 100 - v.q; return `De ${sin} sin vacuna, al final ${N(r.z, 0) === '1' ? 'enferma' : 'enferman'} ${N(r.z, 0)}.${v.q && r.z < sin * 0.5 ? ' Los demás se salvan sin vacuna: el virus no encuentra a quién pasar.' : ''}`; },
+    datos: (v, r, t) => { const x = en(r.L, dia(t)); return [{ n: 'Día', x: `${N(dia(t), 0)}`, c: 'c' }, { n: 'Enfermos hoy', x: `${N(x[1], 0)}`, c: 'a' }, { n: 'Ya enfermaron', x: `${N(x[1] + x[2], 0)}`, c: 'd' }]; },
+    aspecto: 1.75, camara: { en: [0, 6.4, 8.6], mira: [0, 0.2, 0.3] },
+    monta(T, K) { K.mesa(10, 7); const c = { g: U.gente(T, K, 100, { esc: 1.05 }) }; c.or = Array.from({ length: 100 }, (_, k) => k).sort((a, b) => az(a, 5) - az(b, 5)); c.p = Array.from({ length: 100 }, (_, k) => [-4.4 + (k % 12) * 0.8 + (Math.floor(k / 12) % 2) * 0.3, -2.8 + Math.floor(k / 12) * 0.72]); return c; },
+    cuadro(c, v, r, t) {
+      const x = en(r.L, dia(t)), ya = x[2], pas = x[1] + x[2], w = performance.now() / 1000; c.or.forEach((k, j) => { const vac = j < v.q, m = j - v.q, col = vac ? 'c' : m < Math.round(ya) ? 'gris' : m < Math.round(pas) ? 'bad' : 'blanco', e = col === 'bad' ? 0.05 * Math.abs(Math.sin(w * 6 + k)) : 0; c.g.pon(k, c.p[k][0], c.p[k][1], e); c.g.color(k, col); }); c.g.lista();
+    },
+    grafs: (v, r) => [{ x: { n: 'Días', de: 0, a: 80, paso: 20 }, y: { n: 'Enfermos el mismo día', de: 0, a: 35, paso: 5 }, curvas: [{ p: brote(0).map((x, d) => [d, x[1]]), c: 'b', cls: 'fan', n: 'sin vacunas', en: [41, 31], lado: 'start' }, { p: r.L.map((x, d) => [d, x[1]]), c: 'a' }], marcas: [{ y: 10, t: 'camas del hospital' }], punto: (_, q, t) => [dia(t), en(q.L, dia(t))[1], 'a'] }],
+  };
+
+  // ---- El calor que la Tierra devuelve: parte se queda en los gases. Unos 3 °C más por cada duplicación del CO₂.
+  const temp = C => 14 + 3 * Math.log2(C / 280);
+  G.invernadero = {
+    titulo: 'El Sol, el suelo y los gases del aire', v: { C: 280 }, mandos: { C: { n: 'CO₂ en el aire', u: 'ppm', min: 280, max: 1120, paso: 70, c: 'a' } },
+    calc: v => ({ T: temp(v.C), d: temp(v.C) - 14 }), lee: (v, r) => `De $14$ a $${N(r.T, 1)}\\ °\\text{C}$: $${N(r.d, 1)}$ más`,
+    dice: (v, r) => (v.C === 280 ? 'Así era el aire antes de las fábricas: los gases ya abrigaban al planeta.' : 'La luz del Sol entra igual; el calor del suelo sale más difícil y el planeta se calienta.'),
+    datos: (v, r) => [{ n: 'CO₂', x: `${v.C} ppm`, c: 'a' }, { n: 'Temperatura media', x: `${N(r.T, 1)} °C`, c: 'd' }, { n: 'Sin estos gases', x: '−18 °C', c: 'b' }],
+    aspecto: 1.4, camara: { en: [0.6, 2.8, 10.8], mira: [0, 2.2, 0] },
+    monta(T, K) {
+      const c = {}; T.caja({ t: [9, 0.4, 3.6], c: 'c3', en: [0, -0.2, 0], rugoso: 1 }); T.caja({ t: [3, 0.42, 3.62], c: 'a', en: [3, -0.2, 0], rugoso: 0.2 }); for (let k = 0; k < 9; k++) { const x = -4 + 5 * az(k, 1), z = -1.4 + 2 * az(k, 2); T.cono({ r: 0.28, h: 0.8, c: 'd', en: [x, 0.5, z] }); K.varilla([x, 0, z], [x, 0.2, z], 0.06, { c: 'n1' }); }
+      T.esfera({ r: 0.75, c: 'oro', brillo: true, en: [-4.2, 5.2, -1] }); K.halo('oro', 3, [-4.2, 5.2, -1]); c.g = K.nube(170, { r: 0.075, c: 'gris', sombra: false }); c.s = K.nube(40, { r: 0.08, c: 'oro', brillo: true, sombra: false }); c.c = K.nube(90, { r: 0.085, c: 'bad', brillo: true, sombra: false });
+      K.varilla([4, 0.2, 1.2], [4, 3.6, 1.2], 0.12, { c: 'blanco', opac: 0.35, sombra: false }); T.esfera({ r: 0.2, c: 'bad', en: [4, 0.25, 1.2] }); c.t = T.cilindro({ r: 0.075, h: 1, c: 'bad' }); T.etiqueta('luz del Sol', { en: [-3.1, 3.5, 1], c: 'oro' }); T.etiqueta('calor del suelo', { en: [1.6, 1.2, 1.5] }); return c;
+    },
+    cuadro(c, v, r, t, dt) {
+      const C = U.va(c, 'C', v.C, dt), f = 0.3 + 0.45 * Math.log2(C / 280) / 2; for (let k = 0; k < 170; k++) c.g.pon(k, -4.3 + 8.6 * zig(az(k, 1) + t * 0.006), 2.3 + 1.3 * az(k, 2), -1.6 + 3.2 * az(k, 3), k < C * 0.15 ? 1 : 0); c.g.lista();
+      for (let k = 0; k < 40; k++) { const u = (az(k, 4) + t * 0.3) % 1, x1 = -3 + 6.4 * az(k, 5); c.s.pon(k, -4 + (x1 + 4) * u, 4.9 * (1 - u), -1 + (1 + 2.4 * (az(k, 6) - 0.5)) * u, 1); } c.s.lista();
+      for (let k = 0; k < 90; k++) { const ciclo = t * 0.2 + az(k, 7), u = ciclo % 1, vuelve = az(k, 20 + Math.floor(ciclo) % 7) < f, x = -4 + 8 * az(k, 8), y = vuelve ? 2.8 * zig(u) : 5.6 * u; c.c.pon(k, x + (vuelve ? 0.7 * u : 0), y, -1.3 + 2.6 * az(k, 9), y < 5.3 ? 1 : 0); } c.c.lista();
+      const h = 0.5 + (U.va(c, 'T', r.T, dt, 3) - 10) * 0.25; c.t.scale.y = h; c.t.position.set(4, 0.25 + h / 2, 1.2);
+    },
+    grafs: (v, r) => [{ x: { n: 'CO₂ (ppm)', de: 280, a: 1120, paso: 140 }, y: { n: 'Temperatura (°C)', de: 13, a: 21, paso: 1 }, curvas: [{ p: INM.curva(temp, 280, 1120), c: 'd' }], asas: [{ k: 'C', en: [v.C, r.T], c: 'd', de: x => x }] }],
+  };
+
+  // ---- Un remedio y su grupo control: el efecto real es la diferencia entre los dos.
+  G.placebo = {
+    titulo: 'Cien personas con el remedio y cien con placebo', v: { a: 60, b: 20 }, mandos: { a: { n: 'Mejoran con el remedio', u: 'de 100', min: 0, max: 100, paso: 5, c: 'a' }, b: { n: 'Mejoran con el placebo', u: 'de 100', min: 0, max: 100, paso: 5, c: 'c' } },
+    calc: v => ({ d: v.a - v.b }), lee: (v, r) => `$${v.a} - ${v.b} = ${r.d}$ puntos`,
+    dice: (v, r) => (r.d === 0 ? 'Mejoran los mismos con el remedio que sin él: no sirve.' : r.d < 0 ? 'Mejoran más los que no lo tomaron: el remedio estorba.' : `De los ${v.a} que mejoraron, ${v.b} habrían mejorado de todos modos.`),
+    datos: (v, r) => [{ n: 'Con el remedio', x: `${v.a} de 100`, c: 'a' }, { n: 'Con placebo', x: `${v.b} de 100`, c: 'c' }, { n: 'Efecto real', x: `${N(r.d, 0)} puntos`, c: 'd' }],
+    aspecto: 1.75, camara: { en: [0, 6, 9.4], mira: [0, 0.3, 0] },
+    monta(T, K) { const c = {}; c.g = [-2.6, 2.6].map((x, i) => { T.caja({ t: [4.9, 0.3, 5.2], c: 'n', en: [x, -0.15, 0], redondo: 0.2, propia: 0.35 }); T.etiqueta(i ? 'placebo' : 'remedio', { en: [x, 1.4, -2.6], c: i ? 'c' : 'a' }); return [U.gente(T, K, 100), x, Array(100).fill(0)]; }); T.piso({ y: -0.3 }); return c; },
+    cuadro(c, v, r, t, dt) { c.g.forEach(([g, x, s], i) => { for (let k = 0; k < 100; k++) { const on = Math.floor(k * 37 % 100) < (i ? v.b : v.a); s[k] += ((on ? 1 : 0) - s[k]) * (1 - Math.exp(-dt * 6)); g.pon(k, x - 2.05 + (k % 10) * 0.455, -2.2 + Math.floor(k / 10) * 0.49, 0.12 * s[k] * Math.abs(Math.sin(t * 3 + k))); g.color(k, on ? (i ? 'c' : 'a') : 'gris'); } g.lista(); }); },
+    grafs: (v, r) => [{ x: { n: 'Mejoran con el placebo (de 100)', de: 0, a: 100, paso: 20 }, y: { n: 'Efecto real', de: -100, a: 100, paso: 50 }, curvas: [{ p: [[0, v.a], [100, v.a - 100]], c: 'd' }], asas: [{ k: 'b', en: [v.b, r.d], c: 'd', de: x => x }] }],
+  };
+
+  // ------------------------------------------------------------------------------------------------------- las lecciones
+  const pre = (q, ops, bien, porque) => ({ q, ops, bien, porque });
+  inmSuma('icf-cn-reacciones-3', { 'Más difícil: la curva de una neutralización': [inmHaz('titula', 'Hay 50 mL de ácido con jugo de repollo. Agrega **base**, igual de concentrada, hasta dejarlo **neutro**, con pH 7.', { hasta: r => Math.abs(r.p - 7) < 0.01, sol: { V: 50 }, predice: pre('Hacen falta 50 mL de base y ya van 40. ¿Cómo está el pH?', ['Cerca de 7', 'Todavía muy ácido, cerca de 2', 'Ya es básico'], 1, 'Queda la quinta parte del ácido. Para subir un solo punto de pH tendría que quedar la décima.') }, 'Casi plana, un salto cerca de 7 y casi plana otra vez. Por eso, al final, se agrega gota a gota.')] });
+  inmSuma('icf-cn-ondas-2', { 'Más difícil: la luz atrapada': [inmHaz('pecera', 'El rayo sale del agua al aire. Inclínalo grado a grado y busca el **primer ángulo** en que **ya no sale** luz del agua.', { mueve: ['a'], hasta: (r, v) => v.a === 49, sol: { a: 49 }, predice: pre('Bajo el agua inclinas cada vez más el rayo. ¿Siempre sale algo de luz al aire?', ['Sí, el agua es transparente', 'No, pasado cierto ángulo rebota toda', 'Solo sale si es de noche'], 1, 'Al salir, el rayo se acuesta sobre la superficie. Cuando ya no puede acostarse más, rebota.') }, 'La curva llega a 90° y se acaba: ese es el ángulo límite. Así viaja la luz por la fibra óptica.')] });
+  inmSuma('icf-cn-gases-2', { 'Más difícil: mezclar dos disoluciones': [inmHaz('jarras', 'Una jarra tiene agua de panela de 60 g/L y otra, de 10 g/L. Mézclalas para tener **5 L** de **30 g/L**.', { hasta: r => r.V === 5 && Math.abs(r.c - 30) < 0.01, sol: { a: 2, b: 3 }, predice: pre('Mezclas 1 L de 60 g/L con 1 L de 10 g/L. ¿Qué concentración queda?', ['70 g/L', '35 g/L', '50 g/L'], 1, 'Se juntan 70 gramos, pero también dos litros: 70 entre 2.') }, 'Gramos con gramos y litros con litros: $120 + 30 = 150$ g en 5 L. La mezcla siempre queda entre las dos.')] });
+  inmSuma('icf-cn-electrico-2', { 'El electroimán: un imán con interruptor': [inmHaz('electroiman', 'El cable se calienta con más de **3 A**. Sin pasar de ahí, levanta **12 clips** o más.', { hasta: (r, v) => r.k >= 12 && v.I <= 3, sol: { I: 3, N: 80 }, predice: pre('Duplicas la corriente y también las vueltas. ¿Cuántos clips levanta?', ['El doble', 'El triple', 'Cuatro veces más'], 2, 'El doble por la corriente y otra vez el doble por las vueltas: dos por dos.') }, 'Más vueltas, recta más inclinada: se consigue el mismo imán con menos corriente. Y se apaga con un botón.')] });
+  inmSuma('icf-cn-cts-1', { 'Más difícil: la protección de grupo': [inmHaz('pueblo', 'El hospital tiene **10 camas**. **Vacuna** a los que hagan falta para que nunca haya más de 10 enfermos el mismo día.', { hasta: r => r.pico <= 10, sol: { q: 35 }, predice: pre('Se vacuna la mitad del pueblo. ¿Les sirve de algo a los que no se vacunaron?', ['No, solo protege al vacunado', 'Sí, se contagian menos', 'Los perjudica'], 1, 'Cada vacunado es un camino cerrado para el virus: también les llega menos a los demás.') }, 'La curva no solo baja: se aplana. Con menos caminos, el virus se demora y encuentra a menos personas.')] });
+  inmSuma('icf-cn-cts-2', { 'Efecto invernadero': [inmHaz('invernadero', 'Antes de las fábricas había 280 ppm de CO₂ y 14 °C de media. Sube el **CO₂** hasta que el planeta quede **3 °C** más caliente.', { hasta: r => Math.abs(r.d - 3) < 0.05, sol: { C: 560 }, predice: pre('¿Cómo sería la Tierra sin nada de gases de invernadero?', ['Igual que hoy', 'Más caliente', 'Helada'], 2, 'El calor del suelo se escaparía entero. La media sería de unos 18 °C bajo cero.') }, 'Cada vez que el CO₂ se duplica, el planeta gana unos 3 °C. El efecto es necesario; el exceso calienta.')] });
+  inmSuma('icf-cn-cts-3', { 'Paso a paso: placebo y grupo control': [inmHaz('placebo', 'Un anuncio dice: «mejoran 60 de cada 100». Mueve el **grupo control** hasta que ese remedio **no sirva de nada**.', { mueve: ['b'], hasta: r => r.d === 0, sol: { b: 60 }, predice: pre('Mejoraron 60 de 100 personas que tomaron el remedio. ¿Funciona?', ['Sí, son más de la mitad', 'No, faltaron 40', 'Falta saber cuántos mejoran sin él'], 2, 'Mucha gente se mejora sola. Sin un grupo que no lo tome, no se sabe qué hizo el remedio.') }, 'El mismo 60 puede ser un gran remedio o ninguno: lo decide el grupo control.')] });
 })();
 ;
 //#archivo js/explora-inmersa-ma.js

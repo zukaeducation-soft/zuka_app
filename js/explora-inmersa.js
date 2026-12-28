@@ -46,9 +46,10 @@ const INM = { mundos: {} };
     }
     s += '</g>';
     for (const c of g.curvas || []) if (c.n) { const [x, y] = c.en || c.p.at(-1); s += `<text class="inm-r z-${c.c}" x="${n1(Math.min(W - DER, m.X(x)))}" y="${n1(Math.max(TOP + 4, m.Y(y) - 6))}" text-anchor="${c.lado || 'end'}">${esc(c.n)}</text>`; }
+    const izq = q => m.X(q.x) > (MX + W - DER) / 2;
     for (const q of g.marcas || []) {
       if (q.y != null) s += `<path class="inm-meta" d="M${MX} ${n1(m.Y(q.y))}H${W - DER}"/><text class="inm-r" x="${W - DER}" y="${n1(m.Y(q.y) - 5)}" text-anchor="end">${esc(q.t || '')}</text>`;
-      if (q.x != null) s += `<path class="inm-meta" d="M${n1(m.X(q.x))} ${TOP}V${H - MY}"/><text class="inm-r" x="${n1(m.X(q.x) + 4)}" y="${TOP + 7}">${esc(q.t || '')}</text>`;
+      if (q.x != null) s += `<path class="inm-meta" d="M${n1(m.X(q.x))} ${TOP}V${H - MY}"/><text class="inm-r" x="${n1(m.X(q.x) + (izq(q) ? -4 : 4))}" y="${TOP + 7}"${izq(q) ? ' text-anchor="end"' : ''}>${esc(q.t || '')}</text>`;
     }
     return s;
   };
@@ -107,7 +108,7 @@ const INM = { mundos: {} };
   // Mete laboratorios en una lección ya escrita: { 'Capítulo': [pasos] }, al final del capítulo (después de su explicación).
   globalThis.inmSuma = (id, porCap) => { INM.lecciones = INM.lecciones || {}; const l = Object.values(porCap).flat(); (INM.lecciones[id] ||= []).push(...l); xpSuma(id, porCap); if (!(XP_SUMA[id] -= l.length)) delete XP_SUMA[id]; };   // XP_SUMA cuenta la otra práctica añadida; los laboratorios, INM.lecciones
 
-  XP.inmersa = { ...XP.simula, dice: (s, p) => (p.predice && s.pred == null ? 'Primero elige qué crees que va a pasar. Después lo compruebas.' : XP.simula.dice(s, p)) };
+  XP.inmersa = { ...XP.simula, lee: (s, p) => (p.predice && s.pred == null ? '' : p.lee(s.v)), dice: (s, p) => (p.predice && s.pred == null ? 'Primero elige qué crees que va a pasar. Después lo compruebas.' : XP.simula.dice(s, p)) };
 
   XPD.inmersa = (stage, p, s, api) => {
     const M = INM.mundos[p.mundo], pre = p.predice, con3d = typeof TRES !== 'undefined' && TRES.puede();
@@ -196,10 +197,10 @@ const INM = { mundos: {} };
         K = INM.piezas(T); c = M.monta(T, K, L, v, r) || {};
         T.cada(t => {
           const dt = antes == null ? 0 : Math.min(0.05, t - antes); antes = t;
-          if (sucio) { sucio = false; M.cambia?.(c, v, r, L); }
+          if (!T) return; if (sucio) { sucio = false; M.cambia?.(c, v, r, L); }
           if (!pre || s.pred != null) reloj += dt;
           const tt = FIN ? Math.min(FIN, reloj) : reloj;
-          M.cuadro?.(c, v, r, tt, dt, L);
+          try { M.cuadro?.(c, v, r, tt, dt, L); } catch (e) { console.warn('inmersa', p.mundo, e); return sin3(); }
           if (!FIN || reloj <= FIN + 0.1) vivas();
         });
       } catch (e) { console.warn('inmersa', p.mundo, e); sin3(); }
