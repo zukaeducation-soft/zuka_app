@@ -177,3 +177,11 @@ test('Lectura: el mapa de argumento', () => {
     assert.ok(t.dice(s0, p).length <= 110);
   }
 });
+
+test('la manija tiene un lugar también a mitad de camino (mientras la escena se desliza)', () => {
+  const M = get(ctx, 'xpManijas');
+  for (const [id, p] of todos(q => q.tipo === 'simula')) for (const m of M(p)) for (let t = 0; t <= 1; t += 0.125) {
+    const v = { ...p.v }; m.ks.forEach(k => { if (p.sol && k in p.sol) v[k] += (p.sol[k] - v[k]) * t; });
+    assert.ok(m.en(v).every(Number.isFinite), `${id}: la manija de ${m.ks} se pierde en ${JSON.stringify(v)}`);
+  }
+});

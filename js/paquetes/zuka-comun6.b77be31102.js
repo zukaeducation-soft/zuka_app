@@ -1236,7 +1236,7 @@
   const VU = 9, val2 = (n, par, b = 2) => (par ? (-b) ** n : -(b ** n)), entre = (f, x) => { const a = Math.floor(x), t = x - a; return f(a) + (t ? (f(a + 1) - f(a)) * t : 0); };
   M['nr-pt-voltea'] = {
     alto: 166, v: { n: 0, par: 1, b: '2' },
-    mandos: { n: { et: 'Cuántos factores', min: 0, max: 4, paso: 1, cara: 'h', en: v => [170 + VU * val2(v.n, v.par), 141], de: (x, y, v) => [0, 1, 2, 3, 4].reduce((a, k) => (Math.abs(170 + VU * val2(k, v.par) - x) < Math.abs(170 + VU * val2(a, v.par) - x) ? k : a), 0) } },
+    mandos: { n: { et: 'Cuántos factores', min: 0, max: 4, paso: 1, cara: 'h', en: v => [170 + VU * entre(k => val2(k, v.par), v.n), 141], de: (x, y, v) => [0, 1, 2, 3, 4].reduce((a, k) => (Math.abs(170 + VU * val2(k, v.par) - x) < Math.abs(170 + VU * val2(a, v.par) - x) ? k : a), 0) } },
     calc: v => ({ r: val2(N(v.n), v.par > 0.5, +v.b) }),
     dib(v, K, c) {
       const n = N(v.n), par = v.par > 0.5, x = VU * entre(k => val2(k, par, +v.b), v.n);
