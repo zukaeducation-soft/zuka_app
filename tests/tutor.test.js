@@ -10,7 +10,7 @@ const { loadScripts, get, ROOT, shell } = require('./load');
 const MOTOR = ['js/explora.js', 'js/explora-angulo.js', 'js/explora-numeros.js', 'js/explora-escenas.js', 'js/explora-lectura.js', 'js/explora-mate.js'];
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const js = fs.readdirSync(path.join(ROOT, 'js'));
-const contenido = js.filter(f => /^explora-.+\.js$/.test(f) && !MOTOR.includes(`js/${f}`)).map(f => `js/${f}`);
+const contenido = js.filter(f => /^explora-(?!inmersa|maqueta).+\.js$/.test(f) && !MOTOR.includes(`js/${f}`)).map(f => `js/${f}`);
 contenido.sort((a, b) => html.indexOf(`src="${a}"`) - html.indexOf(`src="${b}"`));
 const guiones = js.filter(f => /^tutor-.+\.js$/.test(f)).map(f => `js/${f}`);
 const ctx = loadScripts([...MOTOR, 'js/games/int-kit.js', ...contenido, 'js/tutor.js', ...guiones]);
@@ -18,10 +18,10 @@ const EXPLORA = get(ctx, 'EXPLORA'), TUTOR = get(ctx, 'TUTOR');
 const tutorActos = get(ctx, 'tutorActos'), tutorResponde = get(ctx, 'tutorResponde'), tutorAnimo = get(ctx, 'tutorAnimo'), tutorRevisa = get(ctx, 'tutorRevisa');
 const EMOJI = /\p{Extended_Pictographic}/u;
 
-test('las lecciones no son un chat: ni el tutor ni su escenario ni su voz van en la app, y la explicación es Explora', () => {
+test('las lecciones no son un chat: ni el tutor ni su voz van en la app (sus escenas 3D sí, como pasos de Explora), y la explicación es Explora', () => {
   const sw = shell(), lee = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  assert.ok(!/src="js\/(tutor|tres)(-[\w-]+)?\.js"|src="js\/habla\.js"|css\/tutor\.css/.test(html), 'fuera de index.html');
-  assert.ok(!/'js\/(tutor|tres)(-[\w-]+)?\.js'|css\/tutor\.css|three\.min/.test(sw), 'fuera de los paquetes y del service worker');
+  assert.ok(!/src="js\/tutor(-[\w-]+)?\.js"|src="js\/habla\.js"|css\/tutor\.css/.test(html), 'fuera de index.html');
+  assert.ok(!/'js\/tutor(-[\w-]+)?\.js'|css\/tutor\.css/.test(sw), 'fuera de los paquetes y del service worker');
   const mp = lee('js/player.js').split('const makePlayer')[1];
   assert.ok(!mp.includes('tutorPlayer') && mp.includes('exploraPlayer(host, lesson, course, opts)'));
   assert.ok(!/data-set="tutor"|tutor: true/.test(lee('js/app.js')), 'sin ajuste para encenderlo');

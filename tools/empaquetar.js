@@ -186,7 +186,7 @@ function plan() {
   for (const f of dif) for (const a of aporta[f] || []) { const m = a.match(/^(?:EXPLORA|TUTOR|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\.(.+)$/); if (m && leccion[m[1]]) de[f].add(leccion[m[1]]); }
   // xpSuma('<lección>', …) añade pasos a una lección que quizá ya tenía entrada en XP_SUMA (no aparece como clave nueva):
   // ese archivo también es del curso de la lección. Sin esto quedaba sin curso y arrastraba al común lo que nombra.
-  for (const f of dif) for (const m of txt[f].matchAll(/\bxp(?:Suma|Cambia|Detalla|Amplia)\(\s*'([\w-]+)'/g)) if (leccion[m[1]]) de[f].add(leccion[m[1]]);
+  for (const f of dif) for (const m of txt[f].matchAll(/\b(?:xp(?:Suma|Cambia|Detalla|Amplia)|inmSuma)\(\s*'([\w-]+)'/g)) if (leccion[m[1]]) de[f].add(leccion[m[1]]);
   // La maqueta 3D de un mundo (js/tres-<mundo>.js) va con el curso de las lecciones de ese mundo.
   for (const f of dif) { const m = f.match(/^js\/tres-([\w-]+)\.js$/); if (m) for (const id in leccion) if (id.replace(/-\d+$/, '') === m[1]) de[f].add(leccion[id]); }
   for (const [after, juegos] of corre("typeof GYM_RETOS === 'undefined' ? [] : GYM_RETOS.map(r => [r.after, r.steps.map(s => s.ex && s.ex.game).filter(Boolean)])")) {
@@ -213,8 +213,16 @@ function plan() {
     if (!/^js\/tres-/.test(f))   // una maqueta 3D no monta juegos: sus palabras entre comillas ('balanza') no son juegos
       for (const g in dueño) if (dueño[g] !== f && de[dueño[g]] && t.includes(`'${g}'`)) deps[f].add(dueño[g]);
   }
-  // La voz (habla.js) y el escenario 3D (tres.js) solo los usa la clase con tutor: van donde vaya ella.
-  if (deps['js/tutor.js']) for (const g of ['js/habla.js', 'js/tres.js']) if (deps[g]) deps['js/tutor.js'].add(g);
+  // Las escenas 3D de la explicación nombran lecciones y palabras corrientes entre comillas (vistas, mandos, colores) que
+  // no son usos: se dice a mano quién necesita a quién. Van con las lecciones que las muestran (hoy, solo el Preicfes);
+  // explora.js las usa solo si están, así que los demás cursos no las bajan.
+  const escena3d = f => /^js\/(tres(-[\w-]+)?|explora-maqueta|explora-inmersa(-\w+)?)\.js$/.test(f);
+  for (const f of dif) if (!escena3d(f)) for (const g of [...deps[f]]) if (escena3d(g)) deps[f].delete(g);
+  for (const f of dif.filter(escena3d)) {
+    deps[f] = new Set(f === 'js/tres.js' ? [] : f === 'js/explora-maqueta.js' ? ['js/tres.js'] : f === 'js/explora-inmersa.js' ? ['js/tres.js', 'js/explora-simula.js']
+      : f.startsWith('js/tres-') ? ['js/explora-maqueta.js'] : ['js/explora-inmersa.js']);
+    for (const g of [...deps[f]]) if (!deps[g]) deps[f].delete(g);
+  }
   const propaga = () => {
     for (let cambio = true; cambio;) {
       cambio = false;

@@ -1,5 +1,6 @@
-// TRES: escenario 3D de la clase con tutor (spec 2026-12-09-clase-3d-narrada). Usa three.js (js/vendor/three.min.js, global
-// THREE), que se baja la primera vez que una clase lo pide. Tres partes:
+// TRES: escenario 3D de la app (specs 2026-12-09-clase-3d-narrada y 2026-12-27-icfes-inmersivo; lo usan los pasos `maqueta` e
+// `inmersa` de Explora). Usa three.js (js/vendor/three.min.js, global
+// THREE), que se baja la primera vez que una escena lo pide. Tres partes:
 //   TRES.monta(host, opts) → T: escenario con luces, sombras suaves, órbita con el dedo, etiquetas HTML con TeX, piezas en la
 //     gama de la marca (T.caja, T.esfera, T.cilindro, T.tubo, T.flecha, T.linea, T.plano, T.ejes, T.curva, T.etiqueta…),
 //     movimiento (T.anima, T.camara, T.cada) y manos (T.toca, T.arrastra: un mando con su deslizador accesible, T.dice).
@@ -43,6 +44,20 @@ const TRES = (() => {
   }
   const claro = () => document.documentElement.dataset.theme === 'light';
 
+  // Estudio de luz: un cuarto con paneles que brillan, convertido en reflejos para el vidrio y el metal (sin bajar imágenes).
+  function estudio(renderer) {
+    const T3 = THREE, cuarto = new T3.Scene(), caja = new T3.BoxGeometry(1, 1, 1), sueltos = [caja];
+    const pon = (c, k, t, en, dentro) => { const m = new T3.MeshBasicMaterial({ color: new T3.Color(c).multiplyScalar(k), side: dentro ? T3.BackSide : T3.FrontSide }); sueltos.push(m); const o = new T3.Mesh(caja, m); o.scale.set(...t); o.position.set(...en); cuarto.add(o); };
+    pon('#8fa3bd', 0.62, [20, 12, 20], [0, 3, 0], true);
+    pon('#ffffff', 9, [7, 0.1, 5], [-2, 8.8, 1]);        // techo
+    pon('#ffffff', 5, [0.1, 6, 4], [-9.8, 3.5, 3]);      // ventana de un lado
+    pon('#bfe9ff', 3.2, [0.1, 5, 6], [9.8, 3, -2]);      // relleno frío
+    pon('#ffffff', 2.6, [5, 3, 0.1], [3, 4, 9.8]);
+    const g = new T3.PMREMGenerator(renderer), rt = g.fromScene(cuarto, 0.03);
+    g.dispose(); sueltos.forEach(x => x.dispose());
+    return rt;
+  }
+
   // ---------------------------------------------------------------------------------------------------------- escenario
   function monta(host, o = {}) {
     const T3 = THREE;
@@ -58,9 +73,11 @@ const TRES = (() => {
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFSoftShadowMap;
     renderer.toneMapping = T3.NeutralToneMapping ?? T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
     const scene = new T3.Scene();
+    let luzEstudio = null;
+    try { luzEstudio = estudio(renderer); scene.environment = luzEstudio.texture; scene.environmentIntensity = 0.55; } catch (e) { /* sin reflejos */ }
     const camera = new T3.PerspectiveCamera(o.fov || 38, 1, 0.1, 400);
     const luces = new T3.Group(); scene.add(luces);
-    const hemi = new T3.HemisphereLight(0xeef4ff, 0x40506a, 1.6); luces.add(hemi);
+    const HEMI = luzEstudio ? 0.85 : 1.6, hemi = new T3.HemisphereLight(0xeef4ff, 0x40506a, HEMI); luces.add(hemi);
     const sol = new T3.DirectionalLight(0xffffff, 2.2); sol.position.set(-6, 10, 9); sol.castShadow = true;
     sol.shadow.mapSize.set(tactil ? 512 : 1024, tactil ? 512 : 1024); sol.shadow.radius = 5; sol.shadow.bias = -0.0005;
     Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 0.5, far: 60 });
@@ -181,10 +198,14 @@ const TRES = (() => {
     // Un material que ya nadie usa se libera (una maqueta que se repinta en cada paso de un mando crea muchos).
     function sueltaMat(m) { for (const x of [].concat(m || [])) if (usados.has(x)) { usados.delete(x); x.dispose(); } }
     function mat(c = 'a', op = {}) {
-      const m = new T3.MeshStandardMaterial({ color: new T3.Color().setStyle(tinta(c)), roughness: op.rugoso ?? 0.5, metalness: op.metal ?? 0.04,
+      // Muy transparente = vidrio (liso, con barniz que refleja el estudio); `metal` de 0.4 o más = metal pulido.
+      const vidrio = op.vidrio || (op.opac != null && op.opac <= 0.3), metal = (op.metal ?? 0) >= 0.4;
+      const m = new (vidrio ? T3.MeshPhysicalMaterial : T3.MeshStandardMaterial)({ color: new T3.Color().setStyle(tinta(c)), roughness: op.rugoso ?? (vidrio ? 0.06 : metal ? 0.26 : 0.42), metalness: metal ? 0.88 : op.metal ?? 0.04,
         transparent: op.opac != null && op.opac < 1, opacity: op.opac ?? 1, emissive: op.brillo ? new T3.Color().setStyle(tinta(op.brillo === true ? c : op.brillo)) : 0x000000,
         emissiveIntensity: op.brillo ? 0.55 : 0, side: op.doble ? T3.DoubleSide : T3.FrontSide });
-      if (!op.brillo && op.propia !== 0) { m.emissive.copy(m.color); m.emissiveIntensity = op.propia ?? 0.3; }   // luz propia: los colores no se apagan
+      if (vidrio) { m.clearcoat = 1; m.clearcoatRoughness = 0.04; m.depthWrite = false; m.envMapIntensity = 1.6; }
+      if (metal) { m.envMapIntensity = 1.5; m.color.lerp(new T3.Color(0xffffff), 0.42); }   // el metal pulido refleja: con su tinta entera se ve casi negro
+      if (!op.brillo && op.propia !== 0) { m.emissive.copy(m.color); m.emissiveIntensity = op.propia ?? (metal ? 0.05 : 0.2); }   // luz propia: los colores no se apagan
       usados.add(m); return m;
     }
     function pon(obj, op = {}) {
@@ -289,6 +310,7 @@ const TRES = (() => {
       return T.tween(ms, k => { if (vistaAct !== '3d' || yo !== camId) return; orb.th = a.th + dth * k; orb.ph = a.ph + (b.ph - a.ph) * k; orb.r = a.r + (b.r - a.r) * k; orb.mira.lerpVectors(a.m, b.m, k); orb.base = orb.th; });
     };
     T.orbita = op => Object.assign(orb, op);
+    T.aleja = k => { orb.r *= k; };   // más lejos o más cerca sin tocar el giro del estudiante
 
     // Toques y mandos. Lo que se toca sobresale al pasar el dedo; un mando se arrastra sobre su eje y tiene su deslizador.
     const ray = new T3.Raycaster(), pt = new T3.Vector2(), tocables = new Map(), arrastres = new Map();
@@ -407,8 +429,9 @@ const TRES = (() => {
       if (!dedos.size) arrastrando = null;
     };
     lienzo.addEventListener('pointerup', suelta); lienzo.addEventListener('pointercancel', suelta);
-    lienzo.addEventListener('wheel', e => { e.preventDefault(); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
-    lienzo.addEventListener('keydown', e => {
+    lienzo.addEventListener('wheel', e => { if (!e.ctrlKey) return;   // la rueda sola desplaza la lección; con Ctrl o pellizco, acerca
+      e.preventDefault(); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+    lienzo.onkeydown = (e => {   // como propiedad: explora.js corta las teclas y se las pasa así a la escena
       const d = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
       if (!d || vistaAct !== '3d') return; e.preventDefault(); e.stopPropagation();
       orb.th = Math.max(orb.base - orb.thMax, Math.min(orb.base + orb.thMax, orb.th + d[0])); orb.ph = Math.min(orb.phMax, Math.max(orb.phMin, orb.ph + d[1]));
@@ -459,7 +482,7 @@ const TRES = (() => {
         if (!camaraActo) { Object.assign(orb, { th: vista3.th, ph: vista3.ph, r: vista3.r, base: vista3.base }); orb.mira.copy(vista3.mira); }
         Object.assign(orb, { min: vista3.min, max: vista3.max });
         camera.fov = vista3.fov; camera.up.set(0, 1, 0);
-        hemi.intensity = 1.6; sol.intensity = 2.2; relleno.intensity = 0.45; sol.castShadow = true;
+        hemi.intensity = HEMI; scene.environmentIntensity = 0.55; sol.intensity = 2.2; relleno.intensity = 0.45; sol.castShadow = true;
         pisos.forEach(m => { m.visible = true; }); pisos.length = 0;
       } else {
         camera.fov = 12;   // casi sin perspectiva: se lee como un dibujo
@@ -469,7 +492,7 @@ const TRES = (() => {
         orb.th = 0; orb.ph = modo === 'frente' ? Math.PI / 2 : 1e-4;
         orb.min = orb.r * 0.4; orb.max = orb.r * 2.5;   // la rueda y la pinza acercan o alejan desde aquí, sin saltar
         camera.up.set(0, modo === 'frente' ? 1 : 0, modo === 'frente' ? 0 : -1);   // desde arriba, el fondo de la mesa queda arriba
-        hemi.intensity = 2.7; sol.intensity = 0.9; relleno.intensity = 0.15; sol.castShadow = false;
+        hemi.intensity = 2.7; scene.environmentIntensity = 0; sol.intensity = 0.9; relleno.intensity = 0.15; sol.castShadow = false;
         mundo.traverse(m => { if (m.userData.sinEncuadre && m.visible && !pisos.includes(m)) pisos.push(m); });
         pisos.forEach(m => { m.visible = false; });
       }
@@ -542,7 +565,7 @@ const TRES = (() => {
       };
     };
     T.olvida = m => usados.delete(m);
-    T.destruye = () => { vivo = false; T.limpia(); renderer.setAnimationLoop(null); ro?.disconnect(); renderer.dispose(); renderer.forceContextLoss?.(); raiz.remove(); };
+    T.destruye = () => { vivo = false; T.limpia(); renderer.setAnimationLoop(null); ro?.disconnect(); luzEstudio?.dispose(); renderer.dispose(); renderer.forceContextLoss?.(); raiz.remove(); };
     T.mat = mat; T.pon = pon;
     mide();
     return T;

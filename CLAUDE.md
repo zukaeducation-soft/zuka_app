@@ -263,10 +263,25 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   inerte por `tapa.js`).
 - **Las lecciones no tienen aspecto de chat** (pedido del 2026-12-26: «que sigan la interactividad que tuvo la app en lecciones
   pasadas», no una conversación). La explicación de todas es **Explora** (`js/explora.js`): escena grande que se manipula, una frase,
-  «Tu turno». La clase con tutor, sus maquetas 3D (`TRES`) y la voz del navegador **ya no van en la app** (fuera de `index.html`, los
-  paquetes y `sw.js`; prueba en `tests/tutor.test.js`); los archivos `js/tutor*.js`, `js/tres*.js`, `js/habla.js` y `css/tutor.css`
+  «Tu turno». La clase con tutor y la voz del navegador **ya no van en la app** (fuera de `index.html`, los
+  paquetes y `sw.js`; prueba en `tests/tutor.test.js`; sus escenas 3D volvieron como pasos de Explora, punto siguiente); los archivos
+  `js/tutor*.js`, `js/habla.js` y `css/tutor.css`
   siguen en el repositorio, sin uso. No proponer burbujas, «Sigue» de conversación ni un tutor que escribe. Una lección nueva **no**
-  lleva guion ni maqueta. Lo que sigue en este punto es historia.
+  lleva guion. Lo que sigue en este punto es historia.
+- **Preicfes inmersivo: laboratorios y escenas en 3D** (pedido del 2026-12-27: «muy inmersivas e interactivas, con gráficas tanto en
+  2D como en 3D […] que el estudiante realmente aprenda»; spec `2026-12-27-icfes-inmersivo`, pruebas `tests/inmersa.test.js`, robot
+  `tests/robot-inmersa.js`: `__inm.todos({ ancho: 320 })`, `__inm.maquetas('icf-')`, `__inm.hoja()`; estilos `css/inmersa.css`). Dos
+  tipos de paso de Explora, nunca un chat: **`inmersa`** (`js/explora-inmersa.js`, kit `INM`: escena 3D + gráfica 2D + mandos unidos al
+  mismo valor; se predice, se busca una meta y se explica por qué; `INM.mundos[n]` con `calc` pura, `inmHaz` e `inmSuma(id, { 'Capítulo':
+  [pasos] })`; 14 mundos en `js/explora-inmersa-cn.js` y `-ma.js`, este también con el relieve de Colombia) y **`maqueta`**
+  (`js/explora-maqueta.js`): **las 589 escenas de `js/tres-icf-*.js` y el escenario `TRES` volvieron a la app** como pasos normales,
+  después de la explicación con la que hacen pareja; `xpMaquetas(id)` las mete al abrir, solo si hay 3D. El número de un acto cuenta los
+  pasos **sin** los `inmersa`. Sin WebGL o con «reducir movimiento», el laboratorio queda en 2D y las maquetas no salen. Regla: 3D donde el
+  espacio es la idea; lo que es un dibujo, en plano. Una escena 3D nueva se añade a `escena3d` de `tools/empaquetar.js` si su archivo no
+  sigue esos nombres. **Todas las lecciones de Ciencias
+  (44) tienen laboratorio** (pedido del mismo día: «aplica esta estructura inmersiva para todas las clases, comienza con las de
+  ciencias»; 35 nuevos en `js/explora-inmersa-cn2.js` a `-cn5.js`; `-cn2.js` va primero porque trae `INM.util`); la prueba lo exige
+  a toda lección de Ciencias. Siguen Matemáticas y Sociales del Preicfes y luego los demás cursos.
 - **Molde único de lección** (pedido del 2026-12-26: «no hay una consistencia en la app», clases «muy interactivas»; spec
   `2026-12-26-molde-unico`, pruebas `tests/molde.test.js`, robot `tests/robot-molde.js`: `__molde.revisa()`, `__molde.galeria(id)` y
   `await __moldeJuega(id)`, que recorre la lección arrastrando y fallando una vez a propósito). Toda lección nueva o rehecha sigue el
@@ -329,7 +344,7 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
     `TRES.escenas['<mundo>'] = { titulo, camara, monta(T), actos: { '<lección>': { k: { invita, pon, meta: { cumple, bien, resuelve } } } } }`.
     - Antes del paso k, el tutor invita a manipular. Con meta, la clase espera a que se logre; tras 25 s ofrece «Prefiero seguir».
     - Lo que `pon` añade se quita solo al terminar el acto (`T.alcance`).
-    - Mundo nuevo del Preicfes = su maqueta (la prueba lo exige), registrada en `index.html` entre `tres.js` y `tutor.js`.
+    - Mundo nuevo del Preicfes = su maqueta (la prueba lo exige), registrada en `index.html` entre `tres.js` y `explora-maqueta.js`.
     - El reparto en paquetes lo hace `tools/empaquetar.js` por el nombre del archivo.
   - **Sin WebGL**, con «reducir movimiento» o con `TRES.apagado`, todo sigue en 2D.
   - **2D o 3D** (pedido del 2026-12-09: «hay lecciones que quedan mejor en 2D, sobre todo las de matemáticas»): la lámina 3D
