@@ -98,20 +98,11 @@ test('evaluaciones: dos preguntas por lección, con escena, nota de repaso y sin
   }
 });
 
-test('explicaciones: desde cero, de seis a nueve capítulos, cada uno muestra y pone a practicar, y un problema al final', () => {
+// El orden de cada explicación (historia, ideas, dónde aparece, error, problema) se revisa en tests/aritmetica-narrada.test.js.
+test('explicaciones: con cuerpo y sin nombrar fuentes', () => {
   for (const [, l] of lessons()) {
     const E = EXPLORA[l.id];
     assert.ok(E, `${l.id} sin explicación`);
-    assert.ok(E.caps.length >= 6 && E.caps.length <= 9, `${l.id}: ${E.caps.length} capítulos`);
-    assert.match(E.caps[0], /^Desde cero/, l.id);
-    assert.equal(E.caps.at(-1), 'Ahora sí, un problema', l.id);
-    E.caps.forEach((c, i) => {
-      const ps = E.pasos.filter(p => p.cap === i && p.tipo !== 'cierre');
-      if (i < E.caps.length - 1) {
-        assert.equal(ps[0].tipo, 'muestra', `${l.id} «${c}» no abre mostrando`);
-        assert.ok(ps.some(p => p.tipo !== 'muestra'), `${l.id} «${c}» sin práctica`);
-      } else assert.ok(ps.length >= 1 && ps.every(p => p.tipo !== 'muestra'), `${l.id}: el problema final`);
-    });
     const palabras = E.pasos.filter(p => p.tipo === 'muestra').flatMap(p => [p.texto, ...(p.momentos || p.cuadros || []).map(m => m.dice || m[0] || '')]).join(' ').split(/\s+/).length;
     assert.ok(palabras >= 350, `${l.id}: explicación corta (${palabras} palabras)`);
     assert.ok(!SOURCE.test(JSON.stringify(E)), `${l.id}: la explicación nombra una fuente`);

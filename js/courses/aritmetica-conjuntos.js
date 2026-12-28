@@ -61,7 +61,7 @@
     ['Vacío y unitario', 'El vacío $\\varnothing$ no tiene elementos; un unitario tiene exactamente uno. Ojo: $\\{\\varnothing\\}$ tiene un elemento.'],
     ['Finito, infinito y universal', 'Finito: se termina de contar. Infinito: nunca. El universal U contiene todo aquello de lo que se habla.'],
     ['Subconjunto', '$A \\subseteq B$ si todo elemento de A también está en B. Basta uno afuera para que no lo sea.'],
-    ['Iguales y propios', 'Iguales: cada uno contenido en el otro. Propio ($A \\subset B$): contenido y distinto. El vacío está contenido en todos.'],
+    ['Iguales y propios', 'Iguales: cada uno contenido en el otro. Propio ($A \\subsetneq B$): contenido y distinto. El vacío está contenido en todos.'],
     ['Conjunto de partes', 'Un conjunto con n elementos tiene $2^n$ subconjuntos: cada elemento va o no va. Disjuntos: no comparten nada.']), [
     x('cj-cuantos', '¿Cuántos elementos tiene cada conjunto? Arrastra la ficha. Al comprobar, cada bolsa se llena.', {
       cards: ['meses con 35 días', 'lunas de la Tierra', 'puntos cardinales', 'números pares'], metas: ['0', '1', '4', 'infinitos'], fichas: ['0', '1', '4', 'infinitos', '2', '12'],

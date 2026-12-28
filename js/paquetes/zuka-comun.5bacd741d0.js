@@ -3226,6 +3226,11 @@ XG.juego('potencia-signo', {
   // ---------------------------------------------------------------------------------------------------- corta-iguales
   const partes = (s, p) => { const c = [0, ...s.c, p.ticks]; return c.slice(1).map((x, i) => x - c[i]); };
   XG.juego('corta-iguales', {
+    ensaya: true,
+    aviso(s, p) {
+      const t = partes(s, p), n = s.t.filter(Boolean).length;
+      return !t.every(x => x === t[0]) ? `Las partes miden ${t.join(', ')} cm: no son iguales, así que todavía no se pueden contar como fracción.` : `Las partes ya son iguales. Ahora mira cuántas pide el enunciado: tienes ${n}.`;
+    },
     ini: p => ({ c: [...p.ini], t: Array(p.n).fill(false) }),
     listo: s => s.t.some(Boolean),
     ok: (s, p) => partes(s, p).every(x => x === p.ticks / p.n) && s.t.filter(Boolean).length === p.toma,
@@ -3280,10 +3285,11 @@ XG.juego('potencia-signo', {
         const i = +g.dataset.c; pon(i, ui.s.c[i] + k); svg.querySelector(`[data-c="${i}"]`)?.focus({ preventScroll: true });
       };
       draw(); ui.nota('Arrastra las manijas de arriba. Toca una parte para tomarla.');
-      return ok => {
+      return (ok, prueba) => {
         mal = !ok; draw();
         const tam = partes(ui.s, p), par = tam.every(x => x === tam[0]);
         ui.nota(ok ? 'Todas miden lo mismo: ahora sí tiene nombre.' : !par ? `Las partes miden ${tam.join(', ')} cm: no son iguales.` : 'Son iguales, pero no tomaste las que se pedían.');
+        if (prueba) return;
         if (!ok) ui.espera(2600, () => { ui.muestra(GAMES['corta-iguales'].solve(p)); mal = false; XS.merge(); draw(); });
         else ui.lee(`$${tf(p.toma, p.n)}$`);
       };
@@ -3292,6 +3298,7 @@ XG.juego('potencia-signo', {
 
   // -------------------------------------------------------------------------------------------------- fraccion-gemela
   XG.juego('fraccion-gemela', {
+    aviso: (s, p) => (igual(s.n, s.d, p.a) ? `Mide lo mismo, pero el enunciado pide más de ${p.a[1]} partes.` : s.n > s.d ? 'La tuya pasa de la barra entera.' : s.n / s.d > p.a[0] / p.a[1] ? 'La tuya es más larga que la de arriba.' : 'La tuya es más corta que la de arriba.'),
     ini: iniF,
     listo: s => s.n > 0 && s.d > 1,
     ok: (s, p) => s.d > p.a[1] && s.n > 0 && igual(s.n, s.d, p.a),
@@ -3318,6 +3325,7 @@ XG.juego('potencia-signo', {
 
   // ------------------------------------------------------------------------------------------------- entre-fracciones
   XG.juego('entre-fracciones', {
+    aviso: (s, p) => { const a = s.n * p.lo[1] - p.lo[0] * s.d, b = s.n * p.hi[1] - p.hi[0] * s.d; return a === 0 || b === 0 ? 'Vale lo mismo que una de las dos: no queda en medio.' : a < 0 ? `Queda antes de ${p.lo.join('/')}: le falta.` : `Queda después de ${p.hi.join('/')}: se pasó.`; },
     ini: iniF,
     listo: s => s.n > 0 && s.d > 1,
     ok: (s, p) => s.n * p.lo[1] > p.lo[0] * s.d && s.n * p.hi[1] < p.hi[0] * s.d,
@@ -3351,6 +3359,7 @@ XG.juego('potencia-signo', {
   // --------------------------------------------------------------------------------------------------- piezas-exactas
   const suma = (en, p) => en.reduce((t, i) => t + p.den * p.piezas[i][0] / p.piezas[i][1], 0);   // en partes de 1/den
   XG.juego('piezas-exactas', {
+    aviso: (s, p) => (s.en.some(i => i == null) ? 'Todavía queda un lugar vacío.' : suma(s.en, p) > p.den * p.meta[0] / p.meta[1] ? 'Esos pedazos juntos se pasan de la marca: cambia uno por otro más corto.' : 'Esos pedazos juntos no alcanzan la marca: cambia uno por otro más largo.'),
     ini: p => ({ en: Array(p.k).fill(null) }),
     listo: s => s.en.every(i => i != null),
     ok: (s, p) => s.en.every(i => i != null) && new Set(s.en).size === p.k && suma(s.en, p) === p.den * p.meta[0] / p.meta[1],
@@ -3400,6 +3409,7 @@ XG.juego('potencia-signo', {
 
   // ------------------------------------------------------------------------------------------------------ resta-falta
   XG.juego('resta-falta', {
+    aviso: (s, p) => { const x = p.de[0] / p.de[1] - s.n / s.d; return x < 0 ? 'Eso es más de lo que había.' : x > p.queda[0] / p.queda[1] ? `Así quedaría más de ${p.queda.join('/')}: se gastó más.` : `Así quedaría menos de ${p.queda.join('/')}: se gastó menos.`; },
     ini: iniF,
     listo: s => s.n > 0 && s.d > 1,
     ok: (s, p) => s.n > 0 && (p.de[0] * s.d - s.n * p.de[1]) * p.queda[1] === p.queda[0] * p.de[1] * s.d,
@@ -3432,6 +3442,7 @@ XG.juego('potencia-signo', {
   // --------------------------------------------------------------------------------------------------- parte-de-parte
   const celdas = p => p.cols * p.filas * p.de[0] * p.parte[0] / (p.de[1] * p.parte[1]);
   XG.juego('parte-de-parte', {
+    aviso: (s, p) => `Marcaste ${s.w * s.h} de ${p.cols * p.filas} lotes. Busca primero la parte sembrada y después la parte de eso.`,
     ini: () => ({ w: 0, h: 0 }),
     listo: s => s.w > 0 && s.h > 0,
     ok: (s, p) => s.w * s.h === celdas(p),
@@ -3476,6 +3487,7 @@ XG.juego('potencia-signo', {
 
   // -------------------------------------------------------------------------------------------------- total-escondido
   XG.juego('total-escondido', {
+    aviso: (s, p) => (s.n !== p.frac[1] ? `El total no va en ${s.n} partes: mira el denominador.` : `${p.frac[0]} partes de ${s.parte} no suman ${p.vale}.`),
     ini: () => ({ parte: 1, n: 1 }),
     listo: s => s.n > 1 && s.parte > 1,
     ok: (s, p) => s.n === p.frac[1] && s.parte * p.frac[0] === p.vale,

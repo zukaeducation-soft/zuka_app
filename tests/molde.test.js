@@ -1,4 +1,5 @@
-// El molde único de una lección (spec 2026-12-26-molde-unico). Toda lección con EXPLORA[id].molde cumple lo de aquí.
+// El molde único de una lección (spec 2026-12-26-molde-unico). Toda lección con EXPLORA[id].molde cumple lo de aquí; las de
+// Aritmética (EXPLORA[id].narra) tienen sus propias pruebas en tests/aritmetica-narrada.test.js.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -13,7 +14,7 @@ const ctx = loadScripts(['js/art.js', ...new Set([...cursos, ...explora])]);
 const GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES'), EXPLORA = get(ctx, 'EXPLORA'), K = get(ctx, 'XPK'), XP = get(ctx, 'XP');
 const activoEn = get(ctx, 'activoEn'), errorTipico = get(ctx, 'errorTipico'), sinReintento = get(ctx, 'sinReintento');
 const lecciones = get(ctx, 'COURSES').flatMap(c => c.units.flatMap(u => u.lessons));
-const IDS = Object.keys(EXPLORA).filter(id => EXPLORA[id].molde), L = IDS.map(id => lecciones.find(l => l.id === id));
+const IDS = Object.keys(EXPLORA).filter(id => EXPLORA[id].molde && !EXPLORA[id].narra), L = IDS.map(id => lecciones.find(l => l.id === id));
 const ZONA = ['caza-error', 'completa-solucion', 'opcion-examen'], MALO = /undefined|NaN|Infinity|\[object/;
 const juegos = L.flatMap(l => l.ex.filter(e => !ZONA.includes(e.game)).map(e => [l.id, e]));
 const ejes = (g, p) => ctx.xpManijas({ alto: g.alto(p), manijas: g.manijas(p) });

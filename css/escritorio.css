@@ -424,4 +424,12 @@
   .xg .xp-stage { gap: 12px; }
   .xg .xp-nota { min-height: 28px; }
 }
+/* Ventana angosta y baja (sin el zoom de escritorio): el paso cabe entero. */
+@media (min-width: 1000px) and (max-width: 1199px) and (min-height: 625px) and (max-height: 720px) {
+  .explora .xp-text { font-size: 19px; }
+  .explora > .xp-step { gap: 8px; padding: 0 56px 4px; }
+  .explora .xp-stage { gap: 10px; }
+  .explora .xp-idea { padding: 10px 16px; }
+  .explora .xp-nota, .explora .t-muestra ~ .xp-nota { min-height: 40px; font-size: 17px; }
+}
 @media (min-width: 1000px) and (prefers-reduced-motion: reduce) { .xr-ideas li.nueva { animation: none; } }

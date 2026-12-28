@@ -13,12 +13,12 @@ ARI_MUNDOS.push((() => {
     x('regla-mide', 'La crayola no empieza en el cero. Deja la perilla en su **largo** en centímetros.', { a: 20, b: 83, max: 100, et: 'una crayola' },
       'Empieza en la marca 2 y termina en 8.3: $8.3 - 2 = 6.3$ cm.', 'Mira la marca donde empieza y la marca donde termina: el largo es lo que hay entre las dos.'),
     x('md-que-unidad', 'Cada medida perdió su unidad. Arrastra a cada renglón la que tiene sentido.', {
-      cosas: [['puerta', 'Alto de una puerta: 2'], ['huevo', 'Masa de un huevo: 60'], ['cuchara', 'Frasco de jarabe: 120'], ['via', 'De un pueblo a otro: 18']],
+      cosas: [['puerta', 'Alto de una puerta: 2'], ['huevo', 'Masa de un huevo: 60'], ['frasco', 'Frasco de jarabe: 120'], ['via', 'De un pueblo a otro: 18']],
       fichas: ['m', 'g', 'mL', 'km', 'kg', 'cm', 'L'], metas: ['m', 'g', 'mL', 'km'],
       mira: ['Una puerta es un poco más alta que una persona.', 'Un huevo pesa muy poco: se cuenta en una unidad pequeña de masa.', 'Un frasco pequeño guarda poco líquido: más que una cuchara, mucho menos que un litro.', 'Entre dos pueblos hay una distancia muy larga.'],
       trampas: { '0:cm': 'Una puerta de 2 centímetros sería más baja que un dedo.', '1:kg': 'Sesenta kilos es la masa de una persona, no de un huevo.', '2:L': 'Ciento veinte litros no caben en un frasco de jarabe.' },
       ok: 'Cada medida quedó con una unidad de su tamaño.' },
-      'Puerta: 2 m. Huevo: 60 g. Cucharadita: 5 mL. De un pueblo a otro: 18 km.', 'Primero decide qué se mide (largo, masa o líquido) y después qué tan grande es la unidad.'),
+      'Puerta: 2 m. Huevo: 60 g. Frasco de jarabe: 120 mL. De un pueblo a otro: 18 km.', 'Primero decide qué se mide (largo, masa o líquido) y después qué tan grande es la unidad.'),
     x('convierte-unidades', 'Arrastra a cada igualdad la medida que vale **lo mismo**.', {
       et: ['3 km =', '45 cm =', '250 mg =', '4 hL ='], metas: ['3 000 m', '0.45 m', '0.25 g', '400 L'], fichas: ['3 000 m', '0.45 m', '0.25 g', '400 L', '300 m', '4.5 m', '2.5 g', '40 L'],
       mira: ['Kilo quiere decir mil: cada kilómetro trae mil metros.', 'Centi es la centésima parte: hacen falta 100 cm para un metro.', 'Mili es la milésima parte: hacen falta 1 000 mg para un gramo.', 'Hecto quiere decir cien: cada hectolitro trae cien litros.'],

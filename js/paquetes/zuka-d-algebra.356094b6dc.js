@@ -4074,12 +4074,12 @@ ARI_MUNDOS.push((() => {
     x('regla-mide', 'La crayola no empieza en el cero. Deja la perilla en su **largo** en centímetros.', { a: 20, b: 83, max: 100, et: 'una crayola' },
       'Empieza en la marca 2 y termina en 8.3: $8.3 - 2 = 6.3$ cm.', 'Mira la marca donde empieza y la marca donde termina: el largo es lo que hay entre las dos.'),
     x('md-que-unidad', 'Cada medida perdió su unidad. Arrastra a cada renglón la que tiene sentido.', {
-      cosas: [['puerta', 'Alto de una puerta: 2'], ['huevo', 'Masa de un huevo: 60'], ['cuchara', 'Frasco de jarabe: 120'], ['via', 'De un pueblo a otro: 18']],
+      cosas: [['puerta', 'Alto de una puerta: 2'], ['huevo', 'Masa de un huevo: 60'], ['frasco', 'Frasco de jarabe: 120'], ['via', 'De un pueblo a otro: 18']],
       fichas: ['m', 'g', 'mL', 'km', 'kg', 'cm', 'L'], metas: ['m', 'g', 'mL', 'km'],
       mira: ['Una puerta es un poco más alta que una persona.', 'Un huevo pesa muy poco: se cuenta en una unidad pequeña de masa.', 'Un frasco pequeño guarda poco líquido: más que una cuchara, mucho menos que un litro.', 'Entre dos pueblos hay una distancia muy larga.'],
       trampas: { '0:cm': 'Una puerta de 2 centímetros sería más baja que un dedo.', '1:kg': 'Sesenta kilos es la masa de una persona, no de un huevo.', '2:L': 'Ciento veinte litros no caben en un frasco de jarabe.' },
       ok: 'Cada medida quedó con una unidad de su tamaño.' },
-      'Puerta: 2 m. Huevo: 60 g. Cucharadita: 5 mL. De un pueblo a otro: 18 km.', 'Primero decide qué se mide (largo, masa o líquido) y después qué tan grande es la unidad.'),
+      'Puerta: 2 m. Huevo: 60 g. Frasco de jarabe: 120 mL. De un pueblo a otro: 18 km.', 'Primero decide qué se mide (largo, masa o líquido) y después qué tan grande es la unidad.'),
     x('convierte-unidades', 'Arrastra a cada igualdad la medida que vale **lo mismo**.', {
       et: ['3 km =', '45 cm =', '250 mg =', '4 hL ='], metas: ['3 000 m', '0.45 m', '0.25 g', '400 L'], fichas: ['3 000 m', '0.45 m', '0.25 g', '400 L', '300 m', '4.5 m', '2.5 g', '40 L'],
       mira: ['Kilo quiere decir mil: cada kilómetro trae mil metros.', 'Centi es la centésima parte: hacen falta 100 cm para un metro.', 'Mili es la milésima parte: hacen falta 1 000 mg para un gramo.', 'Hecto quiere decir cien: cada hectolitro trae cien litros.'],
@@ -4257,7 +4257,7 @@ ARI_MUNDOS.push((() => {
     ['Vacío y unitario', 'El vacío $\\varnothing$ no tiene elementos; un unitario tiene exactamente uno. Ojo: $\\{\\varnothing\\}$ tiene un elemento.'],
     ['Finito, infinito y universal', 'Finito: se termina de contar. Infinito: nunca. El universal U contiene todo aquello de lo que se habla.'],
     ['Subconjunto', '$A \\subseteq B$ si todo elemento de A también está en B. Basta uno afuera para que no lo sea.'],
-    ['Iguales y propios', 'Iguales: cada uno contenido en el otro. Propio ($A \\subset B$): contenido y distinto. El vacío está contenido en todos.'],
+    ['Iguales y propios', 'Iguales: cada uno contenido en el otro. Propio ($A \\subsetneq B$): contenido y distinto. El vacío está contenido en todos.'],
     ['Conjunto de partes', 'Un conjunto con n elementos tiene $2^n$ subconjuntos: cada elemento va o no va. Disjuntos: no comparten nada.']), [
     x('cj-cuantos', '¿Cuántos elementos tiene cada conjunto? Arrastra la ficha. Al comprobar, cada bolsa se llena.', {
       cards: ['meses con 35 días', 'lunas de la Tierra', 'puntos cardinales', 'números pares'], metas: ['0', '1', '4', 'infinitos'], fichas: ['0', '1', '4', 'infinitos', '2', '12'],
@@ -4858,7 +4858,7 @@ ARI_MUNDOS.push((() => {
     x('rz-cabeza', 'Calcula **de cabeza** y arrastra cada resultado.', {
       filas: [[10, 340], [25, 200], [50, 86]], metas: ['34', '50', '43'], fichas: ['34', '50', '43', '3.4', '25', '172'],
       mira: ['El 10 % es dividir entre 10.', 'El 25 % es la cuarta parte: dividir entre 4.', 'El 50 % es la mitad.'],
-      trampas: { '0:3.4': 'Dividir entre 10 corre la coma un solo lugar: 340 ÷ 10 = 34.', '1:25': 'El 25 % no es quitar 25: es la cuarta parte.', '2:172': 'Eso es el doble; el 50 % es la mitad.' }, ok: '10 %, 25 % y 50 % son divisiones fáciles.' },
+      trampas: { '0:3.4': 'Dividir entre 10 corre el punto un solo lugar: 340 ÷ 10 = 34.', '1:25': 'El 25 % no es quitar 25: es la cuarta parte.', '2:172': 'Eso es el doble; el 50 % es la mitad.' }, ok: '10 %, 25 % y 50 % son divisiones fáciles.' },
       '$340 \\div 10 = 34$; $200 \\div 4 = 50$; $86 \\div 2 = 43$.',
       'Recuerda qué división es cada porcentaje: el 10 %, el 25 % y el 50 % son partes conocidas del todo.'),
     x('rz-porc-fraccion', 'Cada cuadrícula de 100 tiene pintado un porcentaje. Arrastra la **fracción simplificada** que pinta lo mismo.', {

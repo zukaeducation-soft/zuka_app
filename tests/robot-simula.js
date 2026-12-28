@@ -11,7 +11,7 @@ window.__sim = (() => {
     const c = COURSES.find(x => x.units.some(u => u.lessons.some(l => l.id === id))), l = c.units.flatMap(u => u.lessons).find(x => x.id === id), L = EXPLORA[id];
     document.getElementById('landing')?.style && (document.getElementById('landing').style.display = 'none');
     delete XP_MEM[id]; XS.voz = () => null;
-    const pr = L.practica; delete L.practica;
+    const pr = L.practica; L.practica = {};   // sin capítulos con ejercicios: la explicación va en un solo tramo
     startLesson(c, { ...l, clip: { ...l.clip, xp: undefined }, ex: [l.ex[0]], more: [] }); await w(1200);
     L.practica = pr;
     const nx = () => document.querySelector('.xp-next');

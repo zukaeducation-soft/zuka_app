@@ -23,9 +23,20 @@ function textos(svg, H, w = 340) {
   }
   return out;
 }
+// Lo que va dentro de un grupo movido o girado (las figuras de las historias) no está en las coordenadas del lienzo: eso lo mide en la
+// página tools/foto-leccion.js.
+const sinMover = svg => {
+  let out = '', hondo = 0, fin = 0;
+  for (const m of svg.matchAll(/<g\b[^>]*>|<\/g>/g)) {
+    if (!hondo) out += svg.slice(fin, m.index);
+    if (m[0] === '</g>') { if (hondo) hondo--; } else if (hondo || / transform=/.test(m[0])) hondo++;
+    fin = m.index + m[0].length;
+  }
+  return out + svg.slice(fin);
+};
 const bien = (svg, H, donde) => {
   assert.ok(!/NaN|undefined|Infinity/.test(svg), `${donde}: ${svg.match(/.{60}(NaN|undefined|Infinity).{30}/)?.[0]}`);
-  assert.deepEqual(textos(svg, H).join('; '), '', donde);
+  assert.deepEqual(textos(sinMover(svg), H).join('; '), '', donde);
 };
 const texOk = (t, donde) => {
   const d = (t.match(/(?<!\\)\$/g) || []).length;
@@ -50,7 +61,9 @@ for (const [id, L] of Object.entries(EXPLORA)) {
             bien(e.dib(v, K), H, `${donde} momento ${k}`);
             const md = e.dib(mid, K);
             assert.ok(!/NaN|undefined/.test(md), `${donde} a mitad de ${k}`);
-            assert.ok(!/>[^<]*\d\.\d{3,}[^<]*<\/text>/.test(md), `${donde} a mitad de ${k}: decimales sueltos ${md.match(/>[^<]*\d\.\d{3,}[^<]*</)?.[0]}`);
+            // Un número con tres decimales o más solo vale si ya estaba escrito así en el cuadro de antes o en el de después (2.3102 g).
+            const largos = q => [...e.dib(q, K).matchAll(/>[^<]*\d\.\d{3,}[^<]*<\/text>/g)].map(x => x[0]), quietos = [...largos(a), ...largos(v)];
+            assert.equal(largos(mid).filter(x => !quietos.includes(x)).join(' '), '', `${donde} a mitad de ${k}: decimales sueltos`);
           });
         } else {
           const s0 = XP.dibujo.ini(p).v, s1 = XP.dibujo.sol(p).v;

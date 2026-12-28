@@ -310,7 +310,10 @@ const XS = (() => {
 
 // Texto que entra palabra a palabra (las fórmulas $…$ y las **negritas** entran enteras).
 function xpPalabras(txt, paso = 45) {
-  const w = String(txt).match(/[^\s$*]*\$[^$]+\$[^\s$]*|[^\s$*]*\*\*[^*]+\*\*[^\s*$]*|\S+/g) || [];
+  const s = String(txt), w = [];
+  for (const m of s.matchAll(/[^\s$*]*\$[^$]+\$[^\s$]*|[^\s$*]*\*\*[^*]+\*\*[^\s*$]*|\S+/g)) {   // «130 %», «3 500» y lo que lleve espacio duro no se parten
+    if (w.length && (s[m.index - 1] === '\u00a0' || (/\d$/.test(w[w.length - 1]) && /^(%|\d{3}(?!\d))/.test(m[0])))) w[w.length - 1] += '\u00a0' + m[0]; else w.push(m[0]);
+  }
   let n = 0;   // las negritas se numeran 0, 1, 2… (k1, k2): con paleta de lección cada una lleva su tinta (css/explora.css .lx)
   return w.map((t, k) => `<span class="xp-w${t.includes('**') && n++ % 3 ? ` k${(n - 1) % 3}` : ''}" style="--w:${k}; --dw:${paso}ms">${tex(t)}</span>`).join(' ');
 }

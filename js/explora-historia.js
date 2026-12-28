@@ -39,8 +39,20 @@ const HIS = (() => {
     celdas(cx, cy, u, N) { const o = []; for (let q = -N; q <= N; q++) for (let s = -N; s <= N; s++) { const k = (Math.abs(q) + Math.abs(s) + Math.abs(q + s)) / 2; if (k <= N) o.push([cx + u * Math.sqrt(3) * (q + s / 2), cy + u * 1.5 * s, k]); } return o.sort((a, b) => a[2] - b[2]); },
     hexa: (x, y, u, cls) => `<polygon class="hi ${cls}" points="${[30, 90, 150, 210, 270, 330].map(a => `${n(x + u * Math.cos(a * Math.PI / 180))},${n(y + u * Math.sin(a * Math.PI / 180))}`).join(' ')}"/>`,
   };
+  // Más figuras (Aritmética). Todas apoyan en (x, y) por abajo, menos planeta, lupa y reloj, que van centradas.
+  Object.assign(K, {
+    planeta: (x, y, q, cls = 'azul', anillo) => g(x, y, 1, c(0, 0, q, cls) + p(`M${n(-q * 0.94)} ${n(q * 0.34)} A${n(q)} ${n(q)} 0 0 0 ${n(q * 0.94)} ${n(q * 0.34)} A${n(q * 1.5)} ${n(q * 1.5)} 0 0 1 ${n(-q * 0.94)} ${n(q * 0.34)} Z`, 'velo') + (anillo ? `<ellipse class="hi lio fino" cx="0" cy="0" rx="${n(q * 1.8)}" ry="${n(q * 0.5)}"/>` : '')),
+    casa: (x, y, s = 1, cls = 'barro') => g(x, y, s, r(-26, -34, 52, 34, cls) + p('M-32 -34 L0 -58 L32 -34 Z', 'rojo2') + r(-7, -20, 14, 20, 'gris2') + r(12, -26, 9, 9, 'faro')),
+    barco: (x, y, s = 1) => g(x, y, s, p('M-40 -14 H40 L30 2 H-30 Z', 'barro2') + r(-2, -70, 4, 56, 'tronco') + p('M4 -68 Q34 -46 4 -22 Z', 'papel') + p('M-4 -62 Q-30 -44 -4 -24 Z', 'papel')),
+    piramide: (x, y, s = 1) => g(x, y, s, p('M-60 0 L0 -70 L60 0 Z', 'oro') + p('M0 -70 L60 0 H18 Z', 'velo')),
+    columna: (x, y, s = 1) => g(x, y, s, r(-13, -6, 26, 6, 'papel') + r(-9, -62, 18, 56, 'papel') + r(-4, -62, 2, 56, 'gris') + r(3, -62, 2, 56, 'gris') + r(-14, -69, 28, 7, 'papel')),
+    libro: (x, y, s = 1) => g(x, y, s, p('M0 -4 Q-16 -14 -34 -8 V-34 Q-16 -40 0 -30 Q16 -40 34 -34 V-8 Q16 -14 0 -4 Z', 'papel') + l(0, -30, 0, -4, 'lin') + [-26, -20, -14].map(k => l(-28, k, -6, k + 1, 'lin') + l(6, k + 1, 28, k, 'lin')).join('')),
+    mesa: (x, y, s = 1) => g(x, y, s, r(-50, -30, 100, 6, 'barro2', 2) + r(-44, -24, 6, 24, 'barro2') + r(38, -24, 6, 24, 'barro2')),
+    lupa: (x, y, s = 1) => g(x, y, s, l(11, 11, 28, 28, 'lig grueso') + c(0, 0, 17, 'gris') + c(0, 0, 13, 'vidrio') + c(-4, -4, 4, 'brillo')),
+    reloj: (x, y, s = 1, h = 10, m = 10) => g(x, y, s, c(0, 0, 24, 'gris2') + c(0, 0, 20, 'papel') + l(0, 0, 10 * Math.sin((h + m / 60) * Math.PI / 6), -10 * Math.cos((h + m / 60) * Math.PI / 6), 'lig') + l(0, 0, 15 * Math.sin(m * Math.PI / 30), -15 * Math.cos(m * Math.PI / 30), 'lig fino') + c(0, 0, 2, 'negro')),
+  });
   // Cada figura lleva su nombre: el motor VIVA empareja por él y no confunde a una persona con una cigarra al cambiar de momento.
-  for (const k of ['persona', 'arbol', 'cigarra', 'ninfa', 'carro', 'tortuga', 'corredor']) { const dib = K[k]; K[k] = (...a) => dib(...a).replace('data-xk="g"', `data-xk="${k}"`); }
+  for (const k of ['persona', 'arbol', 'cigarra', 'ninfa', 'carro', 'tortuga', 'corredor', 'planeta', 'casa', 'barco', 'piramide', 'columna', 'libro', 'mesa', 'lupa', 'reloj']) { const dib = K[k]; K[k] = (...a) => dib(...a).replace('data-xk="g"', `data-xk="${k}"`); }
   return K;
 })();
 

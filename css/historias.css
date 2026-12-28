@@ -18,3 +18,11 @@
 .xd .hi.hebra1 { stroke: #38b6ff; stroke-width: 2.4; } .xd .hi.hebra2 { stroke: #a6ee4e; stroke-width: 2.4; }
 .xd .hi.pun { stroke-dasharray: 4 5; stroke-width: 1.6; }
 .xd .xt.ht { fill: #eaf4ff; } .xd .xt.ht.hm { fill: #a9c4e4; } .xd .xt.ht.ho { fill: #ffd27a; } .xd .xt.ht.ha { fill: #7fd2ff; } .xd .xt.ht.hl { fill: #bdf56f; } .xd .xt.tinta { fill: #14305a; }
+/* Más tintas para las historias de Aritmética. */
+.xd .hi.rojo { fill: #ff6b5e; } .xd .hi.rojo2 { fill: #c8443c; } .xd .hi.verde { fill: #0fbf8f; } .xd .hi.barro { fill: #d9b48a; } .xd .hi.barro2 { fill: #a97c55; } .xd .hi.piedra { fill: #6f86ad; } .xd .hi.piedra2 { fill: #4d628a; }
+.xd .hi.agua { fill: #1f7fd1; } .xd .hi.agua2 { fill: #155a9c; } .xd .hi.fuego { fill: #ff9a3d; } .xd .hi.blanco { fill: #ffffff; } .xd .hi.negro { fill: #0a1326; } .xd .hi.piel3 { fill: #c98b60; }
+.xd .hi.brillo { fill: #ffffff; opacity: .45; }
+.xd .hi.lir, .xd .hi.liv, .xd .hi.lib, .xd .hi.lig { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.xd .hi.lir { stroke: #ff6b5e; } .xd .hi.liv { stroke: #0fbf8f; } .xd .hi.lib { stroke: #eaf4ff; } .xd .hi.lig { stroke: #3d5178; }
+.xd .hi.fino { stroke-width: 1.4; } .xd .hi.grueso { stroke-width: 6; }
+.xd .xt.ht.hr { fill: #ff9b91; }

@@ -22,3 +22,24 @@ function xpMolde(id, o) {
   };
 }
 const xpLazo = (leccion, paso) => ({ ...paso, conecta: leccion });
+
+// El mismo molde para las lecciones de Aritmética (spec 2026-12-27-aritmetica-narrada): de 3 a 6 ideas y los ocho ejercicios que ya
+// tenía cada lección, sin zona de examen. xpNarra(id, { historia, recuerda, ideas: [[título, [juegos], paso, paso…]…],
+//   aparece, error, errorJuegos: [juegos], problema: paso | [pasos], final, cierre })
+// Cada idea abre con una explicación y sigue con lo que se mueve; el último ejercicio (el de movimiento) queda para el final.
+function xpNarra(id, o) {
+  const caps = ['La historia', ...o.ideas.map(x => x[0]), 'Dónde aparece', 'El error común', 'Un problema real'], ult = caps.length - 1;
+  const practica = Object.fromEntries(o.ideas.filter(x => x[1].length).map(([t, juegos]) => [t, juegos]));
+  if (o.errorJuegos?.length) practica['El error común'] = o.errorJuegos;
+  EXPLORA[id] = {
+    caps, molde: true, narra: true, practica,
+    pasos: [
+      { ...o.historia, cap: 0, relato: true }, { ...o.recuerda, cap: 0 },
+      ...o.ideas.flatMap(([, , ...ps], k) => ps.map(p => ({ ...p, cap: k + 1 }))),
+      { ...o.aparece, cap: ult - 2, relato: true },
+      { ...o.error, cap: ult - 1 },
+      ...[].concat(o.problema).map(p => ({ ...p, cap: ult })), { ...o.final, cap: ult, relato: true },
+      { cap: ult, tipo: 'cierre', clave: id, real: '', texto: 'Esto fue lo que construiste. Te queda un último juego, en movimiento.', idea: o.cierre },
+    ],
+  };
+}

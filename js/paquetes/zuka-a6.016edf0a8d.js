@@ -105,8 +105,8 @@ function exploraCapitulos(caps, pasos, hechos, rango) {
     return { t, hecho: n / mios.length, ir: llega && dentro ? falta ?? mios[0] : null };
   });
 }
-// Ancho de la escena: lo que deja el alto de la ventana según la proporción de su dibujo (el dibujo no se deforma).
-const exploraAncho = (ratio, alto) => Math.round(Math.max(300, Math.min(760, ratio * alto * 0.33)));
+// Ancho de la escena: lo que deja el alto de la ventana según la proporción de su dibujo (el dibujo no se deforma). En una ventana baja, un poco menos: si no, la lectura queda bajo el pie.
+const exploraAncho = (ratio, alto) => Math.round(Math.max(300, Math.min(760, ratio * alto * (alto < 790 ? 0.27 : 0.33))));
 
 function exploraRiel(root, d) {
   let el = root.querySelector('.xp-riel');

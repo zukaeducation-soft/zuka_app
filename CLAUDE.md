@@ -281,7 +281,13 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   (`js/explora-molde.js`) y `MOLDE.ejercicios(id, ex)` (`js/courses/algebra-molde.js`); los juegos son `XG.tacto`, `XG.ensayo` o
   `XG.suelta` y dan `errores`: con el molde, el primer fallo siempre enseña y deja reintentar (`activoEn`), y la escena nunca dibuja
   la respuesta buena. **Modelo: Sucesiones y Series de Álgebra** (`alg-14` a `alg-15`; `js/explora-alg-series.js`,
-  `js/games/series-molde.js`). Faltan todas las demás lecciones; se pasan por mundos.
+  `js/games/series-molde.js`). **Todo Aritmética está hecho** (12 mundos, 51 lecciones;
+  pedido del 2026-12-27, spec `2026-12-27-aritmetica-narrada` con la guía, las historias y el respaldo de los datos; pruebas
+  `tests/aritmetica-narrada.test.js` con `ARI=<mundo>`): se arma con `xpNarra(id, { historia, recuerda, ideas, … })`
+  (`js/explora-molde.js`), que conserva los ocho ejercicios de siempre repartidos tras la idea que los enseña (sin zona de examen), en
+  `js/explora-ari-<mundo>.js`. **Fotos de una lección entera**: `node tools/foto-leccion.js <id> [--claro] [--ancho 375] [--alto 760]
+  [--pasos 0-5] [--sale carpeta]` abre un Chrome propio, deja hojas con cada momento y lista lo que se pisa, se sale o no cabe. El estado
+  inicial de un paso con `predice` no puede mostrar la respuesta. Faltan los demás cursos; se pasan por mundos.
 - **(Retirada el 2026-12-26) Clase con tutor: enfoque socrático y guiado** (pedido del 2026-12-09, con el texto «clase interactiva con tutor» y un ejemplo
   `tutor.html` del usuario; spec `2026-12-09-clase-con-tutor`, pruebas `tests/tutor.test.js`, robot `tests/robot-tutor.js`:
   `await __tutor.run(id, { falla: true, nivel, ancho, alto, deja, para })`). La explicación de una lección pasa a ser una

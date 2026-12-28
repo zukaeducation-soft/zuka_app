@@ -151,7 +151,7 @@
     x('rz-cabeza', 'Calcula **de cabeza** y arrastra cada resultado.', {
       filas: [[10, 340], [25, 200], [50, 86]], metas: ['34', '50', '43'], fichas: ['34', '50', '43', '3.4', '25', '172'],
       mira: ['El 10 % es dividir entre 10.', 'El 25 % es la cuarta parte: dividir entre 4.', 'El 50 % es la mitad.'],
-      trampas: { '0:3.4': 'Dividir entre 10 corre la coma un solo lugar: 340 ÷ 10 = 34.', '1:25': 'El 25 % no es quitar 25: es la cuarta parte.', '2:172': 'Eso es el doble; el 50 % es la mitad.' }, ok: '10 %, 25 % y 50 % son divisiones fáciles.' },
+      trampas: { '0:3.4': 'Dividir entre 10 corre el punto un solo lugar: 340 ÷ 10 = 34.', '1:25': 'El 25 % no es quitar 25: es la cuarta parte.', '2:172': 'Eso es el doble; el 50 % es la mitad.' }, ok: '10 %, 25 % y 50 % son divisiones fáciles.' },
       '$340 \\div 10 = 34$; $200 \\div 4 = 50$; $86 \\div 2 = 43$.',
       'Recuerda qué división es cada porcentaje: el 10 %, el 25 % y el 50 % son partes conocidas del todo.'),
     x('rz-porc-fraccion', 'Cada cuadrícula de 100 tiene pintado un porcentaje. Arrastra la **fracción simplificada** que pinta lo mismo.', {
