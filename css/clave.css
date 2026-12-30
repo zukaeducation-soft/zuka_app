@@ -6,7 +6,7 @@
 .clave h1:focus { outline: none; }
 .clave > .muted { margin-bottom: 6px; }
 .clave > .muted b { color: var(--ink); overflow-wrap: anywhere; }
-.clave > .btn.main { --c: var(--brand); color: var(--on-brand); }
+.clave > .btn.main { --c: var(--brand); color: var(--btn-ink, var(--on-brand)); }
 .clave-in { position: relative; display: block; }
 .clave-in input { padding-right: 92px; }
 .clave-in button { position: absolute; top: 0; bottom: 0; right: 2px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--brand); font-size: 14px; font-weight: 700; }

@@ -9,7 +9,7 @@ const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak'
 const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== undefined && s[k] !== null).map(k => [k, s[k]]));
 
 // Aritmética salió de Álgebra (spec 2026-12-01-curso-aritmetica): quien venía en Álgebra y su última lección se mudó, sigue
-// en Aritmética. Una sola vez (después ya está en «Mis cursos» y no se le vuelve a mover). Pura sobre `s`.
+// en Aritmética. Una sola vez (después ya está inscrito y no se le vuelve a mover). Pura sobre `s`.
 function cursoPartido(s, idsAritmetica) {
   if (s.course !== 'algebra' || !idsAritmetica.includes(s.lastLesson) || (s.misCursos || []).includes('aritmetica')) return false;
   if (idsAritmetica.every(id => (s.done || {})[id])) return false;   // ya la terminó: lo que sigue está en Álgebra

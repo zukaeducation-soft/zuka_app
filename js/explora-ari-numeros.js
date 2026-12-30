@@ -158,7 +158,7 @@
           ['Un solo caso así basta para tumbar la regla. Se llama contraejemplo.', { res: '−12' }, '$9 - 21 \\notin \\mathbb{N}$'],
         ], '**Cerrado**: el resultado nunca se sale. Basta un **contraejemplo** para negarlo.'),
         simHaz('nr-nm-salto', 'Alguien afirma: «si a 12 le resto un natural, siempre queda un natural». Mueve **el salto** hasta encontrar un contraejemplo.',
-          { v: { b: 3 }, hasta: c => c.r < 1, sol: { b: 14 }, predice: { q: '¿Cuál es el primero que sirve?', ops: ['Restar 13', 'Restar 12', 'Restar 11'], bien: 1, porque: '12 − 12 = 0 ya no es natural. De ahí en adelante, todos son contraejemplos.' } }, 'Restar un número **igual o mayor** se sale de ℕ.')],
+          { v: { b: 3 }, hasta: c => c.r < 1, sol: { b: 12 }, predice: { q: '¿Cuál es el primero que sirve?', ops: ['Restar 13', 'Restar 12', 'Restar 11'], bien: 1, porque: '12 − 12 = 0 ya no es natural. De ahí en adelante, todos son contraejemplos.' } }, 'Restar un número **igual o mayor** se sale de ℕ.')],
       ['Nacen los enteros', ['rr-tabla-posiciones', 'rr-borde-recta'],
         simMira('nr-nm-lago', 'Al lado del lago hay una **vara**. El 0 marca la altura de la orilla en un día normal.', { T: 0, de: 0 }, [
           ['Llueve y el agua sube 4. Ese número ya lo conoces.', { T: 4, nota: '4' }, '$0 + 4 = 4$'],

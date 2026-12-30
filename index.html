@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07080f">
+  <meta name="theme-color" content="#f2f5fa">
   <meta name="description" content="Prepárate para el Icfes Saber 11 y el examen de admisión de la UdeA, y aprende álgebra, trigonometría y cálculo con explicaciones interactivas, juegos y simulacros.">
   <meta property="og:site_name" content="Zuka">
   <meta property="og:type" content="website">
@@ -25,8 +25,8 @@
   <script>
     // Aplica el tema guardado antes de pintar, para evitar un parpadeo.
     (function () {
-      var t = 'system';
-      try { t = (JSON.parse(localStorage.getItem('zuka-v1')) || {}).theme || 'system'; } catch (e) {}
+      var t = 'light';
+      try { var s = JSON.parse(localStorage.getItem('zuka-v1')) || {}; t = s.theme || 'light'; if (t === 'system' && !s.temaClaro) t = 'light'; } catch (e) {}
       if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.dataset.theme = t;
       // Arranque rápido. Publicada, la app carga sus scripts en paquetes (ver la plantilla «fuentes» al final): los del
@@ -44,7 +44,7 @@
       (window.zukaPaquetes || []).forEach(function (f) { enlace('preload', f, 'script'); });
     })();
   </script>
-  <style>html{background:#07080f}html[data-theme="light"]{background:#f4f6fb}#boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:grid;place-items:center;background:#07080f;transition:opacity .15s ease-out}html[data-theme="light"] #boot{background:#f4f6fb}@media (display-mode:standalone){#boot,html[data-theme="light"] #boot{background:#07080f}}#boot.out{opacity:0;pointer-events:none}</style>
+  <style>html{background:#0d1d33}html[data-theme="light"]{background:#f2f5fa}#boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:grid;place-items:center;background:#0d1d33;transition:opacity .15s ease-out}html[data-theme="light"] #boot{background:#f2f5fa}@media (display-mode:standalone){#boot,html[data-theme="light"] #boot{background:#07080f}}#boot.out{opacity:0;pointer-events:none}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://zuka-voz-lecciones.b-cdn.net">
@@ -68,6 +68,7 @@
   <link rel="stylesheet" href="css/inicio.css">
   <link rel="stylesheet" href="css/perfil.css">
   <link rel="stylesheet" href="css/inmersa.css">
+  <link rel="stylesheet" href="css/celula.css">
   <link rel="stylesheet" href="css/marca-ui.css">
 </head>
 <body data-tab="home">
@@ -81,11 +82,12 @@
     <header id="topbar"></header>
     <main id="view"></main>
     <nav id="tabbar" aria-label="Secciones">
-      <button data-tab="home">Inicio</button>
-      <button data-tab="cursos">Mis cursos</button>
+      <button data-tab="home">Aprender</button>
+      <button data-tab="cursos" hidden>Cursos</button>
       <button data-tab="portal" hidden>Portal</button>
+      <button data-tab="practicar">Practicar</button>
       <button data-tab="tutorias">Tutorías</button>
-      <button data-tab="tienda">Tienda</button>
+      <button data-tab="tienda">Explorar</button>
       <a class="tab-admin" data-admin href="admin/" hidden><span>Administrar</span></a>
       <button data-tab="profile"><span class="yo-ini" aria-hidden="true"></span><span class="yo-txt"><b class="yo-nom">Tu perfil</b><small>Tú</small></span><span class="tab-t">Tú</span></button>
     </nav>
@@ -1287,6 +1289,18 @@
   <script defer src="js/explora-ari-razones.js"></script>
   <script defer src="js/explora-ari-potencias.js"></script>
   <script defer src="js/explora-ari-problemas.js"></script>
+  <script defer src="js/explora-ari-avisos-conjuntos.js"></script>
+  <script defer src="js/explora-ari-avisos-operar.js"></script>
+  <script defer src="js/explora-ari-avisos-divisibilidad.js"></script>
+  <script defer src="js/explora-ari-avisos-signos.js"></script>
+  <script defer src="js/explora-ari-avisos-fracciones.js"></script>
+  <script defer src="js/explora-ari-avisos-decimales.js"></script>
+  <script defer src="js/explora-ari-avisos-numeros.js"></script>
+  <script defer src="js/explora-ari-avisos-razones.js"></script>
+  <script defer src="js/explora-ari-avisos-potencias.js"></script>
+  <script defer src="js/explora-ari-avisos-logaritmos.js"></script>
+  <script defer src="js/explora-ari-avisos-medidas.js"></script>
+  <script defer src="js/explora-ari-avisos-problemas.js"></script>
   <script defer src="js/explora-det-icf-ma-cuentas.js"></script>
   <script defer src="js/explora-det-icf-cn-organelos.js"></script>
   <script defer src="js/explora-det-icf-en-palabras.js"></script>
@@ -1402,12 +1416,15 @@
   <script defer src="js/tres-icf-sc-sistemico.js"></script>
   <script defer src="js/explora-maqueta.js"></script>
   <script defer src="js/explora-inmersa.js"></script>
+  <script defer src="js/explora-celula-3d.js"></script>
+  <script defer src="js/explora-celula.js"></script>
   <script defer src="js/explora-inmersa-cn.js"></script>
   <script defer src="js/explora-inmersa-cn2.js"></script>
   <script defer src="js/explora-inmersa-cn3.js"></script>
   <script defer src="js/explora-inmersa-cn4.js"></script>
   <script defer src="js/explora-inmersa-cn5.js"></script>
   <script defer src="js/explora-inmersa-ma.js"></script>
+  <script defer src="js/explora-icf-cn-organelos-viva.js"></script>
   <script defer src="js/player.js"></script>
   <script defer src="js/guia.js"></script>
   <script defer src="js/alg-practica.js"></script>
@@ -1537,6 +1554,7 @@
   <script defer src="js/gimnasio-lin-9.js"></script>
   <script defer src="js/gimnasio-lin-10.js"></script>
   <script defer src="js/inicio.js"></script>
+  <script defer src="js/practicar.js"></script>
   <script defer src="js/rutas.js"></script>
   <script defer src="js/acceso.js"></script>
   <script defer src="js/estado.js"></script>

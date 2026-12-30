@@ -1,43 +1,14 @@
-// Maqueta 3D del mundo «Dentro de la Célula» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Cuatro montajes,
-// armados una vez y mostrados de a uno (c.muestra): una célula con sus organelos y una bandeja con las piezas de la vegetal,
-// una mitocondria que respira, una planta con su lámpara y una enzima que corta.
+// Maqueta 3D del mundo «Dentro de la Célula» (Ciencias del Preicfes; spec 2026-12-09-clase-3d-narrada). Tres montajes,
+// armados una vez y mostrados de a uno (c.muestra): una mitocondria que respira, una planta con su lámpara y una enzima que corta.
 TRES.escenas['icf-cn-organelos'] = {
   titulo: 'Dentro de la célula en 3D: arrastra para girar, toca los organelos y mueve los mandos',
   camara: { en: [0, 7.5, 9], mira: [0, 0.8, 0] },
   orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
   monta(T) {
     T.piso({ y: 0 });
-    const c = { g: {}, tocados: new Set(), puestas: new Set(), dio: new Set(), act: 0, n: 1, puertas: new Set(), luz: 1, dia: true, vioNoche: false, cortes: 0, encajo: false, temp: 10 };
+    const c = { g: {}, dio: new Set(), act: 0, n: 1, puertas: new Set(), luz: 1, dia: true, vioNoche: false, cortes: 0, encajo: false, temp: 10 };
     const az = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const base = g => T.caja({ t: [10.4, 0.3, 5.6], c: 'n', en: [0, -0.15, 0], dentro: g, redondo: 0.06, rugoso: 0.9 });
-
-    // --- célula animal con organelos y, al lado, la bandeja con lo que la vuelve vegetal ---
-    const cel = c.g.cel = T.grupo(); base(cel);
-    const C0 = [-1.4, 2, 0];
-    T.esfera({ r: 1.9, c: 'b', opac: 0.25, en: C0, dentro: cel });
-    const nucleo = T.esfera({ r: 0.6, c: 'a', en: [-1.2, 2.2, 0.3], dentro: cel });
-    const mito = T.grupo({ dentro: cel, en: [-2.3, 1.5, 0.6], rot: [0, 0.6, 0.3] });
-    T.esfera({ r: 0.4, c: 'c', esc: [1.7, 0.8, 0.8], dentro: mito });
-    T.tubo([[-0.5, 0, 0.3], [-0.25, 0.15, 0.3], [0, -0.15, 0.3], [0.25, 0.15, 0.3], [0.5, 0, 0.3]], { r: 0.04, c: 'c3', dentro: mito });
-    const ribos = T.grupo({ dentro: cel });
-    for (let k = 0; k < 9; k++) T.esfera({ r: 0.09, c: 'n1', en: [-1.4 + (az(k) - 0.4) * 2.4, 1.3 + az(k + 9) * 1.2, 0.9 + az(k + 20) * 0.6], dentro: ribos });
-    [[nucleo, 'núcleo', 'Núcleo: guarda las instrucciones, casi todo el ADN.'],
-      [mito, 'mitocondria', 'Mitocondria: saca energía útil del alimento.'],
-      [ribos, 'ribosomas', 'Ribosomas: los puntitos que arman proteínas.']].forEach(([o, n, txt]) => T.toca(o, () => { c.tocados.add(n); T.brillo(o, true); T.dice(txt); }));
-    // piezas de la célula vegetal: empiezan en la bandeja y, al tocarlas, entran a la célula
-    T.caja({ t: [2.4, 0.15, 4.6], c: 'n1', en: [3.6, 0.08, 0], dentro: cel });
-    const pieza = (n, arma, bandeja, dentro_, txt) => {
-      const g = T.grupo({ dentro: cel }); arma(g);
-      const p = { g, bandeja, dentro: dentro_ };
-      T.toca(g, () => { if (c.puestas.has(n)) return; c.puestas.add(n); T.anima(g, { en: dentro_, esc: 1 }, 900, { resorte: true }); T.dice(txt); });
-      return p;
-    };
-    c.piezas = {
-      pared: pieza('pared', g => T.caja({ t: [4.4, 4.2, 4.2], c: 'd', opac: 0.2, dentro: g, redondo: 0.1 }), [3.6, 0.7, -1.5], C0, 'Pared: una caja firme por fuera de la membrana.'),
-      vacuola: pieza('vacuola', g => T.esfera({ r: 0.9, c: 'b1', opac: 0.55, dentro: g }), [3.6, 0.7, 0], [-1.6, 1.6, -0.6], 'Vacuola grande: un depósito de agua que llena casi toda la célula.'),
-      cloro: pieza('cloroplastos', g => [[-0.5, 0.2, 0], [0.4, -0.3, 0.2], [0.1, 0.5, -0.3]].forEach(p => T.esfera({ r: 0.28, c: 'd', esc: [1.5, 0.7, 0.9], en: p, dentro: g })), [3.6, 0.7, 1.5], [-0.4, 2.4, 0.4], 'Cloroplastos: los verdes, donde se hace la fotosíntesis.'),
-    };
-    c.bandeja = () => Object.values(c.piezas).forEach(p => { p.g.position.set(...p.bandeja); p.g.scale.setScalar(0.4); });
 
     // --- mitocondria grande: entran glucosa y oxígeno; salen CO₂, agua y ATP ---
     const mit = c.g.mit = T.grupo(); base(mit);
@@ -140,22 +111,10 @@ TRES.escenas['icf-cn-organelos'] = {
       for (const [n, g] of Object.entries(c.g)) T.ver(g, n === cual);
       for (const [n, es] of Object.entries(etqs)) es.forEach(e => e.ver(n === cual));
     };
-    c.bandeja(); pinta();
+    pinta();
     return c;
   },
   actos: {
-    'icf-cn-organelos-1': {
-      7: {
-        invita: 'Dentro de esta célula animal hay piezas pequeñas. Toca la esfera azul, la pieza con pliegues y los puntitos oscuros para saber el oficio de cada una.',
-        pon(T, c) { c.muestra('cel'); c.tocados.clear(); c.bandeja(); c.puestas.clear(); T.camara([-1, 5.5, 7.5], [-1.2, 1.8, 0], 700); },
-        meta: { cumple: c => c.tocados.size >= 3, bien: 'Cada organelo tiene su oficio: el núcleo guarda las instrucciones, la mitocondria da energía y los ribosomas arman proteínas.', resuelve(c) { ['núcleo', 'mitocondria', 'ribosomas'].forEach(n => c.tocados.add(n)); } },
-      },
-      15: {
-        invita: 'Vamos a volver esta célula animal una célula de hoja. Toca cada pieza de la bandeja de la derecha para meterla en la célula.',
-        pon(T, c) { c.muestra('cel'); c.puestas.clear(); c.bandeja(); T.camara([0.5, 6.5, 8.5], [0.5, 1.5, 0], 700); },
-        meta: { cumple: c => c.puestas.size === 3, bien: 'Lo común más tres piezas propias: pared, vacuola grande y cloroplastos. Así es una célula de hoja.', resuelve(c) { ['pared', 'vacuola', 'cloroplastos'].forEach(n => c.puestas.add(n)); } },
-      },
-    },
     'icf-cn-organelos-2': {
       5: {
         invita: 'Esta es una mitocondria por dentro. Toca la glucosa y el oxígeno de la izquierda para meterlos y mira qué sale por la derecha.',

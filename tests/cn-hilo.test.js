@@ -243,7 +243,7 @@ test('cada reto del gimnasio de Ciencias se juega con juegos del mundo, con dato
 });
 
 // Hilo y ambiente (tercera entrega, como Matemáticas en la spec 2026-12-03-ma-hilo, secciones 1 y 3).
-const ENMANO = s => (s.tipo === 'dibujo' && (s.manijas || []).some(m => m.en)) || s.tipo === 'simula' || s.tipo === 'vive';
+const ENMANO = s => (s.tipo === 'dibujo' && (s.manijas || []).some(m => m.en)) || s.tipo === 'simula' || s.tipo === 'vive' || s.tipo === 'celula';
 
 test('el hilo se ve en la explicación: cada lección recuerda una anterior y dice para qué sirve después, con la escena en la mano', () => {
   for (const id of REHECHAS) {

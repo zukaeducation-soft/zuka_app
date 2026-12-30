@@ -228,7 +228,7 @@
         simHaz('nr-sg-acuesta', 'A esta recta se le borraron casi todos los números. Lleva la ficha al **−6**.',
           { v: { g: 1, f: 1, muda: 1 }, hasta: (c, v) => v.x === -6, sol: { x: -6 }, predice: { q: '¿A cuántas marcas del 3 queda?', ops: ['3', '6', '9'], bien: 2, porque: 'Del 3 al 0 hay 3 marcas y del 0 al −6, otras 6: son 9.' } }, 'Seis pasos a la izquierda del 0: ahí vive el $-6$.'),
         xpLazo('alg-0a', simHaz('nr-sg-lazo', 'Los enteros forman un **conjunto**. Agranda el lazo hasta encerrar todos los que van de **−5 a 5**.',
-          { hasta: (c, v) => v.k === 5, sol: { k: 5 }, predice: { q: '¿Cuántos elementos tendrá?', ops: ['10', '11', '5'], bien: 1, porque: 'Cinco negativos, cinco positivos y el 0, que también es entero.' } }, 'El 0 no es positivo ni negativo, pero **sí** es entero.'))],
+          { hasta: (c, v) => v.k === 5, sol: { k: 5 }, predice: { q: '¿Cuántos elementos tiene?', ops: ['10', '11', '5'], bien: 1, porque: 'Cinco negativos, cinco positivos y el 0, que también es entero.' } }, 'El 0 no es positivo ni negativo, pero **sí** es entero.'))],
       ['Quién es menor', ['sg-orden'],
         simMira('nr-sg-noches', 'En Upsala se anota el clima desde 1722. Compara dos noches: **−8** y **−3** grados.', {}, [
           ['La primera noche, el mercurio baja ocho marcas.', { a: -8 }, '$-8$'],
@@ -258,7 +258,7 @@
           ['Y si no se mueve, no recorre nada.', { x: 0 }, '$|0| = 0$'],
         ], 'Valor absoluto: **distancia al 0**. Lo comparten un número y su opuesto.'),
         simHaz('nr-sg-trineo', 'El trineo está en **3**. Llévalo al lado **izquierdo**, un paso más lejos del campamento que ahora.',
-          { v: { x: 3 }, hasta: (c, v) => v.x === -4, sol: { x: -4 }, predice: { q: '¿En qué número quedará?', ops: ['2', '−2', '−4'], bien: 2, porque: '|3| = 3 y |−4| = 4. Está más lejos del 0, aunque −4 es menor que 3.' } }, '$-4 < 3$, pero $|{-4}| > |3|$: menor no es lo mismo que más cerca.')],
+          { v: { x: 3 }, hasta: (c, v) => v.x === -4, sol: { x: -4 }, predice: { q: '¿En qué número queda?', ops: ['2', '−2', '−4'], bien: 2, porque: '|3| = 3 y |−4| = 4. Está más lejos del 0, aunque −4 es menor que 3.' } }, '$-4 < 3$, pero $|{-4}| > |3|$: menor no es lo mismo que más cerca.')],
       ['La distancia', ['sg-pasos-entre', 'dos-radares'],
         simMira('nr-sg-trineo', '¿Y la distancia entre dos lugares que **no** son el campamento? También se cuenta en pasos.', { a: -4, x: -4, b: 3, modo: 'dist' }, [
           ['El trineo está en −4 y quiere llegar a la bandera, en 3.', {}],
@@ -268,7 +268,7 @@
           ['Ahí se restan: ocho menos dos son seis pasos.', { x: -2 }, '$8 - 2 = 6$'],
         ], 'Lados distintos del 0: se **suman** las distancias. Mismo lado: se **restan**.'),
         xpLazo('ari-operar-2', simHaz('nr-sg-trineo', 'El trineo está en **−5** y la bandera, en **4**. Llévalo hasta ella.',
-          { v: { a: -5, x: -5, b: 4, modo: 'dist' }, hasta: (c, v) => v.x === 4, sol: { x: 4 }, predice: { q: '¿Cuántos pasos dará?', ops: ['1', '9', '8'], bien: 1, porque: 'Cinco hasta el 0 y cuatro más: 5 + 4 = 9. Restar valdría en el mismo lado.' } }, 'El 0 parte el camino en dos tramos que se **suman**.')),
+          { v: { a: -5, x: -5, b: 4, modo: 'dist' }, hasta: (c, v) => v.x === 4, sol: { x: 4 }, predice: { q: '¿Cuántos pasos da?', ops: ['1', '9', '8'], bien: 1, porque: 'Cinco hasta el 0 y cuatro más: 5 + 4 = 9. Restar valdría en el mismo lado.' } }, 'El 0 parte el camino en dos tramos que se **suman**.')),
         simMira('nr-sg-vigias', 'Hay niebla. Dos vigías oyen el trineo y saben **a qué distancia** está, pero no de qué lado.', { c: 3, d: 4, e: -3, h: 2, tr: 0 }, [
           ['La iglesia está en el 3 y oye el trineo a 4 pasos.', {}],
           ['Puede estar a la izquierda o a la derecha: en −1 o en 7.', { r1: 1 }, '$-1 \\quad \\text{o} \\quad 7$'],
@@ -424,9 +424,9 @@
           ['Quitamos las dos parejas y quedan cuatro rojas.', { q: 2 }, '$6 + (-2) = 4$'],
         ], 'Mismo signo: se **juntan**. Signos distintos: se **anulan** por parejas.'),
         simHaz('nr-sg-varillas', 'Suma **2 + (−7)**. Arrastra por la mesa para anular **parejas** hasta que quede un solo color.',
-          { v: { r: 2, n: 7 }, mueve: ['q'], hasta: (c, v) => v.q === 2, sol: { q: 2 }, predice: { q: '¿Qué va a quedar?', ops: ['9 negras', '5 negras', '5 rojas'], bien: 1, porque: 'Se van dos parejas. Había más negras: sobran 7 − 2 = 5 negras.' } }, 'Se restan las cantidades y gana el signo de la **más grande**: $-5$.'),
+          { v: { r: 2, n: 7 }, mueve: ['q'], hasta: (c, v) => v.q === 2, sol: { q: 2 }, predice: { q: '¿Qué queda?', ops: ['9 negras', '5 negras', '5 rojas'], bien: 1, porque: 'Se van dos parejas. Había más negras: sobran 7 − 2 = 5 negras.' } }, 'Se restan las cantidades y gana el signo de la **más grande**: $-5$.'),
         simHaz('nr-sg-diez', 'Sobre la mesa hay **10** varillas. Cambia colores hasta que todas juntas valgan **−4**.',
-          { hasta: c => c.t === -4, sol: { k: 3 }, predice: { q: '¿Cuántas serán rojas?', ops: ['6', '4', '3'], bien: 2, porque: 'Con 3 rojas y 7 negras se anulan 3 parejas y sobran 4 negras.' } }, 'Tres parejas valen cero: se pueden poner o quitar sin cambiar la cuenta.')],
+          { hasta: c => c.t === -4, sol: { k: 3 }, predice: { q: '¿Cuántas son rojas?', ops: ['6', '4', '3'], bien: 2, porque: 'Con 3 rojas y 7 negras se anulan 3 parejas y sobran 4 negras.' } }, 'Tres parejas valen cero: se pueden poner o quitar sin cambiar la cuenta.')],
       ['Caminar', ['termometro-cambio'],
         simMira('nr-sg-feria', 'La misma suma se puede **caminar** en la recta. El signo dice hacia dónde.', { a: -6, x: -6 }, [
           ['El mercader empieza en −6: debe seis monedas.', {}, '$-6$'],
@@ -455,7 +455,7 @@
           ['Quitamos las cuatro negras. Quedan seis rojas.', { n: 0 }, '$2 - (-4) = 2 + 4 = 6$'],
         ], 'Restar un número es **sumar su opuesto**.'),
         simHaz('nr-sg-varillas', 'Calcula **3 − (−5)**. Ya pusimos cinco parejas: la mesa vale 3. **Saca las cinco negras.**',
-          { v: { r: 8, n: 5, modo: 'resta', a: 3 }, mueve: ['n'], hasta: (c, v) => v.n === 0, sol: { n: 0 }, predice: { q: '¿Cuánto valdrá la mesa?', ops: ['−2', '8', '2'], bien: 1, porque: 'Al irse las negras quedan las 8 rojas: 3 − (−5) = 3 + 5 = 8.' } }, 'Quitar cinco negras dejó lo mismo que poner cinco rojas.'),
+          { v: { r: 8, n: 5, modo: 'resta', a: 3 }, mueve: ['n'], hasta: (c, v) => v.n === 0, sol: { n: 0 }, predice: { q: '¿Cuánto vale la mesa?', ops: ['−2', '8', '2'], bien: 1, porque: 'Al irse las negras quedan las 8 rojas: 3 − (−5) = 3 + 5 = 8.' } }, 'Quitar cinco negras dejó lo mismo que poner cinco rojas.'),
         simMira('nr-sg-feria', 'En la recta, restar es **dar la vuelta** antes de caminar.', { a: 5, x: 5, modo: 'resta' }, [
           ['Desde 5, restar 9 son nueve pasos a la izquierda.', { x: -4 }, '$5 - 9 = -4$'],
           ['Ahora sale de −3 y resta −5.', { a: -3, x: -3 }, '$-3 - (-5)$'],
@@ -654,7 +654,7 @@
           ['El orden no importa: 4 por 3 es 12, y hay un solo menos.', {}, '$(-4) \\cdot 3 = -12$'],
         ], 'Positivo por negativo da **negativo**.'),
         simHaz('nr-sg-pozo', 'Ahora cada vuelta baja **3 metros**. Baja el balde hasta completar **6 vueltas**.',
-          { hasta: (c, v) => v.n === 6, sol: { n: 6 }, predice: { q: '¿Dónde quedará?', ops: ['En 18', 'En 3', 'En −18'], bien: 2, porque: 'Seis bajadas de 3: 6 · (−3) = −18. Sumar 6 y −3 es otra cuenta.' } }, 'Seis veces −3 es $-18$.'),
+          { hasta: (c, v) => v.n === 6, sol: { n: 6 }, predice: { q: '¿Dónde queda?', ops: ['En 18', 'En 3', 'En −18'], bien: 2, porque: 'Seis bajadas de 3: 6 · (−3) = −18. Sumar 6 y −3 es otra cuenta.' } }, 'Seis veces −3 es $-18$.'),
         simMira('nr-sg-tabla', '¿Y si los **dos** números son negativos? Mira la tabla del −5, renglón por renglón.', { k: 3, b: 5, w: 1 }, [
           ['Tres veces −5 es −15.', {}, '$3 \\cdot (-5) = -15$'],
           ['Al bajar un renglón, el resultado sube 5: −10, −5…', { k: 1 }, '$-15 \\to -10 \\to -5$'],
@@ -663,7 +663,7 @@
           ['Y sigue: 10, 15. Todos positivos.', { k: -3 }, '$(-3) \\cdot (-5) = 15$'],
         ], 'Negativo por negativo da **positivo**: es lo único que respeta el patrón.'),
         simHaz('nr-sg-tabla', 'Esta es la tabla del **−4**. Baja por los renglones hasta **−3 · (−4)**.',
-          { hasta: (c, v) => v.k === -3, sol: { k: -3 }, predice: { q: '¿Cuánto dará?', ops: ['−12', '12', '−7'], bien: 1, porque: 'De 0 en adelante sigue subiendo de 4 en 4: 4, 8 y 12.' } }, 'De $-12$ a $12$, siempre subiendo de 4 en 4.')],
+          { hasta: (c, v) => v.k === -3, sol: { k: -3 }, predice: { q: '¿Cuánto da?', ops: ['−12', '12', '−7'], bien: 1, porque: 'De 0 en adelante sigue subiendo de 4 en 4: 4, 8 y 12.' } }, 'De $-12$ a $12$, siempre subiendo de 4 en 4.')],
       ['La película al revés', ['sg-pelicula', 'taller-saltos'],
         simMira('nr-sg-escalera', 'La misma regla se ve en una película. Un obrero **baja** 2 peldaños por segundo: **−2**.', {}, [
           ['En el segundo 0 pasa por la ventana. Ese es el 0.', {}, '$0$'],
@@ -682,7 +682,7 @@
           ['Tres: negativo otra vez. El tamaño nunca cambió.', { k: 3 }, '$-32$'],
         ], 'Número **par** de menos: positivo. **Impar**: negativo.'),
         xpLazo('ari-signos-1', simHaz('nr-sg-aguja', 'Pon signo menos a los **cinco** factores. Es como sacar el **opuesto** cinco veces.',
-          { v: { k: 1 }, hasta: (c, v) => v.k === 5, sol: { k: 5 }, predice: { q: '¿De qué signo será?', ops: ['Positivo', 'Negativo', 'Vale cero'], bien: 1, porque: 'Cinco es impar: dos parejas se cancelan y queda un menos suelto.' } }, 'Junta los menos **por parejas**: cada pareja desaparece.')),
+          { v: { k: 1 }, hasta: (c, v) => v.k === 5, sol: { k: 5 }, predice: { q: '¿De qué signo es?', ops: ['Positivo', 'Negativo', 'Vale cero'], bien: 1, porque: 'Cinco es impar: dos parejas se cancelan y queda un menos suelto.' } }, 'Junta los menos **por parejas**: cada pareja desaparece.')),
         xpHaz('signos', 'Pon exactamente **dos** signos menos y mira el signo del producto.', { factores: [4, 1, 6], menos: 2, pista: 'Toca dos de los tres números; cada toque cambia su signo.' }, 'No importa **cuáles** lleven el menos, sino **cuántos**.')],
       ['Dividir', ['sg-reparte'],
         simMira('nr-sg-escalera', 'Dividir es buscar **el factor que falta**. El obrero baja 2 por segundo. ¿Cuándo pasa por cada peldaño?', {}, [
@@ -721,7 +721,7 @@
     error: simHaz('nr-sg-dos', 'Error común: usar la regla del producto en una **suma**. Mueve **b** hasta que **−2 + b** valga **−6**.',
       { hasta: (c, v) => v.b === -4, sol: { b: -4 }, predice: { q: 'Con ese mismo b, ¿cuánto da −2 · b?', ops: ['−8', '8', '−6'], bien: 1, porque: 'b es −4. La suma junta deudas y da −6; el producto voltea: 8.' } }, '«Menos por menos es más» solo sirve para **multiplicar y dividir**.'),
     problema: simHaz('nr-sg-nevado', 'En la cima de un nevado hay **−4** grados. Por cada kilómetro que subes, la temperatura cambia unos **−6**. Baja **3 kilómetros**.',
-      { hasta: (c, v) => v.k === -3, sol: { k: -3 }, predice: { q: '¿Qué temperatura habrá?', ops: ['−22', '14', '30'], bien: 1, porque: 'Bajar es −3: (−6) · (−3) = 18, y −4 + 18 = 14. El producto va antes.' } }, 'Se enfría al subir, así que al bajar **se calienta**: $-4 + 18 = 14$.'),
+      { hasta: (c, v) => v.k === -3, sol: { k: -3 }, predice: { q: '¿Qué temperatura hay?', ops: ['−22', '14', '30'], bien: 1, porque: 'Bajar es −3: (−6) · (−3) = 18, y −4 + 18 = 14. El producto va antes.' } }, 'Se enfría al subir, así que al bajar **se calienta**: $-4 + 18 = 14$.'),
     final: simMira('nr-sg-cine', 'De vuelta a **Lyon**. Ahora el muro que se levanta tiene su cuenta.', { a: 1, g: 720, s: 1 }, [
       ['El muro cae: eso es negativo.', {}, '$-$'],
       ['La manivela va hacia atrás: otro negativo.', { s: -1, g: 540 }, '$(-) \\cdot (-)$'],

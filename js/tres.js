@@ -159,7 +159,7 @@ const TRES = (() => {
     }
     // Cada etiqueta va sobre su punto, pero sin salirse del cuadro ni montarse en otra: si choca, baja o sube lo justo.
     function pintaEtqs() {
-      const w = capa.clientWidth, h = capa.clientHeight, puestas = [];
+      const w = capa.clientWidth, h = capa.clientHeight, puestas = T.tapado ? T.tapado(w, h) : [];   // `T.tapado`: cajas { x, y, w, h } que otro botón ocupa
       const lista = [];
       for (const e of etqs) {
         e.rect = null;
@@ -317,6 +317,7 @@ const TRES = (() => {
     // Con teclado: cada pieza tocable tiene un botón (invisible hasta recibir el foco) con el nombre de su etiqueta.
     const teclas = raiz.querySelector('.tres-teclas');
     const nombreDe = o => {
+      if (o.userData?.nombre) return o.userData.nombre;
       for (const e of etqs) for (let p = e.obj; p; p = p.parent) if (p === o) return e.el.textContent.trim();
       for (const e of etqs) if (e.obj) for (let p = o; p; p = p.parent) if (p === e.obj) return e.el.textContent.trim();
       return '';
@@ -370,7 +371,7 @@ const TRES = (() => {
     const toLocal = e => { const r = lienzo.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); };
     function golpe(mapa) {
       ray.setFromCamera(pt, camera);
-      const objs = [...mapa.keys()].filter(o => o.visible);
+      const objs = [...mapa.keys()].filter(o => seVe(o));
       const hit = ray.intersectObjects(objs, true)[0];
       if (!hit) return null;
       let o = hit.object; while (o && !mapa.has(o)) o = o.parent;

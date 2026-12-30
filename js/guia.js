@@ -1944,6 +1944,7 @@ const GUIDE_ARMAZON = {
   figura: [['drag', 'Arrastra el punto que brilla: la figura cambia con él. Al comprobar verás si cumple.', { tile: 'punto', slot: 'figura' }]],
   rotula: [['drag', 'Arrastra cada ficha al lugar de la figura que le toca.', { tile: 'ficha', slot: 'lugar' }]],
   tiros: [['slide', 'Estira hasta el valor que crees y suelta.', { label: 'valor' }]],
+  probar: [['slide', 'Pon la perilla en el valor que crees y toca «Probar».', { label: 'valor' }]],   // Aritmética: no sale al soltar
   marca: [['tap', 'Toca los que cumplen; otro toque los quita.', { items: ['A', 'B', 'C'], pick: [1] }]],
 };
 const GUIDE_EUC = {

@@ -21,7 +21,7 @@ test('el carrito siempre está a la mano: un botón arriba con la cantidad y el 
   assert.ok(b.includes('class="td-carritob$' + '{n ?')); assert.match(b, /data-carrito/); assert.match(b, /aria-expanded=/);
   assert.match(b, /TD_CARRITO/); assert.match(b, /class="td-n"/); assert.match(b, /cop\(k\.subtotal\)/);
   assert.match(b, /Tu carrito está vacío/, 'vacío también se puede enfocar y dice que está vacío');
-  assert.match(fn('tiendaPinta'), /<header class="td-head"><h1 tabindex="-1">Tienda<\/h1><span class="td-carritohueco">\$\{tiendaCarritoBtn\(\)\}<\/span><\/header>/);
+  assert.match(fn('tiendaPinta'), /<header class="td-head"><h1 tabindex="-1">Explorar<\/h1><span class="td-carritohueco">\$\{tiendaCarritoBtn\(\)\}<\/span><\/header>/);
   assert.match(fn('tiendaRefresca'), /\.td-carritohueco[^\n]*tiendaCarritoBtn\(\)/, 'se actualiza al añadir sin redibujar la página');
   assert.match(fn('tiendaVuela'), /\.td-carritob/, 'lo añadido vuela al carrito de arriba');
 });

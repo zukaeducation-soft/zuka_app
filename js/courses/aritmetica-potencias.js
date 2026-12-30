@@ -131,7 +131,7 @@
     x('pt-junta-cuadrados', 'Hay un cuadrado de **36** baldosas y otro de **64**. Con todas juntas se arma un solo cuadrado. Mueve su **lado**.', { a: 6, b: 8, max: 15 },
       '$36 + 64 = 100$ baldosas y $10^2 = 100$: el lado es 10. No es $6 + 8 = 14$, porque $\\sqrt{36 + 64}$ no es $\\sqrt{36} + \\sqrt{64}$.',
       'Primero junta las baldosas y después busca el lado del cuadrado que forman. No sumes los lados de los dos cuadrados.'),
-    x('pt-tiro-raiz', 'Estira hasta el **lado** justo y suelta: la escena arma el tapete o el cubo. Puedes fallar **una** vez.', { tiros: [
+    x('pt-tiro-raiz', 'Estira hasta el **lado** justo y toca **Probar**: la escena arma el tapete o el cubo. Puedes fallar **una** vez.', { tiros: [
       { q: 'Un tapete cuadrado tiene **121** cuadritos. ¿Cuántos van por lado?', n: 121, i: 2, c: '\\sqrt{121} = 11' },
       { q: 'Un cubo se armó con **216** cubitos. ¿Cuántos van por arista?', n: 216, i: 3, c: '\\sqrt[3]{216} = 6' },
       { q: 'Un piso cuadrado usa **324** baldosas. ¿Cuántas van por lado?', n: 324, i: 2, c: '\\sqrt{324} = 18' }] },

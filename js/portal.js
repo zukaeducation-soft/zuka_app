@@ -1,5 +1,5 @@
 // El portal de la institución dentro de la app (spec 2026-11-25-portal-en-la-app): es una sección más del menú («Portal»). Se abre en un
-// marco propio, a pantalla completa, que trae el mismo menú con sus opciones; desde él se vuelve a Inicio, Mis cursos o Tú sin recargar.
+// marco propio, a pantalla completa, que trae el mismo menú con sus opciones; desde él se vuelve a Aprender o a Tú sin recargar.
 // También recorta, para un docente responsable, los componentes del Preicfes que no dirige.
 const enEquipo = () => Cuenta.inst.equipo || [];
 const portalPuede = () => !!Cuenta.user && ((Cuenta.perfil || {}).rol === 'gestor' || enEquipo().length > 0);
@@ -21,11 +21,13 @@ function portalRecorta(cs = portalMios(), c = COURSES.find(x => x.id === 'preicf
   c.units = cs ? c.entero.units.filter(u => cs.includes(u.block)) : c.entero.units;
   if (typeof openWorld !== 'undefined') { openWorld = null; openBlock = null; }
   if (typeof gymFocus !== 'undefined') gymFocus = null;
+  if (typeof prSub !== 'undefined') prSub = null;
 }
 function portalMarca() {
   const b = document.querySelector('#tabbar [data-tab="portal"]'); if (b) b.hidden = !portalPuede();
   // Gestor: un solo panel. El «Inicio» de la app se esconde y el del panel toma su nombre (el docente no cambia).
   const unico = typeof panelGestor === 'function' && panelGestor(), ini = document.querySelector('#tabbar [data-tab="home"]'); if (ini) ini.hidden = unico;
+  const cu = document.querySelector('#tabbar [data-tab="cursos"]'); if (cu) cu.hidden = !unico;   // su «Aprender»: los cursos como los ve un estudiante
   document.body.classList.toggle('gestor-unico', !!unico);   // su «Inicio» (el panel) va de primero en el menú
   const rot = b && [...b.childNodes].filter(n => n.nodeType === 3).pop(); if (rot) rot.nodeValue = unico ? 'Inicio' : 'Portal';
   portalRecorta();
@@ -53,7 +55,7 @@ function renderPortal() {
 }
 // Lo que el portal le pide a la app (mismo origen).
 if (typeof window !== 'undefined') {
-  window.zukaIr = t => { if (!['home', 'cursos', 'profile'].includes(t)) return; profileSub = null; go(t); document.querySelector(`#tabbar [data-tab="${t}"]`)?.focus({ preventScroll: true }); };
+  window.zukaIr = t => { if (!['home', 'cursos', 'practicar', 'profile'].includes(t)) return; profileSub = null; go(t); document.querySelector(`#tabbar [data-tab="${t}"]`)?.focus({ preventScroll: true }); };
   window.zukaListo = () => { const f = document.querySelector('#portal'); if (!f) return; f.dataset.listo = '1'; if (tab === 'portal') { view.innerHTML = ''; portalVe(true); f.focus(); } else f.hidden = true; };
   window.zukaFalla = portalFalla;
   try { localStorage.setItem('zuka-portal', '1'); } catch (e) { /* el portal se queda en su página */ }   // esta app ya lo trae dentro

@@ -49,7 +49,7 @@
     x('cj-sin-repetir', 'El letrero de la tienda dice **COCADA**. L es el conjunto de sus letras. Mueve la perilla hasta $n(L)$, su número de elementos.', { w: 'COCADA', nombre: 'L', max: 8 },
       'COCADA tiene 6 letras, pero la c y la a se repiten: $L = \\{c, o, a, d\\}$ y $n(L) = 4$.',
       'Recorre el letrero y anota cada letra la primera vez que aparece; si ya la anotaste, no cuenta otra vez.'),
-    x('cj-tiro-cardinal', 'Estira hasta el **cardinal** de cada conjunto y suelta: las bolitas caen en la membrana. Puedes fallar **una** vez.', { tiros: [
+    x('cj-tiro-cardinal', 'Estira hasta el **cardinal** de cada conjunto y toca **Probar**: las bolitas caen en la membrana. Puedes fallar **una** vez.', { tiros: [
       { q: 'Las letras de la palabra ARRACACHA', ver: 'ARRACACHA', nombre: 'A', els: ['a', 'r', 'c', 'h'], tot: 9 },
       { q: 'Las vocales de la palabra MURCIÉLAGO', ver: 'MURCIÉLAGO', nombre: 'V', els: ['u', 'i', 'e', 'a', 'o'], tot: 10 },
       { q: '$P = \\{x : x \\text{ es par},\\ 3 < x < 15\\}$', ver: 'pares entre 3 y 15', nombre: 'P', els: ['4', '6', '8', '10', '12', '14'], tot: -1 }] },
@@ -103,7 +103,7 @@
       A: ['4', '8', '12', '16'], B: ['1', '3', '5', '7', '9'], na: 'Vale', nb: 'Tomás', k0: 2, por: 'Ningún día está en las dos listas: los de Vale son pares y los de Tomás, impares.' },
       'Ningún día está en las dos listas: $A \\cap B = \\varnothing$. Cuando no comparten nada, los conjuntos son disjuntos y sus círculos no se tocan.',
       'Toma cada día de Vale y búscalo en la lista de Tomás. Fíjate si son pares o impares.'),
-    x('cj-tiro-partes', 'Estira hasta el número de **subconjuntos** y suelta. Puedes fallar **una** vez.', { tiros: [
+    x('cj-tiro-partes', 'Estira hasta el número de **subconjuntos** y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: 'Subconjuntos de $\\{a, b, c\\}$', ver: '{a, b, c}', n: 3 },
       { q: 'Combinaciones de 4 salsas, cada una va o no va', ver: '4 salsas', n: 4 },
       { q: 'Subconjuntos del conjunto de las vocales', ver: '{a, e, i, o, u}', n: 5 }] },
@@ -154,7 +154,7 @@
       trampas: { '0:28': 'Esos son todos los de pan: incluye a los que también compran leche.', '3:22': 'Esos son los que no compran pan; algunos sí compran leche.' }, ok: 'Cada cliente quedó contado una vez.' },
       'Centro: 9. Solo pan: $28 - 9 = 19$. Solo leche: $19 - 9 = 10$. Ninguno: $50 - (19 + 9 + 10) = 12$.',
       'Llena primero el cruce; después réstalo a cada total. Lo que falte para 50 no compró ninguna de las dos cosas.'),
-    x('cj-tiro-union', 'Estira hasta el número que pide cada encuesta y suelta. Puedes fallar **una** vez.', { tiros: [
+    x('cj-tiro-union', 'Estira hasta el número que pide cada encuesta y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: '15 tienen perro, 12 gato y 5 las dos mascotas. ¿Cuántos tienen alguna?', na: 'perro', nb: 'gato', a: 15, b: 12, i: 5, pide: 'union' },
       { q: '18 leen cómics, 14 novelas y 7 las dos cosas. ¿Cuántos leen algo?', na: 'cómics', nb: 'novelas', a: 18, b: 14, i: 7, pide: 'union' },
       { q: '19 van a natación y 17 a ajedrez; en total son 30. ¿Cuántos van a las dos?', na: 'natación', nb: 'ajedrez', a: 19, b: 17, u: 30, pide: 'cruce' }] },

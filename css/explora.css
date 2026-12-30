@@ -13,7 +13,7 @@
 .xp-segs b { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--c-ink); transition: width .45s cubic-bezier(.2,.8,.2,1); }
 .xp-segs i.now { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 45%, transparent); }
 .xp-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.xp-cap { font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--mute); }
+.xp-cap { font: 600 max(13px, var(--lm))/1 var(--font); letter-spacing: 0; color: var(--mute); }
 .xp-ideas { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
   font-size: 13px; font-weight: 600; color: var(--c-ink); }
 .xp-ideas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
@@ -150,7 +150,7 @@
 /* ---- más vida (2026-11-23): sonido, estela, adornos por momento, texto palabra a palabra ---- */
 .xp-meta { gap: 6px; }
 .xp-meta .xp-cap { margin-right: auto; }
-.xp-ia { font-size: 12px; color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.xp-ia { font-size: max(12px, var(--lm)); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .xp-ia[hidden] { display: none; }
 .xp-snd { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); }
 .xp-snd svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -573,6 +573,8 @@
 .xg-dos-radares .xg-lona .xp-svg { touch-action: none; cursor: grab; }
 .xg .xp-nota.aviso { color: color-mix(in srgb, var(--gold) 60%, var(--ink)); }
 .xg-perillas { display: grid; gap: 10px; }
+.xg-per .xp-svg .xp-halo { animation-name: xg-halo; }   /* corto: con varias perillas no tapa el rótulo de la vecina */
+@keyframes xg-halo { from { transform: scale(1); opacity: .9; } to { transform: scale(1.18); opacity: 0; } }
 .xg-per .xb-rule { stroke: var(--mute); stroke-width: 1.5; stroke-linecap: round; }
 .xg-per .xb-tk { stroke: var(--mute); stroke-width: 1.2; }
 .xg-per .xb-tk.z { stroke: var(--ink); stroke-width: 2; }
@@ -2789,3 +2791,35 @@
 /* Lo que la lección usa de otra: una etiqueta encima del enunciado. */
 .xp-lazo { display: block; width: fit-content; margin: 0 0 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--c-ink); background: color-mix(in srgb, var(--c-ink) 12%, transparent); }
 @media (min-width: 1000px) { .xp-lazo { margin-inline: auto; } }
+
+/* ---- Mover, responder y «Comprobar» (Aritmética, spec 2026-12-30-aritmetica-mover-y-comprobar) ---- */
+.xp-idea.falla { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--card)); }
+.xp-idea.falla > span { color: var(--gold-ink); }
+/* El aviso usa todo el ancho y, desde el segundo fallo, «Ver cómo era» va en el renglón del rótulo: así cabe sin mover la escena. */
+.xp-idea.falla { grid-template-columns: 1fr auto; gap: 4px 10px; padding: 9px 14px; align-items: center; }
+.xp-idea.falla > p { grid-column: 1 / -1; grid-row: 2; font-size: 14px; line-height: 1.35; }
+.xp-step:has(.xp-idea.falla) { gap: 6px; }
+.xp-step:has(.xp-idea.falla) :is(.xp-nota, .xp-read) { min-height: 20px; }
+.xp-step:has(.xp-idea.falla) .xp-stage { gap: 6px; }
+.xp-stage:has(> .xs-esc + .xs-pre) { gap: 6px; }
+.xp-ver { justify-self: end; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font: 600 14px/1 var(--font); color: var(--ink); background: var(--card); }
+.xp-ver[hidden] { display: none; }
+.xs-esc + .xs-pre { gap: 6px; }
+.xs-esc + .xs-pre .xs-op:disabled:not(.on, .bien) { opacity: .5; }
+@media (min-width: 1000px) {   /* en computador, el aviso en un solo renglón: rótulo, texto y botón */
+  .xp-idea.falla { grid-template-columns: auto 1fr auto; column-gap: 14px; }
+  .xp-idea.falla > p { grid-column: 2; grid-row: 1; }
+}
+@media (max-height: 680px) { .explora .xp-idea:not(.show) { display: none; } }   /* pantalla baja: el recuadro ocupa su sitio solo cuando dice algo */
+/* El recorrido de una explicación: se arrastra para adelantar o devolver; una rayita por momento. */
+.xp-reco { -webkit-appearance: none; appearance: none; width: min(100%, 420px); height: 44px; margin: -14px 0; background: none; cursor: grab; touch-action: pan-y; --u: 0; }
+.xp-reco:active { cursor: grabbing; }
+.xp-reco::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background:
+  repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--n) - 2px), var(--bg) calc(100% / var(--n) - 2px) calc(100% / var(--n))),
+  linear-gradient(90deg, var(--c-ink) calc(var(--u) * 100%), var(--track) 0); }
+.xp-reco::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c-ink) calc(var(--u) * 100%), var(--track) 0); }
+.xp-reco::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; border: 3px solid var(--bg); background: var(--c-ink); box-shadow: 0 0 0 1px var(--c-ink); }
+.xp-reco::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--bg); background: var(--c-ink); box-shadow: 0 0 0 1px var(--c-ink); }
+.xp-reco:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; border-radius: 12px; }
+.xg-probar { justify-self: center; width: auto; min-width: 160px; min-height: 44px; padding-block: 8px; }
+.xg-probar[hidden] { display: none; }

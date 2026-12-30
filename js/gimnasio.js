@@ -190,7 +190,7 @@ function renderGym() {
 
   view.innerHTML = `<div class="gym${gymLx(c) ? ' lx' : ''}" style="${gymColors(c)}">
     <header class="gym-top">
-      <button class="world-back" data-back-course>${ICON.back}<span>Volver al curso</span></button>
+      <button class="world-back" data-back-pr>${ICON.back}<span>Practicar</span></button>
       <div class="gym-tit"><span class="gh-art">${GYM_3D}</span><div><h1>Gimnasio cerebral</h1><p>${esc(c.name)}${blockName ? ` · ${esc(blockName)}` : ''}</p></div></div>
       <div class="gh-stats"><span><b>${passed}<small>/${all.length}</small></b>superados</span><span><b><i class="gh-star">★</i>${stars}</b>estrellas</span></div>
     </header>
@@ -240,7 +240,7 @@ function renderGym() {
     pintaLista();
     if (anima && !quieto) { lev.classList.remove('sube'); void lev.offsetWidth; lev.classList.add('sube'); }
   };
-  $('[data-back-course]', view).onclick = () => go('learn');
+  $('[data-back-pr]', view).onclick = () => go('practicar');
   q('[data-ir]').onclick = () => actual && abre(actual.id);
   q('[data-dado]').onclick = () => { const ab = byLevel(gymFocus.lvl).filter(r => isOpen(r) && r.id !== actual?.id); if (ab.length) abre(ab[Math.floor(Math.random() * ab.length)].id); };
   G.querySelectorAll('[data-ver]').forEach(b => { b.onclick = () => { gymFocus.ver = b.dataset.ver; pintaLista(); }; });

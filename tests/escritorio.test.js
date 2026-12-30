@@ -39,7 +39,7 @@ test('menú de escritorio a la izquierda, con el logo y quien administra; el vid
   assert.match(css, /\.lesson\.clip-mode \{ --clipw: min\(calc\(\(calc\(100 \* var\(--dvh\)\) - 120px\) \* 9 \/ 16\), calc\(calc\(100 \* var\(--dvw\)\) - 760px\)\)/);
   assert.match(css, /#app \{[^}]*padding-left: var\(--side\)/);
   // «Administrar» es una opción más del menú, bajo Tienda, y solo del administrador; abajo, el perfil (2026-11-30)
-  assert.match(read('index.html'), /data-tab="tienda">Tienda<\/button>\s*<a class="tab-admin" data-admin href="admin\/" hidden>[\s\S]*?<button data-tab="profile">[\s\S]*?yo-ini[\s\S]*?yo-nom/);
+  assert.match(read('index.html'), /data-tab="tienda">Explorar<\/button>\s*<a class="tab-admin" data-admin href="admin\/" hidden>[\s\S]*?<button data-tab="profile">[\s\S]*?yo-ini[\s\S]*?yo-nom/);
   assert.match(app, /ad\.hidden = !cuentaEsAdmin\(\)/);
   assert.doesNotMatch(app, /tb-admin|tb-pie/);
   assert.match(css, /body #tabbar button\[data-tab="profile"\] \{ margin-top: auto;/, 'el perfil, abajo del menú');

@@ -13,8 +13,8 @@ test('el celular dibuja hasta los bordes con el fondo de la app', () => {
   assert.match(css, /#tabbar \{[^}]*padding-bottom: env\(safe-area-inset-bottom\)/);
   assert.match(css, /#topbar \{ padding: 6px 16px 4px; padding-top: max\(6px, env\(safe-area-inset-top\)\); \}/);
   // la barra del sistema toma el color del fondo de cada tema
-  assert.match(app, /t === 'dark' \? '#07080f' : '#f4f6fb'/);
-  assert.match(css, /:root\[data-theme="light"\] \{\s*--bg: #f4f6fb;/);
+  assert.match(app, /t === 'dark' \? '#0d1d33' : '#f2f5fa'/);
+  assert.match(css, /:root\[data-theme="light"\] \{\s*--bg: #f2f5fa;/);
 });
 
 test('arriba solo la racha y la experiencia, más grandes', () => {

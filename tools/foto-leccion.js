@@ -55,7 +55,15 @@ const srv = require('http').createServer((q, r) => { let u = decodeURIComponent(
       const f = await js(`window.__mira = false; XP.muestra.pausa = window.__pausa; return [...window.__fuera]`); if (f.length) mal.push(`paso ${i}: a mitad del cambio se salen ${f.join(', ')}`);
     } else {
       await js(`await __abre(${i})`); await foto(`${i} · ${p.tipo}`);
-      if (p.tipo !== 'cierre') { await js(`const p = EXPLORA['${id}'].pasos[${i}]; const m = XP_MEM['${id}']; await __abre(${i}); XP_MEM['${id}'].estados[${i}] = XP[p.tipo].sol(p); document.querySelectorAll('.lesson').forEach(e => e.remove()); const g = XP_MEM['${id}'].estados[${i}]; const v = window.__abre; await (async () => { const c = COURSES.find(q => q.units.some(u => u.lessons.some(l => l.id === '${id}'))), l = c.units.flatMap(u => u.lessons).find(q => q.id === '${id}'); XP_MEM['${id}'] = { memo: {}, estados: Object.assign([], { ${i}: g }), hechos: EXPLORA['${id}'].pasos.map((_, k) => k <= ${i}), i: ${i} }; startLesson(c, { ...l, more: [], ex: [l.ex.at(-1)] }); await new Promise(r => setTimeout(r, 900)); })();`); await foto(`${i} · resuelto`); }
+      // Con «Comprobar» (Aritmética): la escena en su lugar y una respuesta que no es, dos veces, para ver el aviso y «Ver cómo era».
+      if (await js(`return !!EXPLORA['${id}'].pasos[${i}].revisa`)) {
+        await js(`const p = EXPLORA['${id}'].pasos[${i}], s = XP[p.tipo].sol(p); const b = document.querySelector('.xp-next'), mal = p.predice && document.querySelectorAll('.xs-op')[(p.predice.bien + 1) % 3];
+          if (mal) { document.querySelectorAll('.lesson').forEach(e => e.remove()); const c = COURSES.find(q => q.units.some(u => u.lessons.some(l => l.id === '${id}'))), l = c.units.flatMap(u => u.lessons).find(q => q.id === '${id}');
+            XP_MEM['${id}'] = { memo: {}, estados: Object.assign([], { [${i}]: { ...s, pred: (p.predice.bien + 1) % 3 } }), hechos: EXPLORA['${id}'].pasos.map((_, k) => k < ${i}), i: ${i} }; startLesson(c, { ...l, more: [], ex: [l.ex.at(-1)] }); await new Promise(r => setTimeout(r, 1200)); }
+          const n = document.querySelector('.xp-next'); n.disabled = false; n.click(); n.click(); await new Promise(r => setTimeout(r, 500));`);
+        await foto(`${i} · falla`); const s = await js(`return __cabe()`); if (s > 6) mal.push(`paso ${i} con el aviso: no cabe en ${W} × ${H}, sobran ${s} px`);
+      }
+      if (p.tipo !== 'cierre') { await js(`const p = EXPLORA['${id}'].pasos[${i}]; const m = XP_MEM['${id}']; await __abre(${i}); XP_MEM['${id}'].estados[${i}] = { ...XP[p.tipo].sol(p), fin: true }; document.querySelectorAll('.lesson').forEach(e => e.remove()); const g = XP_MEM['${id}'].estados[${i}]; const v = window.__abre; await (async () => { const c = COURSES.find(q => q.units.some(u => u.lessons.some(l => l.id === '${id}'))), l = c.units.flatMap(u => u.lessons).find(q => q.id === '${id}'); XP_MEM['${id}'] = { memo: {}, estados: Object.assign([], { ${i}: g }), hechos: EXPLORA['${id}'].pasos.map((_, k) => k <= ${i}), i: ${i} }; startLesson(c, { ...l, more: [], ex: [l.ex.at(-1)] }); await new Promise(r => setTimeout(r, 900)); })();`); await foto(`${i} · resuelto`); }
     }
     const s = await js(`return __cabe()`); if (s > 6) mal.push(`paso ${i} (${p.tipo}): no cabe en ${W} × ${H}, sobran ${s} px`);
   }

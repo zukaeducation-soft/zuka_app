@@ -40,7 +40,7 @@ test('registrado y ubicado: saluda en el inicio, piensa donde acompaña, celebra
   assert.match(read('index.html'), /<script defer src="js\/mascota.js"><\/script>/);
   assert.match(require('./load').shell(), /'js\/mascota.js'/);
   const ini = read('js/inicio.js');
-  assert.match(ini, /mascotSVG\('cheer', 'm-hello'\) : mascotSVG\('hola', 'm-hello'\)/, 'saluda; con la meta cumplida, celebra');
+  assert.match(ini, /mascotSVG\(mine\.length \? 'cheer' : 'hola'\)/, 'saluda a quien empieza y celebra con quien terminó; si no, va la lámina de la lección');
   assert.match(ini, /class="m-empty">\$\{mascotSVG\('duda'\)\}/);
   const gym = read('js/gimnasio.js');
   assert.match(gym, /<span class="coach-av">\$\{mascotSVG\('think'\)\}<\/span>/);

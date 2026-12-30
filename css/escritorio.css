@@ -48,7 +48,7 @@
   #tabbar .yo-ini { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: var(--on-brand); font: 600 15px var(--display); }
   #tabbar button .yo-ini .i, #tabbar button.on .yo-ini .i { width: 22px; height: 22px; padding: 0; background: none; color: var(--on-brand) !important; }
   #tabbar .yo-txt { display: grid; min-width: 0; max-width: 100%; line-height: 1.25; }
-  #tabbar .yo-nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-size: 15px; font-weight: 600; } #tabbar .yo-txt small { color: var(--mute); font-size: 12.5px; }
+  #tabbar .yo-nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-size: 15px; font-weight: 600; } #tabbar .yo-txt small { color: var(--mute); font-size: max(12.5px, var(--lm)); }
 
   /* ---- contenido centrado ---- */
   #view { scrollbar-width: thin; }
@@ -76,8 +76,8 @@
   .gym-hero { grid-template: "esc txt" 1fr "esc niv" auto / minmax(0, 1.05fr) minmax(0, 1fr); }
   .gb-escena { grid-area: esc; height: auto; min-height: 380px; } .gb-lev.gb-win { width: 340px; } .gb-win .gb-barra { margin-bottom: -78px; } .gb-win .gb-mono { width: 150px; } .gb-lev { width: min(480px, 92%); bottom: 36px; } .gb-barra { margin-bottom: -108px; } .gb-mono { width: 214px; } .gb-piso { width: 270px; height: 26px; bottom: 24px; } .gb-luz { width: 560px; height: 520px; }
   .gym-today { grid-area: txt; align-content: center; justify-items: start; text-align: left; padding: 34px 36px 22px 8px; } .gym-today h2 { font-size: clamp(30px, calc(2.6 * var(--dvw)), 40px); } .gt-sub { font-size: 16.5px; }
-  .gym-levels { grid-area: niv; padding: 16px 28px 22px 0; border: 0; background: none; } .gd { width: 88px; height: 88px; } .gd-vuela { margin: -44px 0 0 -44px; } .gym-lv b { font-size: 16px; } .gym-lv small { font-size: 14px; }
-  .gym-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; } .gi-body b { font-size: 18px; } .gi-body > small:not(.gi-mundo) { font-size: 14px; }
+  .gym-levels { grid-area: niv; padding: 16px 28px 22px 0; border: 0; background: none; } .gd { width: 88px; height: 88px; } .gd-vuela { margin: -44px 0 0 -44px; } .gym-lv b { font-size: 16px; } .gym-lv small { font-size: max(14px, var(--lm)); }
+  .gym-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; } .gi-body b { font-size: 18px; } .gi-body > small:not(.gi-mundo) { font-size: max(14px, var(--lm)); }
   .gym-item { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .gi-art { height: auto; min-height: 0; aspect-ratio: 2 / 1; }
   .gym-banda { height: 128px; } .gym-run .lesson-body > .gym-intro { margin-inline: auto; min-height: 100%; align-content: center; }
   .gym-run .gym-cols { grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; } .gym-run .gym-problem { font-size: 19px; padding: 24px; } .gym-run .gym-intro h2 { font-size: 34px; }
@@ -94,7 +94,7 @@
 
   /* ---- dentro de un curso (spec 2026-11-24-escritorio-curso): a la izquierda la portada y por dónde se va; a la
      derecha los componentes, los mundos o las lecciones, en rejilla ---- */
-  .learn, .learn.has-fab { padding: 32px var(--gut) 120px; }
+  .learn { padding: 32px var(--gut) 120px; }
   .learn.cv, .learn.cv-world { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 40px; align-items: start; }
   .cv-side { display: grid; gap: 16px; position: sticky; top: 24px; min-width: 0; justify-items: start; }
   .cv-main { display: block; min-width: 0; }
@@ -114,16 +114,16 @@
   .comp-open { grid-template-columns: 84px minmax(0, 1fr) 32px; gap: 18px; padding: 12px 18px 12px 14px; }
   .comp-esc { height: 84px; } .comp-esc > .cart { width: 66px; height: 66px; bottom: 15px; } .comp-plato { width: 74px; height: 26px; }
   .comp-body b { font-size: 21px; }
-  .comp-desc { font-size: 14.5px; } .comp-next { font-size: 15px; } .comp-next small { font-size: 13.5px; }
+  .comp-desc { font-size: max(14.5px, var(--lm)); } .comp-next { font-size: 15px; } .comp-next small { font-size: max(13.5px, var(--lm)); }
   .comp-prog { max-width: 420px; }
   .comp-go { padding: 12px 18px 12px 20px; }
   .comp-mundos { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); align-content: start; gap: 4px 8px; padding: 14px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .comp-mundo { flex-direction: row; gap: 10px; padding: 6px 8px; text-align: left; }
   .cm-aro { width: 46px; height: 46px; }
-  .cm-t b { font-size: 13.5px; }
+  .cm-t b { font-size: max(13.5px, var(--lm)); }
   /* tarjeta angosta: los mundos van de a tres, con el nombre debajo (si no, la tarjeta queda larguísima) */
   .comp-card { container-type: inline-size; }
-  @container (max-width: 399px) { .comp-mundos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 4px; padding: 12px 8px; } .comp-mundo { flex-direction: column; gap: 6px; padding: 6px 2px; text-align: center; } .cm-t b { font-size: 12.5px; } }
+  @container (max-width: 399px) { .comp-mundos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 4px; padding: 12px 8px; } .comp-mundo { flex-direction: column; gap: 6px; padding: 6px 2px; text-align: center; } .cm-t b { font-size: max(12.5px, var(--lm)); } }
 
   /* mundos: tarjetas con su lámina completa; toda la tarjeta se toca */
   .world-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; margin: 0; padding: 0; }
@@ -142,7 +142,7 @@
   .wnode-wrap .start-bubble { position: static; grid-column: 2; grid-row: 2; margin: 14px 14px 0 0; transform: none; animation: none; }
   .wnode-wrap .start-bubble::after, .node-wrap .start-bubble::after { display: none; }
   .wnode-label { grid-column: 1; grid-row: 2; margin: 0; padding: 14px 16px 12px; max-width: none; text-align: left; background: none; font-size: 17px; font-weight: 600; }
-  .wnode-label small { margin-bottom: 4px; font-size: 11.5px; }
+  .wnode-label small { margin-bottom: 4px; font-size: max(11.5px, var(--lm)); }
   .wnode-wrap > .mini-bar { grid-column: 1 / -1; grid-row: 3; display: block; margin: 0 16px 16px; }
 
   /* un mundo: su lámina y su resumen a la izquierda; las lecciones en filas */
@@ -152,7 +152,7 @@
   .cv-world .world-card { grid-column: 1; grid-row: 2; border-radius: 24px; }
   .cv-world .world-body { padding: 18px 20px 20px; }
   .cv-world .world-body h2 { font-size: 26px; }
-  .cv-world .world-body p { font-size: 14.5px; margin-top: 6px; }
+  .cv-world .world-body p { font-size: max(14.5px, var(--lm)); margin-top: 6px; }
   .cv-world > .world-summary, .cv-world > .world-next { grid-column: 1; margin-top: 14px; }
   .cv-world .path { grid-column: 2; grid-row: 2 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; padding: 0; }
   .node-wrap { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 18px; height: auto; min-height: 112px; padding: 18px 20px 22px; transform: none; border-radius: 20px; border: 1px solid var(--line); background: var(--card); transition: border-color .2s; }
@@ -165,11 +165,10 @@
   .node.current::after { display: none; }
   .node-wrap { cursor: pointer; }
   .node-label { grid-column: 2; grid-row: 1; margin: 0; padding: 0; max-width: none; text-align: left; background: none; font-size: 17px; font-weight: 600; color: var(--ink); }
-  .node-label small { margin-bottom: 3px; font-size: 11.5px; }
-  .cv-meta { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--mute); }
+  .node-label small { margin-bottom: 3px; font-size: max(11.5px, var(--lm)); }
+  .cv-meta { display: block; margin-top: 4px; font-size: max(13.5px, var(--lm)); font-weight: 500; color: var(--mute); }
   .node-wrap .start-bubble { position: static; grid-column: 3; grid-row: 1; transform: none; animation: none; }
   .node-wrap:last-child:nth-of-type(odd) { grid-column: 1 / -1; }   /* la última sola llena su fila */
-  .gym-fab { right: max(24px, calc(var(--gut) - 96px)); bottom: 32px; }
 
   /* ---- Clips: el video vertical en el centro ---- */
   body[data-tab=clips] #view { background: #000; }
@@ -262,17 +261,17 @@
   .ls-course { display: flex; align-items: center; gap: 12px; }
   .ls-course .cart { flex: none; }
   .ls-course span { display: grid; font-weight: 600; font-size: 15px; }
-  .ls-course small { color: var(--mute); font-weight: 400; font-size: 13.5px; }
+  .ls-course small { color: var(--mute); font-weight: 400; font-size: max(13.5px, var(--lm)); }
   .ls-side h2 { font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.15; }
-  .ls-meta { color: var(--c-ink, var(--brand)); font-weight: 600; font-size: 14px; }
+  .ls-meta { color: var(--c-ink, var(--brand)); font-weight: 600; font-size: max(14px, var(--lm)); }
   .ls-note { color: var(--mute); font-size: 15px; line-height: 1.5; }
-  .ls-keys { list-style: none; padding: 14px 0 0; margin: 4px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; color: var(--mute); font-size: 13.5px; }
-  .ls-keys kbd { display: inline-block; min-width: 26px; margin-right: 8px; padding: 2px 7px; border-radius: 7px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--card); color: var(--ink); font: 600 12px var(--font); text-align: center; }
-  .ls-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--mute); }
+  .ls-keys { list-style: none; padding: 14px 0 0; margin: 4px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; color: var(--mute); font-size: max(13.5px, var(--lm)); }
+  .ls-keys kbd { display: inline-block; min-width: 26px; margin-right: 8px; padding: 2px 7px; border-radius: 7px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--card); color: var(--ink); font: 600 max(12px, var(--lm)) var(--font); text-align: center; }
+  .ls-eyebrow { font-size: max(13px, var(--lm)); font-weight: 600; letter-spacing: 0; color: var(--mute); }
   .ls-path { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
   .ls-path li { position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: 15px; color: var(--mute); }
   .ls-path li + li::before { content: ''; position: absolute; left: 14px; top: -9px; height: 18px; width: 2px; background: var(--line); }
-  .ls-path i { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid var(--line); font-style: normal; font-size: 11px; background: var(--bg); }
+  .ls-path i { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid var(--line); font-style: normal; font-size: max(11px, var(--lm)); background: var(--bg); }
   .ls-path .done { color: var(--ink); }
   .ls-path .done i { background: color-mix(in srgb, var(--c) 22%, var(--bg)); border-color: var(--c); color: var(--ink); }
   .ls-path .now { color: var(--ink); font-weight: 600; }
@@ -286,10 +285,10 @@
   #topbar, body:not([data-tab=learn]):not([data-tab=gym]) #topbar, body[data-tab=clips] #topbar { padding: 18px 10px 14px; }
   .tb-logo-d { align-self: center; padding: 4px; width: 46px; overflow: hidden; justify-content: flex-start; }
   #tabbar, body[data-tab=clips] #tabbar { padding: 0 10px 12px; }
-  #tabbar button, body[data-tab=clips] #tabbar button { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 2px; font-size: 12.5px; }
-  #tabbar .tab-admin:not([hidden]) { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 2px; font-size: 12.5px; }
+  #tabbar button, body[data-tab=clips] #tabbar button { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 2px; font-size: max(12.5px, var(--lm)); }
+  #tabbar .tab-admin:not([hidden]) { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 2px; font-size: max(12.5px, var(--lm)); }
   body #tabbar button[data-tab="profile"] { gap: 4px; padding: 8px 4px; text-align: center; }
-  #tabbar .yo-txt small { display: none; } #tabbar .yo-nom { font-size: 12px; }
+  #tabbar .yo-txt small { display: none; } #tabbar .yo-nom { font-size: max(12px, var(--lm)); }
 }
 @media (min-width: 1000px) and (max-height: 528px) {
   :root { --barra: 48px; }
@@ -297,7 +296,7 @@
   #tabbar button, body[data-tab=clips] #tabbar button { padding-block: 8px; }
   #tabbar .tab-admin:not([hidden]) { padding-block: 8px; }
   #tabbar, body[data-tab=clips] #tabbar { padding-bottom: 8px; }
-  body #tabbar button[data-tab="profile"] { padding-block: 5px; } #tabbar .yo-ini { width: 30px; height: 30px; font-size: 12.5px; }
+  body #tabbar button[data-tab="profile"] { padding-block: 5px; } #tabbar .yo-ini { width: 30px; height: 30px; font-size: max(12.5px, var(--lm)); }
 }
 @media (min-width: 1000px) and (max-width: 1199px) {
   .learn.cv, .learn.cv-world { grid-template-columns: 300px minmax(0, 1fr); gap: 0 28px; }
@@ -345,27 +344,27 @@
   .explora .xp-chip:not(:disabled):hover, .explora .xp-op:hover, .explora .xp-f:hover { border-color: var(--c-ink); }
   .explora .xp-built { width: 100%; max-width: 780px; margin-inline: auto; grid-template-columns: 1fr 1fr; }
   .explora .xp-built li { font-size: 15.5px; }
-  .explora > .xp-video { grid-area: riel; align-self: end; justify-self: start; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 14px; }
+  .explora > .xp-video { grid-area: riel; align-self: end; justify-self: start; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: max(14px, var(--lm)); }
   .explora > .xp-video:hover { color: var(--ink); border-color: var(--c-ink); }
   .explora:has(.xp-video:not([hidden])) .xp-foot { padding-bottom: 22px; }
   .explora:has(.xp-video:not([hidden])) .xp-riel { padding-bottom: 60px; }
   .xp-riel { grid-area: riel; min-height: 0; display: flex; flex-direction: column; gap: 24px; padding-top: 18px; }
-  .xr-curso { font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--c-ink); }
+  .xr-curso { font: 600 max(13px, var(--lm))/1 var(--font); letter-spacing: 0; color: var(--c-ink); }
   .xp-riel h2 { margin-top: 10px; font: 500 27px/1.15 var(--display); text-wrap: balance; }
   .xr-caps { list-style: none; flex: 0 1 auto; min-height: 0; overflow: auto; scrollbar-width: none; display: grid; gap: 2px; margin: 0; padding: 0; }
   .xr-caps li { position: relative; }
   .xr-caps li + li::before { content: ''; position: absolute; left: 27px; top: -9px; height: 18px; width: 1.5px; background: var(--line); }
   .xr-caps button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 9px 12px; border-radius: 14px; font-size: 16px; text-align: left; color: var(--mute); transition: background .2s, color .2s; }
   .xr-caps button:not(:disabled):hover { background: color-mix(in srgb, var(--card) 70%, transparent); color: var(--ink); }
-  .xr-caps i { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 600 13px var(--display); background:
+  .xr-caps i { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 600 max(13px, var(--lm)) var(--display); background:
     radial-gradient(closest-side, var(--bg) 88%, transparent 90%), conic-gradient(var(--c-ink) calc(var(--p) * 360deg), var(--line) 0); }
   .xr-caps .now button { color: var(--ink); font-weight: 600; }
   .xr-caps .done button { color: var(--ink); }
   .xr-caps .done i { background: color-mix(in srgb, var(--c) 22%, var(--bg)); border: 1.5px solid var(--c-ink); color: var(--c-ink); }
   .xr-ideas { flex: 0 1 auto; min-height: 0; overflow: auto; padding-top: 18px; border-top: 1px solid var(--line); scrollbar-width: thin; }
-  .xr-ideas h3 { font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--mute); margin-bottom: 12px; }
+  .xr-ideas h3 { font: 600 max(13px, var(--lm))/1 var(--font); letter-spacing: 0; color: var(--mute); margin-bottom: 12px; }
   .xr-ideas ul { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
-  .xr-ideas li { padding-left: 14px; border-left: 2px solid var(--c-ink); font-size: 14.5px; line-height: 1.4; }
+  .xr-ideas li { padding-left: 14px; border-left: 2px solid var(--c-ink); font-size: max(14.5px, var(--lm)); line-height: 1.4; }
   .xr-ideas li.none { border-color: var(--line); color: var(--mute); }
   .xr-ideas li.nueva { animation: xp-rise .5s cubic-bezier(.2,.8,.2,1); }
 
@@ -417,7 +416,7 @@
   .xp-riel h2 { font-size: 23px; }
   .lesson.xp-lesson:not(.clip-mode) .practice .ex-q { font-size: 18px; }
   .lesson.xp-lesson:not(.clip-mode) .practice > .ex-head { margin-top: 4px; }
-  .lesson.xp-lesson:not(.clip-mode) .feedback .fb-exp { font-size: 14px; }
+  .lesson.xp-lesson:not(.clip-mode) .feedback .fb-exp { font-size: max(14px, var(--lm)); }
   .lesson.xp-lesson:has(.lesson-body > .practice):not(:has(.lec)):not(.clip-mode) .feedback { padding: 14px 18px; max-height: calc(calc(100 * var(--dvh)) - 300px); }
   .xg .xg-lona, .xg .xg-perillas, .xg .xg-muda, .xg .xp-svg { max-width: 500px; }
   .lesson.xp-lesson:not(.clip-mode) .xg { padding: 10px 24px; }

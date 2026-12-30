@@ -82,15 +82,14 @@ test('tu nivel: calentar primero, luego Fuerza, luego Élite', () => {
 
 test('la página del gimnasio: portada, entrenamiento de hoy, selector de niveles y lista', () => {
   const body = gymSrc.slice(gymSrc.indexOf('function renderGym'), gymSrc.indexOf('function startReto'));
-  for (const k of ['Gimnasio cerebral', 'Tu entrenamiento de hoy', 'gym-levels', 'Tu nivel', 'Tu mundo', 'Volver al curso', 'GYM_3D', 'Pronto llegan retos de este nivel'])
+  for (const k of ['Gimnasio cerebral', 'Tu entrenamiento de hoy', 'gym-levels', 'Tu nivel', 'Tu mundo', '<span>Practicar</span>', 'GYM_3D', 'Pronto llegan retos de este nivel'])
     assert.ok(body.includes(k), k);
   for (const sel of ['.gym-hero', '.gym-today', '.gym-levels', '.gym-lv', '.gym-item']) assert.ok(css.includes(`${sel} {`), sel);
 });
 
-test('las pesas abren la página del gimnasio en el mundo del estudiante (sin hoja)', () => {
+test('Practicar abre la página del gimnasio en el mundo del estudiante (sin hoja)', () => {
   assert.doesNotMatch(ini, /function openGymSheet/);
-  assert.match(ini, /gymFocus = \{ course: c\.id, ui: \+b\.dataset\.ui \}/);
-  assert.match(ini, /go\('gym'\)/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'js/practicar.js'), 'utf8'), /gymFocus = \{ course: c\.id, ui \}; go\('gym'\)/);
 });
 
 test('el final del calentamiento no muestra una respuesta única', () => {

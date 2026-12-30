@@ -3,7 +3,7 @@
   if ('currentCSSZoom' in Element.prototype) document.documentElement.dataset.compacta = '';   // interfaz compacta (css/styles.css)
   var pon = function () {
   var t = 'light';
-  try { t = (JSON.parse(localStorage.getItem('zuka-v1')) || {}).theme || 'light'; } catch (e) { /* claro */ }
+  try { var s = JSON.parse(localStorage.getItem('zuka-v1')) || {}; t = s.theme || 'light'; if (t === 'system' && !s.temaClaro) t = 'light'; } catch (e) { /* claro */ }
   if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   document.documentElement.dataset.theme = t;
   };

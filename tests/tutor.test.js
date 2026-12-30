@@ -10,7 +10,7 @@ const { loadScripts, get, ROOT, shell } = require('./load');
 const MOTOR = ['js/explora.js', 'js/explora-angulo.js', 'js/explora-numeros.js', 'js/explora-escenas.js', 'js/explora-lectura.js', 'js/explora-mate.js'];
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const js = fs.readdirSync(path.join(ROOT, 'js'));
-const contenido = js.filter(f => /^explora-(?!inmersa|maqueta).+\.js$/.test(f) && !MOTOR.includes(`js/${f}`)).map(f => `js/${f}`);
+const contenido = js.filter(f => /^explora-(?!inmersa|maqueta|celula|icf-cn-organelos-viva).+\.js$/.test(f) && !MOTOR.includes(`js/${f}`)).map(f => `js/${f}`);
 contenido.sort((a, b) => html.indexOf(`src="${a}"`) - html.indexOf(`src="${b}"`));
 const guiones = js.filter(f => /^tutor-.+\.js$/.test(f)).map(f => `js/${f}`);
 const ctx = loadScripts([...MOTOR, 'js/games/int-kit.js', ...contenido, 'js/tutor.js', ...guiones]);

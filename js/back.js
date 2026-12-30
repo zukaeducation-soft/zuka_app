@@ -13,7 +13,7 @@ function backStep(s) {
   if (s.sheet) return 'sheet';         // hoja inferior: se cierra
   if (s.lesson) return 'lesson';       // lección o evaluación: se sale (pregunta si hay progreso)
   if (s.world) return 'world';         // dentro de un mundo: vuelve al mapa
-  if (s.tab !== 'home') return 'tab';  // un curso vuelve a Mis cursos; otra pestaña, a Inicio (spec 2026-11-19-inicio-mis-cursos)
+  if (s.tab !== 'home') return 'tab';  // un curso u otra pestaña vuelven a Aprender; el gimnasio, a Practicar
   return 'ask-exit';
 }
 
@@ -37,7 +37,7 @@ function setupBack() {
     if (typeof portalAtras === 'function' && portalAtras()) { cover(); return; }   // js/portal.js
     const step = backStep({
       exitAsk, tab, dialog: dialogOpen(), tour: tourOpen(), guide: typeof guideOpen !== 'undefined' && !!guideOpen, sheet: sheetIsOpen,
-      lesson: !!lessonClose, world: (tab === 'learn' && (!!openWorld || !!openBlock)) || (tab === 'profile' && !!profileSub),   // Ajustes vuelve al Perfil por su [data-back]
+      lesson: !!lessonClose, world: (tab === 'learn' && (!!openWorld || !!openBlock)) || (tab === 'profile' && !!profileSub) || (tab === 'practicar' && !!prSub),   // Ajustes vuelve al Perfil por su [data-back]
     });
     if (step === 'exit') { exitAsk = false; dismissDialog(); history.back(); return; }
     if (step === 'ask-exit') {
@@ -61,6 +61,6 @@ function setupBack() {
     else if (step === 'sheet') closeSheet();
     else if (step === 'lesson') lessonClose();
     else if (step === 'world') { const b = $('[data-back]', view); if (b) b.click(); else if (tab === 'profile') { profileSub = null; renderProfile(); } else { openWorld = null; openBlock = null; renderLearn(); } }   // como «Mundos» o «Componentes»: un paso atrás
-    else go(tab === 'learn' ? 'cursos' : tab === 'gym' ? 'learn' : 'home');
+    else go(tab === 'learn' ? menuActivo('learn', panelGestor()) : tab === 'gym' ? 'practicar' : 'home');
   });
 }
