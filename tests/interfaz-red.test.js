@@ -51,7 +51,7 @@ test('sobre el color de marca la tinta es --on-brand, no blanco fijo', () => {
   const onBrand = r => /background:\s*var\(--brand\)|--c:\s*var\(--brand\)/.test(r.body);
   const bad = rules.filter(r => onBrand(r) && /(?:^|[;\s])color:\s*#fff\b/.test(r.body)).map(r => r.sel);
   assert.deepEqual(bad, []);
-  assert.match(block('.btn.brand'), /color:\s*var\(--on-brand\)/);
+  assert.match(block('.btn.brand'), /color:\s*var\(--btn-ink, var\(--on-brand\)\)/, 'el botón azul lleva su tinta (2026-12-28)');
 });
 
 test('el camino: cada nivel es un plato en 3D del color del mundo, cerrado en gris, y las aristas son finas', () => {
