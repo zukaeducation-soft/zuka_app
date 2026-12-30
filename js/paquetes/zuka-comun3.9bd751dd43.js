@@ -4093,7 +4093,6 @@ const EXPLORA_VOCES = {
   "icf-cn-movimiento-1": "voz-6362e7a16f0d.json",
   "icf-cn-movimiento-2": "voz-06b9e58f141d.json",
   "icf-cn-movimiento-3": "voz-75eca08c2a7d.json",
-  "icf-cn-organelos-1": "voz-3da4cd6d3e6a.json",
   "icf-cn-organelos-2": "voz-38bccee2fc53.json",
   "icf-cn-organelos-3": "voz-8db029f4b27e.json",
   "icf-cn-organelos-4": "voz-b28a98f148e7.json",

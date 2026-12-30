@@ -282,6 +282,12 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   (44) tienen laboratorio** (pedido del mismo día: «aplica esta estructura inmersiva para todas las clases, comienza con las de
   ciencias»; 35 nuevos en `js/explora-inmersa-cn2.js` a `-cn5.js`; `-cn2.js` va primero porque trae `INM.util`); la prueba lo exige
   a toda lección de Ciencias. Siguen Matemáticas y Sociales del Preicfes y luego los demás cursos.
+- **La célula viva: una célula en 3D que se abre, se toca y se arma** (pedido del 2026-12-30, spec `2026-12-30-celula-viva`, pruebas
+  `tests/celula-viva.test.js`, robot `tests/robot-celula.js`: `await __cel.abre(paso, momento)` y `await __cel.todos()`): la lección
+  `icf-cn-organelos-1` se cuenta con el molde de Aritmética (`xpNarra`) en `js/explora-icf-cn-organelos-viva.js`. Paso y escena **`celula`**
+  (`js/explora-celula.js`: `CEL` reglas puras y dibujo 2D, `celMira` explica, `celHaz` se manipula; `js/explora-celula-3d.js`: `CELULA3`):
+  la misma escena en 3D o en 2D con un botón, y nada se califica hasta «Comprobar». Tipos de `celHaz`: `misiones` (tocar la parte),
+  `mandos` con pregunta `q` y `falta`, `arma` (taller de piezas) y `esc: 'membrana'`. Sirve para otras lecciones de células cambiando `v`.
 - **Molde único de lección** (pedido del 2026-12-26: «no hay una consistencia en la app», clases «muy interactivas»; spec
   `2026-12-26-molde-unico`, pruebas `tests/molde.test.js`, robot `tests/robot-molde.js`: `__molde.revisa()`, `__molde.galeria(id)` y
   `await __moldeJuega(id)`, que recorre la lección arrastrando y fallando una vez a propósito). Toda lección nueva o rehecha sigue el

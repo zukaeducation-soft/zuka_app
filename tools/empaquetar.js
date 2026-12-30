@@ -216,10 +216,12 @@ function plan() {
   // Las escenas 3D de la explicación nombran lecciones y palabras corrientes entre comillas (vistas, mandos, colores) que
   // no son usos: se dice a mano quién necesita a quién. Van con las lecciones que las muestran (hoy, solo el Preicfes);
   // explora.js las usa solo si están, así que los demás cursos no las bajan.
-  const escena3d = f => /^js\/(tres(-[\w-]+)?|explora-maqueta|explora-inmersa(-\w+)?)\.js$/.test(f);
+  const escena3d = f => /^js\/(tres(-[\w-]+)?|explora-maqueta|explora-inmersa(-\w+)?|explora-celula(-3d)?|explora-icf-cn-organelos-viva)\.js$/.test(f);
   for (const f of dif) if (!escena3d(f)) for (const g of [...deps[f]]) if (escena3d(g)) deps[f].delete(g);
   for (const f of dif.filter(escena3d)) {
     deps[f] = new Set(f === 'js/tres.js' ? [] : f === 'js/explora-maqueta.js' ? ['js/tres.js'] : f === 'js/explora-inmersa.js' ? ['js/tres.js', 'js/explora-simula.js']
+      : f === 'js/explora-celula.js' ? ['js/explora-celula-3d.js', 'js/explora-molde.js']
+      : f === 'js/explora-icf-cn-organelos-viva.js' ? ['js/explora-celula.js', 'js/explora-historia.js', 'js/explora-inmersa-cn3.js', 'js/explora-det-icf-cn-celula.js']
       : f.startsWith('js/tres-') ? ['js/explora-maqueta.js'] : ['js/explora-inmersa.js']);
     for (const g of [...deps[f]]) if (!deps[g]) deps[f].delete(g);
   }
