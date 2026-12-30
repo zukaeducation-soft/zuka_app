@@ -12,7 +12,7 @@ const ctx = loadScripts(['js/content.js', 'js/courses/algebra.js', 'js/courses/t
   'js/courses/lineal-base.js', ...fs.readdirSync(path.join(ROOT, 'js/courses')).filter(f => /^lineal-(lin|pruebas)-/.test(f)).map(f => 'js/courses/' + f),
   'js/courses/integral-base.js', ...fs.readdirSync(path.join(ROOT, 'js/courses')).filter(f => /^integral-int-/.test(f)).map(f => 'js/courses/' + f),
   'js/data.js', 'js/courses/lineal.js', 'js/courses/integral.js', 'js/courses/preicfes.js', 'js/courses/euclidiana.js', 'js/curso-aritmetica.js', 'js/worlds.js']);
-const COURSES = get(ctx, 'COURSES'), WORLDS = get(ctx, 'WORLDS'), worldTrail = get(ctx, 'worldTrail');
+const COURSES = get(ctx, 'COURSES'), WORLDS = get(ctx, 'WORLDS');
 
 test('cada unidad de cada curso tiene su propio mundo', () => {
   const seen = new Set();
@@ -41,21 +41,6 @@ test('cada mundo tiene nombre de lugar e ilustración SVG', () => {
 test('los ids de degradado de las ilustraciones no chocan entre mundos', () => {
   const ids = Object.values(WORLDS).flatMap(w => [...w.art.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
   assert.equal(new Set(ids).size, ids.length);
-});
-
-test('worldTrail pasa por todos los niveles', () => {
-  assert.equal(worldTrail([0], 120), '');
-  const d = worldTrail([0, 52, -52], 120);
-  assert.ok(d.startsWith('M0 34'), d);
-  assert.ok(d.includes('52 154'), d);
-  assert.ok(d.trim().endsWith('-52 274'), d);
-  assert.equal((d.match(/C/g) || []).length, 2);
-});
-
-test('worldTrail acepta el centro vertical del botón (mapa de mundos)', () => {
-  const d = worldTrail([0, 58], 200, 64);
-  assert.ok(d.startsWith('M0 64'), d);
-  assert.ok(d.trim().endsWith('58 264'), d);
 });
 
 test('js/worlds.js está en index.html y en el SHELL del service worker', () => {

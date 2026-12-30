@@ -59,9 +59,7 @@ test('cada mundo tiene su color (vecinos distintos) y sus niveles son platos', (
   const app = read('js/app.js');
   const tintas = JSON.parse(app.match(/const MUNDO_TINTAS = (\[[^\]]+\])/)[1].replace(/'/g, '"'));
   assert.ok(tintas.length >= 8 && new Set(tintas).size === tintas.length);
-  assert.match(app, /role="listitem" style="--x:[^"]*;--c:\$\{mundoColor\(c, ui\)\}"/, 'la tarjeta del mapa');
-  assert.match(app, /class="learn cv-world" style="--c:\$\{mundoColor\(c, ui\)\}"/, 'la pantalla del mundo');
-  assert.equal((app.match(/\$\{plato\(/g) || []).length, 5, 'nivel, jefe, evaluación, hoja de inicio y resultados');
+  assert.equal((app.match(/\$\{plato\(/g) || []).length, 2, 'hoja de inicio y resultados');
   assert.match(read('js/viaje.js'), /mundoColor\(c, c\.units\.indexOf\(u\)\)/, 'el planeta del viaje');
   assert.match(read('css/styles.css'), /@keyframes plFlota/);
 });

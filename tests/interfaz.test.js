@@ -17,12 +17,10 @@ test('la racha de arriba es un botón que abre la hoja de racha', () => {
   assert.match(app, /S\.maxStreak = Math\.max\(/, 'y se actualiza al marcar la racha');
 });
 
-test('el inicio trae la tarjeta «Sigue aquí» que abre la lección de un toque', () => {
-  const learn = app.slice(app.indexOf('function renderLearn('), app.indexOf('function renderWorld('));
-  assert.match(learn, /continueCardHTML\(c, cur, ls\)/, '«Sigue aprendiendo» dentro del curso');
-  assert.match(learn, /data-continue/);
+test('el curso abre la lección que toca de un toque', () => {
+  const learn = app.slice(app.indexOf('function renderLearn('), app.indexOf('function mundoHTML('));
+  assert.match(learn, /cur \? continueCardHTML\(c, cur\)/, 'con el curso completo no hay tarjeta');
   assert.match(learn, /\[data-continue\][^\n]*startLesson\(c, cur\)/);
-  assert.match(learn, /cur \? /, 'con el curso completo no hay tarjeta');
 });
 
 test('las píldoras de arriba y la pestaña activa tienen su estilo', () => {
@@ -39,11 +37,6 @@ test('los botones ya no van en mayúsculas espaciadas', () => {
 test('la retroalimentación es una hoja redondeada con icono', () => {
   assert.match(rule('.feedback'), /border-radius:\s*24px 24px 0 0/);
   assert.match(app, /class="fb-head"/);
-});
-
-test('la tarjeta del mundo dice cuántas lecciones y ejercicios tiene', () => {
-  const world = app.slice(app.indexOf('function renderWorld('), app.indexOf('// ---- pestaña Clips'));
-  assert.match(world, /class="world-stats"/);
 });
 
 test('el inicio abre arriba (con «Sigue aquí» a la vista) y en celulares muy angostos la barra suelta el XP', () => {

@@ -34,3 +34,32 @@ Pruebas: `tests/interfaz-nueva.test.js`.
   Sale la pesa flotante, que tapaba textos.
 - «Continuar» del Inicio: tarjeta blanca con la lámina del mundo; el robot solo saluda a quien aún no tiene curso.
 - «Repasar errores» (en las láminas) es una función nueva: no entra en esta etapa.
+
+## Etapa 2: Aprender, Curso y Practicar
+
+Lo que estorbaba: para llegar a una lección había que pasar por Inicio, «Mis cursos» con su sendero, el mapa del curso y el mundo;
+el curso se decía de cuatro maneras (tarjeta con plato, sendero, círculos en zigzag, tarjetas de nivel) y en computador el mapa no
+dejaba ver el temario completo.
+
+**Curso** (`renderLearn`, `mundoHTML` en `js/app.js`; estilos `css/aprender.css`, prefijo `cu-`)
+
+- Una sola pantalla con dos partes: el **temario** (`.cu-tem`: todos los mundos, con su estado y cuántas lecciones lleva) y el **mundo**
+  elegido (`.cu-mundo`: sus lecciones en lista, la evaluación, «Entrenar este mundo», los laboratorios y el resumen).
+- En computador van lado a lado y abre en el mundo que toca. En celular son dos pasos: el temario y, al tocar un mundo, sus lecciones
+  (`.cu.en-mundo`); «atrás» vuelve al temario.
+- Estados con la misma ficha de 24 px (`.cu-pt`): hecho (chulo turquesa), donde vas (punto azul), por hacer (aro) y cerrado (candado).
+  «Aquí vas» en lima, una vez por pantalla. En computador la lección que toca lleva el botón «Continuar».
+- Cada lección dice cuánto dura (`lessonPlan`). Antes de bajar el curso, los pasos de cada explicación salen de la lista de paquetes
+  (`ZUKA_PAQUETES.pasos`, en el mismo orden que `explora`): la hoja de la lección ya no dice «Video» mientras carga.
+- Los cursos con componentes siguen empezando por «Elige un componente» (pedido del usuario), con la misma cabecera.
+
+**Aprender** (`renderHome`, prefijo `ap-`)
+
+- Saludo, la lección que sigue con su lámina y un botón azul, lo que mandó la institución (si hay), y dos columnas: **Tus cursos**
+  en filas (qué sigue y cuánto lleva) y **Tu semana** (días hechos, meta de hoy, racha y XP).
+- «Para practicar hoy»: el entrenamiento que toca (`prPlan`, la misma cuenta de Practicar) y un acceso a Practicar.
+- «Más cursos»: solo los que aún no estudia, con los filtros de siempre. Rutas y asesoría quedan debajo.
+- **Sale «Mis cursos» con su sendero** (`mcRuta`, `mcTrazo`…): repetía el curso. `?tab=cursos` y el «Cursos» del gestor muestran las
+  mismas filas de Aprender.
+
+**Practicar** ya quedó en la etapa 1; ahora comparte con Aprender la cuenta de lo que toca.

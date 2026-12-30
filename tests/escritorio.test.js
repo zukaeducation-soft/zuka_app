@@ -124,21 +124,12 @@ test('la semana va de lunes a domingo y enciende los días con actividad', () =>
   assert.equal(s.findIndex(x => x.today), 6);
 });
 
-test('el avance va por componente o, sin componentes, por mundos completos', () => {
-  const tr = get(ctx, 'dkTramos'), u = (b, ...ids) => ({ block: b, lessons: ids.map(id => ({ id })) }), hecha = l => l.id < 3;
-  assert.equal(JSON.stringify(tr({ units: [u(0, 1, 2), u(0, 3)] }, hecha).map(t => [t.d, t.n])), '[[1,2]]');
-  assert.equal(JSON.stringify(tr({ blocks: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }], units: [u('a', 1), u('b', 2, 3)] }, hecha).map(t => [t.name, t.d, t.n])), '[["A",1,1],["B",1,2]]');
-});
-
 test('Inicio, Mis cursos, Tutorías y Tú llevan sus paneles de computador', () => {
 });
 
-test('dentro de un curso: portada a un lado y componentes, mundos o lecciones en rejilla (spec 2026-11-24-escritorio-curso)', () => {
-  const app = read('js/app.js'), css = read('css/escritorio.css');
-  assert.equal(app.match(/<div class="learn cv" /g).length, 2, 'componentes y mapa de mundos');
-  assert.equal(app.match(/<div class="cv-side">/g).length, 2);
-  for (const t of ['class="learn cv-world"', 'compMundosHTML(c, b)', 'dkLeccionHTML(l)']) assert.ok(app.includes(t), t);
-  assert.match(css, /\.learn\.cv, \.learn\.cv-world \{ display: grid;/);
+test('dentro de un curso: los mundos de cada componente, en su tarjeta', () => {
+  const app = read('js/app.js');
+  assert.ok(app.includes('compMundosHTML(c, b)'));
   const c2 = loadScripts(['js/ui.js', 'js/escritorio.js']);
   Object.assign(c2, { isDone: l => l.ok, WORLDS: { w: { name: 'Cálculo <Mental>' } }, clipSecs: () => 200, EXPLORA: { a: {} } });
   Object.assign(c2, { worldInfo: (c, u) => ({ w: c2.WORLDS[u.world] || { name: u.title, art: '' }, wDone: u.lessons.filter(c2.isDone).length, all: u.lessons.every(c2.isDone), closed: !!u.cerrado }), worldNo: (c, ui) => ui + 1, mundoColor: () => '#123456' });
@@ -146,8 +137,6 @@ test('dentro de un curso: portada a un lado y componentes, mundos o lecciones en
   assert.equal([...h.matchAll(/<button type="button" class="comp-mundo([^"]*)" data-cm="(\d)"/g)].map(m => m[2] + m[1]).join('|'), '0 todo|2 cerrado', 'solo los del componente, y se tocan');
   assert.ok(h.includes('Cálculo &lt;Mental&gt;') && !h.includes('Otro'));
   assert.match(h, /aria-label="Mundo 1: Cálculo &lt;Mental&gt;, 1 de 1 lecciones, completo"/); assert.match(h, /Mundo 3: Tres, 0 de 2 lecciones, cerrado/); assert.match(h, /--c:#123456/);
-  assert.match(get(c2, 'dkLeccionHTML')({ id: 'a', ex: [1, 2] }), /Explicación interactiva · 2 ejercicios/);
-  assert.match(get(c2, 'dkLeccionHTML')({ id: 'b', ex: [1] }), /Video de 3 min/);
 });
 
 // ---- menú lateral (2026-11-30): perfil abajo, «Administrar» en el menú, racha y XP fuera del riel ----

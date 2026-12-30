@@ -1,6 +1,6 @@
 // Aprender (Inicio), la lista de cursos y la portada de un curso (spec 2026-11-19-inicio-mis-cursos, pruebas tests/inicio-mis-cursos.test.js).
-// Inicio muestra los cursos en grande y lo que se estudia ahora; Mis cursos, los cursos en que está inscrito el estudiante;
-// la vista de un curso (pestaña interna 'learn', en app.js) empieza con una portada limpia. El gimnasio está en Practicar (js/practicar.js).
+// Desde el 2026-12-30 (spec 2026-12-30-interfaz-nueva, etapa 2, pruebas tests/aprender-curso.test.js): lo que sigue, tus cursos en
+// filas y la semana; la pantalla de un curso (pestaña interna 'learn') está en app.js. El gimnasio está en Practicar (js/practicar.js).
 
 if (typeof ICON !== 'undefined') ICON.book = svg('<path d="M5 5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19a2 2 0 0 0 2 2h12v-4"/><path d="M9 7.5h6"/>');
 
@@ -28,6 +28,13 @@ const cursosInscritos = () => { const ids = enrolledIds(S, cursosVisibles()); re
 // Mis cursos: los comprados. En desarrollo y para el administrador (todo abierto), los inscritos.
 const myCourses = () => (SIN_CANDADOS || cuentaEsAdmin() ? cursosInscritos() : cursosVisibles().filter(c => cursoComprado(c)));
 
+// «Tus cursos»: los comprados y los que ya está estudiando (una prueba cuenta desde que se abre). Un curso que solo miró, sin
+// acceso ni lecciones hechas, sigue en «Más cursos», salvo que sea el último que abrió.
+const misCursos = () => {
+  const ids = new Set([...myCourses(), ...cursosInscritos().filter(c => c.id === S.course || lessonsOf(c).some(isDone) || cursosConAcceso().includes(c))].map(c => c.id));
+  return cursosVisibles().filter(c => ids.has(c.id));
+};
+
 // Inscribe un curso (sin repetir). renderLearn lo llama: el curso que se ve queda siempre en Mis cursos.
 function enroll(id) {
   if ((S.misCursos || []).includes(id)) return;
@@ -41,79 +48,75 @@ function openCourse(id) {
 }
 
 // ---- Inicio ----
-// «Sigue aprendiendo» va dentro de cada curso, no en el Inicio ni en Mis cursos (pedido del 2026-11-19): la lección que toca
-// en ese curso (o en su componente), el mundo, el avance y «Continuar». ls: las lecciones que cuenta el avance.
-function continueCardHTML(c, cur, ls, conCurso = false) {
+// La lección que toca y su botón: en Aprender, en la elección de componente y (en el celular) en el curso. La misma en las tres.
+// donde: lo que hay que decir antes del mundo porque la pantalla no lo dice ya ('curso', 'componente' o nada).
+function continueCardHTML(c, cur, donde = '') {
   const ui = c.units.findIndex(u => u.lessons.includes(cur)), u = c.units[ui], w = WORLDS[u.world] || { name: u.title };
-  const blockName = c.blocks?.find(b => b.id === u.block)?.name, d = ls.filter(isDone).length;
-  const i = ls.indexOf(cur), nx = ls[i + 1], next = nx && c.units.find(x => x.lessons.includes(nx))?.block === u.block ? nx : null;
-  return `<section class="home-continue" aria-label="Sigue aprendiendo">
-    <div class="hk-top">${courseArt(c, 'lg')}<div><p class="hk-eyebrow">${conCurso ? `${d ? 'Sigue en' : 'Empieza'} ${esc(c.name)}` : d ? 'Sigue aprendiendo' : 'Empieza aquí'}${blockName ? ` · ${esc(blockName)}` : ''}</p>
-      <b class="hk-title">${esc(cur.title)}</b><span class="hk-sub">Mundo ${worldNo(c, ui)} · ${esc(w.name)}</span></div></div>
-    <div class="hk-prog"><span class="mini-bar"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d}/${ls.length}</small></div>
-    ${next ? `<p class="hk-next">Después: ${esc(next.title)}</p>` : ''}
-    <button class="btn" data-continue>${d ? 'Continuar' : 'Empezar'} · +10 XP</button>
-  </section>`;
+  const de = [donde === 'curso' && c.name, donde && c.blocks?.find(b => b.id === u.block)?.name].filter(Boolean).join(', '), va = c.units.some(x => x.block === u.block && x.lessons.some(isDone));
+  return `<section class="ap-sigue" aria-label="Sigue aprendiendo"><p>${de ? `${esc(de)}, mundo` : 'Mundo'} ${worldNo(c, ui)}</p>
+    <h2>${esc(cur.title)}</h2><p>${esc(w.name)}</p>
+    <div class="ap-ir"><button class="btn" type="button" data-continue>${va ? 'Continuar' : 'Empezar'}</button><span>Cerca de ${lessonPlan(cur).mins} min</span></div></section>`;
 }
 
-// La lección que sigue en el último curso abierto o, si ya lo terminó, en otro de los suyos: va dentro del campo azul de la bienvenida (spec
-// 2026-12-28-diseno-como-la-portada). Sin curso o sin lección pendiente, invita a elegir uno.
+// La lección que sigue en el último curso abierto o, si ya lo terminó, en otro de los suyos.
 const hmSigue = mine => {
   const c = typeof courseById === 'function' && courseById(S.course), orden = [...mine].sort((x, y) => (y === c) - (x === c));
   for (const x of orden) { const cur = currentLesson(x); if (cur) return { c: x, cur }; }   // terminado el último, sigue otro de los suyos
   return null;
 };
-function hmSigueHTML(mine) {
-  const sg = hmSigue(mine);
-  if (!sg) return `<div class="hm-primer"><h2>${mine.length ? '¿Qué quieres aprender ahora?' : 'Elige tu primer curso'}</h2><p>${mine.length ? 'Vas al día. Abre otro curso o repasa uno tuyo.' : 'Cada lección se aprende moviendo las cosas, desde cero.'}</p><button class="btn" type="button" data-hm-cursos>Ver los cursos</button></div>`;
-  const blk = typeof blockOf === 'function' && sg.c.blocks ? blockOf(sg.c, sg.cur) : null, ls = lessonsOf(sg.c).filter(l => !blk || blockOf(sg.c, l) === blk);
-  return `<div class="hm-sigue" style="--c:${sg.c.color}">${continueCardHTML(sg.c, sg.cur, ls, true)}<button class="hm-vertodos" type="button" data-dk-cursos>Ver todos tus cursos ${ICON.right}</button></div>`;
+// Arriba de Aprender: lo que sigue, con la lámina de su mundo; sin lección pendiente, el robot invita a elegir un curso.
+function hmSigueHTML(mine, sg = hmSigue(mine)) {
+  if (!sg) return `<section class="ap-hero ap-primer"><div class="ap-sigue"><h2>${mine.length ? '¿Qué quieres aprender ahora?' : 'Elige tu primer curso'}</h2><p>${mine.length ? 'Vas al día. Abre otro curso o repasa uno tuyo.' : 'Cada lección se aprende moviendo las cosas, desde cero.'}</p><div class="ap-ir"><button class="btn" type="button" data-hm-cursos>Ver los cursos</button></div></div><span class="ap-robot" aria-hidden="true">${mascotSVG(mine.length ? 'cheer' : 'hola')}</span></section>`;
+  const u = sg.c.units.find(x => x.lessons.includes(sg.cur));
+  return `<section class="ap-hero">${continueCardHTML(sg.c, sg.cur, 'curso')}<span class="ap-lam wnode-art" aria-hidden="true">${(WORLDS[u?.world] || {}).art || ''}</span></section>`;
 }
 
 // Saludo según la hora. Pura.
 const hmSaludo = h => (h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches');
-// El día de hoy, arriba del saludo («Domingo 30 de noviembre»). Pura.
-const hmFecha = d => { const t = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return t[0].toUpperCase() + t.slice(1); };
+// La meta de hoy, dicha en lecciones (10 XP cada una). Pura.
+const hmMeta = (hoy, meta) => {
+  const n = Math.ceil((meta - hoy) / 10), son = n === 1 ? 'una lección' : `${n} lecciones`;
+  return hoy >= meta ? `Cumpliste la meta de hoy: <b>${hoy} XP</b>.` : hoy ? `Hoy llevas <b>${hoy} de ${meta} XP</b>. Con ${son} cumples la meta.` : `Tu meta de hoy son <b>${meta} XP</b>: más o menos ${son}.`;
+};
 // Filtros del Inicio: para qué sirve cada curso. Pura.
 const HM_FILTROS = [['todos', 'Todos'], ['entrar', 'Entrar a la U', ['preuda', 'preicfes']], ['carrera', 'Para la carrera', ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis']]];
 const hmPasa = (c, f) => { const x = HM_FILTROS.find(y => y[0] === f); return !x || !x[2] || x[2].includes(c.id); };
 let hmFiltro = 'todos';
-// Tarjeta de un curso (rediseño del 2026-11-30): su figura sobre un plato en 3D, como los niveles. La usan el Inicio del
-// estudiante y el de docentes y gestores (js/equipo.js).
+// Tarjeta de un curso: su figura sobre un disco. La usan «Más cursos» y el Inicio de docentes y gestores (js/equipo.js).
 const cursoEscena = c => `<span class="hc-esc"><span class="hc-plato" aria-hidden="true"><i class="pl-lado"></i><span class="pl-cara"></span></span><span class="hc-art">${courseArt(c, 'xl')}</span></span>`;
 const cursoCifras = (c, n) => `<span class="hc-stats">${ICON.book}${n} lecciones<span class="hc-ex"><span aria-hidden="true">· </span>${courseExercises(c)} ejercicios</span></span>`;
-// Un día de la semana: plato encendido con la llama si hubo actividad, y los XP que se sumaron.
-const hmDia = (x, xp) => `<li class="${x.lit ? 'lit' : ''}${x.today ? ' today' : ''}"${x.today ? ' aria-current="date"' : ''}><small>${x.l}</small><span class="hm-plato" aria-hidden="true"><i class="pl-lado"></i><span class="pl-cara">${x.lit ? ICON.flame : ''}</span></span><b aria-hidden="true">${xp ? `+${xp}` : ''}</b><span class="hm-sr">${x.lit ? `con actividad${xp ? `, ${xp} XP` : ''}` : 'sin actividad'}</span></li>`;
+// Un curso suyo, en una fila: qué sigue y cuánto lleva. En Aprender y en la lista de cursos.
+function cursoFilaHTML(c) {
+  const ls = lessonsOf(c), d = ls.filter(isDone).length, cur = currentLesson(c), a = accesoCurso(Cuenta.accesos, c.id);
+  const libre = SIN_CANDADOS || cuentaEsAdmin() || !Cuenta.user;
+  const pronto = libre ? '' : { vencido: 'Tu acceso venció', prueba_vencida: 'Tu prueba terminó', ninguno: 'No está en tu plan' }[a.estado] || (a.estado === 'pago' && a.dias != null && a.dias <= 7 ? `Tu acceso vence en ${diasTexto(a.dias)}` : '');
+  return `<li><button class="ap-curso" type="button" data-open="${c.id}">${courseArt(c, 'lg')}<span class="ap-ct"><b>${esc(c.name)}</b><small>${cur ? `${d ? 'Sigue' : 'Empieza'}: ${esc(cur.title)}` : 'Curso completado'}</small>${pronto ? `<small class="ap-vence">${pronto}</small>` : ''}</span>
+    <span class="ap-av"><span class="mini-bar" aria-hidden="true"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d} de ${ls.length} lecciones</small></span>${ICON.right}</button></li>`;
+}
+// Un día de la semana: hecho (chulo), hoy (aro azul) o vacío, con los XP para el lector de pantalla. Pura salvo el icono.
+const hmDia = (x, xp) => `<li class="${x.lit ? 'lit' : ''}${x.today ? ' today' : ''}"${x.today ? ' aria-current="date"' : ''}><span class="ap-d" aria-hidden="true">${x.lit ? ICON.check : ''}</span><small>${x.l}</small><span class="hm-sr">${x.lit ? `con actividad${xp ? `, ${xp} XP` : ''}` : 'sin actividad'}</span></li>`;
 
 // Aro de avance alrededor de una figura.
 const aroHTML = (p, dentro, cls = '') => `<span class="aro ${cls}" style="--p:${Math.max(0, Math.min(1, p)).toFixed(3)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" pathLength="1"/><circle class="v" cx="50" cy="50" r="45" pathLength="1"/></svg><span class="aro-in">${dentro}</span></span>`;
 
 function renderHome() {
   if (rolEquipo()) return renderHomeEquipo();   // js/equipo.js: docentes y gestores
-  const mine = cursosInscritos(), sg = hmSigue(mine), now = new Date(), hoy = todayXP(), goalP = Math.min(1, hoy / S.goal), name = (S.name || '').trim().split(/\s+/)[0], racha = streakNow();
+  const mine = misCursos(), sg = hmSigue(mine), now = new Date(), hoy = todayXP(), name = (S.name || '').trim().split(/\s+/)[0], racha = streakNow();
   const y = $('.hm', view) ? view.scrollTop : 0, sem = dkSemana(dkActive(now), now).map(x => (x.today && hoy ? { ...x, lit: true } : x)), b = activeTutorias(S.tutorias, +now)[0], nx = b ? null : nextFree(+now, []);
-  const tarjeta = c => {
-    const ls = lessonsOf(c), d = ls.filter(isDone).length, inscrito = mine.includes(c);
-    return `<button class="hc-card${inscrito ? ' mio' : ''}" data-open="${c.id}" data-inclina style="--c:${c.color}" aria-label="${esc(c.name)}${inscrito ? `, ${d} de ${ls.length} lecciones` : ''}">
-        ${cursoEscena(c)}
-        <span class="hc-body"><b>${esc(c.name)}</b><span class="hc-tag">${esc(c.tagline || '')}</span>
-          ${cursoCifras(c, ls.length)}
-          ${inscrito ? `<span class="hc-prog"><span class="mini-bar"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d}/${ls.length}</small></span>` : ''}
-          <span class="hc-go">${inscrito ? 'Entrar' : 'Empezar'} ${ICON.right}</span></span>
-      </button>`;
-  };
-  view.innerHTML = `<div class="home"><div class="hm">
-    <section class="hm-hero"><header class="home-head"><p>${hmFecha(now)}</p><h1>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</h1></header>
-      ${sg ? `<span class="hm-lam wnode-art" aria-hidden="true">${(WORLDS[sg.c.units.find(u => u.lessons.includes(sg.cur))?.world] || {}).art || ''}</span>` : `<span class="hm-robot" aria-hidden="true">${mascotSVG(mine.length ? 'cheer' : 'hola')}</span>`}
-      ${hmSigueHTML(mine)}</section>
-    <section class="hm-dia" aria-label="Tu día">
-      <button class="hm-aro" type="button" data-dk="streak" data-inclina aria-label="Meta de hoy: ${hoy} de ${S.goal} XP. Ver tu actividad">${aroHTML(goalP, `<span class="hm-xp"><b>${hoy}</b> de ${S.goal} XP</span>`, goalP >= 1 ? 'lleno' : '')}</button>
-      <div class="hm-dia-t"><p class="hm-meta">${goalP >= 1 ? '<b>¡Meta cumplida!</b> Todo lo que sigue es ganancia.' : hoy ? `Te faltan <b>${S.goal - hoy} XP</b> para tu meta de hoy.` : `Tu meta de hoy: <b>${S.goal} XP</b>, más o menos ${Math.ceil(S.goal / 10)} lecciones.`}</p>
-        <div class="hm-chips"><button class="hm-racha" type="button" data-dk="streak">${ICON.flame}<span>${racha ? `<b>${racha} ${racha === 1 ? 'día' : 'días'}</b> de racha` : 'Empieza tu racha hoy'}</span>${ICON.right}</button><span class="hm-total" title="Experiencia total">${ICON.bolt}<span><b>${shortNum(S.xp)} XP</b><span class="hm-tl"> en total</span></span></span></div></div>
-      <ol class="hm-sem" aria-label="Tu semana">${sem.map(x => hmDia(x, x.today ? hoy : (S.days || {})[x.k])).join('')}</ol></section>
+  const otros = cursosVisibles().filter(c => !mine.includes(c)), plan = sg && prPlan(sg.c), reto = plan?.hoy.tipo === 'reto' && lessonsOf(sg.c).some(isDone) ? plan : null;
+  view.innerHTML = `<div class="home"><div class="hm ap">
+    <h1>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</h1>
+    ${hmSigueHTML(mine, sg)}
     ${diagIcfInicioHTML()}${simulacrosHTML()}${metasHTML()}
-    <section class="hm-cursos"><div class="hm-fila"><h2 class="home-h2">Cursos</h2><div class="hm-filtros" role="group" aria-label="Filtrar cursos">${HM_FILTROS.filter(f => cursosVisibles().some(c => hmPasa(c, f[0]))).map(f => `<button type="button" data-hm="${f[0]}" aria-pressed="${f[0] === hmFiltro}">${f[1]}</button>`).join('')}</div></div>
-      <div class="home-courses"></div></section>
+    <div class="ap-cols">
+      <section class="ap-sem" aria-label="Tu semana"><h2>Tu semana</h2><ol>${sem.map(x => hmDia(x, x.today ? hoy : (S.days || {})[x.k])).join('')}</ol><p>${hmMeta(hoy, S.goal)}</p>
+        <div class="ap-cifras"><button class="hm-racha" type="button" data-dk="streak">${ICON.flame}<span>${racha ? `<b>${racha} ${racha === 1 ? 'día' : 'días'}</b> de racha` : 'Empieza tu racha hoy'}</span>${ICON.right}</button><span class="hm-total">${shortNum(S.xp)} XP en total</span></div></section>
+      ${mine.length ? `<section class="ap-tus"><h2>Tus cursos</h2><ul class="ap-lista">${mine.map(cursoFilaHTML).join('')}</ul></section>` : ''}
+      ${reto ? `<section class="ap-hoy"><h2>Para practicar hoy</h2><ul class="pr-lista"><li><button type="button" data-ap-reto><i class="pr-i" aria-hidden="true">${ICON.gym || ICON.bolt}</i><span><b>${esc(reto.tit)}</b><small>${reto.dice}</small></span>${ICON.right}</button></li>
+        <li><button type="button" data-dk="practicar"><i class="pr-i" aria-hidden="true">${ICON.target}</i><span><b>Más formas de practicar</b><small>Gimnasio, evaluaciones y simulacros</small></span>${ICON.right}</button></li></ul></section>` : ''}
+    </div>
+    ${otros.length ? `<section class="hm-cursos"><div class="hm-fila"><h2 class="home-h2">${mine.length ? 'Más cursos' : 'Cursos'}</h2><div class="hm-filtros" role="group" aria-label="Filtrar cursos">${HM_FILTROS.filter(f => otros.some(c => hmPasa(c, f[0]))).map(f => `<button type="button" data-hm="${f[0]}" aria-pressed="${f[0] === hmFiltro}">${f[1]}</button>`).join('')}</div></div>
+      <div class="home-courses"></div></section>` : ''}
     ${rutasHTML()}
     <section class="hm-ase"><span class="hm-cal" aria-hidden="true">${(() => { const d = b ? tuDate(b.date) : nx ? tuDate(nx.date) : now; return `<small>${TU_MON[d.getMonth()]}</small><b>${d.getDate()}</b>`; })()}</span><div><h2>${b ? 'Tu próxima asesoría' : '¿Te enredas con un tema?'}</h2>
         <p>${b ? `<b>${esc(dayLabel(b.date, +now))}, ${hourLabel(b.time)}</b> · ${esc(tuCourse(b.course)?.name || 'Asesoría')}` : nx ? `Hay cupo con un profe: <b>${esc(dayLabel(nx.date, +now))}, ${hourLabel(nx.time)}</b>` : 'No quedan cupos esta semana.'}</p>
@@ -126,19 +129,22 @@ function renderHome() {
     </section>` : ''}
   </div></div>`;
   metasBind(view); simulacrosBind(view); simIcfBind(view);
-  $('.hm-sigue [data-continue]', view)?.addEventListener('click', () => startLesson(sg.c, sg.cur));
-  $('.hm-sigue [data-dk-cursos]', view)?.addEventListener('click', () => go('cursos'));
-  $('[data-hm-cursos]', view)?.addEventListener('click', () => $('.hm-cursos', view).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  $('.ap-hero [data-continue]', view)?.addEventListener('click', () => startLesson(sg.c, sg.cur));
+  $('[data-hm-cursos]', view)?.addEventListener('click', () => ($('.hm-cursos', view) || $('.ap-tus', view))?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  $('[data-ap-reto]', view)?.addEventListener('click', () => { S.course = sg.c.id; save(); startReto(sg.c, reto.hoy.item); });
+  $('.ap-tus', view)?.querySelectorAll('[data-open]').forEach(k => { k.onclick = () => openCourse(k.dataset.open); });
   const pintaCursos = () => {
-    if (!cursosVisibles().some(c => hmPasa(c, hmFiltro))) hmFiltro = 'todos';
-    // primero los cursos que ya está estudiando (ocupan una fila ancha)
-    $('.home-courses', view).innerHTML = cursosVisibles().filter(c => hmPasa(c, hmFiltro)).sort((x, y) => mine.includes(y) - mine.includes(x)).map(tarjeta).join('');
+    if (!otros.some(c => hmPasa(c, hmFiltro))) hmFiltro = 'todos';
+    const caja = $('.home-courses', view);
+    caja.innerHTML = otros.filter(c => hmPasa(c, hmFiltro)).map(c => `<button class="hc-card" data-open="${c.id}" data-inclina style="--c:${c.color}" aria-label="${esc(c.name)}">${cursoEscena(c)}
+        <span class="hc-body"><b>${esc(c.name)}</b><span class="hc-tag">${esc(c.tagline || '')}</span>${cursoCifras(c, lessonsOf(c).length)}<span class="hc-go">Empezar ${ICON.right}</span></span></button>`).join('');
     view.querySelectorAll('[data-hm]').forEach(k => k.setAttribute('aria-pressed', k.dataset.hm === hmFiltro));
-    view.querySelectorAll('[data-open]').forEach(k => k.onclick = () => openCourse(k.dataset.open));
-    inclina($('.home-courses', view));
+    caja.querySelectorAll('[data-open]').forEach(k => { k.onclick = () => openCourse(k.dataset.open); });
+    inclina(caja);
   };
   view.querySelectorAll('[data-hm]').forEach(k => k.onclick = () => { hmFiltro = k.dataset.hm; pintaCursos(); });
-  pintaCursos(); rutasBind(view); dkBind(view); inclina($('.hm-dia', view));
+  if (otros.length) pintaCursos();
+  rutasBind(view); dkBind(view);
   $('[data-install]', view)?.addEventListener('click', promptInstall);
   $('[data-hide-install]', view)?.addEventListener('click', () => { S.hideInstall = true; save(); renderHome(); });
   view.scrollTop = y;
@@ -152,107 +158,27 @@ function inclina(raiz) {
   });
 }
 
-// ---- Mis cursos (spec 2026-11-25-inicio-y-mis-cursos) ----
-// Curso, componente y mundo que se miran: se recuerdan al volver.
-const mcVe = { c: null, b: {}, u: {}, va: '' };   // va: por dónde iba; si avanzó o cambió de curso, se vuelve a lo que toca
-const MC_PASO = 132;   // distancia entre mundos en el sendero
-const mcY = i => 100 + 30 * Math.sin(i * 1.15);   // con sitio arriba para «Aquí vas» y abajo para «Mundo N»   // altura del mundo i (admite decimales, para el trazo)
-// Trazo del sendero de n mundos. Pura.
-const mcTrazo = n => Array.from({ length: (n - 1) * 10 + 1 }, (_, k) => `${k ? 'L' : 'M'}${(70 + k / 10 * MC_PASO).toFixed(1)} ${mcY(k / 10).toFixed(1)}`).join('');
-// Hasta dónde va encendido: mundos completos seguidos, más la parte del que va a medias. `av`: avance 0–1 de cada mundo. Pura.
-function mcHasta(av) {
-  let i = 0; while (i < av.length && av[i] >= 1) i++;
-  return Math.min(av.length - 1, i >= av.length ? av.length - 1 : i + av[i] * .999);
-}
+// ---- la lista de cursos (?tab=cursos y el «Cursos» del gestor): las mismas filas de Aprender ----
 function renderMyCourses() {
-  const mine = myCourses(), y = $('.mc', view) ? view.scrollTop : 0;
-  const va = `${S.course}|${S.lastLesson}|${Object.keys(S.done).length}`;
-  if (va !== mcVe.va) Object.assign(mcVe, { c: null, b: {}, u: {}, va });
-  if (!mine.some(c => c.id === mcVe.c)) mcVe.c = (mine.find(c => c.id === S.course) || mine[0])?.id || null;
-  view.innerHTML = `<div class="mycourses"><div class="mc">
-    <header class="home-head mc-head"><div><h1>Tus cursos</h1>${mine.length ? '' : `<p>${cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p>`}</div><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? '+ Más cursos' : 'Explorar cursos'}</button></header>
-    ${mine.length ? `<div class="mc-list${mine.length > 1 ? '' : ' solo'}" role="group" aria-label="Tus cursos">${mine.map(c => {
-      const ls = lessonsOf(c), d = ls.filter(isDone).length;
-      return `<button class="mc-row" type="button" data-ve="${c.id}" style="--c:${c.color}">${cursoEscena(c)}<span class="mc-body"><b>${esc(c.name)}</b><small>${d} de ${ls.length}</small><span class="mini-bar" aria-hidden="true"><i style="width:${(d / ls.length) * 100}%"></i></span></span></button>`;
-    }).join('')}</div><section class="mc-esc" aria-live="off"></section>`
-    : `<div class="m-empty">${mascotSVG('duda')}<p>${cuentaDeColegio() ? 'Cuando tu institución te asigne un curso, aparecerá aquí con todos sus mundos.' : cursosConAcceso().length ? 'Tu prueba está en Aprender. Cuando compres un curso, aparecerá aquí con todos sus mundos.' : 'Cuando compres un curso, aparecerá aquí con todos sus mundos.'}</p></div>`}
+  const mine = misCursos(), cole = cuentaDeColegio();
+  view.innerHTML = `<div class="mycourses"><div class="ap">
+    <header class="ap-cab"><h1>Tus cursos</h1><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" type="button" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? 'Más cursos' : 'Explorar cursos'}</button></header>
+    ${mine.length ? `<section class="ap-tus"><ul class="ap-lista">${mine.map(cursoFilaHTML).join('')}</ul></section>`
+    : `<div class="m-empty">${mascotSVG('duda')}<p>${cole ? 'Cuando tu institución te asigne un curso, aparecerá aquí.' : cursosConAcceso().length ? 'Tu prueba está en Aprender. Cuando abras un curso, aparecerá aquí.' : 'Cuando empieces o compres un curso, aparecerá aquí.'}</p></div>`}
   </div></div>`;
   $('[data-home]', view).onclick = () => openTienda('cursos');
-  view.querySelectorAll('[data-ve]').forEach(b => b.onclick = () => { mcVe.c = b.dataset.ve; mcPinta(mine); });
-  if (mine.length) mcPinta(mine, true);
-  view.scrollTop = y;
-}
-function mcPinta(mine, primera = false) {
-  const c = mine.find(x => x.id === mcVe.c), esc0 = $('.mc-esc', view), cur = currentLesson(c), ls = lessonsOf(c), d = ls.filter(isDone).length;
-  view.querySelectorAll('[data-ve]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ve === c.id));
-  if (primera) $(`[data-ve="${c.id}"]`, view)?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  const acc = accesoCurso(Cuenta.accesos, c.id), al = cursoComprado(c, true), donde = cur && c.units.findIndex(u => u.lessons.includes(cur));
-  const retos = gymRetos(c).flatMap(g => g.retos), est = Object.entries(S.gym || {}).reduce((t, [id, v]) => t + (retos.some(r => r.id === id) || id.startsWith(`cal-${c.id}-`) ? v.best || 0 : 0), 0);
-  const mundos = c.units.filter(u => u.lessons.every(isDone)).length;
-  if (c.blocks && !c.blocks.some(b => b.id === mcVe.b[c.id])) mcVe.b[c.id] = (cur && blockOf(c, cur)) || c.blocks[0].id;
-  esc0.style.cssText = `--c:${c.color}`;
-  const cifra = (v, t, cls = '') => `<span${cls ? ` class="${cls}"` : ''}><b>${v}</b><small>${t}</small></span>`;
-  esc0.innerHTML = `<div class="mc-cab"><span class="mc-arte" data-inclina>${cursoEscena(c)}</span>
-      <div class="mc-info"><h2>${esc(c.name)}</h2><p>${cur ? `${d ? 'Vas en' : 'Comienza por'} <b>${esc((WORLDS[c.units[donde].world] || { name: c.units[donde].title }).name)}</b>: ${esc(cur.title)}` : '¡Curso completado! Puedes repasar cualquier mundo.'}</p></div>
-      <p class="mc-cifras">${cifra(`${Math.round(d / ls.length * 100)} %`, 'del curso')}${cifra(`${mundos}<i>/${c.units.length}</i>`, 'mundos')}${est ? cifra(`<i class="mc-star">★</i>${est}`, 'en el gimnasio') : ''}${acc.estado === 'pago' ? cifra(diasTexto(acc.dias), 'de acceso', acc.dias <= 7 ? 'poco' : '') : ''}</p>
-      <div class="mc-acts"><button class="btn" type="button" data-entra>Entrar al curso ${ICON.right}</button>${acc.estado === 'vencido' ? '<button class="btn ghost" type="button" data-renueva>Renovar</button>' : ''}<button class="mc-mini" type="button" data-gim>${ICON.gym || ICON.bolt}<span>Gimnasio</span></button>${al ? `<button class="mc-mini" type="button" data-tut>${ICON.calendar}<span>Asesoría</span></button>` : ''}</div></div>
-    ${c.blocks ? `<div class="mc-comps" role="group" aria-label="Componentes">${dkTramos(c, isDone).map(t => `<button type="button" data-comp="${t.b.id}">${blockArt(c, t.b)}<span><b>${esc(t.name)}</b><small>${t.d} de ${t.n} lecciones</small><span class="mini-bar" aria-hidden="true"><i style="width:${(t.d / t.n) * 100}%"></i></span></span></button>`).join('')}</div>` : ''}
-    <div class="mc-ruta" tabindex="0" role="group" aria-label="Mundos. Desliza de lado para recorrerlos."></div><div class="mc-det" role="status"></div>`;
-  $('[data-entra]', esc0).onclick = () => openCourse(c.id);
-  const rn = $('[data-renueva]', esc0); if (rn) rn.onclick = () => openComprar(c.id);
-  $('[data-gim]', esc0).onclick = () => { S.course = c.id; enroll(c.id); save(); mcVe.va = `${S.course}|${S.lastLesson}|${Object.keys(S.done).length}`; gymFocus = { course: c.id, ui: courseLevelUi(c, c.blocks?.find(b => b.id === mcVe.b[c.id]), { done: S.done, last: S.lastLesson }) }; go('gym'); view.scrollTop = 0; };
-  const tt = $('[data-tut]', esc0); if (tt) tt.onclick = () => { tuElige(c); go('tutorias'); };
-  esc0.querySelectorAll('[data-comp]').forEach(b => b.onclick = () => { mcVe.b[c.id] = b.dataset.comp; mcRuta(c, cur); });
-  inclina(esc0); mcRuta(c, cur);
-}
-// El sendero: los mundos del curso (o del componente) en una ola que se recorre de lado; tocar uno lo muestra abajo.
-function mcRuta(c, cur) {
-  const esc0 = $('.mc-esc', view), ruta = $('.mc-ruta', esc0), bid = c.blocks ? mcVe.b[c.id] : null, clave = `${c.id}/${bid || ''}`;
-  const idx = c.units.map((u, i) => (!bid || u.block === bid ? i : -1)).filter(i => i >= 0), aqui = bid ? currentLesson(c, bid) : cur, av = idx.map(i => c.units[i].lessons.filter(isDone).length / c.units[i].lessons.length);
-  if (!idx.includes(mcVe.u[clave])) mcVe.u[clave] = idx.find(i => aqui && c.units[i].lessons.includes(aqui)) ?? idx[0];
-  esc0.querySelectorAll('[data-comp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.comp === bid));
-  const W = 140 + (idx.length - 1) * MC_PASO, D = mcTrazo(idx.length), lejos = idx.length > 1 ? mcHasta(av) / (idx.length - 1) : 0;
-  ruta.innerHTML = `<div class="mc-lienzo" style="width:${W}px"><svg width="${W}" height="210" aria-hidden="true"><path d="${D}"/><path class="v" d="${D}" pathLength="1" style="--h:${lejos.toFixed(4)}"/></svg>${idx.map((ui, k) => {
-    const u = c.units[ui], { w, wDone, all, closed } = worldInfo(c, u), here = !!aqui && u.lessons.includes(aqui);
-    return `<button type="button" class="mc-mundo${all ? ' todo' : ''}${closed ? ' cerrado' : ''}${here ? ' aqui' : ''}" data-mu="${ui}" style="left:${70 + k * MC_PASO}px;top:${mcY(k).toFixed(1)}px;--p:${av[k].toFixed(3)};--c:${mundoColor(c, ui)}" aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${u.lessons.length} lecciones${here ? ', aquí vas' : ''}${closed ? ', cerrado' : ''}"><i class="pl-lado" aria-hidden="true"></i><span class="pl-cara"><span class="mm-art world-art">${w.art || ''}</span></span><span class="mm-n" aria-hidden="true">Mundo ${worldNo(c, ui)}</span>${all ? `<span class="mm-b">${ICON.star}</span>` : closed ? `<span class="mm-b">${ICON.lock}</span>` : ''}${here ? '<span class="mm-aqui" aria-hidden="true">Aquí vas</span>' : ''}</button>`;
-  }).join('')}</div>`;
-  const pon = (ui, foco) => {
-    mcVe.u[clave] = ui;
-    const u = c.units[ui], { w, wDone, closed } = worldInfo(c, u);
-    ruta.querySelectorAll('[data-mu]').forEach(b => { const on = +b.dataset.mu === ui; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
-    const det = $('.mc-det', esc0);
-    det.style.setProperty('--c', mundoColor(c, ui));
-    det.innerHTML = `<span class="md-art world-art" aria-hidden="true">${w.art || ''}</span><div><p class="md-n">Mundo ${worldNo(c, ui)} · ${wDone} de ${u.lessons.length} lecciones</p><h3>${esc(w.name)}</h3><ol class="md-lecs">${u.lessons.map((l, i) => `<li class="${isDone(l) ? 'ok' : l === aqui ? 'ya' : ''}"><span class="md-plato" aria-hidden="true"><i class="pl-lado"></i><span class="pl-cara">${isDone(l) ? ICON.check : i + 1}</span></span><span>${esc(l.title)}${isDone(l) ? '<span class="hm-sr"> (hecha)</span>' : l === aqui ? '<span class="hm-sr"> (aquí vas)</span>' : ''}</span></li>`).join('')}</ol>${closed ? '<p class="md-c">Se abre al avanzar por los mundos anteriores.</p>' : ''}<button class="btn" type="button" data-ir>Ir a este mundo ${ICON.right}</button></div>`;
-    $('[data-ir]', esc0).onclick = () => { S.course = c.id; enroll(c.id); openBlock = c.blocks ? { course: c.id, id: u.block } : null; openWorld = { course: c.id, i: ui }; save(); go('learn'); };
-    const n = $(`[data-mu="${ui}"]`, ruta);
-    ruta.scrollTo({ left: n.offsetLeft + n.offsetWidth / 2 - ruta.clientWidth / 2, behavior: foco === 'salto' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    if (foco === true) n.focus({ preventScroll: true });
-  };
-  let id = null, x0 = 0, s0 = 0, movio = false;   // con ratón también se arrastra
-  ruta.onpointerdown = e => { movio = false; if (e.pointerType !== 'mouse' || e.button) return; id = e.pointerId; x0 = e.clientX; s0 = ruta.scrollLeft; };
-  ruta.onpointermove = e => { if (e.pointerId !== id) return; if (!e.buttons) { id = null; ruta.classList.remove('mano'); return; } if (!movio && Math.abs(e.clientX - x0) > 6) { movio = true; ruta.setPointerCapture(id); ruta.classList.add('mano'); } if (movio) ruta.scrollLeft = s0 - (e.clientX - x0) / zk(); };
-  ruta.onpointerup = ruta.onpointercancel = e => { if (e.pointerId === id) { id = null; ruta.classList.remove('mano'); } };
-  ruta.onclick = e => { if (movio) { movio = false; return; } const b = e.target.closest('[data-mu]'); if (b) pon(+b.dataset.mu); };
-  ruta.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); const i = Math.max(0, Math.min(idx.length - 1, idx.indexOf(mcVe.u[clave]) + k)); pon(idx[i], true); };
-  pon(mcVe.u[clave], 'salto');
+  view.querySelectorAll('[data-open]').forEach(k => { k.onclick = () => openCourse(k.dataset.open); });
+  view.scrollTop = 0;
 }
 
-// Portada limpia de un curso o de un componente: enlace a Mis cursos, dibujo grande, título, descripción y cifras.
+// Cabecera de un curso o de un componente: figura, nombre y avance.
 function courseHeadHTML(c, block) {
-  const ls = block ? lessonsOf(c).filter(l => c.units.find(u => u.lessons.includes(l))?.block === block.id) : lessonsOf(c);
-  const units = block ? c.units.filter(u => u.block === block.id) : c.units;
-  const ex = units.reduce((t, u) => t + u.lessons.reduce((s, l) => s + l.ex.length, 0), 0), d = ls.filter(isDone).length;
-  return `${block ? '' : `<button class="ch-back" data-courses>${ICON.back}<span>Aprender</span></button>`}
-    <header class="course-head">
-      ${courseArt(c, 'xl')}
-      ${block ? `<p class="ch-eyebrow">Componente ${c.blocks.indexOf(block) + 1} · ${esc(c.name)}</p>` : c.level ? `<p class="ch-eyebrow">${esc(c.level)}</p>` : ''}
-      <h1>${esc(block ? block.name : c.name)}</h1>
-      <p class="ch-sub">${esc(block ? block.desc : c.tagline || '')}</p>
-      <p class="ch-stats"><span>${ICON.book}${ls.length} lecciones</span><span>${ICON.target}${ex} ejercicios</span></p>
-      ${d ? `<div class="ch-prog"><span class="mini-bar"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d}/${ls.length}</small></div>` : ''}
-    </header>`;
+  const ls = block ? lessonsOf(c).filter(l => blockOf(c, l) === block.id) : lessonsOf(c), d = ls.filter(isDone).length;
+  const cuenta = d ? `${d} de ${ls.length} lecciones` : `${ls.length} lecciones`, dice = block ? block.desc : c.tagline;
+  return `<header class="cu-cab">${(block && blockArt(c, block)) || courseArt(c, 'lg')}<div><h1>${esc(block ? block.name : c.name)}</h1>
+      <p>${block ? `${esc(c.name)}. ` : ''}${cuenta}</p>${!d && dice ? `<p class="cu-dice">${esc(dice)}</p>` : ''}</div>
+    <span class="mini-bar" aria-hidden="true"><i style="width:${(d / ls.length) * 100}%"></i></span></header>`;
 }
-function bindCourseHead() { $('[data-courses]', view)?.addEventListener('click', () => go(menuActivo('learn', panelGestor()))); }
 
 // ---- la pesa del gimnasio ----
 // Mancuerna en relieve sobre una base (pedido del 2026-11-19): discos con costado y cara, en los colores del curso

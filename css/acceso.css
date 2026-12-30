@@ -104,7 +104,6 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 .acc-aviso { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin-top: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--card)); }
 .acc-aviso p { font-size: max(14px, var(--lm)); line-height: 1.4; }
 .acc-aviso .btn { flex: none; width: auto; --c: var(--brand); color: var(--btn-ink, var(--on-brand)); }
-@media (min-width: 1000px) { .cv-side .acc-aviso { margin: 0; } }
 
 .tu-vacio .btn { width: auto; justify-self: center; --c: var(--brand); color: var(--btn-ink, var(--on-brand)); }
 

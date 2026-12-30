@@ -146,10 +146,10 @@ test('al entrar al curso se elige primero el componente y luego se ven solo sus 
   assert.match(app, /if \(c\.blocks && openBlock\?\.course !== c\.id\) return renderComponents\(c\);/);
   assert.match(app, /function renderComponents\(c\) \{[\s\S]{0,3200}class="comp-card[\s\S]{0,4400}openBlock = \{ course: c\.id, id: b\.dataset\.block \}/);
   // En el componente: botón para volver a los componentes y solo los mundos de ese componente, numerados desde 1.
-  assert.match(app, /<span>Componentes<\/span>/);
+  assert.match(app, /cuVolverHTML\(block \? 'Componentes'/);
   assert.match(app, /const worldNo = \(c, ui\) =>/);
   assert.doesNotMatch(app, /Mundo \$\{ui \+ 1\}|Mundo \$\{ui \+ 2\}|Nivel \$\{ui \+ 1\}/, 'la numeración pasa por worldNo');
-  assert.match(app, /c\.units\[ui \+ 1\]\.block === u\.block/, '«Siguiente mundo» no salta al otro componente');
+  assert.match(app, /c\.units\[ui \+ 1\]\.block === u\.block \? ui \+ 1 : -1/, '«Siguiente mundo» no salta al otro componente');
   // Cambiar de curso, volver a tocar Aprender o el botón atrás del celular regresan a los componentes.
   assert.ok(((app + read('js/inicio.js')).match(/openWorld = null; openBlock = null;/g) || []).length >= 3);
   // El mundo abierto marca la lección que toca en su propio componente, y el recorrido guiado abre un componente.
@@ -169,8 +169,6 @@ test('cada componente se abre por su cuenta, gratis, y «Sigue aquí» no salta 
   // «Sigue aquí» se queda en el componente que se estudia y no salta al otro.
   assert.match(app, /function currentLesson\(c, block\) \{[\s\S]{0,300}S\.lastLesson/);
   assert.match(app, /S\.lastLesson = l\.id; save\(\);/);
-  // «Después: …» en la tarjeta del curso (js/inicio.js, continueCardHTML) tampoco salta de componente.
-  assert.match(read('js/inicio.js'), /next = nx && c\.units\.find\(x => x\.lessons\.includes\(nx\)\)\?\.block === u\.block \? nx : null/);
   // Un código de prueba abre el primer mundo de cada componente.
   const rows = get(ctx, 'catalogo')([C]).filter(r => r.tipo === 'leccion' && r.prueba).map(r => r.id);
   assert.ok(rows.includes('pu-ct-1') && rows.includes('pu-os-1') && rows.every(id => /^pu-(ct|os)-/.test(id)));

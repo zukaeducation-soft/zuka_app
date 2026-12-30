@@ -180,8 +180,8 @@ test('la tarjeta del componente abre el lector, también la muestra del Preunive
   assert.match(bind, /querySelectorAll\('\[data-leer\]'\)[\s\S]*?openLector\(\+b\.dataset\.leer\)/);
 });
 test('la pantalla del componente pone su libro arriba de los mundos y lo deja tocar', () => {
-  const app = read('js/app.js'), pantalla = app.slice(app.indexOf('function renderLearn('), app.indexOf('function renderWorld('));
-  assert.match(pantalla, /libroBloqueHTML\(block\)[\s\S]*?<h2 class="dk cv-title">/);
+  const app = read('js/app.js'), pantalla = app.slice(app.indexOf('function renderLearn('), app.indexOf('function mundoHTML('));
+  assert.match(pantalla, /libroBloqueHTML\(block\)[\s\S]*?class="cu-tem"/);
   assert.match(pantalla, /bindLibros\(view\)/);
   assert.match(read('css/tienda.css'), /\.td-del-bloque \{/);
 });

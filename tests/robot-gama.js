@@ -29,7 +29,7 @@
   const espera = ms => new Promise(r => setTimeout(r, ms));
   async function run(curso = 'algebra', opts) {
     const out = {}, tema0 = document.documentElement.dataset.theme;
-    const vistas = [['inicio', () => go('home')], ['mis cursos', () => go('cursos')], ['curso', () => openCourse(curso)], ['mundo', () => document.querySelector('.wnode, .comp-mundo')?.click()],
+    const vistas = [['inicio', () => go('home')], ['mis cursos', () => go('cursos')], ['curso', () => openCourse(curso)], ['mundo', () => document.querySelector('.cu-m, .comp-mundo')?.click()],
       ['gimnasio', () => go('gym')], ['tutorías', () => go('tutorias')], ['tienda', () => go('tienda')], ['perfil', () => go('profile')]];
     for (const tema of ['light', 'dark']) {
       document.documentElement.dataset.theme = tema;

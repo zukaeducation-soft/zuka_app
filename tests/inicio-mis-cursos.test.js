@@ -55,7 +55,7 @@ test('la barra de arriba ya no trae el selector de curso; el recorrido señala l
   assert.doesNotMatch(top, /tb-course/);
   assert.doesNotMatch(top, /tb-brand|hearts/, 'sin marca ni vidas arriba (spec 2026-11-19-pantalla-completa)');
   const tour = loadScripts(['js/tour.js']);
-  assert.match(get(tour, 'TOUR_STEPS').find(s => s.id === 'curso').target.join(), /\.course-head/);
+  assert.match(get(tour, 'TOUR_STEPS').find(s => s.id === 'curso').target.join(), /\.cu-cab/);
 });
 
 test('atrás: en un curso vuelve a Aprender, en el gimnasio a Practicar, en otra pestaña a Aprender y ahí pregunta si salir', () => {
@@ -67,7 +67,7 @@ test('atrás: en un curso vuelve a Aprender, en el gimnasio a Practicar, en otra
 });
 
 test('estilos: portada del curso y tarjetas del inicio', () => {
-  for (const sel of ['.course-head', '.hc-card', '.mc-row']) assert.ok(css.includes(`${sel} {`) || css.includes(`${sel}{`), sel);
+  for (const sel of ['.hc-card']) assert.ok(css.includes(`${sel} {`) || css.includes(`${sel}{`), sel);
 });
 
 test('el curso que se ve queda inscrito', () => {
@@ -124,51 +124,28 @@ test('saludo y filtros; sin juguete (pedido del 2026-11-25)', () => {
   assert.equal(p({ id: 'preuda' }, 'entrar'), true); assert.equal(p({ id: 'preuda' }, 'carrera'), false); assert.equal(p({ id: 'x' }, 'todos'), true);
   assert.doesNotMatch(read('js/inicio.js'), /Calienta la mente|hm-jug|pzAreaViva/);
 });
-test('el sendero: un trazo que pasa por todos los mundos y se enciende hasta donde va', () => {
-  const t = get(ctx, 'mcTrazo'), h = get(ctx, 'mcHasta');
-  assert.equal((t(4).match(/[ML]/g) || []).length, 31); assert.match(t(1), /^M70/);
-  assert.equal(h([0, 0, 0]), 0); assert.ok(Math.abs(h([1, .5, 0]) - 1.5) < .01); assert.equal(h([1, 1, 1]), 2); assert.ok(h([0, 1, 1]) < 1, 'se detiene en el primero sin terminar');
-});
 test('las páginas nuevas están registradas y respetan «reducir movimiento»', () => {
   assert.ok(html.includes('css/inicio.css'));
   assert.match(read('css/inicio.css'), /prefers-reduced-motion: reduce/);
 });
 
 // ---- rediseño del Inicio (2026-11-30): cursos en platos, compactos en celular, y la semana con sus XP ----
-test('el Inicio: tarjetas con la figura sobre un plato, primero lo que se estudia y la semana con sus XP', () => {
+test('el Inicio: «Más cursos» con su figura y la semana con los XP de cada día para el lector de pantalla', () => {
   const ini = read('js/inicio.js'), css = read('css/inicio.css'), eq = read('js/equipo.js');
   const home = ini.slice(ini.indexOf('function renderHome'), ini.indexOf('function renderMyCourses'));
   assert.match(ini, /const cursoEscena = c => [^\n]*class="hc-plato"[^\n]*pl-lado[^\n]*pl-cara/);
   assert.match(home, /\$\{cursoEscena\(c\)\}/);
   assert.match(eq, /\$\{cursoEscena\(c\)\}/, 'docentes y gestores usan la misma tarjeta');
-  assert.match(home, /inscrito \? ' mio' : ''/);
-  assert.match(home, /\.sort\(\(x, y\) => mine\.includes\(y\) - mine\.includes\(x\)\)/, 'primero los que estudia');
   assert.match(home, /hmDia\(x, x\.today \? hoy : \(S\.days \|\| \{\}\)\[x\.k\]\)/);
-  assert.match(css, /\.hm \.home-courses \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, 'dos por fila en celular');
-  assert.match(css, /\.hm \.hc-card\.mio \{ grid-column: 1 \/ -1;/);
   assert.doesNotMatch(ini + eq + css, /hc-laminas/);
-  const f = loadScripts(['js/inicio.js']); f.ICON = { flame: '<i>llama</i>', book: '' };
+  const f = loadScripts(['js/inicio.js']); f.ICON = { check: '<i>ok</i>' };
   const dia = get(f, 'hmDia');
-  assert.match(dia({ l: 'L', lit: true, today: true }, 20), /class="lit today"[\s\S]*<b aria-hidden="true">\+20<\/b>[\s\S]*con actividad, 20 XP/);
-  assert.match(dia({ l: 'M', lit: false, today: false }, 0), /<b aria-hidden="true"><\/b><span class="hm-sr">sin actividad/);
+  assert.match(dia({ l: 'L', lit: true, today: true }, 20), /class="lit today" aria-current="date"[\s\S]*<i>ok<\/i>[\s\S]*con actividad, 20 XP/);
+  assert.match(dia({ l: 'M', lit: false, today: false }, 0), /aria-hidden="true"><\/span>[\s\S]*sin actividad/);
 });
 
 // ---- rediseño de Mis cursos (2026-11-30): cursos y mundos sobre platos, cada mundo en su color ----
-test('Mis cursos: cada curso sobre su plato, los mundos como platos en su color y la lista de lecciones numerada', () => {
-  const ini = read('js/inicio.js'), css = read('css/inicio.css');
-  const mis = ini.slice(ini.indexOf('function renderMyCourses'), ini.indexOf('function courseHeadHTML'));
-  assert.match(mis, /class="mc-row"[^\n]*\$\{cursoEscena\(c\)\}[^\n]*class="mini-bar"/, 'la fila: figura y avance');
-  assert.match(mis, /<span class="mc-arte" data-inclina>\$\{cursoEscena\(c\)\}<\/span>/);
-  assert.match(mis, /class="mc-mundo[^\n]*--c:\$\{mundoColor\(c, ui\)\}[^\n]*pl-lado[^\n]*pl-cara[^\n]*mm-art world-art[^\n]*Mundo \$\{worldNo\(c, ui\)\}/);
-  assert.match(mis, /det\.style\.setProperty\('--c', mundoColor\(c, ui\)\)/, 'el detalle en el color del mundo');
-  assert.match(mis, /<ol class="md-lecs">/);
-  assert.match(mis, /aria-label="Comprar más cursos"/);
-  assert.match(css, /\.mc \.hc-art \{ position: absolute; left: 50%;/, 'la figura centrada sobre su plato');
-  assert.match(css, /\.mc-mundo \.pl-cara \{[^}]*conic-gradient\(var\(--pl\) calc\(var\(--p\) \* 360deg\)/, 'el borde se llena con el avance');
-  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.mc-mundo\.aqui,/);
-  // la ola deja sitio para «Aquí vas» (arriba) y «Mundo N» (abajo) en los 210 px del lienzo, también con el plato elegido y flotando
-  const y = get(ctx, 'mcY'), ys = Array.from({ length: 60 }, (_, i) => y(i));
-  assert.ok(Math.min(...ys) >= 66 && Math.max(...ys) <= 132, `${Math.min(...ys)} ${Math.max(...ys)}`);
-  assert.match(css, /\.mc-lienzo \{ position: relative; height: 210px;/);
-  assert.match(css, /\.hm \.hc-esc \{ height: auto; min-height: 118px; \}/, 'lo angosto del Inicio no toca Mis cursos');
+test('la lista de cursos usa las mismas filas de Aprender', () => {
+  const ini = read('js/inicio.js'), mis = ini.slice(ini.indexOf('function renderMyCourses'), ini.indexOf('function courseHeadHTML'));
+  assert.match(mis, /mine\.map\(cursoFilaHTML\)/); assert.match(mis, /aria-label="Comprar más cursos"/);
 });

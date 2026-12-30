@@ -51,10 +51,9 @@ test('cada PDF existe y es un PDF', () => {
 
 test('la vista del mundo enlaza el resumen para descargarlo, al final del camino', () => {
   const app = read('js/app.js');
-  const world = app.slice(app.indexOf('function renderWorld'), app.indexOf('// ---- pestaña Clips'));
+  const world = app.slice(app.indexOf('function mundoHTML'), app.indexOf('// ---- pestaña Clips'));
   assert.match(world, /summaryOf\(u\)/);
-  assert.match(world, /class="world-summary"/);
+  assert.match(world, /'world-summary'/);
   assert.match(world, /download=/);
   assert.ok(world.indexOf('world-summary') > world.indexOf('data-exam'), 'después de la evaluación');
-  assert.match(read('css/styles.css'), /\.world-summary\s*\{/);
 });

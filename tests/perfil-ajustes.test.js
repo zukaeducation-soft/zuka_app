@@ -97,19 +97,13 @@ test('Ajustes: filas con icono para meta, sonido, tema, instalar, recorrido y re
 
 test('volver de Ajustes: flecha, botón atrás del celular y tocar la pestaña Perfil', () => {
   assert.match(settings, /\[data-back\][^\n]*profileSub = null/);
-  assert.match(back, /world: \(tab === 'learn' && \(!!openWorld \|\| !!openBlock\)\) \|\| \(tab === 'profile' && !!profileSub\)/);
+  assert.match(back, /world: \(tab === 'learn' && \(\(!!openWorld && !esEscritorio\(\)\) \|\| !!openBlock\)\) \|\| \(tab === 'profile' && !!profileSub\)/);
   const boot = app.slice(app.indexOf('// ---- arranque'));
   assert.match(boot, /profileSub = null/);
 });
 
 test('el recorrido guiado ya habla del piñón de Ajustes', () => {
   assert.match(tour, /id: 'perfil'[^\n]*\n[^\n]*piñón/);
-});
-
-test('al abrir un mundo no se corta su tarjeta: solo se desplaza si el nivel actual queda fuera', () => {
-  const world = part('function renderWorld(', '// ---- pestaña Clips');
-  assert.doesNotMatch(world, /\.node\.current'\)\?\.scrollIntoView\(\{ block: 'center' \}\);\n\}/);
-  assert.match(world, /getBoundingClientRect\(\)/);
 });
 
 test('reiniciar el progreso conserva las preferencias y con cuenta no promete borrar lo de la nube', () => {

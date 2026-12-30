@@ -450,7 +450,7 @@ test('la lista dice qué lecciones tienen explicación interactiva (la app lo mu
   const ids = new Set(JSON.parse(corre(completa, 'JSON.stringify(COURSES.flatMap(c => c.units.flatMap(u => u.lessons.map(l => l.id))))')));
   assert.equal([...lista.explora].sort().join(), [...corre(completa, 'Object.keys(EXPLORA)')].filter(id => ids.has(id)).sort().join());
   assert.ok(lista.explora.length > 150);
-  assert.match(lee('js/escritorio.js'), /ZUKA_PAQUETES[\s\S]{0,200}explora\.includes\(l\.id\)/, 'el primer pintado ya lo sabe, sin esperar a js/carga.js');
+  assert.equal(lista.pasos.join(), lista.explora.map(id => corre(completa, `EXPLORA['${id}'].pasos.length`)).join(), 'y cuántos pasos tiene cada una');
 });
 
 // ---- js/carga.js ----

@@ -78,7 +78,7 @@ test('Practicar no manda a un entrenamiento cerrado: sin lecciones hechas lleva 
 test('los platos de los niveles son lisos y «Continuar» es azul sobre blanco', () => {
   assert.match(css, /\.pl-lado \{ display: none; \}/);
   assert.doesNotMatch(css, /\.hm-hero, \.learn\.cv \.home-continue \{[^}]*--btn: var\(--paso\)/);
-  assert.match(read('js/inicio.js'), /class="hm-lam wnode-art"/);
+  assert.match(read('js/inicio.js'), /class="ap-lam wnode-art"/);
 });
 
 test('revisión de la etapa 1: el docente también tiene Practicar en el portal y ningún texto manda a sitios con otro nombre', () => {
