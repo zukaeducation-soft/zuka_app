@@ -207,7 +207,7 @@ function sinReintento(ex) {
 function hintBlock(ex) {
   const guide = typeof guideButton === 'function' ? guideButton(ex) : '';
   if (!ex.hint && !guide) return '';
-  return `<div class="ex-hint"><div class="ex-tools">${guide}${ex.hint ? `<button type="button" class="hint-btn hint-open">${ICON.bulb}<span>Ver pista</span></button>` : ''}</div>`
+  return `<div class="ex-hint"><div class="ex-tools">${guide}${ex.hint ? `<button type="button" class="hint-btn hint-open" aria-expanded="false">${ICON.bulb}<span>Ver pista</span></button>` : ''}</div>`
     + (ex.hint ? `<p class="hint-text" hidden>${ICON.bulb}<span>${tex(ex.hint)}</span></p>` : '') + '</div>';
 }
 
@@ -216,13 +216,16 @@ function renderExercise(el, ex, ready) {
   const practice = ex.type === 'play' || ex.type === 'slider';
   const exam = ex.exam || !!el.closest('.exam');
   const kind = !practice || exam ? `<p class="ex-kind">${ex.kind || EX_KIND[ex.type]}</p>` : '';
-  el.innerHTML = `<div class="ex${practice ? ' practice' : ''}"><header class="ex-head">${kind}<h2 class="ex-q">${tex(ex.q)}</h2></header>${hintBlock(ex)}<div class="ex-area"></div></div>`;
+  el.innerHTML = `<div class="ex${practice ? ' practice' : ''}"><header class="ex-head">${kind}<h2 class="ex-q${String(ex.q).length > 130 ? ' largo' : ''}">${tex(ex.q)}</h2></header>${hintBlock(ex)}<div class="ex-area"></div></div>`;
   const gb = el.querySelector('.guide-btn');
   const focusInput = () => el.querySelector('.num input:not(:disabled)')?.focus({ preventScroll: true });
   let guide = null, closePractice;
   if (!practice && typeof guideWanted === 'function' && guideWanted(ex)) guide = openGuide(ex, { auto: true, onClose: focusInput });
   const hb = el.querySelector('.hint-open');
-  if (hb) hb.onclick = () => { hb.hidden = true; el.querySelector('.hint-text').hidden = false; Sfx.tap(); };
+  if (hb) {   // el mismo botón abre y cierra la pista
+    const ht = el.querySelector('.hint-text');
+    hb.onclick = () => { ht.hidden = !ht.hidden; hb.setAttribute('aria-expanded', String(!ht.hidden)); hb.classList.remove('hint-late'); Sfx.tap(); if (!ht.hidden) ht.scrollIntoView?.({ block: 'nearest' }); };
+  }
   const area = el.querySelector('.ex-area'), h = EX[ex.type](area, { ...ex, exam }, ready), destroy = h.destroy;
   if (gb && practice) {
     const replay = GAMES[ex.game]?.demo ? h.demo : undefined;

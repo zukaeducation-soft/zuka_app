@@ -21,7 +21,8 @@ Object.assign(XG, (() => {
       ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: p => d.texto(p),
       figura: true, ensaya: true, manijas: p => d.manijas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '', dib: (v, K, p, f) => d.dib(v, K, p, f), alto: p => d.alto(p),
       monta(stage, p, ui) {
-        const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.manijas(p) });
+        // Con varias reglas, cada una baja 8 más: la ficha de arriba no tapa el rótulo de la de abajo.
+        const reglas = d.manijas(p).filter(m => !m.en).length, H = d.alto(p) + 8 * Math.max(0, reglas - 1), ms = xpManijas({ alto: H, manijas: d.manijas(p), sep: 52 });
         stage.innerHTML = '<div class="xg-lona"></div>';
         const svg = lona(stage.firstChild, H, 'tabindex="0" role="application"', `Figura: se mueve con el dedo o con las flechas${ms.length > 1 ? '; espacio cambia de punto' : ''}`);
         let v = { ...ui.s }, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false;
@@ -36,7 +37,7 @@ Object.assign(XG, (() => {
               h += XPK.t(34, m.y - 22, m.et || '', 's tm', 'start');
             }
             if (ui.locked && !m.regla) return;
-            const t = m.rot ? m.rot(v) : m.regla ? XPK.sig(v[m.ks[0]]) : '';
+            const t = m.rot ? m.rot(v) : m.regla ? XPK.sig(ui.locked && Number.isInteger(m.ps[0]) && Number.isInteger(m.mn[0]) ? Math.round(v[m.ks[0]]) : v[m.ks[0]]) : '';   // al mostrar la solución la ficha se desliza: sin decimales sueltos
             if (!tocado && !ui.locked) h += `<circle class="xp-halo" cx="${x}" cy="${y}" r="${t ? 16 : r}"/>`;
             if (teclas && !ui.locked && foco === i) h += `<circle class="xl la" cx="${x}" cy="${y}" r="${(t ? 16 : r) + 4}"/>`;
             h += `<g class="xp-tok"><circle cx="${x}" cy="${y}" r="${t ? 16 : r}"/>${t ? `<text x="${x}" y="${y + 5}"${t.length > 3 ? ' style="font-size:11px"' : ''}>${t}</text>` : ''}</g>`;

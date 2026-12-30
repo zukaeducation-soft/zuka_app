@@ -287,11 +287,7 @@ function startReto(c, r) {
 
   const ov = $('#overlay');
   ov.innerHTML = `<div class="lesson gym-run${gymLx(c) ? ' lx' : ''}" style="${gymColors(c)}">
-    <div class="lesson-top">
-      <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
-      <ol class="gym-seg" aria-label="Pasos del reto">${r.steps.map((s, i) => `<li><span class="pz-sr-gym">Paso ${i + 1}: ${esc(s.title)}</span></li>`).join('')}</ol>
-      <span class="tb-stat gym-badge" title="Gimnasio">${ICON.gym}</span>
-    </div>
+    ${lecTop(r.title, `<ol class="gym-seg" aria-label="Pasos del reto">${r.steps.map((s, i) => `<li><span class="pz-sr-gym">Paso ${i + 1}: ${esc(s.title)}</span></li>`).join('')}</ol>`)}
     <div class="lesson-body"></div>
     <div class="lesson-foot"><button class="btn main">Empezar</button></div>
     <div class="feedback" role="status"></div>
@@ -301,9 +297,10 @@ function startReto(c, r) {
   const root = $('.lesson', ov), body = $('.lesson-body', ov), btn = $('.btn.main', ov), fb = $('.feedback', ov), segs = [...ov.querySelectorAll('.gym-seg li')];
   const avanza = n => segs.forEach((s, i) => { s.className = i < n ? (helps[i] ? 'ok ayuda' : 'ok') : i === n ? 'now' : ''; if (i === n) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
 
-  let closeConcept = null;
+  lecSonido(root);
+  let closeConcept = null, soltarEscena = null;
   const conceptOf = s => (s.concept && typeof CONCEPTOS !== 'undefined' && CONCEPTOS[s.concept]) || null;
-  const teardown = () => { closeConcept?.(); closeConcept = null; handle?.destroy?.(); handle = null; };
+  const teardown = () => { closeConcept?.(); closeConcept = null; soltarEscena?.(); soltarEscena = null; handle?.destroy?.(); handle = null; lecPieLimpia(root); };
   function close(to) {
     if (!finished && pos >= 0) {
       return ask({ title: '¿Salir del reto?', text: 'Lo que llevas de este reto no se guarda.', ok: 'Salir', cancel: 'Seguir entrenando', danger: true })
@@ -370,18 +367,20 @@ function startReto(c, r) {
 
   // Deja el juego del paso listo desde cero (al llegar al paso, o al reintentar uno que ya gastó sus intentos).
   function monta(s) {
-    handle?.destroy?.();
+    soltarEscena?.(); handle?.destroy?.();
     const caja = $('.gym-ex', body);
     caja.innerHTML = '';
     handle = renderExercise(caja, s.ex, ok => { btn.disabled = !ok; });
+    lecPie(root);
+    soltarEscena = lecAjusta($('.ex-area', caja));
   }
 
   function showFb(kind, html, label, then) {
     fb.className = `feedback show ${kind}`;
-    fb.innerHTML = `<div class="fb-in">${html}<button class="btn">${label}</button></div>`;
+    fb.innerHTML = `<div class="fb-in"><div class="fb-txt">${html}</div><button class="btn">${label}</button></div>`;
     root.classList.add('fb-open');
     $('.btn', fb).focus({ preventScroll: true });
-    body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - $('.lesson-foot', ov).offsetHeight) + 24}px`;
+    lecAvisoSitio(body, fb, $('.lesson-foot', ov));
     const t0 = Date.now();   // un doble toque en «Comprobar» no cierra la ayuda sin leerla
     $('.btn', fb).onclick = () => { if (Date.now() - t0 < 350) return; fb.classList.remove('show'); root.classList.remove('fb-open'); body.style.paddingBottom = ''; then(); };
   }
@@ -431,16 +430,15 @@ function startReto(c, r) {
       ${rUi >= 0 ? `<p class="fin-eyebrow">${r.warm ? 'Calentamiento' : GYM_LEVELS[r.level - 1].name} · ${gymDonde(c, rUi)}</p>` : ''}
       <h2>${stars === 3 ? '¡Reto superado sin ayudas!' : '¡Reto superado!'}</h2>
       <p class="muted">${esc(r.title)}</p>
-      <div class="fin-stats">
-        <div class="fs star"><i>${ICON.star}</i><b>${stars}<small>/3</small></b><small>${prev && stars > prev ? `Antes: ${prev}` : 'Estrellas'}</small></div>
-        <div class="fs ayu"><i>${ICON.bulb}</i><b>${ayudas}</b><small>${ayudas === 1 ? 'Ayuda' : 'Ayudas'}</small></div>
-        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>XP</small></div>
-      </div>
+      <ul class="fin-lista">
+        <li><span class="fin-ico oro">${ICON.star}</span><span><b>Estrellas</b><small>${prev && stars > prev ? `Antes: ${prev}` : ayudas ? `Con ${ayudas} ${ayudas === 1 ? 'ayuda' : 'ayudas'}` : 'Sin ayudas'}</small></span><em>${stars} de 3</em></li>
+        <li><span class="fin-ico">${ICON.bolt}</span><span><b>Experiencia</b><small>${xp ? 'Suma a la meta de hoy' : 'Repetir un calentamiento no suma'}</small></span><em>+${xp} XP</em></li>
+        ${newStreak ? `<li><span class="fin-ico racha">${ICON.flame}</span><span><b>Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}</b><small>${S.streak === 1 ? 'Vuelve mañana para que crezca' : 'Hoy ya cuenta'}</small></span></li>` : ''}
+      </ul>
       ${r.answer ? `<div class="gym-answer"><small>Respuesta</small><p>${tex(r.answer)}</p></div>` : ''}
       ${strat()}
       <p class="gym-wrap">${tex(r.wrap)}</p>
       <section class="gym-notes"><h3>Tu procedimiento</h3><ol>${notes.map(n => `<li>${tex(n)}</li>`).join('')}</ol></section>
-      ${newStreak ? `<p class="streak-up">${ICON.flame} ¡Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}!</p>` : ''}
     </div>`;
     btn.textContent = 'Volver al gimnasio'; btn.disabled = false; btn.onclick = () => close();
     Sfx.win();

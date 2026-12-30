@@ -152,11 +152,10 @@ test('el informe no se cae con juegos que evalúan el estado: examSolution pide 
   assert.equal(examSolution({ type: 'play', game: 'roto', params: {} }), '');
 });
 
-test('la evaluación va en el color de su mundo: hoja con lámina y plato, prueba e informe', () => {
+test('la hoja de la evaluación va en el color de su mundo; la prueba y el informe, en el de acción (spec 2026-12-30-interfaz-nueva)', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'js/exam.js'), 'utf8');
   assert.match(src, /class="ls ls-leccion exam-sheet" style="--c:\$\{examColor\(c, u\)\}"/);
   assert.match(src, /<span class="node exam ls-plato/);
-  assert.match(src, /style="--c:\$\{neutra \? examColor\(c, u\) : c\.color\}"/);
-  assert.match(src, /class="fin-stats"/);
+  assert.match(src, /class="er-datos"/);
   assert.match(src, /Nivel \$\{worldNo\(c, c\.units\.indexOf\(uu\)\)\}/, 'número del mundo dentro de su componente');
 });

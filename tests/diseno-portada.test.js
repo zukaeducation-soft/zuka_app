@@ -24,7 +24,10 @@ test('el tema oscuro es azul profundo y se lee; los juegos usan las mismas super
   for (const f of [bg, card, card2]) { assert.ok(ratio(ink, f) >= 7, `tinta sobre ${f}`); assert.ok(ratio(mute.slice(0, 7), f) >= 4.5, `apoyo sobre ${f}`); }
   assert.ok(ratio(ctl.slice(0, 7), card) >= 3);
   const kit = read('js/games/kit.js').toLowerCase();
-  assert.ok(kit.includes(`bg: '${bg}', card: '${card}'`), 'la lección y la interfaz comparten fondo');
+  // Los juegos se dibujan sobre el lienzo (--lz y --lz2, css/leccion.css), un paso más claro que el fondo.
+  const lec = read('css/leccion.css'), lz = v(lec.slice(lec.indexOf(':root {')), '--lz'), lz2 = v(lec.slice(lec.indexOf(':root {')), '--lz2');
+  assert.ok(kit.includes(`bg: '${lz}', card: '${lz2}'`), 'los juegos usan la superficie del lienzo');
+  for (const f of [lz, lz2]) { assert.ok(ratio(ink, f) >= 7, `tinta sobre ${f}`); assert.ok(ratio(mute.slice(0, 7), f) >= 4.5, `apoyo sobre ${f}`); }
   for (const viejo of ['#030a14', '#081830', '#143258']) assert.ok(!kit.includes(viejo), viejo);
   assert.ok(read('js/app.js').includes(`'${bg}'`), 'color de la barra del navegador');
   assert.ok(read('admin/aspecto.css').includes(`--bg: ${bg}`));

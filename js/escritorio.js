@@ -89,33 +89,21 @@ function exploraCapitulos(caps, pasos, hechos, rango) {
     return { t, hecho: n / mios.length, ir: llega && dentro ? falta ?? mios[0] : null };
   });
 }
-// Ancho de la escena: lo que deja el alto de la ventana según la proporción de su dibujo (el dibujo no se deforma). En una ventana baja, un poco menos: si no, la lectura queda bajo el pie.
-const exploraAncho = (ratio, alto) => Math.round(Math.max(300, Math.min(760, ratio * alto * (alto < 790 ? 0.27 : 0.33))));
-
-function exploraRiel(root, d) {
-  let el = root.querySelector('.xp-riel');
-  if (!el) {
-    el = document.createElement('aside');
-    el.className = 'xp-riel';
-    el.setAttribute('aria-label', 'Capítulos de la lección');
-    el.innerHTML = `<div class="xr-top"><span class="xr-curso">${esEsc(d.course?.name || '')}</span><h2>${esEsc(d.lesson.title || '')}</h2></div><ol class="xr-caps"></ol><div class="xr-ideas"><h3>Lo que llevas construido</h3><ul></ul></div>`;
-    root.prepend(el);
-  }
-  const caps = exploraCapitulos(d.caps, d.pasos, d.hechos, d.rango), ol = el.querySelector('.xr-caps'), ul = el.querySelector('.xr-ideas ul');
-  const foco = [...ol.querySelectorAll('button')].indexOf(document.activeElement);
-  ol.innerHTML = caps.map((c, k) => `<li class="${k === d.cap ? 'now' : ''}${c.hecho >= 1 ? ' done' : ''}"><button type="button" data-ir="${c.ir ?? ''}"${c.ir == null ? ' disabled' : ''}${k === d.cap ? ' aria-current="step"' : ''}>
-    <i style="--p:${c.hecho}">${c.hecho >= 1 ? '✓' : k + 1}</i><span>${esEsc(c.t)}</span></button></li>`).join('');
-  if (foco >= 0) ol.querySelectorAll('button')[foco]?.focus({ preventScroll: true });
-  ol.onclick = e => { const b = e.target.closest('button[data-ir]'); if (b && b.dataset.ir !== '' && !b.hasAttribute('aria-current')) d.ir(+b.dataset.ir); };
-  const antes = el.dataset.n == null ? d.ideas.length : +el.dataset.n;   // al retomar no se animan las viejas
-  el.dataset.n = d.ideas.length;
-  ul.innerHTML = d.ideas.map((t, k) => `<li${k >= antes ? ' class="nueva"' : ''}>${tex(t)}</li>`).join('') || '<li class="none">Cada idea que ganes queda aquí.</li>';
-  if (d.ideas.length > antes) ul.parentElement.scrollTop = ul.parentElement.scrollHeight;
-  const stage = root.querySelector('.xp-stage');
-  const ajusta = () => {
-    const vb = stage.querySelector('.xp-svg')?.viewBox?.baseVal;
-    if (vb?.height) stage.style.setProperty('--xp-w', `${exploraAncho(vb.width / vb.height, innerHeight / zk())}px`);
+// La escena de una explicación llena el alto del lienzo sin deformarse: se busca el ancho más grande con el que todo lo del
+// lienzo (escena, cuenta, frase e idea) cabe. `--xp-w` lo leen css/leccion.css y las escenas.
+function exploraEscena(root) {
+  const paso = root.querySelector('.xp-step'), lz = root.querySelector('.xp-lienzo'), stage = root.querySelector('.xp-stage');
+  if (!paso || !lz || !stage) return;
+  const pon = () => {
+    const svg = stage.querySelector('.xp-svg'), vb = svg?.viewBox?.baseVal;
+    if (!esEscritorio() || !vb?.height) { stage.style.removeProperty('--xp-w'); return; }
+    // El alto sale del paso, no del lienzo (que crece con lo que tiene).
+    const cs = getComputedStyle(lz), cp = getComputedStyle(paso), y = c => parseFloat(c.paddingTop) + parseFloat(c.paddingBottom), libre = paso.clientHeight - y(cp) - y(cs) - 2, ancho = lz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (libre < 120 || ancho < 300) return;
+    const otros = [...lz.children].filter(e => e !== stage && getComputedStyle(e).position !== 'absolute').reduce((s, e) => s + e.offsetHeight, 0) + parseFloat(cs.rowGap || 0) * 3;
+    const tope = Math.min(920, ancho);
+    lecBusca(w => { stage.style.setProperty('--xp-w', `${Math.round(w)}px`); return stage.offsetHeight + otros; }, libre, Math.min(320, tope), tope);
   };
-  ajusta();
-  if (!root.dataset.ajusta) { root.dataset.ajusta = '1'; new ResizeObserver(ajusta).observe(root); }
+  pon();
+  if (!root.dataset.ajusta) { root.dataset.ajusta = '1'; new ResizeObserver(pon).observe(paso); }
 }

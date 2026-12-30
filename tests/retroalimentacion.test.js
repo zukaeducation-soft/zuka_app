@@ -16,7 +16,8 @@ test('al fallar, el título es «Incorrecto», no «Respuesta correcta»', () =>
 });
 
 test('con la retroalimentación abierta, el cuerpo de la lección deja espacio para verla entera', () => {
-  assert.match(check, /body\.style\.paddingBottom\s*=/);
+  assert.match(check, /lecAvisoSitio\(body, fb, foot\)/);
+  assert.match(require('fs').readFileSync(require('path').join(__dirname, '..', 'js/leccion.js'), 'utf8'), /else body\.style\.paddingBottom = `\$\{/);
   const reset = app.slice(app.indexOf('function reset()'), app.indexOf('function showClip'));
   assert.match(reset, /body\.style\.paddingBottom\s*=\s*''/);
 });

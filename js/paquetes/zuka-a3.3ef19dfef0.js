@@ -942,18 +942,20 @@ function exploraPlayer(host, lesson, course, opts) {
     q?.onkeydown?.(e);
   };
   document.addEventListener('keydown', keys, true);
-  const suelta = () => { document.removeEventListener('keydown', keys, true); lesEl?.classList.remove('has-explora'); };
+  const suelta = () => { document.removeEventListener('keydown', keys, true); libro.remove(); lesEl?.classList.remove('has-explora'); };
 
   host.innerHTML = `<div class="explora">
-    <header class="xp-top">
-      <div class="xp-segs">${def.caps.map(() => '<i><b></b></i>').join('')}</div>
-      <div class="xp-meta"><span class="xp-cap"></span><span class="xp-ia" hidden title="La narración de esta lección se generó con inteligencia artificial">Voz con IA</span><button type="button" class="xp-snd" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="xp-ideas" aria-label="Ideas que llevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b></button></div>
-    </header>
-    <div class="xp-step"><p class="xp-text"></p><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p>
-      <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p><button type="button" class="xp-ver" hidden>Ver cómo era</button></div></div>
-    <footer class="xp-foot"><button type="button" class="xp-back" aria-label="Paso anterior">‹</button><button type="button" class="btn xp-next" disabled>Seguir</button></footer>
-    <div class="xp-sheet" hidden><div class="xp-sheet-in"><h4>Lo que llevas construido</h4><ol></ol><button type="button" class="btn ghost xp-sheet-x">Volver</button></div></div>
+    <div class="xp-step"><div class="xp-dice"><p class="xp-meta"><span class="xp-cap"></span><span class="xp-ia" hidden title="La narración de esta lección se generó con inteligencia artificial">Voz con IA</span></p><p class="xp-text"></p></div>
+      <div class="xp-lienzo"><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p>
+        <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p><button type="button" class="xp-ver" hidden>Ver cómo era</button></div></div></div>
+    <footer class="xp-foot"><button type="button" class="xp-back" aria-label="Paso anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="btn xp-next" disabled>Seguir</button></footer>
+    <div class="xp-sheet" hidden role="dialog" aria-label="Capítulos e ideas"><div class="xp-sheet-in"><h4>Capítulos</h4><ol class="xr-caps"></ol><h4>Lo que llevas construido</h4><ol class="xp-hechas"></ol><button type="button" class="btn ghost xp-sheet-x">Volver</button></div></div>
   </div>`;
+  // El botón de los capítulos y las ideas va en la cabecera de la lección (js/leccion.js), junto al sonido.
+  const libro = document.createElement('button');
+  libro.type = 'button'; libro.className = 'icon-btn xp-ideas'; libro.setAttribute('aria-label', 'Capítulos e ideas');
+  libro.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b>';
+  (lesEl?.querySelector('.lt-der') || host.querySelector('.xp-meta')).prepend(libro);
   const $x = q => host.querySelector(q);
   const root = $x(".explora"), step = $x('.xp-step'), stage = $x('.xp-stage'), read = $x('.xp-read'), nota = $x('.xp-nota');
   const rotulo = $x('.xp-idea > span'), frase = $x('.xp-idea > p'), ver = $x('.xp-ver');
@@ -961,27 +963,23 @@ function exploraPlayer(host, lesson, course, opts) {
   const idea = $x('.xp-idea'), next = $x('.xp-next'), back = $x('.xp-back'), sheet = $x('.xp-sheet');
   // La lección pasa de video a ejercicios deslizando: aquí el dedo es para la escena, así que el gesto no sale.
   root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
-  if (typeof ATM !== 'undefined') ATM.pon(root, lesson.id);   // el motivo del mundo, detrás de todo (js/explora-atmosfera.js)
+  if (typeof ATM !== 'undefined') ATM.pon($x('.xp-lienzo'), lesson.id);   // el motivo del mundo, en el lienzo, detrás de la escena (js/explora-atmosfera.js)
 
   // El andamio: si la lección tiene explicaciones (`muestra`), guarda sus ideas (los conceptos); si no, las de cada paso.
   const conMuestra = def.pasos.some(p => p.tipo === 'muestra');
   const ideas = () => def.pasos.filter((p, k) => hechos[k] && !p.relato && (conMuestra ? p.tipo === 'muestra' : p.tipo !== 'apuesta' && p.tipo !== 'cierre')).map(p => p.idea);
   function chrome() {
     const p = def.pasos[i];
-    host.querySelectorAll('.xp-segs i').forEach((seg, c) => {
-      const mine = def.pasos.map((q, k) => (q.cap === c ? k : -1)).filter(k => k >= 0);
-      seg.firstChild.style.width = mine.filter(k => hechos[k]).length / mine.length * 100 + '%';
-      seg.classList.toggle('now', c === p.cap);
-    });
     $x('.xp-cap').textContent = def.caps[p.cap];
-    $x('.xp-ideas b').textContent = ideas().length;
+    const nIdeas = ideas().length;
+    libro.lastChild.textContent = nIdeas; libro.setAttribute('aria-label', `Capítulos e ideas: llevas ${nIdeas}`);
     back.disabled = i === lo;
     const pide = p.revisa && !hechos[i];
     next.disabled = pide ? !tocado : !hechos[i];
     next.textContent = pide ? 'Comprobar' : i !== hi ? 'Seguir' : opts.clip?.fin ? 'Terminar' : 'A practicar';
     idea.classList.toggle('show', !!hechos[i] || idea.classList.contains('falla'));
-    // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.
-    if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), rango: [lo, hi], ir: k => { if (k !== i && k >= lo && k <= hi) { const d = k > i ? 1 : -1; i = k; show(d); } } });
+    if (typeof exploraEscena === 'function') exploraEscena(root);   // en computador la escena llena el lienzo (js/escritorio.js)
+    opts.onPaso?.();   // la lección pinta el avance
   }
   // El recuadro de abajo: la idea del paso o, tras un fallo, qué revisar.
   function dice(t, falla) {
@@ -995,18 +993,18 @@ function exploraPlayer(host, lesson, course, opts) {
       XS.idea();
       xpChispas(stage);
       idea.classList.remove('gana'); void idea.offsetWidth; idea.classList.add('gana');
-      const n = $x('.xp-ideas');
-      if (!xpStill()) n.animate([{ transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      if (!xpStill()) libro.animate([{ transform: 'scale(1.25)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
     chrome();
   }
   function show(dir = 1) {
     clean?.(); clean = null; silencio();
     mem.i = i;
-    if (typeof ATM !== 'undefined') ATM.mueve(root, i);
+    if (typeof ATM !== 'undefined') ATM.mueve($x('.xp-lienzo'), i);
     const k = i, p = def.pasos[i], t = XP[p.tipo];   // k: este paso; una escena vieja no escribe en el paso que se ve ahora
     let s = estados[i] ?? t.ini(p);
     $x('.xp-text').innerHTML = (def.molde && p.conecta ? `<span class="xp-lazo">${xpLazoDe(p.conecta)}</span>` : '') + xpPalabras(p.texto, 22);
+    $x('.xp-text').classList.toggle('largo', String(p.texto).length > 110);
     XS.whoosh(dir);
     dice(p.idea); tocado = !!estados[i];
     nota.textContent = '';
@@ -1058,29 +1056,27 @@ function exploraPlayer(host, lesson, course, opts) {
   next.onclick = e => { if (e.detail > 1 && Date.now() - ganado < 500) return;   // el segundo toque de un doble toque no se salta el porqué
     if (def.pasos[i].revisa && !hechos[i]) return comprueba?.(); if (i === hi) return opts.onEnd?.(); i++; show(1); };
   back.onclick = () => { if (i > lo) { i--; show(-1); } };
-  $x('.xp-ideas').onclick = () => {
-    const l = ideas();
-    sheet.querySelector('ol').innerHTML = l.length ? l.map(t => `<li>${tex(t)}</li>`).join('') : '<li class="none">Aún nada: cada paso que resuelvas deja aquí su idea.</li>';
-    sheet.hidden = false;
+  libro.onclick = () => {
+    const l = ideas(), caps = exploraCapitulos(def.caps, def.pasos, hechos, [lo, hi]), cap = def.pasos[i].cap;
+    // Capítulos: se puede volver a uno ya visto de esta parte.
+    sheet.querySelector('.xr-caps').innerHTML = caps.map((c, k) => `<li class="${k === cap ? 'now' : ''}${c.hecho >= 1 ? ' done' : ''}"><button type="button" data-ir="${c.ir ?? ''}"${c.ir == null || k === cap ? ' disabled' : ''}${k === cap ? ' aria-current="step"' : ''}>
+      <i>${c.hecho >= 1 ? ICON.check : k + 1}</i><span>${esc(c.t)}</span></button></li>`).join('');
+    sheet.querySelector('.xp-hechas').innerHTML = l.length ? l.map(t => `<li>${tex(t)}</li>`).join('') : '<li class="none">Aún nada: cada paso que resuelvas deja aquí su idea.</li>';
+    sheet.hidden = false; sheet.querySelector('.xp-sheet-x').focus({ preventScroll: true });
   };
-  const snd = $x('.xp-snd');
-  const pinta = () => {
-    const on = typeof S === 'undefined' || S.sfx !== false;
-    snd.classList.toggle('mute', !on); snd.setAttribute('aria-pressed', String(on));
-    snd.setAttribute('aria-label', on ? 'Sonido encendido' : 'Sonido apagado');
+  const cierraHoja = () => { sheet.hidden = true; libro.focus({ preventScroll: true }); };
+  sheet.onclick = e => {
+    const b = e.target.closest('button[data-ir]');
+    if (b && b.dataset.ir !== '') { const k = +b.dataset.ir, d = k > i ? 1 : -1; cierraHoja(); if (k !== i) { i = k; show(d); } }
+    else if (e.target === sheet || e.target.closest('.xp-sheet-x')) cierraHoja();
   };
-  snd.onclick = () => {
-    if (typeof S === 'undefined') return;
-    S.sfx = S.sfx === false; if (typeof save === 'function') save(); 
-    if (S.sfx === false) { const f = pendiente; silencio(); f?.(false); }   // al callar a mitad de frase se sigue con el tiempo de lectura
-    pinta(); XS.pop();
-  };
-  pinta();
-  sheet.onclick = e => { if (e.target === sheet || e.target.closest('.xp-sheet-x')) sheet.hidden = true; };
+  sheet.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); cierraHoja(); } });
 
   return {
     // Se empieza cuando llega la lista de voces (o a los 0.8 s, sin voz): así el primer enunciado también se dice.
     play() { let ya = false; const va = () => { if (!ya && !muerto) { ya = true; show(1); } }; lista.then(va); setTimeout(va, 800); },
+    // Al callar a mitad de frase se sigue con el tiempo de lectura (el botón vive en la cabecera de la lección).
+    sonido(on) { if (!on) { const f = pendiente; silencio(); f?.(false); } },
     destroy() { muerto = true; clean?.(); clean = null; silencio(); suelta(); host.innerHTML = ''; },
   };
 }

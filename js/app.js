@@ -651,7 +651,8 @@ const lecNeutra = c => !!c?.id;   // todos los cursos (antes solo el Preicfes)
 const lecVars = c => (lecNeutra(c) ? '--c:var(--brand)' : `--c:${c.color}`);
 const lecCls = c => (lecNeutra(c) ? ' lx' : '');
 
-function startLesson(c, l) {
+// `desde`: capítulo de la explicación en el que se empieza (al repasar desde la pantalla final).
+function startLesson(c, l, { desde = null } = {}) {
   const llave = l.llave || l.id;   // un laboratorio se abre con el candado de su nivel
   if (planMotivo(llave)) return openBloqueo(llave);   // candado por plan: también si se llega por otro camino
   // Los juegos toman la paleta del curso (COURSE_PALETTES, js/games/kit.js); si la lección tiene explicación interactiva
@@ -669,8 +670,11 @@ function startLesson(c, l) {
   const ruta = typeof xpRuta === 'function' ? xpRuta(l) : l;
   const clips = clipsOf(ruta);
   const queue = buildQueue(ruta);
-  const total = queue.length, t0 = Date.now();
-  let pos = 0, solved = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null;
+  // Avance (js/leccion.js): un segmento por capítulo o por ejercicio. `bien` y `mal`: los ejercicios resueltos y los que se fallaron.
+  const def = conExplora && !l.lab && typeof EXPLORA !== 'undefined' ? EXPLORA[l.id] : null;
+  const tramos = lecTramos(queue, def && queue.some(q => q.k === 'clip') ? { caps: def.caps, pasos: def.pasos, cortes: ruta === l ? null : def.cortes } : null);
+  const bien = new Set(), mal = new Set(), vistos = new Set();
+  let pos = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null, soltarEscena = null;
   // Aprendizaje activo (spec 2026-12-04, piloto): el primer fallo no muestra la solución; dice por qué esa idea falla y deja
   // intentar otra vez. `intento` = fallos en el ejercicio que está en pantalla; `enCurso`, ese ejercicio mientras no se cierra.
   const activo = activoEn(l.id);
@@ -683,13 +687,9 @@ function startLesson(c, l) {
 
   const ov = $('#overlay');
   ov.innerHTML = `<div class="lesson${conExplora ? ' xp-lesson' : ''}${lecCls(c)}" style="${lecVars(c)}">
-    <div class="lesson-top">
-      <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
-      <div class="pbar"><i></i></div>
-      ${S.unlockAll ? `<div class="rev-nav" title="Modo revisión: saltar entre ejercicios">
+    ${lecTop(l.title, lecSegs(tramos), `${S.unlockAll ? `<div class="rev-nav" title="Modo revisión: saltar entre ejercicios">
         <button type="button" data-jump="-1" aria-label="Ejercicio anterior">‹</button><b class="rev-pos"></b><button type="button" data-jump="1" aria-label="Ejercicio siguiente">›</button></div>` : ''}
-      <span class="tb-stat hearts">${ICON.heart}<b>${S.hearts}</b></span>
-    </div>
+      <span class="tb-stat hearts" aria-label="Vidas">${ICON.heart}<b>${S.hearts}</b></span>`)}
     <div class="lesson-body"></div>
     <div class="lesson-foot"><button class="btn main">Comprobar</button></div>
     <div class="feedback" role="status"></div>
@@ -702,14 +702,17 @@ function startLesson(c, l) {
   document.body.classList.add('in-lesson');   // sin menú inferior: la lección ocupa toda la pantalla
   const root = $('.lesson', ov), body = $('.lesson-body', ov), btn = $('.btn.main', ov), fb = $('.feedback', ov);
   root.dataset.leccion = l.id;   // la lección dice cuál es (js/boceto.js la reconoce)
-  const bar = $('.pbar i', ov), hearts = $('.lesson-top .hearts b', ov);
+  const hearts = $('.lesson-top .hearts b', ov), foot = $('.lesson-foot', ov);
+  lecSonido(root, on => player?.sonido?.(on));
 
   const revPos = $('.rev-pos', ov);
   const updateBar = () => {
-    bar.style.setProperty('--p', (solved / total) * 100); hearts.textContent = S.hearts;
+    const mem = def && XP_MEM[l.id];
+    lecPinta(root, lecAvance(tramos, { hechos: mem?.hechos, ex: bien, clips: vistos, ahora: finished ? null : queue[pos], paso: mem?.i ?? 0 }), tramos);
+    hearts.textContent = S.hearts;
     if (revPos) revPos.textContent = `${Math.min(pos + 1, queue.length)}/${queue.length}`;
   };
-  const teardown = () => { clearTimeout(clipTimer); clipTimer = null; player?.destroy(); player = null; handle?.destroy?.(); handle = null; };
+  const teardown = () => { clearTimeout(clipTimer); clipTimer = null; player?.destroy(); player = null; soltarEscena?.(); soltarEscena = null; handle?.destroy?.(); handle = null; lecPieLimpia(root); };
 
   // `to`: pestaña a la que ir al salir (al tocar el menú inferior); si no, la de origen.
   function close(to) {
@@ -761,7 +764,7 @@ function startLesson(c, l) {
     };
     // Si el video no carga (Bunny caído, sin red), la lección sigue con sus escenas de respaldo (QA 2026-12-01).
     const conVideo = clips[n];
-    const conVideoPlayer = makePlayer(body, l, c, { clip: conVideo, onEnd, onFail: () => {
+    const conVideoPlayer = makePlayer(body, l, c, { clip: conVideo, onEnd, onPaso: () => updateBar(), onFail: () => {
       // Solo si sigue en pantalla (el estudiante pudo pasar a otra parte) y hay escenas a las que cambiar.
       if (player !== conVideoPlayer || !conVideo.scenes?.length || !(conVideo.bunny || conVideo.video)) return;
       conVideoPlayer.destroy();
@@ -846,7 +849,7 @@ function startLesson(c, l) {
     if (pos >= queue.length) return finish();
     const item = queue[pos];
     if (item.k === 'clip') {
-      showClip(item.n, () => { solved++; pos++; step(); });
+      showClip(item.n, () => { vistos.add(item.n); pos++; step(); });
     } else {
       const ex = ruta.ex[item.i];
       intento = 0; pista = false; enCurso = ex;
@@ -856,13 +859,15 @@ function startLesson(c, l) {
 
   // Pone el ejercicio en pantalla (también al «Empezar de nuevo», sin tocar la cuenta de intentos).
   function monta(ex, item) {
-    handle?.destroy?.(); handle = null;
+    soltarEscena?.(); handle?.destroy?.(); handle = null;
     listo = false; espera = false;
     btn.textContent = 'Comprobar'; btn.disabled = true;
     handle = renderExercise(body, ex, ok => { listo = !!ok; btn.disabled = !ok || igual(); });
     const q = conExplora && typeof xpPalabras === 'function' ? body.querySelector('.ex-q') : null;
     if (q) q.innerHTML = xpPalabras(ex.q, 22);   // el enunciado entra como el de la explicación
-    body.querySelector('.hint-open')?.addEventListener('click', () => { pista = true; });
+    lecPie(root);
+    soltarEscena = lecAjusta($('.ex-area', body));
+    $('.hint-open', foot)?.addEventListener('click', () => { pista = true; });
     btn.onclick = () => check(ex, item);
   }
 
@@ -874,20 +879,20 @@ function startLesson(c, l) {
   // Primer fallo en una lección del piloto: la escena ensaya lo que respondió el estudiante, el aviso dice por qué esa idea
   // falla y se puede intentar otra vez. Ni se muestra la buena, ni se pierde vida, ni se repite el ejercicio al final.
   function casi(ex, item) {
-    intento = 1; mistakes++;   // cuenta para la precisión y la «lección perfecta», aunque no quite vida
+    intento = 1; mistakes++; mal.add(item.i);   // cuenta para la precisión y la «lección perfecta», aunque no quite vida
     const fijo = sinReintento(ex);   // los de tiros ya gastaron sus intentos: solo se empiezan de nuevo
     const dice = errorTipico(ex, handle.state?.()) || 'Algo no cuadra todavía. Vuelve al enunciado y mira qué hace tu respuesta en la escena.';
     if (!fijo) handle.ensaya?.();
     conExplora ? XS.nope() : Sfx.bad();
     fb.className = 'feedback show casi';
-    fb.innerHTML = `<div class="fb-in">
+    fb.innerHTML = `<div class="fb-in"><div class="fb-txt">
       <div class="fb-head" id="fb-que"><span class="fb-icon">${ICON.bulb}</span><h4>Todavía no</h4></div>
-      <p class="fb-exp" id="fb-sol">${conExplora ? xpPalabras(dice, 14) : tex(dice)}</p>
+      <p class="fb-exp" id="fb-sol">${conExplora ? xpPalabras(dice, 14) : tex(dice)}</p></div>
       <div class="fb-dos">${fijo ? '' : '<button class="btn" data-otra aria-describedby="fb-que fb-sol">Intentar otra vez</button>'}<button class="btn${fijo ? '' : ' ghost'}" data-nuevo>Empezar de nuevo</button></div></div>`;
     root.classList.add('fb-open');
     $('.btn', fb).focus({ preventScroll: true });
-    body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - $('.lesson-foot', ov).offsetHeight) + 24}px`;
-    const pulsa = () => body.querySelector('.hint-open:not([hidden])')?.classList.add('hint-late');
+    lecAvisoSitio(body, fb, foot);
+    const pulsa = () => $('.hint-open[aria-expanded="false"]', foot)?.classList.add('hint-late');
     const otra = $('[data-otra]', fb);
     if (otra) otra.onclick = () => {
       cierraAviso();
@@ -908,22 +913,22 @@ function startLesson(c, l) {
     if (!S.unlockAll) mide(ex, { fallos: intento + (r.ok ? 0 : 1), ok: r.ok, pista });
     enCurso = null;
     S.answered++;
-    if (r.ok) { S.correct++; solved++; conExplora ? XS.idea() : Sfx.ok(); }
-    else { mistakes++; loseHeart(); queue.push(item); conExplora ? XS.nope() : Sfx.bad(); }
+    if (r.ok) { S.correct++; bien.add(item.i); conExplora ? XS.idea() : Sfx.ok(); }
+    else { mistakes++; mal.add(item.i); loseHeart(); queue.push(item); conExplora ? XS.nope() : Sfx.bad(); }
     save(); updateBar();
     fb.className = `feedback show ${r.ok ? 'ok' : 'bad'}`;
-    fb.innerHTML = `<div class="fb-in">
+    fb.innerHTML = `<div class="fb-in"><div class="fb-txt">
       <div class="fb-head" id="fb-que"><span class="fb-icon">${r.ok ? ICON.check : ICON.x}</span><h4>${r.ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Incorrecto'}</h4></div>
       ${r.ok ? '' : `<p class="fb-label">La respuesta correcta es:</p><div class="fb-sol" id="fb-sol">${tex(window.katex && typeof texify === 'function' ? texify(r.solution) : r.solution)}</div>`}
       ${porque ? `<p class="fb-exp fb-por">${conExplora ? xpPalabras(porque, 14) : tex(porque)}</p>` : ''}
       ${activo && r.ok && ex.explain ? '<p class="fb-label">Por qué funciona</p>' : ''}
-      ${ex.explain ? `<p class="fb-exp">${conExplora ? xpPalabras(ex.explain, 14) : tex(ex.explain)}</p>` : ''}
+      ${ex.explain ? `<p class="fb-exp">${conExplora ? xpPalabras(ex.explain, 14) : tex(ex.explain)}</p>` : ''}</div>
       <button class="btn" aria-describedby="fb-que fb-sol">${r.ok ? 'Continuar' : 'Entendido'}</button></div>`;
     root.classList.add('fb-open');
     $('.btn', fb).focus({ preventScroll: true });   // con teclado o lector, lo que sigue es «Continuar», no el «Comprobar» que quedó tapado
     // La retroalimentación tapa la parte de abajo: se deja ese espacio para poder desplazar el
     // ejercicio y verlo completo (en un juego largo, lo que quedó mal puede estar abajo).
-    body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - $('.lesson-foot', ov).offsetHeight) + 24}px`;
+    lecAvisoSitio(body, fb, foot);
     $('.btn', fb).onclick = () => {
       fb.classList.remove('show');
       ov.tabIndex = -1; ov.focus({ preventScroll: true });   // el botón se esconde: el foco vuelve a la lección, no al aire
@@ -940,52 +945,42 @@ function startLesson(c, l) {
     S.done[l.id] = true; addXP(xp);
     cuentaProgreso(l.id, { completada: true });   // avance en la nube (js/cuenta.js)
     const newStreak = markStreak();
-    const exN = l.ex.length, acc = exN ? Math.round((100 * exN) / (exN + mistakes)) : 100;
-    const secs = Math.round((Date.now() - t0) / 1000);
-    bar.style.setProperty('--p', 100);
-    body.className = 'lesson-body';
-    // Resultados (rediseño del 2026-11-30): en el color del mundo, con lo ganado y el avance del mundo en platos; el que se
-    // acaba de ganar entra con un salto. «Ver la siguiente» abre la hoja de la lección que sigue.
-    const ui = c.units.findIndex(u => u.lessons.some(x => x.id === l.id)), u = c.units[ui];
-    const w = (u && WORLDS[u.world]) || {}, li = u ? u.lessons.findIndex(x => x.id === l.id) : -1;
-    const hechas = u ? u.lessons.filter(isDone).length : 0, next = u?.lessons.slice(li + 1).find(x => !isDone(x)) || null;
-    const platos = u ? u.lessons.map((x, k) => {
-      const st = x.id === l.id ? 'done nueva' : isDone(x) ? 'done' : 'open';
-      return `<span class="node fin-plato ${st}" title="${esc(x.title)}">${plato(isDone(x) ? ICON.check : `<b>${k + 1}</b>`)}</span>`;
-    }).join('') : '';
-    body.innerHTML = `<div class="done-screen fin" style="--c:${u ? mundoColor(c, ui) : 'var(--brand)'}"><canvas class="confetti"></canvas>
+    // Pantalla final (spec 2026-12-30-interfaz-nueva, «Etapa 3»): qué se sabe ahora, cómo salió, la meta de hoy, qué repasar y qué sigue.
+    const hechosHoy = new Set([...bien, ...mal]), primera = [...bien].filter(i => !mal.has(i)).length, total = hechosHoy.size;
+    const logro = l.lab ? { h: 'Laboratorio completado', p: l.title } : lecLogro(l.title);
+    const hoy = todayXP(), meta = hoy >= S.goal, repaso = l.lab ? [] : lecRepaso(tramos, mal), sigue = l.lab ? null : lecSigue(c, l);
+    updateBar();
+    body.className = 'lesson-body'; root.classList.add('en-fin');
+    body.innerHTML = `<div class="done-screen fin">${perfect ? '<canvas class="confetti"></canvas>' : ''}
       ${mascotSVG('gana', 'm-win')}
-      ${u ? `<p class="fin-eyebrow">Nivel ${worldNo(c, ui)}-${li + 1} · ${esc(w.name || u.title)}</p>` : ''}
-      <h2>${l.lab ? (perfect ? '¡Laboratorio perfecto!' : '¡Laboratorio completado!') : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2>
-      <p class="muted">${esc(l.title)}</p>
-      <div class="fin-stats">
-        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>XP${perfect ? ' · con bono' : ''}</small></div>
-        <div class="fs acc"><i>${ICON.target}</i><b>${acc}%</b><small>${perfect ? 'Sin errores' : `${mistakes} ${mistakes === 1 ? 'error' : 'errores'}`}</small></div>
-        <div class="fs time"><i>${ICON.clock}</i><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b><small>Tiempo</small></div>
-      </div>
-      ${u ? `<section class="fin-mundo" aria-label="Avance del mundo">
-        <p><b>${esc(w.name || u.title)}</b><span>${hechas} de ${u.lessons.length}</span></p>
-        <div class="fin-platos" aria-hidden="true">${platos}</div>
-        ${next ? `<button class="btn ghost sm" type="button" data-siguiente>Ver la siguiente: ${esc(next.title)}</button>`
-          : hechas === u.lessons.length ? `<small class="fin-listo">${ICON.star} Terminaste las lecciones de este mundo${u.exam ? ': ya puedes hacer su evaluación' : ''}</small>` : ''}
-      </section>` : ''}
-      ${newStreak ? `<p class="streak-up">${ICON.flame} ¡Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}!</p>` : ''}
+      <div class="fin-txt"><h2>${esc(logro.h)}</h2>${logro.p ? `<p class="fin-de">${esc(logro.p)}</p>` : ''}
+      ${total && !l.lab ? `<p class="muted">${primera === total ? (total === 1 ? 'El ejercicio salió a la primera' : `Los ${total} ejercicios salieron a la primera`) : `${primera} de ${total} ${total === 1 ? 'ejercicio' : 'ejercicios'} a la primera`}</p>` : ''}</div>
+      <ul class="fin-lista">
+        <li><span class="fin-ico${meta ? ' hecho' : ''}">${meta ? ICON.check : ICON.bolt}</span><span><b>Meta de hoy</b><small>+${xp} XP con esta lección</small></span><em>${Math.min(hoy, 9999)} de ${S.goal} XP</em></li>
+        ${newStreak ? `<li><span class="fin-ico racha">${ICON.flame}</span><span><b>Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}</b><small>${S.streak === 1 ? 'Vuelve mañana para que crezca' : 'Hoy ya cuenta'}</small></span></li>` : ''}
+        ${repaso.map(r => `<li><button type="button" data-repasa="${r.cap ?? ''}"><span class="fin-ico">${ICON.bulb}</span><span><b>Para repasar</b><small>${r.t ? esc(r.t) : `${r.n} ${r.n === 1 ? 'ejercicio que falló' : 'ejercicios que fallaron'}`}</small></span>${ICON.right}</button></li>`).join('')}
+      </ul>
     </div>`;
-    $('[data-siguiente]', body)?.addEventListener('click', () => { close(); openLessonSheet(c, next); });
-    btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = close;
+    body.querySelectorAll('[data-repasa]').forEach(b => { b.onclick = () => { const cap = b.dataset.repasa; close(); startLesson(c, l, { desde: cap === '' ? null : +cap }); }; });
+    body.scrollTop = 0;
+    // Al pie: lo que sigue (de una vez, sin pasar por su hoja) y volver al curso.
+    const vuelve = () => { S.course = c.id; close('learn'); };
+    btn.textContent = sigue ? `Siguiente: ${sigue.t}` : 'Volver al curso'; btn.disabled = false;
+    btn.onclick = !sigue ? vuelve : () => { close(); if (sigue.u) openExamSheet(c, sigue.u); else startLesson(c, sigue.l); };
+    if (sigue) { btn.insertAdjacentHTML('afterend', '<button class="btn ghost fin-vuelve" type="button">Volver al curso</button>'); $('.fin-vuelve', foot).onclick = vuelve; }
     Sfx.win();
-    requestAnimationFrame(() => confetti($('.confetti', body)));
+    if (perfect) requestAnimationFrame(() => confetti($('.confetti', body)));
   }
 
   function outOfHearts() {
-    finished = true;
+    finished = true; teardown(); root.classList.add('en-fin');
     body.className = 'lesson-body';
-    body.innerHTML = `<div class="done-screen">
+    body.innerHTML = `<div class="done-screen fin">
       ${mascotSVG('sad', 'm-win')}
-      <h2>Te quedaste sin vidas</h2>
-      <p class="muted">Recuperas una vida cada 20 minutos. Mientras tanto, entrena con el botón del gimnasio de tu curso: allí no se pierden vidas.</p>
+      <div class="fin-txt"><h2>Te quedaste sin vidas</h2>
+      <p class="muted">Recuperas una vida cada 20 minutos. Mientras tanto, entrena en el gimnasio: allí no se pierden vidas.</p></div>
       <button class="btn ghost" type="button" data-gym>Ir al gimnasio</button></div>`;
-    root.classList.remove('fb-open');
+    root.classList.remove('fb-open'); body.scrollTop = 0;
     $('[data-gym]', body).onclick = () => close('gym');
     btn.textContent = 'Salir'; btn.disabled = false; btn.onclick = close;
   }
@@ -1006,6 +1001,11 @@ function startLesson(c, l) {
     }
   }
   document.addEventListener('keydown', onKey);
+  // Repaso de un capítulo: se abre en la parte de la explicación que lo tiene, desde su primer paso.
+  if (def && desde != null) {
+    const paso = def.pasos.findIndex(p => p.cap === desde), n = ruta === l ? 0 : (def.cortes || []).filter(c => c <= desde).length;
+    if (paso >= 0) { (XP_MEM[l.id] ||= { memo: {}, estados: [], hechos: [], i: 0 }).i = paso; pos = Math.max(0, queue.findIndex(q => q.k === 'clip' && q.n === n)); }
+  }
   step();
 }
 

@@ -63,3 +63,35 @@ dejaba ver el temario completo.
   mismas filas de Aprender.
 
 **Practicar** ya quedó en la etapa 1; ahora comparte con Aprender la cuenta de lo que toca.
+
+## Etapa 3: lección, evaluación y pantalla final
+
+Lo que estorbaba: la explicación y los ejercicios de una misma lección tenían dos cabeceras y dos barras de avance distintas; en
+computador la escena flotaba pequeña en un panel enorme y «Comprobar» quedaba abajo a la izquierda, lejos de ella; la pista se
+escribía a 11.7 px; al terminar salían siete cajas y ninguna decía qué se aprendió. Y antes de cada lección había que ver volar una nave.
+
+**Una sola carcasa** (`js/leccion.js`, estilos `css/leccion.css`; vale para explicación, ejercicio, evaluación, gimnasio y simulacros)
+
+- **Arriba:** salir, nombre de la lección (en computador), avance por segmentos y, a la derecha, lo que haga falta: ideas ganadas,
+  vidas, reloj y sonido.
+- **Avance** (`lecTramos`, pura): con explicación, un segmento por capítulo (sus pasos y los ejercicios que lo practican); si los
+  ejercicios van todos al final, uno más ancho, «Práctica»; con video, uno por parte. Hecho turquesa, el de ahora azul. Un ejercicio
+  fallado que vuelve a salir cuenta en su sitio.
+- **En medio:** el enunciado en negrita y el **lienzo** (`--lz`, blanco en claro) con la escena, que toma todo el alto. En computador,
+  dos columnas: qué se pide a la izquierda, dónde se hace a la derecha. La escena crece hasta llenar el lienzo (`lecAjusta`).
+- **Abajo:** un pie fijo. A la izquierda la ayuda («Ver pista», «Cómo se juega»; en celular, dos botones de icono) y a la derecha
+  «Comprobar». Los botones no se mueven: al acertar o fallar, «Continuar» sale en el mismo sitio. En computador el aviso va en la
+  columna del enunciado y no tapa la escena.
+- **Capítulos e ideas:** el riel de la izquierda pasa a una hoja que se abre con el botón de las ideas: capítulos (se puede volver a
+  uno hecho) y «Lo que llevas construido».
+- La pista se abre y se cierra con el mismo botón.
+
+**Sale la nave** (`js/viaje.js`): la lección abre de inmediato.
+
+**Evaluación:** la misma carcasa, con el azul de acción (ya no el color del mundo). «Saltar» a la izquierda, «Responder» a la
+derecha. El informe, en dos columnas en computador: el resultado y, al lado, qué repasar, qué dominas y pregunta por pregunta.
+
+**Pantalla final** (`finish`): el robot, qué sabes ahora («Ya sabes sumar y restar» si el título es un verbo; si no, «Lección
+completada» y su nombre), cuántos ejercicios salieron a la primera, la meta de hoy, la racha si subió y, si hubo fallos, qué capítulo
+repasar (abre la lección en ese capítulo). Al pie, «Siguiente: …» (la lección que sigue, la evaluación o el mundo siguiente) y
+«Volver al curso».

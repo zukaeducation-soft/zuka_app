@@ -88,7 +88,8 @@ test('la guía está conectada: botón junto a la pista, se abre sola la primera
   assert.ok(guia.includes("'#overlay.open .exam-foot'") && read('js/exam.js').includes('lesson-foot exam-foot'), 'en una evaluación no sale sola');
   assert.match(guia, /reducedMotion\(\)/, 'sin animación si el sistema pide menos movimiento');
   assert.match(app, /guides: \{\}, guideAuto: true/);
-  for (const cls of ['.guide-card', '.guide-stage', '.guide-dots', '.guide-actions', '.ex-tools']) assert.ok(css.includes(cls), `falta el estilo ${cls}`);
+  for (const cls of ['.guide-card', '.guide-stage', '.guide-dots', '.guide-actions']) assert.ok(css.includes(cls), `falta el estilo ${cls}`);
+  assert.ok(read('css/leccion.css').includes('.ex-tools {'), 'la ayuda va en el pie');
   assert.ok(html.indexOf('js/guia.js') > 0 && html.indexOf('js/guia.js') < html.indexOf('js/exercises.js'));
   assert.ok(require('./load').shell().includes("'js/guia.js'"));
 });

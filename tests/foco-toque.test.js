@@ -39,18 +39,13 @@ test('las hojas y tarjetas que se desplazan no arrastran la página de atrás', 
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 
 test('la barra de avance de la lección se llena con transform, no con el ancho', () => {
-  for (const [file, sel] of [['css/styles.css', '.pbar i'], ['css/explora.css', '.lesson.xp-lesson .pbar i']]) {
-    const m = read(file).match(new RegExp(sel.replace(/[.]/g, '[.]') + ' [{]([^}]*)[}]'));
-    assert.ok(m, `${file}: falta ${sel}`);
-    assert.doesNotMatch(m[1], /transition:[^;]*width/, `${file}: ${sel} anima el ancho`);
-    assert.match(m[1], /transition:[^;]*transform/, `${file}: ${sel}`);
-  }
-  assert.match(bodyOf('.pbar i'), /transform:\s*translateX\(calc\(var\(--p, 0\) \* 1% - 100%\)\)/);
-  const app = read('js/app.js');
-  assert.doesNotMatch(app, /bar\.style\.width/);
-  assert.match(app, /bar\.style\.setProperty\('--p'/);
+  const m = read('css/leccion.css').match(/[.]lec-segs b [{]([^}]*)[}]/);
+  assert.ok(m, 'falta .lec-segs b');
+  assert.doesNotMatch(m[1], /transition:[^;]*width/);
+  assert.match(m[1], /transition:[^;]*transform/);
+  assert.match(m[1], /transform: translateX\(calc\(var\(--p, 0\) \* 100% - 100%\)\)/);
+  assert.match(read('js/leccion.js'), /style\.setProperty\('--p'/);
 });
-
 test('el hueco y la tarjeta del recorrido se colocan con transform', () => {
   const tour = read('js/tour.js');
   assert.doesNotMatch(tour, /(hole|tip)\.style, \{ left:/);

@@ -19,17 +19,17 @@ const lum = hex => {
 };
 const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
-test('los colores de los juegos en una lección Explora son los mismos de la interfaz (css/styles.css)', () => {
-  const bloque = sel => css.slice(css.indexOf(sel), css.indexOf('}', css.indexOf(sel)));
-  const oscuro = bloque(':root {'), claro = bloque(':root[data-theme="light"] {');
-  for (const [tema, b] of [['dark', oscuro], ['light', claro]]) {
-    // Desde la identidad del 2026-12-01 las superficies salen de css/marca-ui.css; acertar y fallar, de css/styles.css.
-    const marca = require('fs').readFileSync(require('path').join(require('./load').ROOT, 'css/marca-ui.css'), 'utf8');
-    const sel = tema === 'dark' ? ':root {' : ':root[data-theme="light"] {', bm = marca.slice(marca.indexOf(sel), marca.indexOf('}', marca.indexOf(sel)));
-    for (const k of ['bg', 'card', 'line', 'ink', 'mute', 'ok', 'bad']) {
-      const m = new RegExp(`--${k}: (#[0-9a-fA-F]{6})`).exec(bm) || new RegExp(`--${k}: (#[0-9a-fA-F]{6})`).exec(b);
+test('los colores de los juegos en una lección Explora son los del lienzo (css/leccion.css) y los de la interfaz', () => {
+  const fs = require('fs'), path = require('path'), lee = f => fs.readFileSync(path.join(require('./load').ROOT, f), 'utf8');
+  const marca = lee('css/marca-ui.css'), lienzo = lee('css/leccion.css');
+  for (const [tema, sel] of [['dark', ':root {'], ['light', ':root[data-theme="light"] {']]) {
+    const bloque = src => src.slice(src.indexOf(sel), src.indexOf('}', src.indexOf(sel))), v = (src, k) => new RegExp(`--${k}: (#[0-9a-fA-F]{6})`).exec(bloque(src))?.[1];
+    assert.equal(T[tema].bg.toLowerCase(), v(lienzo, 'lz'), `bg en ${tema}`);
+    assert.equal(T[tema].card.toLowerCase(), v(lienzo, 'lz2'), `card en ${tema}`);
+    for (const k of ['line', 'ink', 'mute', 'ok', 'bad']) {
+      const m = v(marca, k) || v(css, k);
       assert.ok(m, `--${k} en ${tema}`);
-      assert.equal(T[tema][k].toLowerCase(), m[1].toLowerCase(), `${k} en ${tema}`);
+      assert.equal(T[tema][k].toLowerCase(), m.toLowerCase(), `${k} en ${tema}`);
     }
   }
 });
@@ -90,10 +90,11 @@ test('revisión: un toque suena una vez, solo dentro del juego, y las fórmulas 
   assert.deepEqual(piezas('Si ($x = 1$), ya'), ['Si', '($x = 1$),', 'ya']);
 });
 
-test('el marco del ejercicio se viste como la explicación, en los dos temas y sin movimiento si se pide', () => {
-  for (const sel of ['.lesson.xp-lesson .ex-q', '.lesson.xp-lesson .play', '.lesson.xp-lesson .hint-btn', '.lesson.xp-lesson .hint-text',
-    '.lesson.xp-lesson .feedback', '.lesson.xp-lesson .pbar']) assert.ok(xcss.includes(sel), sel);
-  const bloque = xcss.slice(xcss.indexOf('/* ---- ejercicios'));
-  assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(bloque.replace(/rgba?\([^)]*\)/g, '')), 'sin colores fijos: todo sale de las variables del tema');
-  assert.match(bloque, /prefers-reduced-motion/);
+test('el ejercicio y la explicación comparten el lienzo, sin colores fijos fuera de los tokens y sin movimiento si se pide', () => {
+  const lec = require('fs').readFileSync(require('path').join(require('./load').ROOT, 'css/leccion.css'), 'utf8');
+  assert.match(lec, /\.lesson \.ex-area, \.xp-lienzo, \.lesson \.lec-play \{\s*--bg: var\(--lz\); --card: var\(--lz2\)/);
+  for (const sel of ['.ex-q', '.hint-text', '.feedback', '.lec-segs']) assert.ok(lec.includes(sel), sel);
+  const fijos = [...new Set(lec.replace(/:root[^{]*\{[^}]*\}/g, '').match(/#[0-9a-fA-F]{3,6}\b/g) || [])].filter(c => !['#082344', '#fff', '#ffffff'].includes(c.toLowerCase()));
+  assert.equal(fijos.join(), '', 'todo sale de las variables del tema (la tinta sobre un relleno es #082344 o blanco)');
+  assert.match(lec, /prefers-reduced-motion/);
 });

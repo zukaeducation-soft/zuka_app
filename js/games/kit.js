@@ -29,28 +29,28 @@ const PALETTES = {
 // juegos leen sus colores al dibujar cada cuadro, uno abierto se repinta solo al cambiar de tema.
 const PALETTE = { ...PALETTES.dark };
 // Paleta de lección (pedido del 2026-11-30): el color de un curso solo sirve para reconocerlo en el mapa y el inicio; dentro de
-// la lección, la evaluación y el gimnasio todos los juegos usan la misma paleta: el fondo de la interfaz, el hielo de la app
+// la lección, la evaluación y el gimnasio todos los juegos usan la misma paleta: el lienzo de la lección (css/leccion.css), el hielo de la app
 // como acento y el oro y el verde menta de apoyo para distinguir las partes de una explicación. El verde y el rojo de acertar y
 // fallar no cambian. COURSE_PALETTES conserva una entrada por curso (la misma) para que un curso nuevo se note si falta.
 const LECCION_PALETA = {
-  // Identidad de Zuka (2026-12-01): cian (azul en claro) de acento, turquesa y lima de apoyo, sobre las superficies de la interfaz.
+  // Identidad de Zuka (2026-12-01): cian (azul en claro) de acento, turquesa y lima de apoyo, sobre el lienzo de la lección (--lz y --lz2, css/leccion.css).
   dark: {
-    brand: '#8FBCFF', bg: '#0D1D33', card: '#15294A', line: '#27406A', ink: '#EAF1FB', mute: '#A9BBD4',
+    brand: '#8FBCFF', bg: '#13263F', card: '#1B3558', line: '#27406A', ink: '#EAF1FB', mute: '#A9BBD4',
     mint: '#00C990', sky: '#78E600', cream: '#F2F7FF', creamD: '#AEBFDA', night: '#05162E', star: '#113058', halo: '#071C3A',
   },
   light: {
-    brand: '#0057D9', bg: '#F2F5FA', card: '#FFFFFF', line: '#DDE5EF', ink: '#082344', mute: '#51637D',
+    brand: '#0057D9', bg: '#FFFFFF', card: '#F3F7FC', line: '#DDE5EF', ink: '#082344', mute: '#51637D',
     mint: '#008F68', sky: '#3F8A00', creamD: '#CBD6E6', night: '#082344', star: '#E1E8F2', halo: '#EEF3FA',
   },
 };
 const COURSE_PALETTES = Object.fromEntries(
   ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'fis', 'int', 'euc', 'preuda', 'preicfes', 'lin'].map(id => [id, LECCION_PALETA]));
 // Lecciones con explicación Explora (js/explora.js): sus juegos usan el fondo, las superficies, las líneas y la tinta de la
-// interfaz (los mismos valores de css/marca-ui.css :root; --ok y --bad, de css/styles.css) para verse como la explicación; el acento sigue siendo el del curso.
+// interfaz (el lienzo, --lz y --lz2 de css/leccion.css; lo demás, de css/marca-ui.css :root; --ok y --bad, de css/styles.css) para verse como la explicación; el acento sigue siendo el del curso.
 const EXPLORA_TOKENS = {
-  dark: { bg: '#0d1d33', card: '#15294a', line: '#27406a', ink: '#eaf1fb', mute: '#a9bbd4', ok: '#3ddc97', bad: '#ff6178',
+  dark: { bg: '#13263f', card: '#1b3558', line: '#27406a', ink: '#eaf1fb', mute: '#a9bbd4', ok: '#3ddc97', bad: '#ff6178',
     night: '#05162e', halo: '#0B2648', star: '#1D4372' },
-  light: { bg: '#f2f5fa', card: '#ffffff', line: '#dde5ef', ink: '#082344', mute: '#51637d', ok: '#12a865', bad: '#e23d5b',
+  light: { bg: '#ffffff', card: '#f3f7fc', line: '#dde5ef', ink: '#082344', mute: '#51637d', ok: '#12a865', bad: '#e23d5b',
     night: '#082344', halo: '#eef3fa', star: '#e1e8f2' },
 };
 let gameTheme = 'dark', gameCourse = null, gameExplora = false;
@@ -219,7 +219,14 @@ function mountSketch(host, sketch, aspect = 1.25, gesture) {
     let k = 1;
     if (body && ex && typeof getComputedStyle === 'function') {
       const cs = getComputedStyle(body), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      const room = body.clientHeight - pad - (ex.offsetHeight - cv.offsetHeight) - 2;
+      // El lienzo de la lección (.ex-area) se estira hasta el pie: lo libre es lo que queda bajo el enunciado, menos lo que el
+      // juego pone además del dibujo. Fuera de ahí, el cuerpo menos lo demás del ejercicio.
+      const area = host.closest('.ex-area'), play = area?.firstElementChild;
+      let room = body.clientHeight - pad - (ex.offsetHeight - cv.offsetHeight) - 2;
+      if (area && play) {
+        const alto = e => { let y = 0; for (; e && e !== body.parentElement; e = e.offsetParent) y += e.offsetTop; return y; };
+        room = body.clientHeight - pad - (alto(area) - alto(ex)) - (play.offsetHeight - cv.offsetHeight) - 4;
+      }
       k = deskGame() ? zoomScale(size.w, size.h, host.clientWidth, room) : fitScale(size.h, room);
     }
     const pd = Math.min(4, Math.ceil((globalThis.devicePixelRatio || 1) * Math.max(1, k) * 2) / 2);

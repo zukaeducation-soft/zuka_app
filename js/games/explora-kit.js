@@ -44,7 +44,7 @@ const XG = (() => {
         };
         // El aviso sube desde abajo: si tapa la escena, la lección se desplaza lo justo para verla correr.
         const aLaVista = () => {
-          const body = root.closest('.lesson-body'), fb = body?.parentElement.querySelector('.feedback.show');
+          const body = root.closest('.lesson-body'), fb = body?.closest('.lesson')?.querySelector('.feedback.show .fb-txt') || body?.closest('.lesson')?.querySelector('.feedback.show');
           if (!body || !fb) return;
           const r = root.getBoundingClientRect(), f = fb.getBoundingClientRect();
           if (f.left >= r.right || f.right <= r.left) return;   // en computador el aviso va en otra columna

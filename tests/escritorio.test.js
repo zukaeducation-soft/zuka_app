@@ -79,16 +79,8 @@ test('en el computador el juego se dibuja con ancho de celular y se agranda para
   assert.equal(zoom(480, 400, 800, 500), 500 / 400);
   assert.equal(zoom(480, 400, 2000, 2000), 2);
   assert.equal(zoom(480, 400, 800, 100), 0.66);
-  assert.match(read('css/escritorio.css'), /\.lesson:not\(\.clip-mode\) \.practice > \.ex-area \{ grid-column: 2; grid-row: 1 \/ span 3; \}/);
+  assert.match(read('css/leccion.css'), /@media \(min-width: 1000px\)[\s\S]*grid-template-columns: var\(--lado\) minmax\(0, 1fr\)/, 'enunciado a la izquierda y lienzo a la derecha');
   assert.match(read('js/games/kit.js'), /k = deskGame\(\) \? zoomScale\(size\.w, size\.h, host\.clientWidth, room\) : fitScale\(size\.h, room\);/);
-});
-
-test('Preuniversitario en portátil: «Comprobar» bajo el enunciado y, en lectura, el texto a la izquierda y la actividad a la derecha', () => {
-  const css = read('css/escritorio.css');
-  assert.match(css, /\.lesson:has\(\.lesson-body > \.practice\):not\(:has\(\.lec\)\):not\(\.clip-mode\) \.lesson-foot \{\s*position: absolute;/);
-  assert.match(css, /\.practice:has\(\.lec\) > \.ex-area > \.play, \.lesson:not\(\.clip-mode\) \.practice \.lec \{ display: contents; \}/);
-  assert.match(css, /\.practice \.lec-play \{ position: absolute; top: 0; right: 0; bottom: 0;/);
-  assert.match(css, /\.ex-area:not\(:has\(canvas\)\):not\(:has\(\.lec\)\) \{ zoom: 1\.18; \}/);
 });
 
 // ---- explicación interactiva en computador (spec 2026-11-24-explora-escritorio) ----
@@ -100,20 +92,16 @@ test('riel de capítulos: avance de cada uno y a cuáles se puede volver', () =>
   assert.equal(f(['A', 'B', 'C'], pasos, [true, true, true, true], [2, 3]).map(c => c.ir).join(), ',2,3');
 });
 
-test('la escena cabe: su alto nunca pasa de 2/5 de la ventana y no se deforma', () => {
-  const w = get(ctx, 'exploraAncho');
-  for (const alto of [760, 820, 1000, 1200]) for (const r of [340 / 156, 340 / 224, 340 / 100, 1.2]) {
-    const x = w(r, alto);
-    assert.ok(x <= 760 && x >= 300, `${r} ${alto}`);
-    if (x > 300) assert.ok(x / r <= alto * 0.4 + 1, `${r} ${alto}: ${x / r}`);
+test('la escena llena el lienzo: el ancho más grande con el que cabe en el alto libre', () => {
+  const busca = get(loadScripts(['js/leccion.js']), 'lecBusca');
+  for (const libre of [300, 420, 600, 900]) for (const r of [340 / 156, 340 / 224, 340 / 100, 1.2]) {
+    const w = busca(x => x / r + 60, libre, 300, 900);
+    assert.ok(w >= 300 && w <= 900, `${r} ${libre}`);
+    if (w > 300) assert.ok(w / r + 60 <= libre + 0.01, `${r} ${libre}: cabe`);
+    if (w < 900 && w > 300) assert.ok((w + 6) / r + 60 > libre, `${r} ${libre}: no sobra`);
   }
-});
-
-test('la explicación avisa al riel y el aviso del ejercicio no tapa la escena en computador', () => {
-  assert.match(read('js/explora.js'), /exploraRiel\(root, \{/);
-  const css = read('css/escritorio.css').replace(/\r\n/g, '\n');
-  assert.match(css, /\.explora \{\n\s*max-width: 1240px; display: grid;/);
-  assert.match(css, /\.feedback \{\n\s*left: calc\(50% - var\(--pw\) \/ 2 - 12px\); right: auto;/);
+  assert.match(read('js/explora.js'), /exploraEscena\(root\)/);
+  assert.match(read('js/app.js'), /lecAjusta\(/);
 });
 
 test('la semana va de lunes a domingo y enciende los días con actividad', () => {

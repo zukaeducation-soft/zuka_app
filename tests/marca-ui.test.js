@@ -106,7 +106,7 @@ test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas 
 });
 
 test('platillos y láminas con la identidad: platos lisos y láminas sobre azul profundo', () => {
-  assert.match(css, /:is\(\.node, \.hc-plato, \.fin-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
+  assert.match(css, /:is\(\.node, \.hc-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
   assert.match(css, /\.node\.locked[^{]*\{ --pl-aro: linear-gradient\(var\(--pl\), var\(--pl\)\)/, 'el cerrado sigue gris');
   // el número se lee sobre el pozo en cada estado
   assert.ok(ratio('#f2f7ff', '#0c2344') >= 4.5 && ratio('#082344', '#ffffff') >= 4.5 && ratio('#082344', '#eaf8ff') >= 4.5 && ratio('#ffffff', '#082344') >= 4.5);
@@ -121,8 +121,8 @@ test('las demás vistas: personaje, adornos y juegos de la lección en la gama; 
   assert.ok(ratio('#082344', '#78e600') >= 4.5 && ratio('#ffffff', '#0066ff') >= 4.5);
   assert.match(css, /\.lx \{ --lx2: #00c990; --lx3: #78e600; \}/);
   const kit = read('js/games/kit.js');
-  assert.match(kit, /brand: '#8FBCFF', bg: '#0D1D33'/);
-  assert.match(kit, /brand: '#0057D9', bg: '#F2F5FA'/);
+  assert.match(kit, /brand: '#8FBCFF', bg: '#13263F'/);
+  assert.match(kit, /brand: '#0057D9', bg: '#FFFFFF'/);
   for (const sel of ['.td-paq', '.td-curso', '.tu-mat', '.pf-c', '.lg-b', '.gym-item']) assert.ok(css.includes(`${sel}`), sel);
   assert.match(css, /:is\(\.td-paq, \.td-curso, \.td-banda, \.td-hora, \.gym-item\):hover \{ translate: 0 -4px;/);
   for (const f of ['tests/robot-gama.js', 'tests/robot-contraste.js']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);

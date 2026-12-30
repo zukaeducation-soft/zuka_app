@@ -92,35 +92,23 @@ function exploraCapitulos(caps, pasos, hechos, rango) {
     return { t, hecho: n / mios.length, ir: llega && dentro ? falta ?? mios[0] : null };
   });
 }
-// Ancho de la escena: lo que deja el alto de la ventana según la proporción de su dibujo (el dibujo no se deforma). En una ventana baja, un poco menos: si no, la lectura queda bajo el pie.
-const exploraAncho = (ratio, alto) => Math.round(Math.max(300, Math.min(760, ratio * alto * (alto < 790 ? 0.27 : 0.33))));
-
-function exploraRiel(root, d) {
-  let el = root.querySelector('.xp-riel');
-  if (!el) {
-    el = document.createElement('aside');
-    el.className = 'xp-riel';
-    el.setAttribute('aria-label', 'Capítulos de la lección');
-    el.innerHTML = `<div class="xr-top"><span class="xr-curso">${esEsc(d.course?.name || '')}</span><h2>${esEsc(d.lesson.title || '')}</h2></div><ol class="xr-caps"></ol><div class="xr-ideas"><h3>Lo que llevas construido</h3><ul></ul></div>`;
-    root.prepend(el);
-  }
-  const caps = exploraCapitulos(d.caps, d.pasos, d.hechos, d.rango), ol = el.querySelector('.xr-caps'), ul = el.querySelector('.xr-ideas ul');
-  const foco = [...ol.querySelectorAll('button')].indexOf(document.activeElement);
-  ol.innerHTML = caps.map((c, k) => `<li class="${k === d.cap ? 'now' : ''}${c.hecho >= 1 ? ' done' : ''}"><button type="button" data-ir="${c.ir ?? ''}"${c.ir == null ? ' disabled' : ''}${k === d.cap ? ' aria-current="step"' : ''}>
-    <i style="--p:${c.hecho}">${c.hecho >= 1 ? '✓' : k + 1}</i><span>${esEsc(c.t)}</span></button></li>`).join('');
-  if (foco >= 0) ol.querySelectorAll('button')[foco]?.focus({ preventScroll: true });
-  ol.onclick = e => { const b = e.target.closest('button[data-ir]'); if (b && b.dataset.ir !== '' && !b.hasAttribute('aria-current')) d.ir(+b.dataset.ir); };
-  const antes = el.dataset.n == null ? d.ideas.length : +el.dataset.n;   // al retomar no se animan las viejas
-  el.dataset.n = d.ideas.length;
-  ul.innerHTML = d.ideas.map((t, k) => `<li${k >= antes ? ' class="nueva"' : ''}>${tex(t)}</li>`).join('') || '<li class="none">Cada idea que ganes queda aquí.</li>';
-  if (d.ideas.length > antes) ul.parentElement.scrollTop = ul.parentElement.scrollHeight;
-  const stage = root.querySelector('.xp-stage');
-  const ajusta = () => {
-    const vb = stage.querySelector('.xp-svg')?.viewBox?.baseVal;
-    if (vb?.height) stage.style.setProperty('--xp-w', `${exploraAncho(vb.width / vb.height, innerHeight / zk())}px`);
+// La escena de una explicación llena el alto del lienzo sin deformarse: se busca el ancho más grande con el que todo lo del
+// lienzo (escena, cuenta, frase e idea) cabe. `--xp-w` lo leen css/leccion.css y las escenas.
+function exploraEscena(root) {
+  const paso = root.querySelector('.xp-step'), lz = root.querySelector('.xp-lienzo'), stage = root.querySelector('.xp-stage');
+  if (!paso || !lz || !stage) return;
+  const pon = () => {
+    const svg = stage.querySelector('.xp-svg'), vb = svg?.viewBox?.baseVal;
+    if (!esEscritorio() || !vb?.height) { stage.style.removeProperty('--xp-w'); return; }
+    // El alto sale del paso, no del lienzo (que crece con lo que tiene).
+    const cs = getComputedStyle(lz), cp = getComputedStyle(paso), y = c => parseFloat(c.paddingTop) + parseFloat(c.paddingBottom), libre = paso.clientHeight - y(cp) - y(cs) - 2, ancho = lz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (libre < 120 || ancho < 300) return;
+    const otros = [...lz.children].filter(e => e !== stage && getComputedStyle(e).position !== 'absolute').reduce((s, e) => s + e.offsetHeight, 0) + parseFloat(cs.rowGap || 0) * 3;
+    const tope = Math.min(920, ancho);
+    lecBusca(w => { stage.style.setProperty('--xp-w', `${Math.round(w)}px`); return stage.offsetHeight + otros; }, libre, Math.min(320, tope), tope);
   };
-  ajusta();
-  if (!root.dataset.ajusta) { root.dataset.ajusta = '1'; new ResizeObserver(ajusta).observe(root); }
+  pon();
+  if (!root.dataset.ajusta) { root.dataset.ajusta = '1'; new ResizeObserver(pon).observe(paso); }
 }
 ;
 //#archivo js/instituciones.js
@@ -583,7 +571,7 @@ async function simRevisar(s, boton) {
   const ov = $('#overlay'), nota = instNota(d.aciertos, d.n), les = new Map(); d.preguntas.forEach((p, i) => { if (p.l && d.respuestas[i] !== p.r) les.set(p.l, (les.get(p.l) || 0) + 1); });
   const rep = [...les].sort((a, b) => b[1] - a[1]).map(x => findLesson(x[0])).filter(Boolean).slice(0, 4);
   ov.innerHTML = `<div class="lesson exam simu"><div class="lesson-top"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="simu-t">${esc(d.titulo)}</b></div><div class="lesson-body"><div class="simu-rev"><div class="simu-nota"><b>${nota}</b><span>de 100${simNivelT(s.componente, nota).replace(/^ · (.*)$/, ' · <strong>$1</strong>')}<small>${d.aciertos} de ${d.n} preguntas</small></span></div>
-    ${rep.length ? `<section class="er-sec er-rev"><h3>${ICON.bulb} Para repasar</h3>${rep.map(f => `<button class="btn ghost sm" type="button" data-les="${f.l.id}">${esc(f.l.title)} ${ICON.right}</button>`).join('')}</section>` : ''}
+    ${rep.length ? `<section class="er-sec er-rev"><h3>Para repasar</h3><ul class="er-lista">${rep.map(f => `<li><button type="button" data-les="${f.l.id}"><span class="fin-ico">${ICON.bulb}</span><span><b>${esc(f.l.title)}</b></span>${ICON.right}</button></li>`).join('')}</ul></section>` : ''}
     ${d.preguntas.map((p, i) => { const o = d.respuestas[i], ok = o === p.r; return `<details class="er-q ${ok ? 'ok' : 'bad'}"><summary><span class="er-ic">${ok ? ICON.check : o < 0 ? '–' : ICON.x}</span><span><small>Pregunta ${i + 1} · ${ok ? 'Correcta' : o < 0 ? 'Sin responder' : 'Incorrecta'}</small>${simMate(p.q)}</span></summary><div class="er-q-body">${p.d != null && d.textos[p.d] ? simTexto(d.textos[p.d], false) : ''}<ol class="simu-op2">${p.o.map((x, j) => `<li class="${j === p.r ? 'ok' : j === o ? 'mal' : ''}"><b>${SIM_L[j]}</b><span>${simMate(x)}${j === p.r ? '<small>Correcta</small>' : j === o ? '<small>La que marcaste</small>' : ''}</span></li>`).join('')}</ol>${p.e ? `<p class="fb-exp">${simMate(p.e)}</p>` : ''}</div></details>`; }).join('')}</div></div><div class="lesson-foot"><button class="btn main" type="button">Continuar</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
   const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; go('home'); };
@@ -747,7 +735,7 @@ function simIcfRevisa(s, pr, resp, pct, recien) {
   ov.innerHTML = `<div class="lesson exam simu"><div class="lesson-top"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="simu-t">${esc(nom)} · ${esc(s.titulo)}</b></div><div class="lesson-body"><div class="simu-rev">
     <div class="simu-nota"><b>${pct}</b><span>de 100 · <strong>${saberNivel(pr, pct).t}</strong><small>${ok} de ${L.length} preguntas${recien ? '' : ' · último intento'}</small></span></div>
     ${s.practica ? '<p class="simi-gl">Práctica con las preguntas tipo examen de tus lecciones: no cuenta para el puntaje global.</p>' : gl != null ? `<p class="simi-gl">Con las cinco pruebas, tu puntaje global en este simulacro es <b>${gl}</b> de 500.</p>` : `<p class="simi-gl">Te ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length === 1 ? 'falta 1 prueba' : `faltan ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length} pruebas`} para tener el puntaje global.</p>`}
-    ${rep.length ? `<section class="er-sec er-rev"><h3>${ICON.bulb} Para repasar</h3>${rep.map(x => `<button class="btn ghost sm" type="button" data-w="${x.w}">${esc(x.u.title)} ${ICON.right}</button>`).join('')}</section>` : ''}
+    ${rep.length ? `<section class="er-sec er-rev"><h3>Para repasar</h3><ul class="er-lista">${rep.map(x => `<li><button type="button" data-w="${x.w}"><span class="fin-ico">${ICON.bulb}</span><span><b>${esc(x.u.title)}</b></span>${ICON.right}</button></li>`).join('')}</ul></section>` : ''}
     ${L.map((p, i) => { const o = resp[i], bien = o === p.r; return `<details class="er-q ${bien ? 'ok' : 'bad'}"><summary><span class="er-ic">${bien ? ICON.check : o < 0 ? '–' : ICON.x}</span><span><small>Pregunta ${i + 1} · ${bien ? 'Correcta' : o < 0 ? 'Sin responder' : 'Incorrecta'}</small>${simMate(p.q)}</span></summary><div class="er-q-body">${p.d != null ? simTextoIcf(s.textos[p.d], false) : ''}<ol class="simu-op2">${p.o.map((x, j) => `<li class="${j === p.r ? 'ok' : j === o ? 'mal' : ''}"><b>${SIM_L[j]}</b><span>${simMate(x)}${j === p.r ? '<small>Correcta</small>' : j === o ? '<small>La que marcaste</small>' : ''}</span></li>`).join('')}</ol><p class="fb-exp">${simMate(p.e)}</p></div></details>`; }).join('')}
     </div></div><div class="lesson-foot"><button class="btn main" type="button">Continuar</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
@@ -1367,6 +1355,147 @@ function pfBind(root) {
   caja.scrollLeft = caja.scrollWidth;
   const sel = m.findIndex(x => x.key === pfVer.dia); if (sel >= 0) dia(sel);
   root.querySelectorAll('[data-logro]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); }; });
+}
+;
+//#archivo js/leccion.js
+// La carcasa de la lección (spec 2026-12-30-interfaz-nueva, «Etapa 3»): una sola cabecera con el avance por segmentos, el
+// lienzo con la escena y un pie que no se mueve. La usan la explicación (js/explora.js), los ejercicios (js/app.js), la
+// evaluación (js/exam.js) y el gimnasio (js/gimnasio.js). Estilos: css/leccion.css. Pruebas: tests/leccion-nueva.test.js.
+
+// ---- avance ----
+// Pura. Los segmentos de una cola (buildQueue): [{ t, cap, ancho, pasos: [k], ex: [i], clips: [n] }].
+// Con explicación (`def`), uno por capítulo: sus pasos y los ejercicios que lo practican (def.cortes, js/explora.js). Si los
+// ejercicios van todos al final, uno más ancho, «Práctica». Sin explicación, uno por video y uno por ejercicio.
+function lecTramos(queue, def) {
+  const nuevo = (t, cap = null) => ({ t, cap, ancho: 1, pasos: [], ex: [], clips: [] });
+  if (!def) return queue.map(q => (q.k === 'clip' ? { ...nuevo('Video'), clips: [q.n] } : { ...nuevo('Ejercicio'), ex: [q.i] }));
+  const caps = def.caps.map((t, k) => ({ ...nuevo(t, k), pasos: def.pasos.map((p, i) => (p.cap === k ? i : -1)).filter(i => i >= 0) }));
+  if (!def.cortes) {
+    const ex = queue.filter(q => q.k === 'ex').map(q => q.i);
+    return ex.length ? [...caps, { ...nuevo('Práctica'), ex, ancho: Math.min(3, Math.max(1.5, ex.length / 3)) }] : caps;
+  }
+  // Los ejercicios que siguen a la parte n son del último capítulo de esa parte.
+  const bordes = [...def.cortes, def.caps.length];
+  let cap = 0;
+  for (const q of queue) { if (q.k === 'clip') cap = Math.max(0, (bordes[q.n] ?? def.caps.length) - 1); else caps[cap].ex.push(q.i); }
+  return caps;
+}
+
+// Pura. Cuánto lleva cada segmento (p, de 0 a 1) y cuál es el de ahora. `ahora`: la tarea de la cola que se ve; `paso`, el
+// paso de la explicación si se está viendo.
+function lecAvance(tramos, { hechos = [], ex, clips, ahora = null, paso = null }) {
+  const es = t => (!ahora ? false : ahora.k === 'ex' ? t.ex.includes(ahora.i) : t.pasos.length ? t.pasos.includes(paso) : t.clips.includes(ahora.n));
+  return tramos.map(t => {
+    const todo = t.pasos.length + t.ex.length + t.clips.length;
+    const va = t.pasos.filter(k => hechos[k]).length + t.ex.filter(i => ex.has(i)).length + t.clips.filter(n => clips.has(n)).length;
+    return { p: todo ? va / todo : 0, now: es(t) };
+  });
+}
+
+const lecSegs = tramos => `<div class="lec-segs" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100">${tramos.map(t => `<i style="flex-grow:${t.ancho || 1}"><b></b></i>`).join('')}</div>`;
+function lecPinta(root, avance, tramos) {
+  const caja = root.querySelector('.lec-segs');
+  if (!caja) return;
+  let suma = 0, total = 0;
+  avance.forEach((a, k) => {
+    const el = caja.children[k], w = tramos?.[k]?.ancho || 1;
+    if (!el) return;
+    el.className = `${a.p >= 1 ? 'hecho' : ''}${a.now ? ' now' : ''}`;
+    el.style.setProperty('--p', a.now ? Math.max(0.12, a.p) : a.p);
+    suma += a.p * w; total += w;
+  });
+  caja.setAttribute('aria-valuenow', Math.round(total ? (suma / total) * 100 : 0));
+}
+
+// ---- cabecera ----
+// Salir, nombre (en computador), avance y, a la derecha, lo que ponga cada pantalla. `sonido`: con el botón de sonido.
+const lecTop = (titulo, medio, der = '', sonido = true) => `<div class="lesson-top">
+      <div class="lt-izq"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="lt-nom">${esc(titulo)}</b></div>
+      ${medio}
+      <div class="lt-der">${der}${sonido ? `<button class="icon-btn lt-snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>` : ''}</div>
+    </div>`;
+// El mismo interruptor de Ajustes (S.sfx). `cambia(on)`: la explicación calla su voz.
+function lecSonido(root, cambia) {
+  const b = root.querySelector('.lt-snd');
+  if (!b) return;
+  const pinta = () => {
+    const on = S.sfx !== false;
+    b.classList.toggle('mute', !on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', 'Sonido');
+  };
+  b.onclick = () => { S.sfx = S.sfx === false; save(); pinta(); cambia?.(S.sfx !== false); if (S.sfx !== false) Sfx.tap(); };
+  pinta();
+}
+
+// ---- pie ----
+// La ayuda del ejercicio («Cómo se juega» y «Ver pista») baja al pie, junto a «Comprobar». Se llama después de renderExercise.
+function lecPie(root) {
+  const foot = root.querySelector('.lesson-foot'), body = root.querySelector('.lesson-body');
+  foot.querySelector('.ex-tools')?.remove();
+  const t = body.querySelector('.ex-tools');
+  if (t) foot.prepend(t);
+  root.querySelector('.lesson-foot').classList.toggle('con-ayuda', !!t);
+}
+const lecPieLimpia = root => { root.querySelector('.lesson-foot .ex-tools')?.remove(); root.querySelector('.lesson-foot').classList.remove('con-ayuda'); };
+
+// Sitio para el aviso de acierto o error: en celular tapa la parte de abajo, así que el ejercicio se puede deslizar para verlo;
+// en computador va en la columna del enunciado, que se acorta lo que mide (--fb).
+const lecAvisoSitio = (body, fb, foot) => {
+  if (esEscritorio()) { body.style.paddingBottom = ''; body.style.setProperty('--fb', `${(fb.querySelector('.fb-txt') || fb).offsetHeight}px`); }
+  else body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - foot.offsetHeight) + 24}px`;
+};
+
+// ---- la escena llena el lienzo (computador) ----
+// Busca el ancho más grande con el que el contenido cabe en el alto libre. `mide(w)` pone el ancho y dice cuánto mide.
+// Pura salvo por `mide`.
+function lecBusca(mide, libre, min, max) {
+  if (mide(max) <= libre) return max;
+  let a = min, b = max;
+  for (let k = 0; k < 7; k++) { const m = (a + b) / 2; if (mide(m) <= libre) a = m; else b = m; }
+  return Math.floor(a);
+}
+// Escenas de los ejercicios (XG, en SVG): crecen hasta el alto del lienzo. Los juegos de p5 lo hacen en mountSketch (kit.js).
+function lecAjusta(area) {
+  if (!area || typeof ResizeObserver === 'undefined') return () => {};
+  const pon = () => {
+    const xg = area.querySelector('.xg');
+    if (!xg) return;
+    if (!esEscritorio()) { xg.style.removeProperty('--xg-w'); return; }
+    const cs = getComputedStyle(area), libre = area.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 14;
+    const tope = Math.min(900, area.clientWidth - 48);
+    if (libre < 100 || tope < 300) return;
+    lecBusca(w => { xg.style.setProperty('--xg-w', `${Math.round(w)}px`); return xg.offsetHeight; }, libre, Math.min(440, tope), tope);
+  };
+  const ro = new ResizeObserver(pon);
+  ro.observe(area);
+  pon();
+  return () => ro.disconnect();
+}
+
+// ---- pantalla final ----
+// Pura. Qué se logró: «Ya sabes sumar y restar» si el título es una acción; si no, la lección por su nombre.
+const LEC_NO_ACCION = /^(Azar|Lugar|Par|Mar|Taller|Poder|Placer|Mujer|Hogar|Militar|César|Solar|Polar|Lunar|Bipolar|Circular|Molecular|Celular)$/;
+function lecLogro(titulo) {
+  const corto = String(titulo).split(':')[0].trim(), una = corto.split(' ')[0];
+  if (!/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]*(ar|er|ir|ír|arse|erse|irse)$/.test(una) || LEC_NO_ACCION.test(una)) return { h: 'Lección completada', p: titulo };
+  const h = `Ya sabes ${corto[0].toLowerCase()}${corto.slice(1)}`;
+  return { h, p: corto === titulo ? '' : titulo };
+}
+// Pura. Qué repasar: los segmentos con más ejercicios fallados (`mal`: posiciones), dos como mucho. `cap` null: no es un capítulo.
+function lecRepaso(tramos, mal) {
+  const n = t => t.ex.filter(i => mal.has(i)).length;
+  if (!mal.size) return [];
+  if (!tramos.some(t => t.cap != null && t.ex.length)) return [{ t: null, cap: null, n: mal.size }];
+  return tramos.map(t => ({ t: t.t, cap: t.cap, n: n(t) })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 2);
+}
+// Lo que sigue al terminar: la lección siguiente del mundo, la evaluación si falta o la que toca en el curso.
+function lecSigue(c, l) {
+  const u = c.units.find(x => x.lessons.some(y => y.id === l.id));
+  if (!u) return null;
+  const li = u.lessons.findIndex(x => x.id === l.id), otra = u.lessons.slice(li + 1).find(x => !isDone(x)) || u.lessons.find(x => !isDone(x));
+  if (otra) return { l: otra, t: otra.title };
+  if (u.exam && S.exams[u.exam.id] == null) return { u, t: 'evaluación del mundo' };
+  const toca = currentLesson(c, u.block);
+  return toca ? { l: toca, t: toca.title } : null;
 }
 ;
 //#archivo js/app.js
@@ -2023,7 +2152,8 @@ const lecNeutra = c => !!c?.id;   // todos los cursos (antes solo el Preicfes)
 const lecVars = c => (lecNeutra(c) ? '--c:var(--brand)' : `--c:${c.color}`);
 const lecCls = c => (lecNeutra(c) ? ' lx' : '');
 
-function startLesson(c, l) {
+// `desde`: capítulo de la explicación en el que se empieza (al repasar desde la pantalla final).
+function startLesson(c, l, { desde = null } = {}) {
   const llave = l.llave || l.id;   // un laboratorio se abre con el candado de su nivel
   if (planMotivo(llave)) return openBloqueo(llave);   // candado por plan: también si se llega por otro camino
   // Los juegos toman la paleta del curso (COURSE_PALETTES, js/games/kit.js); si la lección tiene explicación interactiva
@@ -2041,8 +2171,11 @@ function startLesson(c, l) {
   const ruta = typeof xpRuta === 'function' ? xpRuta(l) : l;
   const clips = clipsOf(ruta);
   const queue = buildQueue(ruta);
-  const total = queue.length, t0 = Date.now();
-  let pos = 0, solved = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null;
+  // Avance (js/leccion.js): un segmento por capítulo o por ejercicio. `bien` y `mal`: los ejercicios resueltos y los que se fallaron.
+  const def = conExplora && !l.lab && typeof EXPLORA !== 'undefined' ? EXPLORA[l.id] : null;
+  const tramos = lecTramos(queue, def && queue.some(q => q.k === 'clip') ? { caps: def.caps, pasos: def.pasos, cortes: ruta === l ? null : def.cortes } : null);
+  const bien = new Set(), mal = new Set(), vistos = new Set();
+  let pos = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null, soltarEscena = null;
   // Aprendizaje activo (spec 2026-12-04, piloto): el primer fallo no muestra la solución; dice por qué esa idea falla y deja
   // intentar otra vez. `intento` = fallos en el ejercicio que está en pantalla; `enCurso`, ese ejercicio mientras no se cierra.
   const activo = activoEn(l.id);
@@ -2055,13 +2188,9 @@ function startLesson(c, l) {
 
   const ov = $('#overlay');
   ov.innerHTML = `<div class="lesson${conExplora ? ' xp-lesson' : ''}${lecCls(c)}" style="${lecVars(c)}">
-    <div class="lesson-top">
-      <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
-      <div class="pbar"><i></i></div>
-      ${S.unlockAll ? `<div class="rev-nav" title="Modo revisión: saltar entre ejercicios">
+    ${lecTop(l.title, lecSegs(tramos), `${S.unlockAll ? `<div class="rev-nav" title="Modo revisión: saltar entre ejercicios">
         <button type="button" data-jump="-1" aria-label="Ejercicio anterior">‹</button><b class="rev-pos"></b><button type="button" data-jump="1" aria-label="Ejercicio siguiente">›</button></div>` : ''}
-      <span class="tb-stat hearts">${ICON.heart}<b>${S.hearts}</b></span>
-    </div>
+      <span class="tb-stat hearts" aria-label="Vidas">${ICON.heart}<b>${S.hearts}</b></span>`)}
     <div class="lesson-body"></div>
     <div class="lesson-foot"><button class="btn main">Comprobar</button></div>
     <div class="feedback" role="status"></div>
@@ -2074,14 +2203,17 @@ function startLesson(c, l) {
   document.body.classList.add('in-lesson');   // sin menú inferior: la lección ocupa toda la pantalla
   const root = $('.lesson', ov), body = $('.lesson-body', ov), btn = $('.btn.main', ov), fb = $('.feedback', ov);
   root.dataset.leccion = l.id;   // la lección dice cuál es (js/boceto.js la reconoce)
-  const bar = $('.pbar i', ov), hearts = $('.lesson-top .hearts b', ov);
+  const hearts = $('.lesson-top .hearts b', ov), foot = $('.lesson-foot', ov);
+  lecSonido(root, on => player?.sonido?.(on));
 
   const revPos = $('.rev-pos', ov);
   const updateBar = () => {
-    bar.style.setProperty('--p', (solved / total) * 100); hearts.textContent = S.hearts;
+    const mem = def && XP_MEM[l.id];
+    lecPinta(root, lecAvance(tramos, { hechos: mem?.hechos, ex: bien, clips: vistos, ahora: finished ? null : queue[pos], paso: mem?.i ?? 0 }), tramos);
+    hearts.textContent = S.hearts;
     if (revPos) revPos.textContent = `${Math.min(pos + 1, queue.length)}/${queue.length}`;
   };
-  const teardown = () => { clearTimeout(clipTimer); clipTimer = null; player?.destroy(); player = null; handle?.destroy?.(); handle = null; };
+  const teardown = () => { clearTimeout(clipTimer); clipTimer = null; player?.destroy(); player = null; soltarEscena?.(); soltarEscena = null; handle?.destroy?.(); handle = null; lecPieLimpia(root); };
 
   // `to`: pestaña a la que ir al salir (al tocar el menú inferior); si no, la de origen.
   function close(to) {
@@ -2133,7 +2265,7 @@ function startLesson(c, l) {
     };
     // Si el video no carga (Bunny caído, sin red), la lección sigue con sus escenas de respaldo (QA 2026-12-01).
     const conVideo = clips[n];
-    const conVideoPlayer = makePlayer(body, l, c, { clip: conVideo, onEnd, onFail: () => {
+    const conVideoPlayer = makePlayer(body, l, c, { clip: conVideo, onEnd, onPaso: () => updateBar(), onFail: () => {
       // Solo si sigue en pantalla (el estudiante pudo pasar a otra parte) y hay escenas a las que cambiar.
       if (player !== conVideoPlayer || !conVideo.scenes?.length || !(conVideo.bunny || conVideo.video)) return;
       conVideoPlayer.destroy();
@@ -2218,7 +2350,7 @@ function startLesson(c, l) {
     if (pos >= queue.length) return finish();
     const item = queue[pos];
     if (item.k === 'clip') {
-      showClip(item.n, () => { solved++; pos++; step(); });
+      showClip(item.n, () => { vistos.add(item.n); pos++; step(); });
     } else {
       const ex = ruta.ex[item.i];
       intento = 0; pista = false; enCurso = ex;
@@ -2228,13 +2360,15 @@ function startLesson(c, l) {
 
   // Pone el ejercicio en pantalla (también al «Empezar de nuevo», sin tocar la cuenta de intentos).
   function monta(ex, item) {
-    handle?.destroy?.(); handle = null;
+    soltarEscena?.(); handle?.destroy?.(); handle = null;
     listo = false; espera = false;
     btn.textContent = 'Comprobar'; btn.disabled = true;
     handle = renderExercise(body, ex, ok => { listo = !!ok; btn.disabled = !ok || igual(); });
     const q = conExplora && typeof xpPalabras === 'function' ? body.querySelector('.ex-q') : null;
     if (q) q.innerHTML = xpPalabras(ex.q, 22);   // el enunciado entra como el de la explicación
-    body.querySelector('.hint-open')?.addEventListener('click', () => { pista = true; });
+    lecPie(root);
+    soltarEscena = lecAjusta($('.ex-area', body));
+    $('.hint-open', foot)?.addEventListener('click', () => { pista = true; });
     btn.onclick = () => check(ex, item);
   }
 
@@ -2246,20 +2380,20 @@ function startLesson(c, l) {
   // Primer fallo en una lección del piloto: la escena ensaya lo que respondió el estudiante, el aviso dice por qué esa idea
   // falla y se puede intentar otra vez. Ni se muestra la buena, ni se pierde vida, ni se repite el ejercicio al final.
   function casi(ex, item) {
-    intento = 1; mistakes++;   // cuenta para la precisión y la «lección perfecta», aunque no quite vida
+    intento = 1; mistakes++; mal.add(item.i);   // cuenta para la precisión y la «lección perfecta», aunque no quite vida
     const fijo = sinReintento(ex);   // los de tiros ya gastaron sus intentos: solo se empiezan de nuevo
     const dice = errorTipico(ex, handle.state?.()) || 'Algo no cuadra todavía. Vuelve al enunciado y mira qué hace tu respuesta en la escena.';
     if (!fijo) handle.ensaya?.();
     conExplora ? XS.nope() : Sfx.bad();
     fb.className = 'feedback show casi';
-    fb.innerHTML = `<div class="fb-in">
+    fb.innerHTML = `<div class="fb-in"><div class="fb-txt">
       <div class="fb-head" id="fb-que"><span class="fb-icon">${ICON.bulb}</span><h4>Todavía no</h4></div>
-      <p class="fb-exp" id="fb-sol">${conExplora ? xpPalabras(dice, 14) : tex(dice)}</p>
+      <p class="fb-exp" id="fb-sol">${conExplora ? xpPalabras(dice, 14) : tex(dice)}</p></div>
       <div class="fb-dos">${fijo ? '' : '<button class="btn" data-otra aria-describedby="fb-que fb-sol">Intentar otra vez</button>'}<button class="btn${fijo ? '' : ' ghost'}" data-nuevo>Empezar de nuevo</button></div></div>`;
     root.classList.add('fb-open');
     $('.btn', fb).focus({ preventScroll: true });
-    body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - $('.lesson-foot', ov).offsetHeight) + 24}px`;
-    const pulsa = () => body.querySelector('.hint-open:not([hidden])')?.classList.add('hint-late');
+    lecAvisoSitio(body, fb, foot);
+    const pulsa = () => $('.hint-open[aria-expanded="false"]', foot)?.classList.add('hint-late');
     const otra = $('[data-otra]', fb);
     if (otra) otra.onclick = () => {
       cierraAviso();
@@ -2280,22 +2414,22 @@ function startLesson(c, l) {
     if (!S.unlockAll) mide(ex, { fallos: intento + (r.ok ? 0 : 1), ok: r.ok, pista });
     enCurso = null;
     S.answered++;
-    if (r.ok) { S.correct++; solved++; conExplora ? XS.idea() : Sfx.ok(); }
-    else { mistakes++; loseHeart(); queue.push(item); conExplora ? XS.nope() : Sfx.bad(); }
+    if (r.ok) { S.correct++; bien.add(item.i); conExplora ? XS.idea() : Sfx.ok(); }
+    else { mistakes++; mal.add(item.i); loseHeart(); queue.push(item); conExplora ? XS.nope() : Sfx.bad(); }
     save(); updateBar();
     fb.className = `feedback show ${r.ok ? 'ok' : 'bad'}`;
-    fb.innerHTML = `<div class="fb-in">
+    fb.innerHTML = `<div class="fb-in"><div class="fb-txt">
       <div class="fb-head" id="fb-que"><span class="fb-icon">${r.ok ? ICON.check : ICON.x}</span><h4>${r.ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Incorrecto'}</h4></div>
       ${r.ok ? '' : `<p class="fb-label">La respuesta correcta es:</p><div class="fb-sol" id="fb-sol">${tex(window.katex && typeof texify === 'function' ? texify(r.solution) : r.solution)}</div>`}
       ${porque ? `<p class="fb-exp fb-por">${conExplora ? xpPalabras(porque, 14) : tex(porque)}</p>` : ''}
       ${activo && r.ok && ex.explain ? '<p class="fb-label">Por qué funciona</p>' : ''}
-      ${ex.explain ? `<p class="fb-exp">${conExplora ? xpPalabras(ex.explain, 14) : tex(ex.explain)}</p>` : ''}
+      ${ex.explain ? `<p class="fb-exp">${conExplora ? xpPalabras(ex.explain, 14) : tex(ex.explain)}</p>` : ''}</div>
       <button class="btn" aria-describedby="fb-que fb-sol">${r.ok ? 'Continuar' : 'Entendido'}</button></div>`;
     root.classList.add('fb-open');
     $('.btn', fb).focus({ preventScroll: true });   // con teclado o lector, lo que sigue es «Continuar», no el «Comprobar» que quedó tapado
     // La retroalimentación tapa la parte de abajo: se deja ese espacio para poder desplazar el
     // ejercicio y verlo completo (en un juego largo, lo que quedó mal puede estar abajo).
-    body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - $('.lesson-foot', ov).offsetHeight) + 24}px`;
+    lecAvisoSitio(body, fb, foot);
     $('.btn', fb).onclick = () => {
       fb.classList.remove('show');
       ov.tabIndex = -1; ov.focus({ preventScroll: true });   // el botón se esconde: el foco vuelve a la lección, no al aire
@@ -2312,52 +2446,42 @@ function startLesson(c, l) {
     S.done[l.id] = true; addXP(xp);
     cuentaProgreso(l.id, { completada: true });   // avance en la nube (js/cuenta.js)
     const newStreak = markStreak();
-    const exN = l.ex.length, acc = exN ? Math.round((100 * exN) / (exN + mistakes)) : 100;
-    const secs = Math.round((Date.now() - t0) / 1000);
-    bar.style.setProperty('--p', 100);
-    body.className = 'lesson-body';
-    // Resultados (rediseño del 2026-11-30): en el color del mundo, con lo ganado y el avance del mundo en platos; el que se
-    // acaba de ganar entra con un salto. «Ver la siguiente» abre la hoja de la lección que sigue.
-    const ui = c.units.findIndex(u => u.lessons.some(x => x.id === l.id)), u = c.units[ui];
-    const w = (u && WORLDS[u.world]) || {}, li = u ? u.lessons.findIndex(x => x.id === l.id) : -1;
-    const hechas = u ? u.lessons.filter(isDone).length : 0, next = u?.lessons.slice(li + 1).find(x => !isDone(x)) || null;
-    const platos = u ? u.lessons.map((x, k) => {
-      const st = x.id === l.id ? 'done nueva' : isDone(x) ? 'done' : 'open';
-      return `<span class="node fin-plato ${st}" title="${esc(x.title)}">${plato(isDone(x) ? ICON.check : `<b>${k + 1}</b>`)}</span>`;
-    }).join('') : '';
-    body.innerHTML = `<div class="done-screen fin" style="--c:${u ? mundoColor(c, ui) : 'var(--brand)'}"><canvas class="confetti"></canvas>
+    // Pantalla final (spec 2026-12-30-interfaz-nueva, «Etapa 3»): qué se sabe ahora, cómo salió, la meta de hoy, qué repasar y qué sigue.
+    const hechosHoy = new Set([...bien, ...mal]), primera = [...bien].filter(i => !mal.has(i)).length, total = hechosHoy.size;
+    const logro = l.lab ? { h: 'Laboratorio completado', p: l.title } : lecLogro(l.title);
+    const hoy = todayXP(), meta = hoy >= S.goal, repaso = l.lab ? [] : lecRepaso(tramos, mal), sigue = l.lab ? null : lecSigue(c, l);
+    updateBar();
+    body.className = 'lesson-body'; root.classList.add('en-fin');
+    body.innerHTML = `<div class="done-screen fin">${perfect ? '<canvas class="confetti"></canvas>' : ''}
       ${mascotSVG('gana', 'm-win')}
-      ${u ? `<p class="fin-eyebrow">Nivel ${worldNo(c, ui)}-${li + 1} · ${esc(w.name || u.title)}</p>` : ''}
-      <h2>${l.lab ? (perfect ? '¡Laboratorio perfecto!' : '¡Laboratorio completado!') : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2>
-      <p class="muted">${esc(l.title)}</p>
-      <div class="fin-stats">
-        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>XP${perfect ? ' · con bono' : ''}</small></div>
-        <div class="fs acc"><i>${ICON.target}</i><b>${acc}%</b><small>${perfect ? 'Sin errores' : `${mistakes} ${mistakes === 1 ? 'error' : 'errores'}`}</small></div>
-        <div class="fs time"><i>${ICON.clock}</i><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b><small>Tiempo</small></div>
-      </div>
-      ${u ? `<section class="fin-mundo" aria-label="Avance del mundo">
-        <p><b>${esc(w.name || u.title)}</b><span>${hechas} de ${u.lessons.length}</span></p>
-        <div class="fin-platos" aria-hidden="true">${platos}</div>
-        ${next ? `<button class="btn ghost sm" type="button" data-siguiente>Ver la siguiente: ${esc(next.title)}</button>`
-          : hechas === u.lessons.length ? `<small class="fin-listo">${ICON.star} Terminaste las lecciones de este mundo${u.exam ? ': ya puedes hacer su evaluación' : ''}</small>` : ''}
-      </section>` : ''}
-      ${newStreak ? `<p class="streak-up">${ICON.flame} ¡Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}!</p>` : ''}
+      <div class="fin-txt"><h2>${esc(logro.h)}</h2>${logro.p ? `<p class="fin-de">${esc(logro.p)}</p>` : ''}
+      ${total && !l.lab ? `<p class="muted">${primera === total ? (total === 1 ? 'El ejercicio salió a la primera' : `Los ${total} ejercicios salieron a la primera`) : `${primera} de ${total} ${total === 1 ? 'ejercicio' : 'ejercicios'} a la primera`}</p>` : ''}</div>
+      <ul class="fin-lista">
+        <li><span class="fin-ico${meta ? ' hecho' : ''}">${meta ? ICON.check : ICON.bolt}</span><span><b>Meta de hoy</b><small>+${xp} XP con esta lección</small></span><em>${Math.min(hoy, 9999)} de ${S.goal} XP</em></li>
+        ${newStreak ? `<li><span class="fin-ico racha">${ICON.flame}</span><span><b>Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}</b><small>${S.streak === 1 ? 'Vuelve mañana para que crezca' : 'Hoy ya cuenta'}</small></span></li>` : ''}
+        ${repaso.map(r => `<li><button type="button" data-repasa="${r.cap ?? ''}"><span class="fin-ico">${ICON.bulb}</span><span><b>Para repasar</b><small>${r.t ? esc(r.t) : `${r.n} ${r.n === 1 ? 'ejercicio que falló' : 'ejercicios que fallaron'}`}</small></span>${ICON.right}</button></li>`).join('')}
+      </ul>
     </div>`;
-    $('[data-siguiente]', body)?.addEventListener('click', () => { close(); openLessonSheet(c, next); });
-    btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = close;
+    body.querySelectorAll('[data-repasa]').forEach(b => { b.onclick = () => { const cap = b.dataset.repasa; close(); startLesson(c, l, { desde: cap === '' ? null : +cap }); }; });
+    body.scrollTop = 0;
+    // Al pie: lo que sigue (de una vez, sin pasar por su hoja) y volver al curso.
+    const vuelve = () => { S.course = c.id; close('learn'); };
+    btn.textContent = sigue ? `Siguiente: ${sigue.t}` : 'Volver al curso'; btn.disabled = false;
+    btn.onclick = !sigue ? vuelve : () => { close(); if (sigue.u) openExamSheet(c, sigue.u); else startLesson(c, sigue.l); };
+    if (sigue) { btn.insertAdjacentHTML('afterend', '<button class="btn ghost fin-vuelve" type="button">Volver al curso</button>'); $('.fin-vuelve', foot).onclick = vuelve; }
     Sfx.win();
-    requestAnimationFrame(() => confetti($('.confetti', body)));
+    if (perfect) requestAnimationFrame(() => confetti($('.confetti', body)));
   }
 
   function outOfHearts() {
-    finished = true;
+    finished = true; teardown(); root.classList.add('en-fin');
     body.className = 'lesson-body';
-    body.innerHTML = `<div class="done-screen">
+    body.innerHTML = `<div class="done-screen fin">
       ${mascotSVG('sad', 'm-win')}
-      <h2>Te quedaste sin vidas</h2>
-      <p class="muted">Recuperas una vida cada 20 minutos. Mientras tanto, entrena con el botón del gimnasio de tu curso: allí no se pierden vidas.</p>
+      <div class="fin-txt"><h2>Te quedaste sin vidas</h2>
+      <p class="muted">Recuperas una vida cada 20 minutos. Mientras tanto, entrena en el gimnasio: allí no se pierden vidas.</p></div>
       <button class="btn ghost" type="button" data-gym>Ir al gimnasio</button></div>`;
-    root.classList.remove('fb-open');
+    root.classList.remove('fb-open'); body.scrollTop = 0;
     $('[data-gym]', body).onclick = () => close('gym');
     btn.textContent = 'Salir'; btn.disabled = false; btn.onclick = close;
   }
@@ -2378,6 +2502,11 @@ function startLesson(c, l) {
     }
   }
   document.addEventListener('keydown', onKey);
+  // Repaso de un capítulo: se abre en la parte de la explicación que lo tiene, desde su primer paso.
+  if (def && desde != null) {
+    const paso = def.pasos.findIndex(p => p.cap === desde), n = ruta === l ? 0 : (def.cortes || []).filter(c => c <= desde).length;
+    if (paso >= 0) { (XP_MEM[l.id] ||= { memo: {}, estados: [], hechos: [], i: 0 }).i = paso; pos = Math.max(0, queue.findIndex(q => q.k === 'clip' && q.n === n)); }
+  }
   step();
 }
 
@@ -2509,157 +2638,6 @@ setupBack();   // botón «atrás» del celular (js/back.js)
 // En la web sin instalar y sin sesión sale primero la presentación (js/presentacion.js); si no, sin sesión, la pantalla
 // de entrada. El recorrido empieza al cerrarlas.
 if (!presentacionPide() && !cuentaPideEntrar() && tourShouldStart(S)) startTour();
-;
-//#archivo js/viaje.js
-// Viaje al mundo (pedido del 2026-11-30; rehecho el 2026-12-01, spec 2026-12-01-laminas-y-viaje): al entrar a una lección, el
-// robot de Zuka vuela hacia el planeta del mundo (su lámina de js/worlds.js, en círculo, con un aro en el degradado de la
-// marca) mientras pasan estrellas azules, cian, turquesa y lima; al llegar hay un destello, el planeta crece y deja ver la
-// lección. Dura menos de dos segundos, un toque lo salta y con «reducir movimiento» no sale. En todos los cursos (lecNeutra,
-// js/app.js). Va después de app.js: envuelve startLesson (carga.js la vuelve a envolver para pedir los paquetes).
-
-const VIAJE = { dura: 1950, llega: 1480 };   // ms: total y momento en que la lección se arma debajo
-const VIAJE_TINTAS = ['#0066ff', '#00c9ef', '#00c990', '#78e600'];   // estrellas de color: la identidad de Zuka
-
-// Lógica pura: ¿toca viajar? Solo con una lección real del curso (las pruebas y robots abren copias sueltas).
-function viajeToca(c, l, ctx = {}) {
-  if (!c || !l || ctx.off || ctx.reduce || ctx.bloqueo || ctx.sinVidas) return false;
-  if (!ctx.neutra) return false;
-  return (c.units || []).some(u => (u.lessons || []).includes(l));
-}
-
-// Estrellas: posición en la pantalla de una estrella (ángulo a, profundidad z en 0..1) vista desde el punto de fuga (fx, fy).
-function viajeEstrella(a, z, fx, fy, R) {
-  const r = R * (0.04 + z * z * 1.1);
-  return { x: fx + Math.cos(a) * r, y: fy + Math.sin(a) * r };
-}
-
-function viaje(c, l, sigue) {
-  const u = c.units.find(x => x.lessons.includes(l)), ui = c.units.indexOf(u);
-  const w = (typeof WORLDS !== 'undefined' && WORLDS[u?.world]) || {};
-  const el = document.createElement('div');
-  el.className = 'viaje';
-  el.setAttribute('role', 'presentation');
-  const n = u.lessons.indexOf(l) + 1, mundo = typeof worldNo === 'function' ? `Mundo ${worldNo(c, ui)} · ` : '';
-  el.innerHTML = `<canvas class="vj-cielo"></canvas>
-    <span class="vj-halo" aria-hidden="true"></span>
-    <div class="vj-meta"><small>${esc(mundo + (w.name || u?.title || c.name))}</small><b>${esc(l.title)}</b><span class="vj-paso">Lección ${n} de ${u.lessons.length}</span></div>
-    <div class="vj-orbita" aria-hidden="true"></div>
-    <div class="vj-planeta" style="--c:${typeof mundoColor === 'function' ? mundoColor(c, c.units.indexOf(u)) : c.color}"><span class="vj-aro" aria-hidden="true"></span><span class="wnode-art">${w.art || ''}</span></div>
-    <span class="vj-destello" aria-hidden="true"></span>
-    <div class="vj-vuelo" aria-hidden="true"><i class="vj-estela"></i>${typeof mascotSVG === 'function' ? mascotSVG('cheer', 'vj-robot') : ''}</div>`;
-  document.body.appendChild(el);
-
-  const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
-  const tinta = getComputedStyle(el).getPropertyValue('--vj-estrella').trim() || '#eaf3ff';
-  let W = 0, H = 0, dpr = 1;
-  const mide = () => {
-    dpr = Math.min(2, window.devicePixelRatio || 1); W = el.clientWidth; H = el.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  mide();
-  const fx = () => W / 2, fy = () => H * 0.36;   // punto de fuga = centro del planeta
-  const N = Math.round(Math.min(240, (W * H) / 3000));
-  // Una de cada tres estrellas lleva un color de la marca; las demás, la tinta clara.
-  const st = Array.from({ length: N }, (_, i) => ({ a: Math.random() * Math.PI * 2, z: Math.random(), s: 0.6 + Math.random() * 0.8, c: i % 3 === 0 ? VIAJE_TINTAS[(i / 3) % VIAJE_TINTAS.length | 0] : tinta }));
-
-  const t0 = performance.now();
-  let raf = 0, armado = false, fin = false, prev = t0;
-  // Velocidad: arranca, va a fondo y frena al llegar.
-  const vel = t => (t < 0.2 ? t / 0.2 : t < 0.7 ? 1 : Math.max(0.15, 1 - (t - 0.7) / 0.3));
-  const cuadro = now => {
-    const t = Math.min(1, (now - t0) / VIAJE.dura), dt = Math.min(50, now - prev) / 1000; prev = now;
-    const R = Math.hypot(W, H) * 0.6, v = vel(t) * 0.95;
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = 'round';
-    for (const s of st) {
-      const z0 = s.z;
-      s.z += dt * v * s.s * (0.35 + s.z);
-      if (s.z > 1) { s.z = Math.random() * 0.15; s.a = Math.random() * Math.PI * 2; continue; }
-      const p0 = viajeEstrella(s.a, z0, fx(), fy(), R), p1 = viajeEstrella(s.a, s.z, fx(), fy(), R);
-      ctx.strokeStyle = s.c;
-      ctx.globalAlpha = Math.min(1, 0.15 + s.z) * (1 - Math.max(0, t - 0.85) / 0.15);
-      ctx.lineWidth = 0.7 + s.z * 1.9;
-      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x + 0.01, p1.y); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    if (!armado && now - t0 >= VIAJE.llega) { armado = true; try { sigue(); } catch (e) { console.error(e); } }
-    if (t < 1 && !fin) raf = requestAnimationFrame(cuadro); else cierra();
-  };
-
-  const anima = (sel, frames, opts) => el.querySelector(sel)?.animate?.(frames, { duration: VIAJE.dura, fill: 'forwards', ...opts });
-  const ease = 'cubic-bezier(.55,0,.75,.2)';
-  anima('.vj-halo', [
-    { transform: 'translate(-50%, -50%) scale(.3)', opacity: 0, offset: 0 },
-    { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.5, offset: 0.4 },
-    { transform: 'translate(-50%, -50%) scale(1.6)', opacity: 0.75, offset: 0.7 },
-    { transform: 'translate(-50%, -50%) scale(3)', opacity: 0, offset: 1 },
-  ], { easing: 'linear' });
-  anima('.vj-planeta', [
-    { transform: 'translate(-50%, -50%) scale(.22)', opacity: 0, offset: 0 },
-    { transform: 'translate(-50%, -50%) scale(.5)', opacity: 1, offset: 0.3 },
-    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: 0.68 },
-    { transform: 'translate(-50%, -50%) scale(7)', opacity: 0, offset: 1 },
-  ], { easing: 'linear' });
-  anima('.vj-orbita', [
-    { transform: 'translate(-50%, -50%) rotate(-14deg) scale(.22)', opacity: 0, offset: 0 },
-    { transform: 'translate(-50%, -50%) rotate(-14deg) scale(1)', opacity: 0.8, offset: 0.68 },
-    { transform: 'translate(-50%, -50%) rotate(-14deg) scale(5)', opacity: 0, offset: 0.9 },
-  ], { easing: 'linear' });
-  // Destello al llegar: un aro que se abre desde el planeta justo cuando el robot aterriza.
-  anima('.vj-destello', [
-    { transform: 'translate(-50%, -50%) scale(.2)', opacity: 0, offset: 0 },
-    { transform: 'translate(-50%, -50%) scale(.2)', opacity: 0, offset: 0.66 },
-    { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.95, offset: 0.74, easing: 'cubic-bezier(.2,.8,.2,1)' },
-    { transform: 'translate(-50%, -50%) scale(4.5)', opacity: 0, offset: 0.96 },
-    { transform: 'translate(-50%, -50%) scale(4.5)', opacity: 0, offset: 1 },
-  ], { easing: 'linear' });   // lineal en el total: el destello espera a que el robot llegue (0.66)
-  // El robot: sube desde abajo, se mece un instante y vuela al planeta haciéndose pequeño.
-  anima('.vj-vuelo', [
-    { transform: 'translate(-50%, 70px) rotate(-6deg) scale(.9)', opacity: 0, offset: 0 },
-    { transform: 'translate(-50%, 0) rotate(3deg) scale(1)', opacity: 1, offset: 0.18 },
-    { transform: 'translate(-50%, -10px) rotate(-2deg) scale(1)', opacity: 1, offset: 0.4 },
-    { transform: 'translate(-50%, -4px) rotate(2deg) scale(.97)', opacity: 1, offset: 0.55 },
-    { transform: 'translate(-50%, calc(-1 * var(--vj-sube))) rotate(8deg) scale(.06)', opacity: 0, offset: 0.8 },
-    { transform: 'translate(-50%, calc(-1 * var(--vj-sube))) rotate(8deg) scale(.06)', opacity: 0, offset: 1 },
-  ], { easing: 'cubic-bezier(.4,0,.6,1)' });
-  anima('.vj-meta', [
-    { opacity: 0, transform: 'translateY(10px)', offset: 0 },
-    { opacity: 1, transform: 'none', offset: 0.14 },
-    { opacity: 1, transform: 'none', offset: 0.62 },
-    { opacity: 0, transform: 'translateY(-6px)', offset: 0.76 },
-    { opacity: 0, offset: 1 },
-  ]);
-  el.animate?.([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: VIAJE.dura, fill: 'forwards', easing: ease });
-
-  function cierra() {
-    if (fin && !el.isConnected) return;
-    fin = true; cancelAnimationFrame(raf);
-    if (!armado) { armado = true; try { sigue(); } catch (e) { console.error(e); } }
-    el.remove(); window.removeEventListener('resize', mide);
-  }
-  el.addEventListener('pointerdown', e => { e.preventDefault(); cierra(); });
-  window.addEventListener('resize', mide);
-  raf = requestAnimationFrame(cuadro);
-}
-
-// La imagen del robot que vuela se pide con tiempo, para que ya esté cuando se abra la primera lección.
-if (typeof Image === 'function' && typeof requestIdleCallback === 'function') requestIdleCallback(() => { new Image().src = 'brand/robot/cheer.webp'; });
-
-if (typeof startLesson === 'function') {
-  const leccionSinViaje = startLesson;
-  // eslint-disable-next-line no-global-assign
-  startLesson = function (c, l) {
-    const ctxV = {
-      neutra: typeof lecNeutra === 'function' && lecNeutra(c),
-      off: typeof S !== 'undefined' && S.viaje === false || !!document.querySelector('.viaje'),
-      reduce: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
-      bloqueo: typeof planMotivo === 'function' && !!planMotivo(l?.id),
-      sinVidas: typeof S !== 'undefined' && S.hearts <= 0 && !S.unlockAll,
-    };
-    if (!viajeToca(c, l, ctxV)) return leccionSinViaje(c, l);
-    viaje(c, l, () => leccionSinViaje(c, l));
-  };
-}
 ;
 //#archivo js/boceto.js
 // Boceto: las figuras de las lecciones de matemáticas dibujadas como a mano, con Rough.js (js/vendor/rough.min.js), y del tamaño

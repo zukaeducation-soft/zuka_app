@@ -1,10 +1,10 @@
-// Láminas de los mundos con el degradado de la marca y profundidad, y viaje a la lección con el robot (pedido del 2026-12-01,
-// spec 2026-12-01-laminas-y-viaje). Las reglas de base de las láminas siguen en tests/mundos-sobrios.test.js.
+// Láminas de los mundos con el degradado de la marca y profundidad (pedido del 2026-12-01,
+// spec 2026-12-01-laminas-y-viaje; el viaje a la lección se quitó el 2026-12-30). Las reglas de base de las láminas siguen en tests/mundos-sobrios.test.js.
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const { loadScripts, get, ROOT } = require('./load');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const WORLDS = get(loadScripts(['js/worlds.js']), 'WORLDS');
-const marca = read('css/marca-ui.css'), vj = read('js/viaje.js');
+const marca = read('css/marca-ui.css');
 
 test('cada lámina: acento en degradado de cuatro paradas, dos luces de fondo, polvo de puntos y trazos que se pueden dibujar', () => {
   let conAcento = 0, conTrazo = 0;
@@ -41,19 +41,6 @@ test('los colores del degradado salen de la identidad, uno por tema, y el diagra
   for (const blk of [d, l]) for (const v of ['--plate-g0', '--plate-ac', '--plate-g2', '--plate-g3']) assert.match(blk, new RegExp(`${v}: #[0-9a-f]{6}`), v);
   assert.match(d, /--plate-g3: #78e600/); assert.match(d, /--plate-ac: #00c9ef/);
   assert.match(marca, /@keyframes lam-traza \{ from \{ stroke-dasharray: 1; stroke-dashoffset: 1; \}/);
-  assert.match(marca, /:is\(\.world-art, \.vj-planeta\) path\[pathLength\] \{[^}]*animation: lam-traza/);
+  assert.match(marca, /\.world-art path\[pathLength\] \{[^}]*animation: lam-traza/);
   assert.match(marca, /@media \(prefers-reduced-motion: reduce\) \{[^@]*path\[pathLength\] \{ animation: none/);
-});
-
-test('el viaje a la lección: va el robot, con estrellas de la marca, aro en degradado y destello al llegar', () => {
-  assert.match(vj, /mascotSVG\('vuela', 'vj-robot'\)|mascotSVG\('cheer', 'vj-robot'\)/, 'viaja el robot');
-  assert.doesNotMatch(vj, /VIAJE_NAVE|vj-ala|vj-vidrio/, 'la nave de líneas se fue');
-  assert.match(vj, /class="vj-aro"/); assert.match(vj, /class="vj-destello"/); assert.match(vj, /class="vj-estela"/);
-  assert.match(vj, /const VIAJE_TINTAS = \['#0066ff', '#00c9ef', '#00c990', '#78e600'\]/);
-  assert.match(vj, /class="vj-meta"><small>/); assert.match(vj, /vj-paso/, 'dice en qué lección va');
-  const V = get(loadScripts(['js/viaje.js']), 'VIAJE');
-  assert.ok(V.dura < 2000 && V.dura >= 1700 && V.llega < V.dura);
-  assert.match(vj, /addEventListener\('pointerdown'/);
-  for (const c of ['.vj-aro', '.vj-destello', '.vj-estela', '.vj-robot']) assert.ok(marca.includes(c), c);
-  assert.match(marca, /\.vj-aro \{[^}]*conic-gradient/);
 });

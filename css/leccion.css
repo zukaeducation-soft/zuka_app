@@ -1,0 +1,326 @@
+/* La lección, la evaluación y el gimnasio por dentro (spec 2026-12-30-interfaz-nueva, «Etapa 3»; js/leccion.js).
+   Una sola carcasa: cabecera con el avance, el enunciado, el lienzo con la escena y un pie que no se mueve. */
+
+/* El lienzo: la superficie donde se trabaja. Dentro, --bg y --card son las suyas, así las escenas se dibujan sobre él sin saberlo
+   (js/games/kit.js usa los mismos valores: LECCION_PALETA y EXPLORA_TOKENS). */
+:root { --lz: #13263f; --lz2: #1b3558; --pie: 88px; }
+:root[data-theme="light"] { --lz: #ffffff; --lz2: #f3f7fc; }
+.lesson .ex-area, .xp-lienzo, .lesson .lec-play {
+  --bg: var(--lz); --card: var(--lz2); --bg2: var(--lz2);
+  background: var(--lz); border: 1px solid var(--line); border-radius: 20px;
+}
+
+/* ---- cabecera ---- */
+.lesson-top { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; padding: 6px 12px; padding-top: max(6px, env(safe-area-inset-top)); }
+.simu .lesson-top { display: flex; padding-inline: 16px; }
+.lt-izq, .lt-der { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.lt-der { justify-content: flex-end; }
+.lt-nom { display: none; }
+.lec-segs { display: flex; gap: 4px; min-width: 0; }
+.lec-segs i { flex: 1 1 0; min-width: 3px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.lec-segs b { display: block; height: 100%; border-radius: inherit; background: var(--hecho); transform: translateX(calc(var(--p, 0) * 100% - 100%)); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.lec-segs .now b { background: var(--brand); }
+.exam-dots i, .gym-seg li { max-width: none; height: 6px; }
+.lesson-top .gym-seg { width: 100%; max-width: none; }
+.exam-dots i.cur { box-shadow: none; }
+.lt-snd svg, .xp-ideas svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lt-snd .off, .lt-snd.mute .on { display: none; } .lt-snd.mute .off { display: inline; }
+.icon-btn.xp-ideas { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: auto; min-width: 44px; padding: 0 8px; color: var(--mute); }
+.xp-ideas b { font: 600 15px/1 var(--font); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.xp-ideas b:empty { display: none; }
+/* la explicación lleva la misma cabecera que un ejercicio (la X suelta es de los videos) */
+.lesson.clip-mode.has-explora .lesson-top { display: grid; }
+.lesson.clip-mode.has-explora .clip-close { display: none; }
+/* en la explicación no se pierden vidas ni se salta de ejercicio */
+.lesson.has-explora :is(.hearts, .rev-nav), .lesson.en-fin :is(.hearts, .rev-nav, .lt-snd) { display: none; }
+.lesson:has(.rev-nav) .hearts { display: none; }
+
+/* ---- pie ---- */
+.lesson-foot, .xp-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px max(12px, calc(env(safe-area-inset-bottom) + 6px)); border-top: 1px solid var(--line); background: var(--card); }
+.lesson-foot .btn, .xp-next { min-height: 52px; }
+.lesson-foot .btn.main, .xp-next { flex: 1; min-width: 0; }
+.ex-tools { display: flex; flex: none; gap: 8px; }
+.lesson-foot .hint-btn { position: relative; justify-content: center; width: 52px; height: 52px; padding: 0; border-radius: 14px; border-color: var(--line); background: var(--card); color: var(--ink); font-size: 15px; }
+.lesson-foot .hint-btn svg { width: 24px; height: 24px; }
+.lesson-foot .hint-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lesson-foot .hint-btn[aria-expanded="true"] { border-color: var(--c-ink); background: color-mix(in srgb, var(--c-ink) 12%, var(--card)); color: var(--c-ink); }
+.xp-back { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); }
+.xp-back .i { width: 24px; height: 24px; }
+.xp-back:disabled { opacity: .35; }
+.xp-video { flex: none; align-self: stretch; margin: 0; padding: 4px 12px max(12px, env(safe-area-inset-bottom)); min-height: 44px; background: var(--card); font-size: max(13px, var(--lm)); color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
+.explora:has(.xp-video:not([hidden])) .xp-foot { padding-bottom: 4px; }
+
+/* ---- el ejercicio: qué se pide y, debajo, el lienzo hasta el pie ---- */
+.lesson-body:has(> .ex, > .gym-step) { padding: 4px 16px 14px; }
+.lesson-body > .ex { min-height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.ex-q { font: 600 19px/1.35 var(--font); letter-spacing: -.005em; text-wrap: pretty; }
+.ex-q.largo { font-size: 17px; font-weight: 500; line-height: 1.45; }
+.ex-q b { color: var(--c-ink); font-weight: 700; }
+.ex-kind { margin-bottom: 4px; }
+/* en la evaluación la ayuda se queda bajo el enunciado: la pista dice lo que cuesta */
+.exam .ex-tools { flex-wrap: wrap; }
+.exam .ex-tools .hint-btn { min-height: 44px; padding: 0 14px 0 10px; border-radius: 12px; background: var(--card); color: var(--ink); font-size: 15px; white-space: nowrap; }
+.exam .ex-tools + .hint-text { margin-top: 10px; }
+@media (max-width: 999px) { .exam .ex-tools .guide-btn { position: relative; width: 44px; padding: 0; justify-content: center; } .exam .ex-tools .guide-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.ex-hint:not(:has(.hint-text:not([hidden]), .ex-tools)) { display: none; }
+.lesson .hint-text { background: color-mix(in srgb, var(--c-ink) 9%, var(--card)); border-color: color-mix(in srgb, var(--c-ink) 30%, var(--line)); }
+.lesson .ex-area { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; overflow: hidden; }
+.lesson .ex-area:not(:has(.play)) { padding: 14px; }
+.lesson .ex-area:has(.play):not(:has(canvas, .xg, .exq, .lec)) { padding: 12px; }
+.lesson .play { --play-bg: var(--lz); border: 0; border-radius: 0; background: none; box-shadow: none; }
+.lesson .play:has(.xg, .exq) { padding-inline: 10px; }
+.lesson .practice-guide { background: transparent; border-bottom: 0; padding: 10px 14px 4px; color: var(--mute); font-size: max(14px, var(--lm)); text-align: center; text-wrap: balance; }
+/* Al comprobar, el borde del lienzo dice si salió. */
+.lesson .ex-area { transition: border-color .2s; }
+.lesson .ex-area:has(.play.right) { border-color: var(--ok); }
+.lesson .ex-area:has(.play.wrong) { border-color: var(--bad); }
+
+/* ---- la explicación: el mismo reparto ---- */
+.xp-step { padding: 4px 16px 14px; }
+.xp-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.xp-cap { display: none; }
+.xp-meta:not(:has(.xp-ia:not([hidden]))) { display: none; }
+.xp-meta { margin-bottom: 4px; }
+.xp-text { font-size: 18px; font-weight: 600; line-height: 1.4; }
+.xp-text b { font-weight: 700; }
+.xp-lazo { background: none; padding: 0; border-radius: 0; font-size: max(13px, var(--lm)); }
+.xp-lienzo { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; overflow: hidden; }
+.xp-lienzo > * { flex-shrink: 0; }
+.xp-lienzo > .xp-stage { width: 100%; }
+.xp-sheet li button { width: 100%; }
+.xp-sheet .xr-caps { counter-reset: none; gap: 4px; }
+.xp-sheet .xr-caps li { padding: 0; border: 0; background: none; }
+.xp-sheet .xr-caps li::before { content: none !important; }
+.xr-caps button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 8px; border-radius: 12px; text-align: left; font-size: 16px; color: var(--ink); }
+.xr-caps button:disabled { color: var(--mute); }
+.xr-caps i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); font: 600 max(13px, var(--lm)) var(--font); }
+.xr-caps .done i { background: var(--hecho); border-color: var(--hecho); color: #082344; } .xr-caps .i { width: 16px; height: 16px; stroke-width: 3; }
+.xr-caps .now button { font-weight: 600; color: var(--ink); } .xr-caps .now i { border-color: var(--brand); color: var(--c-ink); }
+.xr-caps .now.done i { color: #082344; }
+@media (hover: hover) { .xr-caps button:not(:disabled):hover { background: color-mix(in srgb, var(--c-ink) 9%, transparent); } }
+
+/* ---- acierto y error ---- */
+.lesson .feedback { background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -18px 40px -28px rgba(3, 10, 20, .5); max-height: calc(70 * var(--dvh)); overflow: auto; padding: 16px 16px max(12px, calc(env(safe-area-inset-bottom) + 6px)); }
+.lesson .feedback.ok { border-top-color: var(--ok); } .lesson .feedback.bad { border-top-color: var(--bad); } .lesson .feedback.casi { border-top-color: var(--brand); }
+.lesson .feedback h4 { font: 600 19px/1.2 var(--display); }
+.lesson .fb-exp { font-size: 15.5px; opacity: 1; }
+.lesson .fb-label { opacity: 1; color: var(--mute); }
+.lesson .feedback .btn { min-height: 52px; }
+/* «Continuar» es el paso siguiente: azul, como «Comprobar». Verde y rojo quedan en el aviso. */
+.lesson .feedback .btn:not(.ghost) { --top: var(--btn); color: var(--btn-ink); }
+
+/* ---- gimnasio ---- */
+.gym-step { gap: 12px; min-height: 100%; }
+.gym-ex { flex: 1; display: grid; }
+.gym-ex > .ex { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---- pantalla final ---- */
+.lesson.en-fin .lesson-foot { flex-direction: column; align-items: stretch; gap: 4px; }
+.lesson.en-fin .lesson-foot .btn.main { flex: none; }
+.lesson-foot .fin-vuelve.btn { border-color: transparent; background: none; color: var(--c-ink); min-height: 44px; }
+.done-screen.fin { max-width: 460px; margin: 0 auto; justify-content: safe center; gap: 20px; padding: 8px 0 16px; }
+.done-screen .m-win { width: min(210px, calc(28 * var(--dvh))); }
+.fin-txt { display: grid; gap: 6px; }
+.fin-txt h2 { font: 700 28px/1.15 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.fin-de { font-size: 17px; font-weight: 600; text-wrap: balance; }
+.fin-txt .muted { font-size: 16px; }
+.fin-lista, .er-lista { list-style: none; width: 100%; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-align: left; overflow: hidden; }
+.fin-lista > li + li, .er-lista > * + * { border-top: 1px solid var(--line); }
+.fin-lista li:not(:has(> button)), .fin-lista button, .er-lista li:not(:has(> button)), .er-lista button { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; text-align: left; }
+.fin-lista b, .er-lista b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.fin-lista small, .er-lista small { display: block; font-size: max(14px, var(--lm)); line-height: 1.4; color: var(--mute); }
+.fin-lista em { font-style: normal; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+:is(.fin-lista, .er-lista) button > .i { width: 20px; height: 20px; color: var(--mute); }
+@media (hover: hover) { :is(.fin-lista, .er-lista) button:hover, .er-q summary:hover { background: color-mix(in srgb, var(--c-ink) 7%, transparent); } }
+.fin-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--c-ink) 13%, transparent); color: var(--c-ink); }
+.fin-ico .i { width: 20px; height: 20px; }
+.fin-ico.hecho { background: var(--hecho); color: #082344; } .fin-ico.hecho .i { stroke-width: 3; }
+.gym-done h2 { font: 700 26px/1.2 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.fin-ico.oro { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold-ink); }
+.fin-ico.racha { background: color-mix(in srgb, var(--fire) 16%, transparent); color: var(--fire-ink); }
+
+/* final de un reto del gimnasio: la columna de la lección */
+.lesson .gym-done { width: 100%; max-width: 520px; margin-inline: auto; }
+.gym-done .gb-mono .mascot { min-height: 150px; }
+
+/* ---- informe de la evaluación ---- */
+.exam:has(.exam-report) .exam-clock { visibility: hidden; }
+.exam-report { display: grid; gap: 24px; padding: 8px 0 20px; }
+.er-res { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
+.er-res h2 { font: 700 26px/1.2 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.er-res .muted { max-width: 36ch; font-size: 16px; line-height: 1.45; }
+.er-datos { width: 100%; margin: 12px 0 0; border-block: 1px solid var(--line); }
+.er-datos div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; font-size: 16px; } .er-datos div + div { border-top: 1px solid var(--line); }
+.er-datos dt { color: var(--mute); } .er-datos dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.er-det { display: grid; gap: 24px; align-content: start; min-width: 0; }
+.er-sec h3 { margin-bottom: 10px; font: 600 18px/1.2 var(--display); }
+.er-q summary { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.er-q summary::-webkit-details-marker { display: none; }
+.er-q .er-ic { width: 36px; height: 36px; }
+.simu-rev > .er-q { border: 1px solid var(--line); border-radius: 16px; background: var(--card); } .simu-rev .er-q summary small { font-size: max(14px, var(--lm)); color: var(--mute); }
+.er-q-body { padding: 4px 14px 16px 62px; font-size: 15.5px; line-height: 1.5; }
+
+@media (max-width: 999px) and (max-height: 680px) {
+  .lesson-top { min-height: 50px; padding-block: 3px; }
+  .lesson-foot, .xp-foot { padding-block: 8px; }
+  .ex-q { font-size: 17px; } .xp-text { font-size: 16px; }
+  .xp-step { gap: 8px; padding-bottom: 8px; } .xp-lienzo { padding: 8px; gap: 6px; }
+  .lesson-body:has(> .ex, > .gym-step) { padding-bottom: 8px; } .lesson-body > .ex { gap: 8px; }
+}
+@media (max-width: 479px) { .fb-dos .btn { flex-basis: 128px; padding-inline: 6px; font-size: 15.5px; } }
+.simu-op2 small { font-size: max(14px, var(--lm)); }
+@media (max-width: 359px) { .lesson-body:has(> .ex, > .gym-step), .xp-step { padding-inline: 10px; } .lesson-top { padding-inline: 6px; gap: 6px; } .lt-der { gap: 0; } }
+
+/* ---------- computador ---------- */
+@media (min-width: 1000px) {
+  .lesson { --lado: clamp(300px, calc(28 * var(--dvw)), 400px); --orilla: max(32px, calc(50% - 720px)); }
+  .lesson .lesson-top, .lesson.clip-mode .lesson-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(680px, 46%)) minmax(0, 1fr); gap: 24px; min-height: 68px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--card); }
+  .lt-izq { gap: 12px; }
+  .lt-nom { display: block; min-width: 0; font: 600 17px/1.2 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .lesson-foot, .xp-foot { min-height: var(--pie); padding: 0 var(--orilla); justify-content: space-between; gap: 16px; }
+  .lesson-foot .btn, .xp-next { flex: none; width: auto; min-width: 240px; max-width: none; padding-inline: 32px; }
+  .lesson-foot .btn.main, .xp-next { flex: none; min-width: 240px; margin-left: auto; }
+  .lesson-foot .hint-btn { width: auto; padding: 0 20px 0 16px; gap: 10px; font-size: 16px; }
+  .lesson-foot .hint-btn span { position: static; width: auto; height: auto; clip-path: none; }
+  .lesson-foot .hint-btn:hover, .xp-back:not(:disabled):hover { border-color: var(--c-ink); }
+  .exam-foot .btn.skip { min-width: 0; }
+
+  /* dos columnas: qué se pide y dónde se hace; el lienzo llena el alto */
+  .lesson-body:has(> .ex, > .gym-step) { padding: 24px var(--orilla); overflow: hidden; }
+  .lesson-body > .ex { height: 100%; min-height: 0; display: grid; grid-template-columns: var(--lado) minmax(0, 1fr); grid-template-rows: minmax(0, auto) minmax(0, 1fr) 0; gap: 16px 32px; }
+  .lesson-body > .ex > * { grid-column: 1; min-height: 0; }
+  .lesson-body > .ex > :is(.ex-head, .ex-hint) { overflow: auto; scrollbar-width: thin; }
+  .lesson-body > .ex > .ex-area { grid-column: 2; grid-row: 1 / -1; overflow: auto; scrollbar-width: thin; align-content: safe center; }
+  .lesson.fb-open .lesson-body > .ex { grid-template-rows: minmax(0, auto) minmax(0, 1fr) var(--fb, 0px); }
+  .ex-q { font-size: 25px; line-height: 1.3; }
+  .ex-q.largo { font-size: 19px; line-height: 1.5; }
+  .hint-text { font-size: 16px; }
+  .lesson .ex-area:not(:has(canvas, .xg, .exq, .lec)) > * { zoom: 1.15; width: 100%; max-width: 680px; margin-inline: auto; }
+
+  /* escenas y juegos en HTML */
+  .lesson .xg { width: 100%; max-width: var(--xg-w, 700px); padding: 12px 8px; }
+  :is(.lesson, .lesson.xp-lesson) .exq { width: 100%; max-width: 760px; margin-inline: auto; padding: 20px 8px; }
+  .xg .xp-stage { gap: 18px; }
+  .xg .xg-lona, .xg .xg-perillas, .xg .xg-muda, .xg .xp-svg { max-width: none; }
+  .xg .xg-muda { max-width: 640px; }
+  .xg .xp-read { font-size: 25px; }
+  .xg .xp-nota { font-size: 18px; min-height: 48px; }
+  .xg .xp-chip { min-width: 78px; height: 54px; font-size: 21px; }
+  .xg .xp-slot { height: 58px; }
+  .xg .xp-chip:not(:disabled):hover, .xg .xp-f:hover, .xg .xg-sw:hover, .xg .xg-num:hover { border-color: var(--c-ink); }
+  .xg-muda .xg-col { height: 46px; font-size: 20px; }
+  .xg-frase { font-size: 27px; gap: 12px; }
+  .xg-frase .xp-slot { width: 118px; font-size: 22px; }
+  .xg .xp-f { width: 72px; height: 72px; font-size: 27px; }
+  .xg-dos { max-width: 440px; }
+  .xg-pot { font-size: 60px; } .xg-pot sup { font-size: 33px; }
+  .xg-sw { width: 62px; height: 68px; }
+  .xg-sel { font-size: 38px; } .xg-sel .xg-num { min-width: 64px; height: 70px; }
+  .xg-op-grande { font-size: 36px; }
+  .lesson :is(.lab-cab, .lab-vacio, .lab-fila) { font-size: 15px; }
+  .exq-completa .exq-tray { position: static; background: none; box-shadow: none; }
+  :is(.lesson, .lesson.xp-lesson) .exq-q { font-size: 21px; } :is(.lesson, .lesson.xp-lesson) .exq-tag { font-size: 14px; letter-spacing: 0; }
+  .lesson .exq-opts { gap: 12px; margin-top: 20px; } .lesson .exq-opt { min-height: 58px; padding: 12px 16px; } .lesson .exq-opt b { width: 32px; height: 32px; font-size: 15px; }
+  :is(.lesson, .lesson.xp-lesson) :is(.exq-sol li, .exq-step, .exq-opt) { font-size: 19px; transition: border-color .2s, background .2s; }
+  .exq-opt:hover, .exq-step:hover, .exq-chip:hover { border-color: var(--c-ink); }
+
+  /* textos que se tocan (kit HOJA) y mapas */
+  .lesson .xg .hj { max-width: none; font-size: 17px; } .lesson .hj-hoja { font-size: 17px; } .lesson .hj small, .lesson .hj-cab p { font-size: 14px; }
+  .lesson .hj-n { font-size: 14px; } .lesson .hj-dentro em, .lesson .hj-hueco { font-size: 15px; } .lesson .xg .hj-f { font-size: 17px; }
+  .lesson .scm { --scm-alto: 50; }
+
+  /* lectura (kit LEC): el texto a la izquierda, bajo el enunciado, y la actividad en el lienzo; cada uno con su desplazamiento */
+  .lesson-body > .ex:has(.lec) { position: relative; display: flex; gap: 12px; }
+  .lesson-body > .ex:has(.lec) > *, .lesson .ex:has(.lec) .lec-doc { width: calc(50% - 16px); }
+  .lesson .ex:has(.lec) :is(.ex-area, .play, .lec) { display: contents; }
+  .lesson-body > .ex:has(.lec) > :is(.ex-head, .ex-hint) { flex: 0 1 auto; }
+  .lesson .ex:has(.lec) .ex-q { font-size: 21px; }
+  .lesson .lec-doc { flex: 0 1 auto; min-height: 44px; margin: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .lesson .lec-body { max-height: none; overflow: visible; }
+  .lesson .lec-p { font-size: 17px; line-height: 1.7; }
+  .lesson-body > .ex .lec-play { position: absolute; inset: 0 0 0 auto; width: calc(50% - 16px); overflow-y: auto; padding: 20px; overscroll-behavior: contain; scrollbar-width: thin; }
+  .lesson.fb-open .lesson-body > .ex:has(.lec) { padding-bottom: calc(var(--fb, 0px) + 12px); }
+
+  /* acierto y error: el texto, en la columna del enunciado; «Continuar», donde estaba «Comprobar» */
+  .lesson .feedback { inset: auto 0 0 0; height: var(--pie); max-height: none; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .2s, visibility .2s; }
+  .lesson .feedback.show { visibility: visible; opacity: 1; }
+  .lesson .fb-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 var(--orilla); }
+  .lesson .fb-txt { position: absolute; left: var(--orilla); bottom: calc(100% + 24px); width: var(--lado); max-height: calc(calc(62 * var(--dvh)) - 120px); overflow: auto; padding: 18px; border: 1.5px solid var(--brand); border-radius: 16px; background: var(--card); pointer-events: auto; scrollbar-width: thin; }
+  .feedback.ok .fb-txt { border-color: var(--ok); } .feedback.bad .fb-txt { border-color: var(--bad); }
+  .lesson .fb-exp:last-child, .lesson .fb-sol:last-child { margin-bottom: 0; }
+  .lesson:has(.lec) .fb-txt { width: calc((100% - 2 * var(--orilla)) / 2 - 16px); }
+  .lesson .feedback .btn { position: static; flex: none; width: auto; min-width: 240px; margin: 0; padding-inline: 32px; pointer-events: auto; }
+  .fb-dos { flex-flow: row-reverse nowrap; } .fb-dos .btn { min-width: 200px; }
+  .lesson.fb-open .lesson-foot { visibility: visible; } .lesson.fb-open .lesson-foot > * { visibility: hidden; }
+  .lesson .feedback.show .fb-txt { animation: xp-rise .32s cubic-bezier(.2, .8, .2, 1); }
+
+  /* explicación */
+  .lesson.clip-mode.has-explora .lesson-body.is-clip { padding: 0; }
+  .xp-step { display: grid; grid-template-columns: var(--lado) minmax(0, 1fr); gap: 32px; padding: 24px var(--orilla); scrollbar-width: thin; }
+  .xp-dice { position: sticky; top: 0; align-self: start; }
+  .xp-meta, .xp-meta:not(:has(.xp-ia:not([hidden]))) { display: flex; margin-bottom: 10px; }
+  .xp-cap { display: block; font: 500 max(15px, var(--lm))/1.3 var(--font); color: var(--mute); }
+  .xp-text { font-size: 24px; line-height: 1.35; }
+  .xp-text.largo { font-size: 21px; line-height: 1.42; }
+  .xp-lazo { margin-bottom: 8px; font-size: max(14px, var(--lm)); }
+  .xp-lienzo { min-height: 100%; padding: 24px 32px; gap: 14px; }
+  .explora .xp-stage { width: 100%; max-width: 920px; align-self: center; gap: 18px; min-height: 0; }
+  .explora .xp-stage .xp-svg { max-width: var(--xp-w, 680px); margin-inline: auto; }
+  .explora .xp-watch { justify-items: center; }
+  .explora .xc { max-width: 600px; }
+  .explora .xp-fact, .explora .xp-coin, .explora .xp-rows, .explora .xp-expr { zoom: 1.2; }
+  .explora .xp-read { font-size: 24px; min-height: 40px; } .explora .xp-read:empty { min-height: 0; }
+  .explora .xp-nota, .explora .t-muestra ~ .xp-nota { width: 100%; max-width: 760px; margin-inline: auto; min-height: 30px; font-size: 18px; }
+  .explora .t-muestra ~ .xp-nota { font-size: 20px; min-height: 56px; }
+  .explora .xp-idea { width: 100%; max-width: 780px; margin-inline: auto; padding: 14px 18px; } .explora .xp-idea p { font-size: 17px; } .explora .xp-idea > span { font-size: 15px; }
+  .explora .xp-chip:not(:disabled):hover, .explora .xp-op:hover, .explora .xp-f:hover { border-color: var(--c-ink); }
+  .explora .xp-built { width: 100%; max-width: 780px; margin-inline: auto; grid-template-columns: 1fr 1fr; } .explora .xp-built li { font-size: 15.5px; }
+  .xp-video { position: absolute; left: calc(var(--orilla) + 68px); bottom: 22px; padding: 0 12px; }
+  .explora:has(.xp-video:not([hidden])) .xp-foot { padding-bottom: 0; }
+  .xp-sheet { align-items: stretch; justify-content: flex-end; background: rgba(4, 14, 30, .45); }
+  .xp-sheet-in { width: 420px; max-height: none; align-content: start; padding: 24px; border: 0; border-left: 1px solid var(--line); border-radius: 0; }
+
+  /* gimnasio: el entrenador y el reto a la izquierda; el paso, con su lienzo, a la derecha */
+  .lesson-body > .gym-step { height: 100%; min-height: 0; display: grid; grid-template-columns: min(var(--lado), 340px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 0; gap: 0 32px; }
+  .gym-lado { grid-column: 1; min-height: 0; overflow-y: auto; display: grid; gap: 14px; align-content: start; scrollbar-width: thin; }
+  .gym-lado .coach { order: -1; display: grid; padding: 18px; } .gym-lado :is(.coach, .gym-reto, .gym-notes) { margin: 0; }
+  .gym-run .coach-av, .gym-run .coach-av .mascot { width: 64px; height: auto; } .gym-run .coach p { font-size: 16px; }
+  .gym-ex { grid-column: 2; grid-row: 1 / -1; min-height: 0; }
+  .gym-ex > .ex { min-height: 0; } .gym-ex > .ex > .ex-area { flex: 1 1 0; min-height: 0; overflow: auto; align-content: safe center; }
+  .gym-ex .ex-q { font-size: 21px; }
+  .lesson.gym-run.fb-open .lesson-body > .gym-step { grid-template-rows: minmax(0, 1fr) calc(var(--fb, 0px) + 12px); }
+  .lesson.gym-run .fb-txt { width: min(var(--lado), 340px); }
+  .gym-ex > .ex:has(.lec) { position: relative; display: flex; gap: 12px; } .gym-ex > .ex .lec-play { position: absolute; inset: 0 0 0 auto; width: calc(50% - 16px); overflow-y: auto; padding: 16px; }
+
+  /* pantalla final e informe */
+  .lesson.en-fin .lesson-foot { flex-direction: row-reverse; align-items: center; justify-content: center; gap: 12px; }
+  .lesson.en-fin .lesson-foot .btn.main { margin: 0; }
+  .lesson-foot .fin-vuelve.btn { min-height: 52px; min-width: 200px; }
+  .done-screen.fin { max-width: 520px; }
+  .fin-txt h2 { font-size: 34px; } .fin-de { font-size: 19px; }
+  .lesson-body:has(> .exam-report) { padding: 32px var(--orilla); }
+  .er-cols { grid-template-columns: 340px minmax(0, 1fr); gap: 56px; max-width: 1120px; margin: 0 auto; }
+  .er-res { position: sticky; top: 0; align-self: start; }
+
+  /* simulacros y diagnóstico */
+  .lesson.simu .lesson-top { display: flex; padding-inline: 24px; }
+  .lesson.simu .lesson-body { padding: 24px var(--orilla); }
+  .lesson.simu .simu-nav { margin: 0; border: 0; background: none; }
+}
+/* Pantallas bajas de computador */
+@media (min-width: 1000px) and (max-height: 700px) {
+  .lesson { --pie: 72px; }
+  .lesson-top { min-height: 58px; }
+  .lesson-body:has(> .ex, > .gym-step) { padding-block: 16px; }
+  .xp-step { padding-block: 16px; } .xp-lienzo { padding: 14px 24px; gap: 8px; }
+  .ex-q { font-size: 21px; } .ex-q.largo { font-size: 17px; } .xp-text, .xp-text.largo { font-size: 20px; }
+  .explora .xp-nota, .explora .t-muestra ~ .xp-nota { min-height: 40px; font-size: 17px; }
+  .explora .xp-idea { padding: 10px 16px; }
+  .xg .xp-stage { gap: 12px; } .xg .xp-nota { min-height: 28px; font-size: 17px; }
+  .lesson .fb-txt { bottom: calc(100% + 16px); padding: 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lec-segs b, .lesson .ex-area, .lesson .feedback { transition: none; }
+  .lesson .feedback.show .fb-txt { animation: none; }
+}

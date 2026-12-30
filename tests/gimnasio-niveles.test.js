@@ -163,7 +163,7 @@ test('el gimnasio usa el color de cada mundo y una sola rejilla de retos', () =>
   assert.match(run, /<div class="gym-intro" style="--c:\$\{gymTinta\(c, rUi\)\}">/, 'la portada del reto en el color de su mundo');
   assert.match(run, /class="gym-banda/);
   assert.match(run, /<div class="gym-done" style="--c:\$\{gymTinta\(c, rUi\)\}">/);
-  assert.match(run, /<div class="fin-stats">/, 'el final del reto con fichas, como el de la lección');
+  assert.match(run, /<ul class="fin-lista">/, 'el final del reto con la misma lista de la lección');
   for (const sel of ['.gym-banda', '.gi-mundo', '.gym-cuenta']) assert.ok(css.includes(`${sel} {`), sel);
 });
 

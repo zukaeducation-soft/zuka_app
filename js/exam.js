@@ -7,7 +7,7 @@ const EXAM_LEVELS = [
   { key: 'top', min: 90, title: '¡Dominas la unidad!', msg: 'Tus respuestas muestran que entiendes las ideas de esta unidad.' },
   { key: 'good', min: 70, title: '¡Vas muy bien!', msg: 'Entiendes casi todo. Repasa los temas marcados para afianzarlos.' },
   { key: 'mid', min: 50, title: 'Vas por buen camino', msg: 'Ya tienes una base. Repasa las lecciones marcadas y vuelve a intentarlo.' },
-  { key: 'low', min: 0, title: 'Necesitas repasar', msg: 'Vuelve a las lecciones marcadas, mira sus videos y repite la evaluación cuando estés listo.' },
+  { key: 'low', min: 0, title: 'Necesitas repasar', msg: 'Vuelve a las lecciones marcadas y repite la evaluación cuando estés listo.' },
 ];
 const HINT_NOTE = 'Lo resolviste con pista: inténtalo de nuevo sin ella.';
 
@@ -78,12 +78,9 @@ function startExam(c, u) {
 
   const ov = $('#overlay');
   const neutra = typeof lecNeutra === 'function' && lecNeutra(c);   // paleta de lección (js/app.js)
-  ov.innerHTML = `<div class="lesson exam${neutra ? ' lx' : ''}" style="--c:${neutra ? examColor(c, u) : c.color}">
-    <div class="lesson-top">
-      <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
-      <div class="exam-dots" aria-hidden="true">${E.items.map(() => '<i></i>').join('')}</div>
-      <span class="exam-clock" role="timer" aria-label="Tiempo restante">${ICON.clock}<b>${fmtClock(E.minutes * 60)}</b></span>
-    </div>
+  ov.innerHTML = `<div class="lesson exam${neutra ? ' lx' : ''}" style="--c:${neutra ? 'var(--brand)' : c.color}">
+    ${lecTop(E.title || 'Evaluación del mundo', `<div class="exam-dots" aria-hidden="true">${E.items.map(() => '<i></i>').join('')}</div>`,
+      `<span class="exam-clock" role="timer" aria-label="Tiempo restante">${ICON.clock}<b>${fmtClock(E.minutes * 60)}</b></span>`, false)}
     <div class="lesson-body"></div>
     <div class="lesson-foot exam-foot"><button class="btn ghost skip" type="button">Saltar</button><button class="btn main" type="button">Responder</button></div>
   </div>`;
@@ -92,7 +89,8 @@ function startExam(c, u) {
   const root = $('.lesson', ov), body = $('.lesson-body', ov), btn = $('.btn.main', ov), skip = $('.btn.skip', ov);
   const clock = $('.exam-clock', ov), dots = [...ov.querySelectorAll('.exam-dots i')];
 
-  function teardown() { handle?.destroy?.(); handle = null; }
+  let soltarEscena = null;
+  function teardown() { soltarEscena?.(); soltarEscena = null; handle?.destroy?.(); handle = null; }
   function close(to) {
     if (!finished) {
       return ask({ title: '¿Salir de la evaluación?', text: 'No se guardará tu resultado.', ok: 'Salir', cancel: 'Seguir', danger: true })
@@ -127,12 +125,13 @@ function startExam(c, u) {
     if (!queue.length) return finish(false);
     const i = queue[0], it = E.items[i];
     handle = renderExercise(body, it.ex, ok => { btn.disabled = !ok; });
+    soltarEscena = lecAjusta($('.ex-area', body));
     $('.ex-kind', body).textContent = `Pregunta ${i + 1} de ${n} · ${it.ex.kind || EX_KIND[it.ex.type]}`;
     const hb = $('.hint-open', body);   // el de la pista, no «Cómo se juega» (también es .hint-btn)
     if (hb) {
-      $('span', hb).textContent = results[i].hint ? 'Ver pista' : 'Ver pista · la pregunta vale la mitad';
-      if (results[i].hint) { hb.hidden = true; $('.hint-text', body).hidden = false; }
-      hb.addEventListener('click', () => { results[i].hint = true; });
+      $('span', hb).textContent = results[i].hint ? 'Ver pista' : 'Ver pista · vale la mitad';
+      if (results[i].hint) { hb.setAttribute('aria-expanded', 'true'); $('.hint-text', body).hidden = false; }
+      hb.addEventListener('click', () => { results[i].hint = true; $('span', hb).textContent = 'Ver pista'; });
     }
     btn.textContent = 'Responder'; btn.disabled = true;
     skip.textContent = skipped.has(i) || queue.length === 1 ? 'Dejar en blanco' : 'Saltar';
@@ -171,40 +170,36 @@ function startExam(c, u) {
     root.classList.add('exam-done');
     clock.classList.remove('low');
     dots.forEach((d, i) => { d.className = rep.items[i].state; });
-    body.innerHTML = `<div class="exam-report lv-${rep.level.key}">
-      ${rep.pct >= 70 ? '<canvas class="confetti"></canvas>' : ''}
-      ${timeUp ? `<p class="er-timeup">${ICON.clock} Se acabó el tiempo: lo que faltaba cuenta como sin responder.</p>` : ''}
-      ${c.units.includes(u) ? `<p class="fin-eyebrow">Evaluación · Mundo ${worldNo(c, c.units.indexOf(u))} · ${esc((WORLDS[u.world] || {}).name || u.title)}</p>` : ''}
-      <div class="er-ring" role="img" aria-label="Resultado: ${rep.pct}%">
-        <svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="${R}" class="er-track"/><circle cx="64" cy="64" r="${R}" class="er-val"
-          stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - rep.pct / 100)}"/></svg><b>${rep.pct}%</b></div>
-      <h2>${rep.level.title}</h2><p class="muted">${rep.level.msg}</p>
-      <div class="fin-stats">
-        <div class="fs acc"><i>${ICON.check}</i><b>${rep.correct}/${rep.n}</b><small>Correctas</small></div>
-        <div class="fs time"><i>${ICON.clock}</i><b>${fmtClock(used)}</b><small>de ${E.minutes} min</small></div>
-        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>${prev?.best != null ? `Antes: ${prev.best}%` : 'XP'}</small></div>
+    // Informe (spec 2026-12-30-interfaz-nueva, «Etapa 3»): el resultado y, al lado en computador, qué repasar, qué se domina y cada pregunta.
+    body.innerHTML = `<div class="exam-report er-cols lv-${rep.level.key}">
+      <div class="er-res">
+        ${rep.pct >= 90 ? '<canvas class="confetti"></canvas>' : ''}
+        <div class="er-ring" role="img" aria-label="Resultado: ${rep.pct}%">
+          <svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="${R}" class="er-track"/><circle cx="64" cy="64" r="${R}" class="er-val"
+            stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - rep.pct / 100)}"/></svg><b>${rep.pct}%</b></div>
+        <h2>${rep.level.title}</h2><p class="muted">${rep.level.msg}</p>
+        <dl class="er-datos"><div><dt>Correctas</dt><dd>${rep.correct} de ${rep.n}</dd></div><div><dt>Tiempo</dt><dd>${fmtClock(used)} de ${E.minutes} min</dd></div>
+          ${prev?.best != null ? `<div><dt>Tu mejor resultado antes</dt><dd>${prev.best} %</dd></div>` : ''}<div><dt>Experiencia</dt><dd>+${xp} XP</dd></div></dl>
+        ${timeUp ? `<p class="er-timeup">${ICON.clock} Se acabó el tiempo: lo que faltaba cuenta como sin responder.</p>` : ''}
       </div>
-      ${rep.mastered.length ? `<section class="er-sec er-good"><h3>${ICON.check} Lo que dominas</h3><ul>
-        ${rep.mastered.map(id => `<li><small>${lessonNo(id)}</small>${esc(title(id))}</li>`).join('')}</ul></section>` : ''}
-      ${rep.review.length ? `<section class="er-sec er-rev"><h3>${ICON.bulb} Para repasar</h3>
-        ${rep.review.map(r => `<div class="er-card"><p><small>${lessonNo(r.lesson)}</small><b>${esc(title(r.lesson))}</b></p>
-          <ul>${r.notes.map(t => `<li>${tex(t)}</li>`).join('')}</ul>
-          <button class="btn sm ghost" type="button" data-lesson="${r.lesson}">Repasar esta lección ${ICON.right}</button></div>`).join('')}</section>` : ''}
-      <section class="er-sec"><h3>${ICON.target} Pregunta por pregunta</h3>
+      <div class="er-det">
+      ${rep.review.length ? `<section class="er-sec er-rev"><h3>Para repasar</h3><ul class="er-lista">
+        ${rep.review.map(r => `<li><button type="button" data-lesson="${r.lesson}"><span class="fin-ico">${ICON.bulb}</span><span><b>${esc(title(r.lesson))}</b>${r.notes.map(t => `<small>${tex(t)}</small>`).join('')}</span>${ICON.right}</button></li>`).join('')}</ul></section>` : ''}
+      ${rep.mastered.length ? `<section class="er-sec er-good"><h3>Lo que dominas</h3><ul class="er-lista">
+        ${rep.mastered.map(id => `<li><span class="fin-ico hecho">${ICON.check}</span><span><b>${esc(title(id))}</b></span></li>`).join('')}</ul></section>` : ''}
+      <section class="er-sec"><h3>Pregunta por pregunta</h3><div class="er-lista">
         ${E.items.map((it, i) => { const s = rep.items[i].state; return `<details class="er-q ${s}">
-          <summary><span class="er-ic">${ICONS[s]}</span><span><small>Pregunta ${i + 1} · ${LABEL[s]}</small>${esc(title(it.lesson))}</span></summary>
+          <summary><span class="er-ic">${ICONS[s]}</span><span><b>Pregunta ${i + 1}</b><small>${LABEL[s]} · ${esc(title(it.lesson))}</small></span></summary>
           <div class="er-q-body"><p>${tex(it.ex.q)}</p>
             <p class="fb-label">Respuesta correcta:</p><div class="fb-sol">${tex(window.katex && typeof texify === 'function' ? texify(examSolution(it.ex)) : examSolution(it.ex))}</div>
             ${it.ex.explain ? `<p class="fb-exp">${tex(it.ex.explain)}</p>` : ''}</div></details>`; }).join('')}
-      </section>
-      <button class="btn ghost er-again" type="button">Repetir evaluación</button>
+      </div></section></div>
     </div>`;
-    skip.hidden = true;
+    skip.textContent = 'Repetir'; skip.classList.add('er-again'); skip.onclick = () => { close(); startExam(c, u); };
     btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = () => close();
     body.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => {
       const found = findLesson(b.dataset.lesson); close(); if (found) startLesson(found.c, found.l);
     });
-    $('.er-again', body).onclick = () => { close(); startExam(c, u); };
     rep.pct >= 70 ? Sfx.win() : Sfx.tap();
     const cv = $('.confetti', body);
     if (cv) requestAnimationFrame(() => confetti(cv));

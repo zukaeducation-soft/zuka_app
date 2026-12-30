@@ -44,7 +44,7 @@ test('las lecciones de Matemáticas llevan su atmósfera (las de Ciencias, en at
 test('viene con la app, el motor la llama y los estilos no escriben colores y respetan «reducir movimiento»', () => {
   assert.ok(shell().includes("'js/explora-atmosfera.js'"));
   const xp = lee('js/explora.js');
-  assert.match(xp, /ATM\.pon\(root, lesson\.id\)/); assert.match(xp, /ATM\.mueve\(root, i\)/);
+  assert.match(xp, /ATM\.pon\(\$x\('\.xp-lienzo'\), lesson\.id\)/); assert.match(xp, /ATM\.mueve\(\$x\('\.xp-lienzo'\), i\)/);
   const css = lee('css/explora.css'), b = css.slice(css.indexOf('Atmósfera de Matemáticas'));
   assert.ok(b.length > 500 && !/#[0-9a-f]{3,8}\b/i.test(b), 'color fijo en el bloque');
   assert.match(b, /prefers-reduced-motion: reduce\) \{[^}]*\.atm-capa \{ transition: none; \}[^}]*\.atm-deriva, \.atm-flota, \.atm-respira, \.atm-gira, \.atm-vaiven, \.atm-fluye \{ animation: none; \}/);

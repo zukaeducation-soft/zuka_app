@@ -123,7 +123,7 @@ test('los candados por plan están en la hoja de lección, al empezarla, en jefe
   const app = read('js/app.js');
   assert.match(app, /function openLessonSheet\(c, l\) \{\s+if \(planMotivo\(l\.id\)\) return openBloqueo\(l\.id\)/);
   // Un laboratorio no está en el catálogo: se abre con la llave del primer nivel de su mundo (l.llave).
-  assert.match(app, /function startLesson\(c, l\) \{\s+const llave = l\.llave \|\| l\.id;[^\n]*\n\s+if \(planMotivo\(llave\)\) return openBloqueo\(llave\)/);
+  assert.match(app, /function startLesson\(c, l, \{ desde = null \} = \{\}\) \{\s+const llave = l\.llave \|\| l\.id;[^\n]*\n\s+if \(planMotivo\(llave\)\) return openBloqueo\(llave\)/);
   assert.match(app, /function openBossSheet\(c, u\) \{\s+if \(planMotivo\(u\.boss\.id\)\)/);
   assert.match(app, /planMotivo\(u\.exam\.id\) \? openBloqueo\(u\.exam\.id\)/);
   assert.match(app, /data-summary-lock/);
