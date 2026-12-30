@@ -233,3 +233,30 @@ ARI_MUNDOS.push((() => {
       '$35 \\div 5 = 7$ km por noveno y $9 \\cdot 7 = 63$ km.', 'Halla cuánto vale un noveno y cuenta todos.')],
   ]);
 })());
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): una idea, un paso, números pequeños.
+ARI.calienta('ari-fracciones-1', [
+  ARI.x('fr-torta', 'Una torta se partió en porciones iguales para **4** personas. En la bandeja queda **1** porción. Arma la torta y pinta la fracción que **ya se comió**.', { d: 4, quedan: 1 },
+    'La torta va en 4 partes iguales y se comieron $4 - 1 = 3$: eso es $\\tfrac{3}{4}$ de la torta.', 'Abajo va en cuántas partes se partió la torta. Arriba, cuántas ya no están.'),
+  ARI.x('fr-grupo', 'Hay **12 canicas** y $\\tfrac{2}{3}$ son azules. ¿Cuántas canicas son **azules**?', { total: 12, d: 3, n: 2, cosas: 'canicas' },
+    'En 3 grupos iguales quedan $12 \\div 3 = 4$ canicas por grupo. Dos grupos son $2 \\cdot 4 = 8$ canicas.', 'Reparte las canicas en tres grupos iguales y quédate con dos de esos grupos.')]);
+ARI.calienta('ari-fracciones-2', [
+  ARI.x('fraccion-gemela', 'Arma una fracción que mida **lo mismo** que $\\tfrac{1}{2}$, pero con **más** de 2 partes.', { a: [1, 2], max: 12 },
+    'Sirve cualquiera con la mitad pintada: $\\tfrac{2}{4}$, $\\tfrac{3}{6}$, $\\tfrac{4}{8}$, $\\tfrac{5}{10}$ o $\\tfrac{6}{12}$.', 'Corta la barra en más pedazos iguales y pinta justo la mitad de ellos.'),
+  ARI.x('fr-simplifica', 'La barra tiene **8** pedazos y **6** están pintados. Agrúpalos en bloques del **mayor tamaño** posible: cada bloque queda todo pintado o todo sin pintar.', { n: 6, d: 8 },
+    'Con bloques de 2 pedazos se ven 4 bloques y 3 están pintados: $\\tfrac{6}{8} = \\tfrac{3}{4}$.', 'Busca un tamaño de bloque que reparta exacto los pintados y también todos los pedazos.')]);
+ARI.calienta('ari-fracciones-3', [
+  ARI.x('fr-junta', 'Una barra de maní tiene **6** cuadros iguales. Alma se come $\\tfrac{1}{6}$ y Leo $\\tfrac{3}{6}$. Mueve la perilla hasta marcar **lo que queda**.', { d: 6, a: 1, b: 3, na: 'Alma', nb: 'Leo' },
+    'Se comieron $\\tfrac{1}{6} + \\tfrac{3}{6} = \\tfrac{4}{6}$. De $\\tfrac{6}{6}$ quedan $\\tfrac{2}{6}$ de la barra.', 'Todos los cuadros son del mismo tamaño: cuenta los que se comieron y mira cuántos faltan para la barra entera.'),
+  ARI.x('fr-comun', 'Para sumar $\\tfrac{1}{2} + \\tfrac{1}{3}$ hacen falta **pedazos del mismo tamaño**. Busca el número **más pequeño** de pedazos que sirve para las dos barras.', { a: [1, 2], b: [1, 3], max: 12 },
+    '6 es el primer número que se divide exacto entre 2 y entre 3: $\\tfrac{1}{2} = \\tfrac{3}{6}$ y $\\tfrac{1}{3} = \\tfrac{2}{6}$.', 'Los cortes punteados deben caer justo sobre la raya de la mitad y sobre las rayas de los tercios.')]);
+ARI.calienta('ari-fracciones-4', [
+  ARI.x('fr-veces', 'Echa en las jarras **3** vasos de $\\tfrac{1}{4}$ de litro. ¿Cuántos **cuartos** de litro hay?', { a: [1, 4], m: 3 },
+    'Cada vaso aporta un cuarto: $3 \\cdot \\tfrac{1}{4} = \\tfrac{3}{4}$ de litro.', 'Cuenta un cuarto por cada vaso. El tamaño del pedazo no cambia.'),
+  ARI.x('fr-cabe', 'Hay **2** litros de jugo. ¿Cuántos vasos de $\\tfrac{1}{3}$ de litro se llenan?', { a: [2, 1], b: [1, 3], max: 10 },
+    'En cada litro caben 3 vasos, y en 2 litros, $2 \\div \\tfrac{1}{3} = 2 \\cdot 3 = 6$ vasos.', 'Mira primero cuántos vasos salen de un solo litro.')]);
+ARI.calienta('ari-fracciones-5', [
+  ARI.x('fr-de-cantidad', 'Un libro cuesta **20 mil** pesos y ya se pagaron $\\tfrac{3}{4}$. Marca **cuánto** se pagó.', { total: 20, f: [3, 4], paso: 1, u: ' mil' },
+    'Una parte de cuatro vale $20 \\div 4 = 5$ mil, y tres partes son $3 \\cdot 5 = 15$ mil.', 'Parte los 20 mil en cuatro pedazos iguales y junta tres.'),
+  ARI.x('total-escondido', 'En una caminata ya van **8 km**, que son $\\tfrac{2}{3}$ del recorrido. Reconstruye el **recorrido completo**.', { frac: [2, 3], vale: 8 },
+    'Dos tercios son 8 km, así que un tercio son $8 \\div 2 = 4$ km. Los tres tercios son $3 \\cdot 4 = 12$ km.', 'Los 8 km cubren dos partes iguales. Halla cuánto mide una y cuenta las tres.')]);

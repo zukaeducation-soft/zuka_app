@@ -35,6 +35,8 @@ const COURSE_ARITMETICA = {
       u.exam.minutes = Math.max(8, Math.ceil(u.exam.items.length * 1.5));
     }
   }
+  // Calentamiento propio del gimnasio, por lección.
+  if (typeof ARI_CALIENTA !== 'undefined') for (const u of COURSE_ARITMETICA.units) for (const l of u.lessons) if (ARI_CALIENTA[l.id]) l.gym = ARI_CALIENTA[l.id];
   COURSE_ALGEBRA.units = todos.filter(u => !MUNDOS.includes(u.world));
   COURSE_ALGEBRA.tagline = 'El lenguaje de las matemáticas: ecuaciones, polinomios y funciones para describir el mundo.';
   COURSES.splice(COURSES.indexOf(COURSE_ALGEBRA), 0, COURSE_ARITMETICA);

@@ -303,6 +303,15 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `js/explora-ari-<mundo>.js`. **Fotos de una lección entera**: `node tools/foto-leccion.js <id> [--claro] [--ancho 375] [--alto 760]
   [--pasos 0-5] [--sale carpeta]` abre un Chrome propio, deja hojas con cada momento y lista lo que se pisa, se sale o no cabe. El estado
   inicial de un paso con `predice` no puede mostrar la respuesta. Faltan los demás cursos; se pasan por mundos.
+- **Gimnasio de Aritmética por niveles** (pedido del 2026-12-28: «que sean adecuados según el nivel»; spec y guía
+  `2026-12-28-gimnasio-aritmetica`, pruebas `tests/gimnasio-aritmetica.test.js` con `ARI=<mundo>`): Calentamiento = dos ejercicios
+  nuevos y fáciles por lección (`ARI.calienta(id, [ex, ex])` al final de `js/courses/aritmetica-<mundo>.js`, campo `lesson.gym`);
+  Fuerza = 3 pasos y el entrenador guía; Élite = 4 pasos, con ideas de mundos anteriores (`usa`), un dato que sobra y el entrenador
+  solo pregunta (ni el enunciado ni la estrategia pueden contestarle). Retos con `ariReto` (`js/gimnasio-ari-base.js`) en
+  `js/gimnasio-ari-<mundo>.js`, datos puros; se abren con todas las lecciones de `after` hechas. El problema trae todos los datos para
+  responderlo. Al fallar sale el aviso del juego y luego la ayuda. Ver un mundo: `node tools/gimnasio-ari.js <mundo> [--juegos]`;
+  robots `__ari.gym(true)` (dibujo) y `tests/robot-gimnasio-ari.js`
+  (`await __gimAri.todos()`: juega los 51 retos arrastrando y fallando una vez).
 - **(Retirada el 2026-12-26) Clase con tutor: enfoque socrático y guiado** (pedido del 2026-12-09, con el texto «clase interactiva con tutor» y un ejemplo
   `tutor.html` del usuario; spec `2026-12-09-clase-con-tutor`, pruebas `tests/tutor.test.js`, robot `tests/robot-tutor.js`:
   `await __tutor.run(id, { falla: true, nivel, ancho, alto, deja, para })`). La explicación de una lección pasa a ser una

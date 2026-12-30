@@ -317,18 +317,18 @@
   figura('rr-regla-carpintero', {
     ini: p => ({ c: p.lo }), manijas: p => [{ k: 'c', min: p.lo, max: p.hi, paso: 1, et: 'centímetros de cinta' }],
     ok: (v, p) => v.c === diag(p), sol: p => ({ c: diag(p) }),
-    texto: p => `$${p.lado} \\cdot 1.4142 \\approx ${(p.lado * 1.4142).toFixed(2)}$, unos $${diag(p)}$ cm`, alto: () => 226, ms: 1600, pie: 'Mueve la perilla.',
+    texto: p => `$${p.lado} \\cdot \\sqrt2 \\approx ${(p.lado * Math.SQRT2).toFixed(2)}$, unos $${diag(p)}$ cm`, alto: () => 226, ms: 1600, pie: 'Mueve la perilla.',
     dib(v, K, p, f) {
       const c = R(v.c), x0 = 92, y0 = 22, L = 130, D = L * Math.SQRT2, t = Math.min(1.2, c / (p.lado * Math.SQRT2));
       let h = persona(K, 40, 156, 'fg') + K.r(x0, y0, L, L, 'fn', 2) + K.r(x0 - 4, y0 - 4, L + 8, L + 8, 'fn', 4) + K.cota(x0, y0 + L + 14, x0 + L, y0 + L + 14, `${p.lado} cm`);
       h += K.l(x0, y0 + L, x0 + L, y0, 'lm d');
       const e = D * t * (f > 0 ? f : 0);
       h += K.l(x0, y0 + L, x0 + e / Math.SQRT2, y0 + L - e / Math.SQRT2, 'lg gr') + K.t(244, 44, `cinta: ${c} cm`, 'ta', 'start');
-      return h + K.f(f * 2 - 1, K.t(244, 72, c === diag(p) ? 'llega justo' : c > diag(p) ? 'se pasa' : 'no alcanza', c === diag(p) ? 'to' : 'tf', 'start') + K.t(244, 94, `${p.lado} × 1.414…`, 's tm', 'start') + K.t(244, 112, `≈ ${(p.lado * 1.4142).toFixed(2)}`, 's tm', 'start'));
+      return h + K.f(f * 2 - 1, K.t(244, 72, c === diag(p) ? 'llega justo' : c > diag(p) ? 'se pasa' : 'no alcanza', c === diag(p) ? 'to' : 'tf', 'start') + K.t(244, 94, `${p.lado} × 1.414…`, 's tm', 'start') + K.t(244, 112, `≈ ${(p.lado * Math.SQRT2).toFixed(2)}`, 's tm', 'start'));
     },
     lee: v => `$${R(v.c)} \\text{ cm}$`,
     aviso: (v, p) => (v.c === R(p.lado * 1.4) && v.c !== diag(p) ? 'Con √2 ≈ 1.4 te quedas corto: usa una cifra más, 1.41, o mejor 1.414.' : v.c < diag(p) ? 'La cinta quedó corta: la diagonal mide el lado por 1.414…' : 'La cinta quedó larga: la diagonal mide el lado por 1.414…, no por 1.5.'),
-    bien: (v, p) => `${p.lado} × 1.4142 ≈ ${(p.lado * 1.4142).toFixed(2)}: al centímetro, ${v.c} cm.`,
+    bien: (v, p) => `${p.lado} × √2 ≈ ${(p.lado * Math.SQRT2).toFixed(2)}: al centímetro, ${v.c} cm.`,
   });
 
   // El conjunto más pequeño donde vive cada número.  params { nums, por, metas, fichas, mira, trampas, ok }
@@ -374,22 +374,27 @@
   });
 
   // Una vuelta de la rueda: la marca cae en π por el diámetro.  params { d, max }   v { k }
+  // Con `tira` (un largo) también se decide si esa tira alcanza para la vuelta: v { k, r }, r = 0 alcanza, 1 sin decidir, 2 no alcanza.
+  // `que` cambia el nombre de la rueda.
+  const alcanza = p => (p.tira >= p.d * Math.PI ? 0 : 2), DX = [80, 170, 260];
   figura('rr-rueda-pi', {
-    ini: () => ({ k: 0 }), alto: () => 196, ms: 2200, pie: 'Arrastra la bandera.',
-    manijas: p => [{ k: 'k', min: 0, max: p.max, paso: 0.1, rot: v => d1(v.k), en: v => [24 + v.k * 292 / p.max, 176], de: x => (x - 24) * p.max / 292 }],
-    ok: (v, p) => R(v.k * 10) === R(p.d * Math.PI * 10), sol: p => ({ k: R(p.d * Math.PI * 10) / 10 }),
-    texto: p => `una vuelta $= \\pi \\cdot ${p.d} \\approx ${(p.d * Math.PI).toFixed(2)}$`,
+    ini: p => (p.tira ? { k: 0, r: 1 } : { k: 0 }), alto: p => (p.tira ? 284 : 196), ms: 2200, pie: 'Arrastra la bandera.',
+    manijas: p => [{ k: 'k', min: 0, max: p.max, paso: 0.1, rot: v => d1(v.k), en: v => [24 + v.k * 292 / p.max, 176], de: x => (x - 24) * p.max / 292 },
+      ...(p.tira ? [{ k: 'r', min: 0, max: 2, paso: 1, rot: v => (R(v.r) === 1 ? '¿?' : R(v.r) ? 'no' : 'sí'), en: v => [80 + v.r * 90, 240], de: x => (x - 80) / 90 }] : [])],
+    ok: (v, p) => R(v.k * 10) === R(p.d * Math.PI * 10) && (!p.tira || v.r === alcanza(p)), sol: p => ({ k: R(p.d * Math.PI * 10) / 10, ...(p.tira ? { r: alcanza(p) } : {}) }),
+    texto: p => `una vuelta $= \\pi \\cdot ${p.d} \\approx ${(p.d * Math.PI).toFixed(2)}$${p.tira ? `; la tira de $${p.tira}$ ${alcanza(p) ? 'no alcanza' : 'alcanza'}` : ''}`,
     dib(v, K, p, f) {
       const u = 292 / p.max, X = t => 24 + t * u, r = p.d / 2 * u, L = p.d * Math.PI, g = L * f, cx = X(g), cy = 140 - r, ang = -90 - g / (p.d / 2) * 180 / Math.PI;
       let h = K.l(16, 140, 324, 140, 'gr');
       for (let i = 0; i <= p.max; i++) h += K.l(X(i), 135, X(i), 145, '') + K.t(X(i), 160, i, 's');
       h += K.l(X(v.k), 140, X(v.k), 120, 'la') + K.p([[X(v.k), 120], [X(v.k) + 12, 125], [X(v.k), 130]], 'fg');
       if (f > 0) h += K.l(X(0), 140, cx, 140, 'lo gr');
-      h += K.c(cx, cy, r, 'fc') + K.l(cx, cy, ...K.at(cx, cy, r, ang), 'la') + K.c(...K.at(cx, cy, r, ang), 4, 'fF') + K.t(170, 24, `rueda de diámetro ${p.d}`, 's tm');
+      h += K.c(cx, cy, r, 'fc') + K.l(cx, cy, ...K.at(cx, cy, r, ang), 'la') + K.c(...K.at(cx, cy, r, ang), 4, 'fF') + K.t(170, 24, `${p.que || 'rueda'} de diámetro ${p.d}`, 's tm');
+      if (p.tira) h += K.r(X(0), 196, p.tira * u, 8, 'fg', 2) + K.t(X(0), 220, `la tira: ${p.tira}`, 's tm', 'start') + K.l(80, 240, 260, 240, 'lm') + DX.map(x => K.c(x, 240, 3, 'fM')).join('') + K.t(80, 274, 'alcanza', 's') + K.t(260, 274, 'no alcanza', 's');
       return h + K.f(f * 2 - 1, K.t(250, 54, `una vuelta ≈ ${L.toFixed(2)}`, R(v.k * 10) === R(L * 10) ? 'to' : 'tf'));
     },
-    lee: v => `$${d1(v.k)}$`,
-    aviso: (v, p) => (R(v.k * 10) === R(p.d * 3.1 * 10) && R(v.k * 10) !== R(p.d * Math.PI * 10) ? 'Con π ≈ 3.1 la bandera queda corta: π = 3.14159…' : R(v.k * 10) === 30 * p.d ? 'Tres diámetros no alcanzan: la vuelta mide un poco más de tres.' : R(v.k * 10) < R(p.d * Math.PI * 10) ? 'La bandera quedó antes de donde cae la marca: la vuelta mide π veces el diámetro.' : 'La bandera quedó después de donde cae la marca: la vuelta mide π veces el diámetro.'),
+    lee: (v, p) => `$${d1(v.k)}$${p.tira && R(v.r) !== 1 ? (R(v.r) ? ' · no alcanza' : ' · alcanza') : ''}`,
+    aviso: (v, p) => (p.tira && R(v.k * 10) === R(p.d * Math.PI * 10) ? (v.r === 1 ? 'La vuelta está bien medida. Falta decidir: mueve la ficha de abajo.' : 'La vuelta está bien medida: compara dónde termina la bandera y dónde termina la tira.') : R(v.k * 10) === R(p.d * 3.1 * 10) && R(v.k * 10) !== R(p.d * Math.PI * 10) ? 'Con π ≈ 3.1 la bandera queda corta: π = 3.14159…' : R(v.k * 10) === 30 * p.d ? 'Tres diámetros no alcanzan: la vuelta mide un poco más de tres.' : R(v.k * 10) < R(p.d * Math.PI * 10) ? 'La bandera quedó antes de donde cae la marca: la vuelta mide π veces el diámetro.' : 'La bandera quedó después de donde cae la marca: la vuelta mide π veces el diámetro.'),
     bien: (v, p) => `π × ${p.d} ≈ ${(p.d * Math.PI).toFixed(2)}: a la décima, ${d1(v.k)}.`,
   });
 
@@ -600,7 +605,7 @@
     fondo: K => K.t(170, 24, '¿cuáles razonamientos NO valen?', 'b ta') + K.t(170, 42, 'cada tarjeta cancela algo', 's tm'), alto: p => 52 + Math.ceil(p.casos.length / 2) * 64,
     sol: p => rango(p.casos.length).filter(i => !p.casos[i].q),
     aviso(on, p) { const i = on.findIndex((x, k) => x && p.casos[k].q); if (i >= 0) return p.casos[i].r; const j = on.findIndex((x, k) => !x && !p.casos[k].q); return `Falta una: ${p.casos[j].r}`; },
-    bien: () => 'Se puede cancelar un sumando cualquiera, pero un factor solo si no es cero.', texto: p => p.casos.filter(c => !c.q).map(c => `${c.a} ${c.b}`).join('; '), pie: 'Toca los que no valen.',
+    bien: p => p.ok || 'Se puede cancelar un sumando cualquiera, pero un factor solo si no es cero.', texto: p => p.casos.filter(c => !c.q).map(c => `${c.a} ${c.b}`).join('; '), pie: 'Toca los que no valen.',
   });
 
   // La esquina que se quita dos veces: (r − d)(r − d).  params { r, d, rango }   v { e }

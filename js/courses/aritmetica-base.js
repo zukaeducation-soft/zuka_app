@@ -19,6 +19,9 @@ const ARI_TEMARIO = [
 // [{ world, lessons: [{ id, clip: { scenes }, ex }], items }]. js/curso-aritmetica.js cambia sus ejercicios, sus escenas
 // de respaldo y las preguntas de su evaluación; conservan id, título, video y el id de la evaluación.
 const ARI_REHECHOS = [];
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): { idLección: [ejercicios] }, con los juegos de la lección y
+// números más amables. js/curso-aritmetica.js los pone en `lesson.gym`.
+const ARI_CALIENTA = {};
 const ARI = (() => {
   const KIND = 'Aritmética';
   // Mundo con su evaluación: items = [[lección, nota de repaso, ejercicio]]; 1.5 minutos por pregunta.
@@ -33,5 +36,6 @@ const ARI = (() => {
   };
   // Rehacer un mundo heredado: mismas lecciones (por id), ejercicios y evaluación nuevos.
   const rehace = (world, lessons, items) => { ARI_REHECHOS.push({ world, lessons, items }); return world; };
-  return { ...ICF, mundo, rehace, KIND };
+  const calienta = (id, ex) => { ARI_CALIENTA[id] = ex; };
+  return { ...ICF, mundo, rehace, calienta, KIND };
 })();

@@ -1,5 +1,114 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/games/la-obra.js
+// La obra (lección 1.2): se sabe cuántos obreros tardan cuántos días; se arrastran obreros de la
+// banca a la obra (o se usan ±) y un calendario muestra los días que tardarían (producto constante,
+// regla de tres inversa). Hay que dejar los obreros justos para terminar en los días pedidos.
+// params = { workers, days, askDays, max }   state = { workers }
+
+GAMES['la-obra'] = (() => {
+  const answerOf = p => Math.round((p.workers * p.days) / p.askDays);
+  const daysFor = (p, w) => (p.workers * p.days) / w;
+
+  function grade(state, params) {
+    const ans = answerOf(params);
+    return { ok: state.workers === ans, solution: `$${params.workers} \\cdot ${params.days} = ${params.workers * params.days} = x \\cdot ${params.askDays} \\Rightarrow x = ${ans}$ obreros` };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { workers: params.workers };
+    let locked = false, W = 0, H = 0, bench = null, site = null, buttons = [], drag = null;
+
+    function layout(w, h) {
+      W = w; H = h;
+      bench = { x: 12, y: h * 0.3, w: w * 0.34, h: h * 0.5 };
+      site = { x: w * 0.34 + 28, y: h * 0.3, w: w - (w * 0.34 + 28) - 12, h: h * 0.5 };
+      buttons = [
+        { d: -1, x: site.x, y: site.y + site.h + 10, w: 44, h: 32, t: '−' },
+        { d: 1, x: site.x + site.w - 44, y: site.y + site.h + 10, w: 44, h: 32, t: '+' },
+      ];
+    }
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    function setWorkers(n) {
+      st.workers = Math.max(1, Math.min(params.max, n));
+      api.ready(st.workers !== params.workers);
+    }
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      function worker(x, y, s, col) {
+        p.noStroke(); p.fill(col); p.circle(x, y - s * 0.45, s * 0.45);
+        p.rect(x - s * 0.3, y - s * 0.2, s * 0.6, s * 0.75, s * 0.12);
+        p.fill(C.sun); p.arc(x, y - s * 0.5, s * 0.55, s * 0.4, p.PI, p.TWO_PI); // casco
+      }
+      // Obreros en cuadrícula dentro de una caja.
+      function crowd(box, n, col, cols) {
+        const s = Math.min(26, (box.w - 12) / cols / 1.1, (box.h - 30) / Math.ceil(Math.max(n, 1) / cols) / 1.3);
+        for (let i = 0; i < n; i++) worker(box.x + 10 + (i % cols) * (box.w - 16) / cols + s * 0.5, box.y + 30 + Math.floor(i / cols) * s * 1.3 + s * 0.5, s, col);
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const ans = answerOf(params), good = st.workers === ans;
+        const days = daysFor(params, st.workers);
+        // Calendario.
+        p.noStroke(); p.fill(C.mute); p.textAlign(p.CENTER, p.TOP); p.textStyle(p.BOLD); p.textSize(12);
+        p.text(`${params.workers} obreros × ${params.days} días = ${params.workers * params.days} obreros·día`, W / 2, 6);
+        p.fill(C.N); p.textSize(14); p.text(`¿Cuántos obreros para terminar en ${params.askDays} días?`, W / 2, 24);
+        const col = locked ? (good ? C.ok : C.bad) : Math.round(days) === params.askDays && !VELO.on ? C.ok : C.brand;
+        p.stroke(col); p.strokeWeight(2.5); p.fill(C.card); p.rect(W / 2 - 70, 48, 140, 50, 12);
+        p.noStroke(); p.fill(col); p.rect(W / 2 - 70, 48, 140, 14, 12, 12, 0, 0);
+        p.fill(C.ink); p.textSize(22); p.textAlign(p.CENTER, p.CENTER); p.text(`${Math.round(days)} días`, W / 2, 80);
+        p.fill(C.mute); p.textSize(10); p.textAlign(p.CENTER, p.TOP); p.text('calendario', W / 2, 100);
+        // Banca y obra.
+        [['Banca', bench], ['Obra', site]].forEach(([name, box]) => {
+          p.stroke(C.line); p.strokeWeight(2); p.fill(C.card); p.rect(box.x, box.y, box.w, box.h, 12);
+          p.noStroke(); p.fill(C.mute); p.textSize(12); p.textAlign(p.CENTER, p.TOP); p.text(name, box.x + box.w / 2, box.y + 8);
+        });
+        crowd(bench, Math.max(0, params.max - st.workers), C.mute, 4);
+        crowd(site, st.workers, col, 5);
+        p.noStroke(); p.fill(C.ink); p.textSize(16); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD);
+        // Entre los botones − y +: si el hueco es angosto queda solo el número.
+        const gap = site.w - 104;
+        fitText(p, gap < 64 ? String(st.workers) : `${st.workers} obrero${st.workers === 1 ? '' : 's'}`, site.x + site.w / 2, buttons[0].y + 16, Math.max(24, gap), 16);
+        buttons.forEach(b => {
+          drawTile(p, C, b, b.t, { fill: C.sky, r: 8, lift: 2, size: 18 });
+        });
+        p.fill(C.mute); p.textSize(11); p.text(locked && !good ? `Debían ser ${ans} obreros para ${params.askDays} días` : 'Arrastra obreros a la obra o toca ±', W / 2, H - 12);
+        if (drag) worker(p.mouseX, p.mouseY, 30, C.brand);
+      };
+
+      p.mousePressed = () => {
+        if (locked) return;
+        const b = buttons.find(b => inside(b, p.mouseX, p.mouseY));
+        if (b) { setWorkers(st.workers + b.d); api.sfx?.tap?.(); return false; }
+        if (inside(bench, p.mouseX, p.mouseY) && st.workers < params.max) { drag = 'bench'; return false; }
+        if (inside(site, p.mouseX, p.mouseY) && st.workers > 1) { drag = 'site'; return false; }
+      };
+      p.mouseDragged = () => (drag ? false : undefined);
+      p.mouseReleased = () => {
+        if (!drag) return;
+        if (drag === 'bench' && inside(site, p.mouseX, p.mouseY)) { setWorkers(st.workers + 1); api.sfx?.tap?.(); }
+        if (drag === 'site' && inside(bench, p.mouseX, p.mouseY)) { setWorkers(st.workers - 1); api.sfx?.tap?.(); }
+        drag = null;
+        return false;
+      };
+    }, 1.2);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ ...st }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create };
+})();
+;
 //#archivo js/games/cuadricula-cien.js
 // Pinta el porcentaje (lección 1.3): una cuadrícula de 10 × 10 que se pinta arrastrando el dedo.
 // Tres rondas («35 %», «3/4», «0,08»): hay que dejar pintadas exactamente las casillas que pide
@@ -215,6 +324,123 @@ GAMES['rueda-porcentaje'] = (() => {
       loaded: m.ready,
       getState: () => ({ pct: [...st.pct] }),
       lock() { locked = true; drag = false; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create };
+})();
+;
+//#archivo js/games/cascada.js
+// Descuentos en cascada (lección 1.3, ejercicio 1.10): una etiqueta de precio a la que se le pegan
+// stickers de descuento en cualquier orden (el precio cae con cada uno) y un deslizador para fijar
+// el descuento único equivalente: los descuentos sucesivos se multiplican, no se suman.
+// params = { price, changes, step }   state = { applied: índices[], single: % | null }
+
+GAMES['cascada'] = (() => {
+  const factor = p => p.changes.reduce((f, c) => f * (1 + c / 100), 1);
+  const answerOf = p => Math.round(100 * (1 - factor(p)));
+  const fmt = n => Math.round(n).toLocaleString('es-CO');
+  const dec = n => String(+n.toFixed(2));
+
+  function grade(state, params) {
+    const all = params.changes.every((_, i) => state.applied.filter(j => j === i).length === 1) && state.applied.length === params.changes.length;
+    const ok = all && state.single === answerOf(params);
+    const prod = params.changes.map(c => dec(1 + c / 100)).join(' \\cdot ');
+    const sum = -params.changes.reduce((s, c) => s + c, 0);   // lo que daría sumar los cambios con su signo
+    return { ok, solution: `$${prod} = ${dec(factor(params))} \\Rightarrow ${answerOf(params)}\\%$ (no ${sum} %)` };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const COLS = [C.I, C.N, C.Q, C.R];
+    const st = { applied: [], single: null };
+    let locked = false, W = 0, H = 0, tag = null, tray = [], slider = null, drag = null, shown = params.price;
+
+    function layout(w, h) {
+      W = w; H = h;
+      tag = { x: w * 0.16, y: 48, w: w * 0.68, h: h * 0.3 };
+      tray = params.changes.map((_, i) => ({ x: w / 2 - 36 + (i - (params.changes.length - 1) / 2) * 90, y: tag.y + tag.h + 20, w: 72, h: 72 }));
+      slider = { x: 32, y: h - 70, w: w - 64 };
+    }
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    const priceNow = () => st.applied.reduce((v, i) => v * (1 + params.changes[i] / 100), params.price);
+    const ready = () => api.ready(st.applied.length === params.changes.length && st.single !== null);
+    function setSingle(x) {
+      st.single = Math.max(0, Math.min(100, Math.round(((x - slider.x) / slider.w) * 100 / params.step) * params.step));
+      ready();
+    }
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      function sticker(x, y, s, i) {
+        p.stroke(C.card); p.strokeWeight(3); p.fill(COLS[i % COLS.length]); p.circle(x, y, s);
+        p.noStroke(); p.fill(inkOn(COLS[i % COLS.length])); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(s * 0.26);
+        p.text(`${params.changes[i] > 0 ? '+' : '−'}${Math.abs(params.changes[i])} %`, x, y);
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const target = priceNow();
+        shown += (target - shown) * 0.12;   // el precio cae contando hacia abajo
+        if (Math.abs(target - shown) < 1) shown = target;
+        const ans = answerOf(params), good = st.single === ans;
+        const col = locked ? (good && st.applied.length === params.changes.length ? C.ok : C.bad) : C.brand;
+        p.noStroke(); p.fill(C.N); p.textAlign(p.CENTER, p.TOP); p.textStyle(p.BOLD); p.textSize(14);
+        p.text(params.changes.every(c => c < 0) ? 'Pega los dos descuentos y halla el descuento único' : 'Pega los dos cambios y halla el descuento único', 12, 8, W - 24, 40);
+        // Etiqueta.
+        p.stroke(C.line); p.strokeWeight(2); p.fill(C.card); p.rect(tag.x, tag.y, tag.w, tag.h, 16);
+        p.noStroke(); p.fill(C.line); p.circle(tag.x + tag.w / 2, tag.y + 14, 12);
+        p.fill(C.mute); p.textSize(11); p.textStyle(p.NORMAL); p.text('precio', tag.x + tag.w / 2, tag.y + 26);
+        let y = tag.y + 44;
+        let v = params.price;
+        st.applied.forEach(i => {
+          p.fill(C.mute); p.textSize(13); p.textAlign(p.CENTER, p.TOP); p.text(`$ ${fmt(v)}`, tag.x + tag.w / 2, y);
+          p.stroke(C.bad); p.strokeWeight(1.5); p.line(tag.x + tag.w / 2 - 34, y + 8, tag.x + tag.w / 2 + 34, y + 8); p.noStroke();
+          v *= 1 + params.changes[i] / 100; y += 18;
+        });
+        p.fill(C.ink); p.textSize(26); p.textStyle(p.BOLD); p.text(`$ ${fmt(shown)}`, tag.x + tag.w / 2, y + 4);
+        st.applied.forEach((i, k) => sticker(tag.x + 24 + k * 34, tag.y + 24, 40, i));
+        // Bandeja de stickers.
+        params.changes.forEach((_, i) => {
+          if (st.applied.includes(i) || drag?.i === i) return;
+          sticker(tray[i].x + tray[i].w / 2, tray[i].y + tray[i].h / 2, 64, i);
+        });
+        // Deslizador del descuento único.
+        const xOf = s => slider.x + (s / 100) * slider.w;
+        p.fill(C.mute); p.textSize(12); p.textStyle(p.BOLD); p.textAlign(p.LEFT, p.BOTTOM); p.text('descuento único', slider.x, slider.y - 14);
+        p.textAlign(p.RIGHT, p.BOTTOM); p.fill(col); p.textSize(16);
+        p.text(st.single === null ? '— %' : `${st.single} %  →  $ ${fmt(params.price * (1 - st.single / 100))}`, slider.x + slider.w, slider.y - 12);
+        p.stroke(C.mute); p.strokeWeight(6); p.line(slider.x, slider.y, slider.x + slider.w, slider.y);
+        if (st.single !== null) { p.stroke(col); p.line(slider.x, slider.y, xOf(st.single), slider.y); }
+        p.fill(C.cream); p.stroke(col); p.strokeWeight(3); p.circle(xOf(st.single ?? 0), slider.y, 26);
+        if (locked) { p.noStroke(); p.fill(C.ok); p.textSize(11); p.textAlign(p.CENTER, p.TOP); p.text(`${ans} %`, xOf(ans), slider.y + 16); p.stroke(C.ok); p.strokeWeight(2); p.line(xOf(ans), slider.y - 10, xOf(ans), slider.y + 10); }
+        p.noStroke(); p.fill(C.mute); p.textSize(11); p.textStyle(p.NORMAL); p.textAlign(p.CENTER, p.CENTER);
+        p.text(locked && !good ? `El descuento único era ${ans} %` : 'Arrastra los stickers a la etiqueta; luego el deslizador', W / 2, H - 12);
+        if (drag && !drag.slider) sticker(p.mouseX, p.mouseY, 64, drag.i);
+      };
+
+      p.mousePressed = () => {
+        if (locked) return;
+        const i = tray.findIndex((b, i) => !st.applied.includes(i) && inside(b, p.mouseX, p.mouseY));
+        if (i >= 0) { drag = { i }; return false; }
+        if (Math.abs(p.mouseY - slider.y) <= 22 && p.mouseX >= slider.x - 16 && p.mouseX <= slider.x + slider.w + 16) { drag = { slider: true }; setSingle(p.mouseX); return false; }
+      };
+      p.mouseDragged = () => { if (!drag) return; if (drag.slider) setSingle(p.mouseX); return false; };
+      p.mouseReleased = () => {
+        if (!drag) return;
+        if (!drag.slider && inside(tag, p.mouseX, p.mouseY)) { st.applied.push(drag.i); api.sfx?.tap?.(); ready(); }
+        drag = null;
+        return false;
+      };
+    }, 1.2);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ applied: [...st.applied], single: st.single }),
+      lock() { locked = true; drag = null; },
       destroy: () => m.remove(),
     };
   }
@@ -605,6 +831,43 @@ GAMES['solapa-cardinal'] = (() => {
   return Object.assign(game, { need });
 })();
 ;
+//#archivo js/games/barra-razon.js
+// La cinta de la razón (Álgebra, alg-12; spec 2026-11-18-algebra-revision): el diagrama de cinta. Una cinta de T unidades
+// se parte con una manija en dos tramos, A y B; abajo se escribe A : B y su forma más simple. Hay que dejar la razón que
+// pide la ronda: con 2 : 5 en 35, cada «parte» vale 5 y la cinta queda 10 y 25.
+// params = { rounds: [{ T, p, q, A, B }] }   state = { rounds: [{ a }] }   (a: unidades del primer tramo)
+GAMES['barra-razon'] = (() => {
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const need = r => (r.T * r.p) / (r.p + r.q);
+  let ok = (s, r) => s.a * r.q === (r.T - s.a) * r.p;
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 0.95,
+    init: r => ({ a: Math.round(r.T / 2) === need(r) ? Math.round(r.T / 2) + 1 : Math.round(r.T / 2) }),
+    ok,
+    solution: r => `${need(r)} de ${r.A} y ${r.T - need(r)} de ${r.B}`,
+    prompt: r => `${r.T} en total, ${r.A} a ${r.B} como ${r.p} : ${r.q}`,
+    foot: () => 'Arrastra la manija para partir la cinta',
+    layout(G) { G.bar = { x: 16, y: G.H * 0.42, w: G.W - 32, h: 46 }; G.fb = { x: 12, y: G.H - 84, w: G.W - 24, h: 52 }; },
+    enter(G) { G.grab = false; },
+    draw(G) {
+      const { p, C, r, bar } = G, a = G.locked && !ok(G.s, r) ? need(r) : G.s.a, b = r.T - a, u = bar.w / r.T, g = gcd(a, b) || 1;
+      p.stroke(C.line); p.strokeWeight(1); p.fill(C.sky); p.rect(bar.x, bar.y, a * u, bar.h, 6, 0, 0, 6); p.fill(C.coral); p.rect(bar.x + a * u, bar.y, b * u, bar.h, 0, 6, 6, 0);
+      if (u > 5) for (let i = 1; i < r.T; i++) { p.stroke(RK.al(p, C.ink, 50)); p.strokeWeight(1); p.line(bar.x + i * u, bar.y + 4, bar.x + i * u, bar.y + bar.h - 4); }
+      TK.label(p, C, `${r.A}: ${a}`, bar.x + a * u / 2, bar.y - 14, C.ink, 12, Math.max(60, a * u)); TK.label(p, C, `${r.B}: ${b}`, bar.x + a * u + b * u / 2, bar.y - 14, C.ink, 12, Math.max(60, b * u));
+      G.hx = bar.x + a * u; RK.knob(p, C, G.hx, bar.y + bar.h + 26, C.brand);
+      RK.strip(p, C, G.fb, `$${a} : ${b} = ${a / g} : ${b / g}$`, { kicker: `Meta: ${r.p} : ${r.q}`, col: G.locked ? C.ok : ok(G.s, r) ? C.ok : C.brand, size: 20 });
+    },
+    press(G, x, y) { if (Math.abs(y - (G.bar.y + G.bar.h / 2)) > 60) return false; G.grab = true; game.move(G, x); return true; },
+    drag(G, x) { if (!G.grab) return false; game.move(G, x); return true; },
+    release(G) { G.grab = false; },
+    demo: G => ({ from: { x: G.hx, y: G.bar.y + G.bar.h + 26 }, to: { x: G.hx - 50, y: G.bar.y + G.bar.h + 26 }, text: 'Arrastra la manija', ty: G.bar.y - 40 }),
+    peek: G => ({ bar: G.bar }),
+  });
+  game.move = (G, x) => { const r = G.r, a = Math.max(1, Math.min(r.T - 1, Math.round((x - G.bar.x) / (G.bar.w / r.T)))); if (a !== G.s.a || !G.touched[G.cur]) { G.s.a = a; G.touch(); } };
+  return Object.assign(game, { need });
+})();
+;
 //#archivo js/games/mapa-escala.js
 // El mapa a escala (Álgebra, alg-12f; spec 2026-11-18-algebra-revision): regla de tres con una escala. En el mapa, la
 // barra de escala dice cuántos km vale 1 cm. Se arrastra el segundo pueblo sobre la regla del mapa (de medio en medio
@@ -647,6 +910,45 @@ GAMES['mapa-escala'] = (() => {
     peek: G => ({ x0: G.x0, u: G.u, ry: G.ry }),
   });
   game.move = (G, x) => { const d = Math.max(0.5, Math.min(MAX, Math.round(((x - G.x0) / G.u) * 2) / 2)); if (d !== G.s.d || !G.touched[G.cur]) { G.s.d = d; G.touch(); } };
+  return Object.assign(game, { need });
+})();
+;
+//#archivo js/games/precio-original.js
+// El precio de antes (Álgebra, alg-13c; spec 2026-11-18-algebra-revision): para volver al precio original se divide entre
+// el factor, no se resta el porcentaje. La barra del precio de antes se estira con la manija; el cambio la recorta (o la
+// alarga) y el precio de ahora queda al lado. Hay que encontrar el precio de antes que da el precio que se ve en la
+// etiqueta.
+// params = { rounds: [{ r, now, step, max }] }   (r: cambio en %, negativo = descuento)   state = { rounds: [{ old }] }
+GAMES['precio-original'] = (() => {
+  const need = r => r.now / (1 + r.r / 100);
+  let ok = (s, r) => Math.abs(s.old - need(r)) < 1e-9;
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1,
+    init: r => ({ old: r.now }),
+    ok,
+    solution: r => `${need(r)}: ${need(r)} × ${1 + r.r / 100} = ${r.now}`,
+    prompt: r => `Ahora cuesta ${r.now} mil tras ${r.r < 0 ? 'un descuento' : 'un aumento'} del ${Math.abs(r.r)} %. ¿Y antes?`,
+    foot: () => 'Arrastra la manija del precio de antes',
+    layout(G) { G.y1 = 132; G.y2 = 200; G.tY = G.H - 120; G.fb = { x: 12, y: G.H - 76, w: G.W - 24, h: 48 }; },
+    enter(G) { G.grab = false; },
+    draw(G) {
+      const { p, C, r } = G, old = G.locked && !ok(G.s, r) ? need(r) : G.s.old, nw = old * (1 + r.r / 100), u = (G.W - 60) / (r.max * 1.25);
+      TK.label(p, C, 'antes', 30, G.y1 - 18, C.mute, 10, 50); TK.label(p, C, 'ahora', 30, G.y2 - 18, C.mute, 10, 50);
+      p.noStroke(); p.fill(C.sky); p.rect(20, G.y1, old * u, 28, 5); TK.label(p, C, `${+old.toFixed(2)}`, 20 + old * u + 22, G.y1 + 14, C.ink, 12, 50);
+      p.fill(r.r < 0 ? C.coral : C.mint); p.rect(20, G.y2, nw * u, 28, 5); TK.label(p, C, `${+nw.toFixed(2)}`, 20 + nw * u + 22, G.y2 + 14, C.ink, 12, 50);
+      p.stroke(C.ok); p.strokeWeight(2); p.line(20 + r.now * u, G.y2 - 8, 20 + r.now * u, G.y2 + 36); TK.label(p, C, `etiqueta: ${r.now}`, Math.min(G.W - 50, 20 + r.now * u), G.y2 + 48, C.ok, 11, 90);
+      const n = Math.round(r.max / r.step);
+      G.X = RK.track(p, C, 30, G.W - 30, G.tY, n, Math.round(old / r.step) - 1, k => ((k + 1) % 4 === 0 ? String((k + 1) * r.step) : null));
+      RK.strip(p, C, G.fb, `$${+old.toFixed(2)} \\times ${1 + r.r / 100} = ${+nw.toFixed(2)}$`, { col: G.locked || ok(G.s, r) ? C.ok : C.brand, size: 18 });
+    },
+    press(G, x, y) { if (Math.abs(y - G.tY) > 30) return false; G.grab = true; game.move(G, x); return true; },
+    drag(G, x) { if (!G.grab) return false; game.move(G, x); return true; },
+    release(G) { G.grab = false; },
+    demo: G => ({ from: { x: G.X(Math.round(G.s.old / G.r.step) - 1), y: G.tY }, to: { x: G.X(Math.round(G.s.old / G.r.step) + 3), y: G.tY }, text: 'Arrastra el precio de antes', ty: G.tY - 36 }),
+    peek: G => ({ tY: G.tY }),
+  });
+  game.move = (G, x) => { const r = G.r, v = (RK.pick(x, 30, G.W - 30, Math.round(r.max / r.step)) + 1) * r.step; if (v !== G.s.old || !G.touched[G.cur]) { G.s.old = v; G.touch(); } };
   return Object.assign(game, { need });
 })();
 ;
@@ -1402,6 +1704,47 @@ GAMES['tiene-podria'] = (() => {
     peek: G => ({ zones: G.zones, claims: G.claimBoxes }),
   });
   return Object.assign(game, { answer, kind, cases });
+})();
+;
+//#archivo js/games/trabajo-conjunto.js
+// El trabajo conjunto (Preuniversitario, pu-pr-3; spec 2026-11-18-preuda-razonamiento-completo): si uno hace un trabajo en a
+// horas y otro en b, en cada hora hacen 1/a y 1/b: juntos se suman las rapideces, no los tiempos. Se arrastran las horas y el
+// tanque se llena con dos colores (lo que aporta cada uno). Hay que dejarlo lleno justo.
+// params = { rounds: [{ who: [a, b], a, b }] }   state = { rounds: [{ t }] }   (horas, de media en media)
+GAMES['trabajo-conjunto'] = (() => {
+  const need = r => r.a * r.b / (r.a + r.b);
+  let ok = (s, r) => Math.abs(s.t - need(r)) < 1e-9;
+  const max = r => Math.min(r.a, r.b);
+  const N = r => Math.round(max(r) * 2);
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1.15,
+    init: () => ({ t: 0.5 }),
+    ok,
+    solution: r => `${RK.num(need(r))} horas`,
+    prompt: r => `${r.who[0]} solo tarda ${r.a} h y ${r.who[1]} solo ${r.b} h. ¿Cuánto tardan juntos?`,
+    foot: () => 'Arrastra las horas que trabajan juntos',
+    layout(G) { G.tY = G.H - 108; G.fb = { x: 12, y: G.H - 66, w: G.W - 24, h: 44 }; },
+    enter(G) { G.grab = false; },
+    draw(G) {
+      const { p, C, r } = G, s = G.locked && !ok(G.s, r) ? { t: need(r) } : G.s, fa = s.t / r.a, fb = s.t / r.b, tot = fa + fb, good = ok(s, r), x0 = G.W / 2 - 50, y0 = 110, h = G.tY - 180;
+      p.noFill(); p.stroke(C.ink); p.strokeWeight(1.6); p.rect(x0, y0, 100, h, 4);
+      const ha = Math.min(1, fa) * h, hb = Math.min(1 - Math.min(1, fa), fb) * h;
+      p.noStroke(); p.fill(good ? C.ok : C.sky); p.rect(x0 + 2, y0 + h - ha, 96, ha); p.fill(good ? C.ok : C.coral); p.rect(x0 + 2, y0 + h - ha - hb, 96, hb);
+      if (tot > 1) TK.label(p, C, 'se rebosa', G.W / 2, y0 - 10, C.bad, 11, 100);
+      TK.label(p, C, `${r.who[0]}: ${RK.num(Math.round(fa * 1000) / 1000)}`, x0 - 50, y0 + h - ha / 2, C.sky, 10, 90);
+      TK.label(p, C, `${r.who[1]}: ${RK.num(Math.round(fb * 1000) / 1000)}`, x0 + 150, y0 + h - ha - hb / 2, C.coral, 10, 90);
+      G.X = RK.track(p, C, 30, G.W - 30, G.tY, N(r), Math.round(s.t * 2) - 1, i => ((i + 1) % 2 === 0 ? String((i + 1) / 2) : null));
+      RK.strip(p, C, G.fb, `$\\tfrac{${RK.num(s.t)}}{${r.a}} + \\tfrac{${RK.num(s.t)}}{${r.b}} ${VELO.on ? '' : good ? '= 1' : tot > 1 ? '> 1' : '< 1'}$`, { kicker: 'Lo que hace cada uno se suma', col: G.locked || good ? C.ok : C.brand, size: 18 });
+    },
+    press(G, x, y) { if (Math.abs(y - G.tY) > 30) return false; G.grab = true; game.move(G, x); return true; },
+    drag(G, x) { if (!G.grab) return false; game.move(G, x); return true; },
+    release(G) { G.grab = false; },
+    demo: G => ({ from: { x: G.X(0), y: G.tY }, to: { x: G.X(1), y: G.tY }, text: 'Arrastra las horas', ty: G.tY - 28 }),
+    peek: G => ({ tY: G.tY }),
+  });
+  game.move = (G, x) => { const v = (RK.pick(x, 30, G.W - 30, N(G.r)) + 1) / 2; if (v !== G.s.t || !G.touched[G.cur]) { G.s.t = v; G.touch(); } };
+  return Object.assign(game, { answer: r => ({ t: need(r) }) });
 })();
 ;
 //#archivo js/games/velocidad-media.js
@@ -10004,182 +10347,3 @@ EXPLORA['pu-cm-1'] = {
         lee: v => `$${v.n} = 3 \\cdot ${Math.floor(v.n / 3)} + ${v.n % 3} = 4 \\cdot ${Math.floor(v.n / 4)} + ${v.n % 4}$`, dice: () => 'Si le sumaras 1, sería múltiplo de 3 y de 4.' }, 'Le falta 1 para ser múltiplo de 3 y de 4: $12 - 1 = 11$.')],
   ], 'Parejas y sueltos, sobrantes que se operan, y últimas cifras que mandan.');
 }
-;
-//#archivo js/explora-pu-pb-1.js
-// Preuniversitario · pu-pb-1 «Espacio muestral y Laplace» (Explora). Los ejemplos no son los de los ejercicios.
-{
-  const caras = (v, K) => [1, 2, 3, 4, 5, 6].map(n => K.r(26 + (n - 1) * 49, 60, 42, 42, v.s.includes(n) ? 'fA' : 'fc', 9) + K.t(47 + (n - 1) * 49, 88, n, v.s.includes(n) ? 'b tc' : 'b')).join('') + K.t(170, 32, v.p || '', 'ta');
-  // Urna con r rojas (naranja) y a azules (verde).
-  const urna = (v, K) => { const r = v.r, a = Math.round(v.a), n = r + a; let h = K.r(50, 20, 240, 130, 'fn', 18); for (let i = 0; i < n; i++) h += K.c(78 + (i % 7) * 31, 134 - Math.floor(i / 7) * 32, 13, i < r ? 'fF' : 'fA'); return h; };
-  const escala = (v, K) => K.l(30, 90, 310, 90, 'gr') + [['0', 30], ['1/2', 170], ['1', 310]].map(([t, x]) => K.l(x, 84, x, 96) + K.t(x, 116, t, '')).join('') + K.t(30, 60, 'imposible', 's tm') + K.t(310, 60, 'seguro', 's tm') + K.f(v.f, K.c(30 + v.x * 280, 90, 9, 'fA') + K.t(Math.max(60, Math.min(285, 30 + v.x * 280)), 40, v.t || '', 'ta'));
-  const D = { f: 6, c: 6, filas: ['1', '2', '3', '4', '5', '6'], cols: ['1', '2', '3', '4', '5', '6'], izq: 30, cw: 42, ch: 32 }, sum = { ...D, celda: (i, r, c) => String(r + c + 2) };
-  const con = f => Array.from({ length: 36 }, (_, i) => i).filter(i => f(Math.floor(i / 6) + 1, i % 6 + 1));
-
-  // Un dado de verdad: se encienden las caras que sirven.
-  const vDado = (v, K) => {
-    const PT = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]], e = Math.round(v.e);
-    const sirve = n => (e === 1 || e === 2 ? n >= 3 : e === 3 ? n === 5 : true);
-    let h = '';
-    for (let n = 1; n <= 6; n++) {
-      const x = 31 + (n - 1) * 55.6, y = 60 - (sirve(n) && (e > 0 && e < 4) ? 10 : 0);
-      h += K.r(x - 23, y - 23, 46, 46, sirve(n) ? (e === 3 ? 'fg' : 'fa') : 'fc', 10) + PT[n - 1].map(([i, j]) => K.c(x + i * 12, y + j * 12, 4.2, 'fk')).join('');
-    }
-    const cuantos = e === 1 || e === 2 ? 4 : e === 3 ? 1 : 6;
-    for (let i = 0; i < 6; i++) h += K.r(20 + i * 50, 100, 48, 20, i < cuantos ? (e === 3 ? 'fg' : 'fa') : 'fc', 4);
-    return h + K.t(170, 146, ['6 resultados posibles', 'más de 2: sirven 4', 'P = 4/6 = 2/3', 'un 5: P = 1/6', 'favorables ÷ posibles'][e], 'b ta');
-  };
-  xpLec('pu-pb-1', [
-    ['Favorables sobre posibles',
-      xpMira('dibujo', 'Empecemos por la idea: la probabilidad es una **fracción** de los casos.', { dib: vDado, v: { e: 0 }, alto: 160 }, [
-        ['Un dado tiene seis resultados posibles, todos igual de fáciles.', { e: 0.01 }, '$6 \\text{ posibles}$'],
-        ['¿Probabilidad de sacar más de 2? Sirven 3, 4, 5 y 6: cuatro casos.', { e: 1 }],
-        ['Cuatro de seis: dos tercios.', { e: 2 }, '$P = \\tfrac46 = \\tfrac23$'],
-        ['¿Y de sacar un 5? Un caso de seis.', { e: 3 }, '$P = \\tfrac16$'],
-        ['Favorables arriba, posibles abajo. Vale si todos los casos son igual de fáciles.', { e: 4 }],
-      ], '$P = \\tfrac{\\text{casos favorables}}{\\text{casos posibles}}$, con casos igual de fáciles.'),
-      xpHaz('dibujo', 'Una urna tiene 5 bolas naranjas. Echa verdes hasta que sacar naranja tenga probabilidad un tercio.', { dib: urna, v: { r: 5, a: 2 }, metas: { a: 10 }, alto: 205, manijas: [{ k: 'a', min: 0, max: 16, paso: 1, et: 'verdes' }],
-        lee: v => `$P(\\text{naranja}) = \\tfrac{5}{${5 + v.a}}$`, dice: v => `Hay ${5 + v.a} bolas y 5 son naranjas.` }, 'Un tercio: 5 de 15, así que hacen falta 10 verdes.')],
-    ['Dos dados: la tabla',
-      xpMira('rejilla', 'Segunda idea: con dos dados los casos son **36 parejas**.', sum, [
-        ['La fila es un dado y la columna, el otro. Cada casilla dice la suma.', {}, '$6 \\cdot 6 = 36$'],
-        ['La suma 7 sale en seis casillas.', { on: con((a, b) => a + b === 7) }, '$P(7) = \\tfrac{6}{36} = \\tfrac16$'],
-        ['La suma 12 sale en una sola: 6 y 6.', { luz: con((a, b) => a + b === 12) }, '$P(12) = \\tfrac{1}{36}$'],
-        ['Por eso 7 es la suma más fácil: hay más maneras de lograrla.', {}],
-        ['Ojo: 3 y 4 no es la misma casilla que 4 y 3. Son dos casos.', { luz: [15, 20] }],
-      ], 'Dos dados: 36 parejas ordenadas. No todas las sumas son igual de probables.'),
-      xpHaz('rejilla', 'Pinta los resultados en que la suma es 5.', { ...D, meta: con((a, b) => a + b === 5), lee: c => `$\\tfrac{${c.filter(x => x).length}}{36}$`, dice: () => 'La fila es el primer dado; la columna, el segundo.' }, '1+4, 2+3, 3+2 y 4+1: $\\tfrac{4}{36} = \\tfrac19$.')],
-    ['De imposible a seguro',
-      xpMira('dibujo', 'Tercera idea: toda probabilidad está **entre 0 y 1**.', { dib: escala, v: { x: 0, f: 0, t: '' }, alto: 130 }, [
-        ['Cero es imposible: sacar un 7 con un dado corriente.', { f: 1, t: 'un 7' }, '$P = \\tfrac06 = 0$'],
-        ['Uno es seguro: sacar un número menor que 7.', { x: 1, t: 'menor que 7' }, '$P = \\tfrac66 = 1$'],
-        ['Un medio es tan fácil como difícil: sacar par.', { x: 0.5, t: 'par' }, '$P = \\tfrac36 = \\tfrac12$'],
-        ['Sacar más de 1 está muy cerca de lo seguro.', { x: 5 / 6, t: 'más de 1' }, '$P = \\tfrac56$'],
-        ['Si al hacer la cuenta te da más de 1, algo quedó mal.', {}],
-      ], '0 es imposible, 1 es seguro, y ninguna probabilidad pasa de 1.'),
-      xpHaz('fichas', 'Se saca una ficha al azar de A, B, C, D. Pon la probabilidad de cada cosa.', { slots: [{ x: 66, y: 58, w: 90, et: 'que sea Z' }, { x: 170, y: 58, w: 90, et: 'que sea B' }, { x: 274, y: 58, w: 90, et: 'una letra' }], fichas: ['0', '1/4', '1', '1/2', '4'], meta: ['0', '1/4', '1'], alto: 106, pista: 'No hay Z; hay una B entre cuatro; todas son letras.' }, 'Imposible 0, una de cuatro $\\tfrac14$, y seguro 1.')],
-    ['Ahora sí, un problema',
-      xpHaz('rejilla', 'Se saca una tarjeta del 1 al 12. Pinta las favorables a «sale un número **primo**».', { f: 3, c: 4, cw: 56, ch: 44, celda: i => String(i + 1), meta: [1, 2, 4, 6, 10], lee: c => `$P = \\tfrac{${c.filter(x => x).length}}{12}$`, dice: c => (c[0] ? 'El 1 no es primo.' : c[8] ? 'El 9 es 3 por 3.' : 'Primo: solo lo dividen 1 y él mismo.') }, '2, 3, 5, 7 y 11: $\\tfrac{5}{12}$.')],
-  ], 'Favorables sobre posibles, 36 parejas con dos dados, y siempre entre 0 y 1.');
-}
-;
-//#archivo js/explora-pu-pb-2.js
-// Preuniversitario · pu-pb-2 «Complemento e independencia» (Explora). Los ejemplos no son los de los ejercicios.
-{
-  const barra = (v, K) => K.r(24, 60, 292, 44, 'fg', 6) + K.r(24, 60, 292 * v.p, 44, 'fa', 6) + (v.p > 0.12 ? K.t(24 + 146 * v.p, 88, v.ta, '') : '') + K.f(v.f, K.t(24 + 292 * (v.p + 1) / 2, 88, v.tb, '')) + K.t(24, 46, v.ea || '', 's ta', 'start') + K.f(v.f, K.t(316, 46, v.eb || '', 's tg', 'end'));
-  // Bolsa con r naranjas y g verdes, y los pasos de la cuenta.
-  const bolsa = (v, K) => { let h = K.r(30, 30, 130, 120, 'fn', 16); const n = Math.round(v.r) + v.g; for (let i = 0; i < n; i++) h += K.c(56 + (i % 4) * 26, 130 - Math.floor(i / 4) * 30, 11, i < Math.round(v.r) ? 'fF' : 'fA'); return h + v.l.map((t, i) => K.f(Math.max(0, Math.min(1, v.n - i)), K.t(246, 56 + i * 44, t, i === 2 ? 'B ta' : 'b'))).join(''); };
-  const grid = (f, c, o) => ({ f, c, cw: 50, ch: 42, ...o });
-
-  xpLec('pu-pb-2', [
-    ['El complemento',
-      xpMira('dibujo', 'Empecemos por la idea: lo que pasa y lo que **no** pasa completan 1.', { dib: barra, v: { p: 0.2, f: 0, ta: '1/5', tb: '4/5', ea: 'gana', eb: 'no gana' }, alto: 125 }, [
-        ['La probabilidad de ganar una rifa es un quinto.', {}],
-        ['La de no ganar es todo lo demás: cuatro quintos.', { f: 1 }, '$1 - \\tfrac15 = \\tfrac45$'],
-        ['Si la de ganar sube al 60 %, la de no ganar baja al 40 %.', { p: 0.6, ta: '60 %', tb: '40 %' }, '$100\\,\\% - 60\\,\\% = 40\\,\\%$'],
-        ['Sirve para «al menos uno»: es más fácil contar cuándo no sale ninguno.', { ea: 'al menos uno', eb: 'ninguno', p: 0.8, ta: '1 − ninguno', tb: '' }, '$P(\\text{al menos uno}) = 1 - P(\\text{ninguno})$'],
-      ], '$P(\\text{no A}) = 1 - P(A)$. «Al menos uno» es 1 menos «ninguno».'),
-      xpHaz('rejilla', 'Se lanzan dos monedas. Pinta los casos en que sale **al menos una** cara.', grid(2, 2, { cw: 70, ch: 56, filas: ['1.ª cara', '1.ª sello'], cols: ['2.ª cara', '2.ª sello'], izq: 84, celda: i => ['CC', 'CS', 'SC', 'SS'][i], meta: [0, 1, 2], lee: c => `$\\tfrac{${c.filter(x => x).length}}{4}$`, dice: () => 'Solo falla si las dos son sello.' }), 'Solo SS falla: $1 - \\tfrac14 = \\tfrac34$.')],
-    ['Independientes: se multiplican',
-      xpMira('rejilla', 'Segunda idea: si una cosa no afecta a la otra, las probabilidades **se multiplican**.', grid(4, 6, { cw: 44, ch: 36, estados: 3, rot: ['', '', ''] }), [
-        ['Un cuadro de 24 casillas es el total. Llueve con probabilidad un medio: tres columnas.', { x: [0, 1, 2, 6, 7, 8, 12, 13, 14, 18, 19, 20] }, '$\\tfrac12$'],
-        ['El bus llega tarde con probabilidad un cuarto, llueva o no: una fila.', { luz: [0, 1, 2, 3, 4, 5] }, '$\\tfrac14$'],
-        ['Que pasen las dos cosas es el cruce: tres casillas.', { on: [0, 1, 2], luz: [0, 1, 2, 3, 4, 5] }],
-        ['Tres de 24 es un octavo: un medio por un cuarto.', {}, '$\\tfrac12 \\cdot \\tfrac14 = \\tfrac{3}{24} = \\tfrac18$'],
-      ], 'Si A y B son independientes, $P(A \\text{ y } B) = P(A) \\cdot P(B)$.'),
-      xpHaz('rejilla', 'A pasa con probabilidad dos tercios y B, con un cuarto; son independientes. Pinta el cruce: «A y B».', grid(4, 3, { cw: 62, ch: 40, cols: ['A', 'A', 'no A'], filas: ['B', 'no B', 'no B', 'no B'], izq: 60, meta: [0, 1], lee: c => `$\\tfrac{${c.reduce((a, b) => a + b, 0)}}{12}$`, dice: () => 'Dos de las tres columnas, y de ellas una de las cuatro filas.' }), '$\\tfrac23 \\cdot \\tfrac14 = \\tfrac{2}{12} = \\tfrac16$.')],
-    ['Sin devolver: cambia la bolsa',
-      xpMira('dibujo', 'Tercera idea: si no se devuelve, el segundo paso es con **otra bolsa**.', { dib: bolsa, v: { r: 3, g: 2, l: ['3/5', '2/4', '3/10'], n: 0 }, alto: 170 }, [
-        ['Una bolsa con 3 bolas naranjas y 2 verdes. Se sacan dos, sin devolver.', {}],
-        ['La primera es naranja con probabilidad tres quintos.', { n: 1 }, '$\\tfrac35$'],
-        ['Ahora quedan 2 naranjas y 2 verdes: la segunda, dos cuartos.', { r: 2, n: 2 }, '$\\tfrac24$'],
-        ['Las dos naranjas: se multiplican. Tres décimos.', { n: 3 }, '$\\tfrac35 \\cdot \\tfrac24 = \\tfrac{6}{20} = \\tfrac{3}{10}$'],
-        ['Si se devolviera la primera, sería tres quintos otra vez: nueve veinticincoavos.', { r: 3, l: ['3/5', '3/5', '9/25'] }, '$\\tfrac35 \\cdot \\tfrac35 = \\tfrac{9}{25}$'],
-      ], 'Sin devolver: en el segundo paso hay una bola menos, abajo y (si salió de ese color) arriba.'),
-      xpHaz('fichas', 'Hay 5 fichas verdes y 3 negras. Se sacan dos sin devolver. Pon la probabilidad de cada paso y la de que las dos sean verdes.', { slots: [{ x: 66, y: 58, w: 88, et: '1.ª verde' }, { x: 170, y: 58, w: 88, et: '2.ª, tras verde' }, { x: 274, y: 58, w: 88, et: 'las dos' }], fichas: ['5/8', '4/7', '5/14', '5/7', '25/64', '4/8'], meta: ['5/8', '4/7', '5/14'], alto: 106, pista: 'Después de sacar una verde quedan 4 verdes de 7 fichas.' }, '$\\tfrac58 \\cdot \\tfrac47 = \\tfrac{20}{56} = \\tfrac{5}{14}$.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', 'Ana acierta 2 de cada 3 tiros y Beto, 1 de cada 2. Tiran una vez, cada uno por su lado. Pon la probabilidad de que falle cada uno y de que acierte al menos uno.', { slots: [{ x: 66, y: 58, w: 88, et: 'falla Ana' }, { x: 170, y: 58, w: 88, et: 'falla Beto' }, { x: 274, y: 58, w: 92, et: 'al menos uno' }], fichas: ['1/3', '1/2', '5/6', '1/6', '2/3', '7/6'], meta: ['1/3', '1/2', '5/6'], alto: 106, pista: 'Fallan los dos con probabilidad 1/3 · 1/2.' }, 'Fallan los dos: $\\tfrac13 \\cdot \\tfrac12 = \\tfrac16$; al menos uno: $1 - \\tfrac16 = \\tfrac56$.')],
-  ], 'El complemento completa 1, lo independiente se multiplica, y sin devolver cambia la bolsa.');
-}
-;
-//#archivo js/explora-pu-el-1.js
-// Preuniversitario · pu-el-1 «Prelectura» (Explora). Textos cortos propios: no son los de los ejercicios.
-{
-  const HIELO = { cab: ['Lo que el hielo recuerda', 'Grupo de glaciología de una universidad', 'Revista de divulgación', 'Marzo de 2025'],
-    paras: [['Cada invierno, la nieve que cae sobre un nevado se aplasta y se vuelve una capa de hielo.', 'En esa capa quedan atrapados el polvo y el aire de aquel año.', 'Por eso, perforar un nevado es como leer un diario del clima.']] };
-
-  xpLec('pu-el-1', [
-    ['Los bordes del texto',
-      xpMira('hoja', 'Empecemos por la idea: antes de leer un texto se leen **sus bordes**.', { ...HIELO, tapa: true }, [
-        ['El texto está tapado. Solo se ven sus bordes: título, autor, fuente y fecha.', {}],
-        ['El título anuncia el tema: algo sobre lo que el hielo guarda.', { luz: ['t'] }],
-        ['El autor dice quién habla: científicos que estudian los glaciares.', { luz: ['a'] }],
-        ['La fuente dice para qué se escribió: una revista de divulgación explica.', { luz: ['f'] }],
-        ['La fecha dice de cuándo son los datos.', { luz: ['d'] }],
-        ['Con eso se apuesta: explicará qué guarda el hielo. Y al destaparlo, así es.', { luz: [2], tapa: false }],
-      ], 'El título anuncia el tema; el autor, quién habla; la fuente, para qué; la fecha, de cuándo es.'),
-      xpHaz('hoja', 'Subraya los **dos** bordes que anuncian que este texto va a **defender una postura**.', { modo: 'toca', meta: ['t', 'f'], cab: ['Prohibir los patines no arregla los andenes', 'Vecina del barrio', 'Columna de opinión', 'Mayo de 2025'], paras: [],
-        pista: 'Quién firma y cuándo no dicen si habrá postura. Busca dónde se toma partido y qué clase de texto es.' }, 'Un título que toma partido y una columna de opinión anuncian que se va a defender algo.')],
-    ['La fuente dice para qué',
-      xpMira('hoja', 'Segunda idea: el mismo tema cambia según **de dónde viene** el texto.', { letras: ['A', 'B', 'C'], paras: [['Informe técnico de la empresa de acueducto.'], ['Columna de opinión de un periódico.'], ['Testimonio en un libro de memorias.']] }, [
-        ['Tres textos sobre el mismo río. Todavía no hemos leído ninguno.', {}],
-        ['Un informe técnico registra: dirá cuánta agua lleva y qué tan limpia está.', { luz: [0], nota: { 0: 'registra datos' } }],
-        ['Una columna de opinión defiende: dirá qué se debería hacer con el río.', { luz: [1], nota: { 1: 'defiende una postura' } }],
-        ['Un testimonio cuenta: dirá cómo era crecer junto al río.', { luz: [2], nota: { 2: 'cuenta lo vivido' } }],
-        ['Al texto que explica se le llama expositivo; al que cuenta, narrativo.', {}],
-        ['¿Buscas un dato? Sirve más la fuente que mide y, entre esas, la más reciente.', { luz: [0] }],
-        ['Por eso la fuente dice qué buscar, y también qué no esperar.', {}],
-      ], 'Un informe registra, la divulgación explica, una columna defiende y un testimonio cuenta.'),
-      xpHaz('hoja', 'Pon al margen para qué se escribió cada texto.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['contar lo vivido', 'explicar algo', 'defender una postura'], meta: [1, 2, 0],
-        paras: [['«Por qué flotan los barcos de hierro», revista de ciencia para jóvenes.'], ['«El tren sí vale la pena», editorial de un diario.'], ['«Mis años en el faro», memorias de un farero.']], pista: 'Alguno no va ahí. Mira otra vez la fuente de cada uno, no solo el tema.' }, 'La fuente y el título, juntos, dicen para qué se escribió.')],
-    ['La vista rápida',
-      xpMira('hoja', 'Tercera idea: antes de leer todo, se pasa la vista por **el comienzo de cada párrafo**.', { paras: [['Los pulpos tienen tres corazones.', 'Dos llevan la sangre a las branquias y el otro, al resto del cuerpo.'], ['Su inteligencia también sorprende.', 'En los acuarios abren frascos y reconocen a quien los alimenta.'], ['Sin embargo, viven poco.', 'La mayoría no pasa de dos años.']] }, [
-        ['Este texto tiene tres párrafos. No hace falta leerlos completos todavía.', {}],
-        ['Se leen solo los comienzos: con eso se sabe de qué trata cada uno.', { luz: [0, 2, 4] }],
-        ['Quedan tres pistas al margen: el cuerpo, la inteligencia y la vida.', { nota: { 0: 'cuerpo', 1: 'inteligencia', 2: 'cuánto viven' } }],
-        ['Si preguntan qué hacen con los frascos, ya sabes a qué párrafo ir.', { luz: [3] }],
-        ['También ayudan las palabras que se repiten: muestran el tema.', {}],
-      ], 'El comienzo de cada párrafo y las palabras que se repiten dicen dónde está cada cosa.'),
-      xpHaz('hoja', 'Solo ves los comienzos. Subraya el párrafo al que irías para saber **cuánto cuesta** mantener un huerto.', { modo: 'toca', meta: [2], paras: [['Los huertos de azotea empezaron como un pasatiempo.'], ['Hoy alimentan comedores enteros.'], ['Sostenerlos, eso sí, exige dinero y tiempo.'], ['Por eso algunos edificios reparten las tareas.']], pista: 'Ese comienzo anuncia otra cosa. Busca el que habla de lo que hace falta para mantenerlos.' }, 'Un buen comienzo anuncia lo que sigue: allá se vuelve a buscar el dato.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Antes de leer «Cinco mitos sobre el café», de una revista de salud, **tacha** las dos preguntas que el texto seguramente **no** va a responder.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['¿Qué creencias falsas hay sobre el café?'], ['¿Qué sintió la autora la primera vez que lo probó?'], ['¿Le hace daño al corazón?'], ['¿Cuál es la mejor cafetería de la ciudad?']], pista: 'Alguna de las tachadas sí cabe en un texto que corrige creencias sobre la salud. Busca las que pedirían otra clase de texto.' }, 'Los bordes dicen qué esperar del texto y también qué no.')],
-  ], 'Antes de leer: los bordes para apostar el tema y el propósito, y una vista rápida para saber dónde está cada cosa.');
-}
-;
-//#archivo js/explora-pu-el-2.js
-// Preuniversitario · pu-el-2 «Idea central y mapa del texto» (Explora). Textos cortos propios.
-xpLec('pu-el-2', [
-  ['Una idea por párrafo',
-    xpMira('hoja', 'Empecemos por la idea: cada párrafo tiene **una idea** que reúne lo demás.', { paras: [['En el patio del colegio, el piso llega a cincuenta grados al mediodía.', 'Los niños se quedan en los pasillos y las canchas están vacías.', 'Un patio sin árboles es un patio que no se puede usar.']] }, [
-      ['Tres oraciones. ¿Cuál dice lo que dice todo el párrafo?', {}],
-      ['La primera es un dato: cuánto calienta el piso.', { luz: [0], sello: { 0: 'dato' } }],
-      ['La segunda es una consecuencia: las canchas vacías.', { luz: [1], sello: { 1: 'consecuencia' } }],
-      ['La última las reúne: sin árboles, el patio no sirve. Esa es la idea.', { luz: [2], sello: { 2: 'idea' } }],
-      ['La idea puede estar al final, al principio o en la mitad: no hay puesto fijo.', { luz: [2] }],
-      ['Quedarse en un detalle es poco; decir que no debería haber patios es de más.', {}],
-    ], 'La idea reúne lo que dicen las demás: ni un detalle suelto ni más de lo que dice el párrafo.'),
-    xpHaz('hoja', 'Subraya la oración que **reúne** a las demás.', { modo: 'toca', meta: [1], paras: [['La nueva línea de buses ahorra veinte minutos por viaje.', 'Pero llegar más rápido no sirve si nadie puede subirse.', 'A las seis de la mañana pasan llenos y la fila da la vuelta a la manzana.', 'Muchos terminan yéndose a pie.']], pista: 'Esa aporta un dato o un caso. Busca la que los demás datos, juntos, hacen ver.' }, 'Los datos y los casos apoyan; la idea es lo que todos juntos hacen ver.')],
-  ['El mapa del texto',
-    xpMira('hoja', 'Segunda idea: una nota al margen por párrafo arma **el mapa** del texto.', { paras: [['Las abejas polinizan buena parte de lo que comemos.'], ['Sin embargo, su número cae cada año.'], ['Además, cada vez hay menos flores silvestres.'], ['Por eso conviene dejar franjas de flores junto a los cultivos.']] }, [
-      ['Cuatro párrafos de los que solo vemos el comienzo.', {}],
-      ['El primero dice por qué importan las abejas.', { luz: [0], nota: { 0: 'dice por qué importa' } }],
-      ['«Sin embargo» opone: aquí aparece el problema.', { luz: [1], nota: { 1: 'plantea el problema' } }],
-      ['«Además» suma otra cosa en la misma dirección.', { luz: [2], nota: { 2: 'suma otro problema' } }],
-      ['«Por eso» saca una consecuencia: la propuesta.', { luz: [3], nota: { 3: 'propone algo' } }],
-      ['Las palabras que retoman, como «su número», van después de lo que retoman.', { luz: [1] }],
-      ['Lo que se defiende es la tesis; lo que otros discuten, una objeción; rematar es cerrar con la tesis.', {}],
-    ], '«Sin embargo» opone, «además» suma, «por eso» concluye: el comienzo dice qué hace el párrafo.'),
-    xpHaz('hoja', 'Pon al margen qué **hace** cada párrafo.', { modo: 'margen', rotulos: ['propone algo', 'responde a quien no está de acuerdo', 'da una razón', 'dice lo que defiende'], meta: [3, 2, 1, 0],
-      paras: [['El recreo del colegio debería durar más.'], ['La razón es sencilla: moverse ayuda a concentrarse.'], ['Algunos dicen que se pierde clase; pero una clase sin atención también se pierde.'], ['Por eso conviene probar un mes con diez minutos más.']], pista: 'Algún rótulo no va ahí. Mira cómo empieza cada párrafo: ¿afirma, explica, contesta o propone?' }, 'El mapa dice qué hace cada párrafo, no de qué habla.')],
-  ['Lo que sostiene y lo que adorna',
-    xpMira('hoja', 'Tercera idea: un resumen se queda con lo que **sostiene** la idea central y suelta lo demás.', { letras: ['A', 'B', 'C', 'D', 'E'], paras: [['Leer en voz alta mejora la lectura.'], ['Obliga a ir despacio y a no saltarse palabras.'], ['La maestra usaba un libro de tapas verdes.'], ['Al oírse, uno nota lo que no entendió.'], ['Eran las cuatro de la tarde.']] }, [
-      ['La primera es la idea central: leer en voz alta mejora la lectura.', { luz: [0], nota: { 0: 'idea central' } }],
-      ['Ir despacio la sostiene: es una razón.', { luz: [1], nota: { 1: 'apoyo' } }],
-      ['Oírse también la sostiene: otra razón.', { luz: [3], nota: { 3: 'apoyo' } }],
-      ['El color del libro y la hora son ciertos, pero si se quitan, nada se cae.', { luz: [2, 4] }],
-      ['Se tachan. Lo que queda es el resumen.', { tacha: [2, 4] }],
-      ['Y un buen título dice lo mismo en pocas palabras: «Leer en voz alta sirve».', { luz: [0] }],
-    ], 'La prueba: quita la oración. Si la idea central pierde apoyo, era importante; si no, era adorno.'),
-    xpHaz('hoja', 'Idea central: «Al mercado se puede ir en bicicleta». **Tacha** las dos oraciones que no la sostienen.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 2], paras: [['Hay una ciclorruta que llega hasta la puerta.'], ['El mercado se fundó hace ochenta años.'], ['Los domingos venden flores.'], ['Adentro hay dónde dejar la bicicleta con llave.']], pista: 'Alguna de las tachadas sí sostiene la idea. Quita cada una y mira si sigue siendo fácil llegar en bicicleta.' }, 'Lo cierto no siempre es importante: importa lo que sostiene.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Subraya la oración que dice la **idea central** de todo el texto.', { modo: 'toca', meta: [4], paras: [['El museo abre hasta tarde los jueves.', 'Ese día entran más estudiantes que en toda la semana.'], ['Además, la mitad llega sin que nadie se lo haya pedido.', 'Una guía cuenta que algunos vuelven con sus abuelos.'], ['Cuando el horario se acomoda a la gente, la gente va al museo.']], pista: 'Esa vale para una parte. Busca la que explica por igual los dos primeros párrafos.' }, 'La idea central del texto reúne las ideas de sus párrafos.')],
-], 'Una idea por párrafo, una nota al margen que diga qué hace, y para el resumen solo lo que sostiene.');

@@ -22,7 +22,7 @@
 //   op-corre-lugares    { n, por }  v { k }          op-columna-producto { a, b, metas }
 //   op-pareja-facil     XG.cuenta { nums }           op-tiro-total      { tiros: [{ q, f, c }] }
 // Dividir
-//   op-reparte-platos   { total, n, cosa }  v { q }  op-llena-cajas     { total, caja, cosa }  v { c }
+//   op-reparte-platos   { total, n, cosa }  v { q }  op-llena-cajas     { total, caja, cosa, grupo?: ['paquete', 'paquetes'] }  v { c }   con grupo, el total es lo que hace falta
 //   op-arma-igualdad    { total, d, metas }          op-residuos-valen  { d, nums }
 //   op-numero-escondido { d, c, r, max }  v { n }    op-division-larga  { D, d, metas }
 //   op-que-sobra        XG.renglones                 op-saltos-resto    { tiros: [{ q, D, d }] }
@@ -282,7 +282,7 @@
   const PX = [32, 112, 212, 308];
   rotula('op-saltos-completar', {
     slots: () => [{ x: 72, y: 38, w: 54, h: 38 }, { x: 162, y: 38, w: 54, h: 38 }, { x: 260, y: 38, w: 54, h: 38 }, { x: 214, y: 168, w: 70, h: 40 }],
-    alto: () => 196, texto: p => `$${mt(p.pts[3])} - ${mt(p.pts[0])} = ${p.metas[3]}$`,
+    alto: () => 196, texto: p => `$${mt(p.pts[3])} - ${mt(p.pts[0])} = ${p.metas[3].replace(/ /g, '\\,')}$`,
     fondo(K, p, f) {
       let h = K.l(16, 102, 324, 102, 'lm');
       for (let i = 0; i < 3; i++) h += `<path class="xl la" d="M${PX[i]} 96 Q${(PX[i] + PX[i + 1]) / 2} 52 ${PX[i + 1]} 96"/>`;
@@ -430,12 +430,12 @@
   });
 
   figura('op-llena-cajas', {
-    ini: () => ({ c: 0 }), manijas: () => [{ k: 'c', min: 0, max: 10, paso: 1, et: 'cajas llenas' }],
+    ini: () => ({ c: 0 }), manijas: p => [{ k: 'c', min: 0, max: 10, paso: 1, et: p.grupo ? `${p.grupo[1]} completos` : 'cajas llenas' }],
     ok: (v, p) => v.c === Math.floor(p.total / p.caja), sol: p => ({ c: Math.floor(p.total / p.caja) }),
-    texto: p => `$${p.total} = ${p.caja} \\times ${Math.floor(p.total / p.caja)} + ${p.total % p.caja}$`, alto: () => 236, ms: 1200, pie: 'Elige cuántas cajas se llenan.',
+    texto: p => `$${p.total} = ${p.caja} \\times ${Math.floor(p.total / p.caja)} + ${p.total % p.caja}$`, alto: () => 236, ms: 1200, pie: 'Elige cuántos grupos salen completos.',
     dib(v, K, p, f) {
       const c = R(v.c), resto = p.total - p.caja * c, bien = c === Math.floor(p.total / p.caja), cols = Math.ceil(p.caja / 2);
-      let h = K.t(170, 16, `${p.total} ${p.cosa}, cajas de ${p.caja}`, 'ta');
+      let h = K.t(170, 16, p.grupo ? `hacen falta ${p.total} ${p.cosa}, ${p.grupo[1]} de ${p.caja}` : `${p.total} ${p.cosa}, cajas de ${p.caja}`, 'ta');
       for (let i = 0; i < c; i++) {
         const x = 14 + (i % 5) * 64, y = 28 + Math.floor(i / 5) * 46;
         h += K.r(x, y, 56, 38, 'fc', 6);
@@ -443,13 +443,13 @@
       }
       if (f > 0) {
         if (resto >= 0) { for (let j = 0; j < Math.min(resto, 60); j++) h += K.f(f, K.c(20 + (j % 30) * 10.3, 128 + Math.floor(j / 30) * 12, 4.2, 'fF')); h += K.f(f, K.t(170, 166, `sueltos: ${resto}`, `s ${bien ? 'to' : 'tf'}`)); }
-        else h += K.f(f, K.t(170, 146, `faltan ${-resto} para llenarlas`, 's tf'));
+        else h += K.f(f, K.t(170, 146, p.grupo ? `sobrarían ${-resto}` : `faltan ${-resto} para llenarlas`, 's tf'));
       }
       return h;
     },
-    lee: v => `$${v.c}$ cajas`,
-    aviso: (v, p) => (p.caja * v.c > p.total ? `${v.c} cajas piden ${p.caja * v.c} y solo hay ${p.total}.` : `Quedan ${p.total - p.caja * v.c} sueltos: con ellos se llena por lo menos otra caja.`),
-    bien: (v, p) => `Se llenan ${v.c} cajas y quedan ${p.total % p.caja} sueltos, menos de ${p.caja}.`,
+    lee: (v, p) => `$${v.c}$ ${p.grupo ? p.grupo[1] : 'cajas'}`,
+    aviso: (v, p) => (p.grupo ? (p.caja * v.c > p.total ? `${v.c} ${p.grupo[1]} traen ${p.caja * v.c}: el último no se usa completo.` : `Quedan ${p.total - p.caja * v.c} ${p.cosa} por conseguir: con ellos se completa por lo menos otro ${p.grupo[0]}.`) : p.caja * v.c > p.total ? `${v.c} cajas piden ${p.caja * v.c} y solo hay ${p.total}.` : `Quedan ${p.total - p.caja * v.c} sueltos: con ellos se llena por lo menos otra caja.`),
+    bien: (v, p) => p.grupo ? `Se usan ${v.c} ${p.grupo[1]} completos y faltan ${p.total % p.caja} ${p.cosa}, menos de ${p.caja}.` : `Se llenan ${v.c} cajas y quedan ${p.total % p.caja} sueltos, menos de ${p.caja}.`,
   });
 
   rotula('op-arma-igualdad', {

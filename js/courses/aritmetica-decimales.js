@@ -172,3 +172,25 @@ ARI_MUNDOS.push((() => {
 
   return mundo('ari-decimales', [l1, l2, l3, l4], items);
 })());
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): una idea, un paso, números pequeños.
+ARI.calienta('ari-decimales-1', [
+  ARI.x('de-cuadrado-cien', 'El cuadrado grande vale **1**. Pinta **0.2**.', { n: 20 },
+    'Cada columna es una décima. $0.2$ son 2 columnas completas, que tienen 20 cuadritos: $0.2 = 0.20$.', 'La primera cifra después del punto cuenta columnas completas, no cuadritos.'),
+  ARI.x('de-compara-decimales', 'Toca **todos** los números **mayores** que **0.5**.', { ref: '0.5', op: 'mayor', nums: ['0.6', '0.4', '0.9', '0.45'] },
+    '0.6 y 0.9 tienen más de 5 décimas. 0.4 tiene 4, y 0.45 también tiene solo 4 décimas, aunque se escriba con más cifras.', 'Mira primero la cifra que va justo después del punto.')]);
+ARI.calienta('ari-decimales-2', [
+  ARI.x('de-alinea-puntos', 'Corre el número de abajo hasta que la suma **2.5 + 1.25** quede bien puesta.', { a: '2.5', b: '1.25', op: '+' },
+    'Punto debajo de punto: $2.50 + 1.25 = 3.75$. La casilla vacía vale cero.', 'No mires la última cifra de cada número: mira dónde está el punto.'),
+  ARI.x('de-jarra-falta', 'La jarra tiene **0.5 L** y debe llegar a **1.2 L**. ¿Cuánto falta echar?', { hay: 50, meta: 120, max: 200, paso: 10 },
+    'De $0.5$ a $1$ hay $0.5$ y de $1$ a $1.2$ hay $0.2$: faltan $0.7$ litros.', 'Sube primero hasta el litro completo y después hasta la raya.')]);
+ARI.calienta('ari-decimales-3', [
+  ARI.x('corre-coma', 'Un lápiz pesa **4.5** gramos. Corre el punto para hallar cuánto pesan **10** lápices iguales.', { n: '4.5', por: 10 },
+    'Por 10, el punto corre un lugar a la derecha: $4.5 \\times 10 = 45$ gramos.', 'Diez lápices pesan más que uno: el punto corre hacia el lado que hace crecer el número.'),
+  ARI.x('de-cuantas-caben', 'Hay **2 m** de cuerda y cada nudo gasta **0.5 m**. ¿Cuántos nudos salen justos?', { total: 200, pieza: 50, u: 'm', que: 'nudos', max: 8 },
+    'En un metro salen 2 nudos, y en 2 metros, 4: $2 \\div 0.5 = 20 \\div 5 = 4$.', '0.5 es medio metro. Piensa cuántos medios metros hay en un metro.')]);
+ARI.calienta('ari-decimales-4', [
+  ARI.x('de-amplifica-cien', 'Lleva $\\tfrac{1}{4}$ a una fracción con **100** abajo para leerla como decimal.', { n: 1, d: 4, den: 100, max: 30 },
+    '$4 \\times 25 = 100$, así que $\\tfrac{1}{4} = \\tfrac{25}{100} = 0.25$.', 'Piensa en monedas o en un cuadrado de cien cuadritos: ¿cuántos hay en cada una de sus cuatro partes iguales?'),
+  ARI.x('de-exponente-diez', 'Un colegio tiene **3 000** libros. Escribe ese número como **3** por una potencia de 10.', { n: '3000', m: '3', e: 3, lo: -6, hi: 6 },
+    '$3\\,000 = 3 \\times 1\\,000 = 3 \\times 10^{3}$: el punto corre tres lugares a la derecha.', 'Cuenta cuántas veces hay que multiplicar por 10 para que el número crezca hasta el de los libros.')]);

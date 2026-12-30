@@ -204,3 +204,30 @@ ARI_MUNDOS.push((() => {
       'Empieza por lo último y haz lo contrario de cada paso.')],
   ]);
 })());
+
+// Calentamiento del gimnasio: dos ejercicios amables por lección (spec 2026-12-28-gimnasio-aritmetica).
+ARI.calienta('ari-problemas-1', [
+  ARI.x('pb-nivela', 'Hay tres pilas de **3, 5 y 4** libros. Mueve la línea hasta la altura en que las tres quedarían **iguales**.', { h: [3, 5, 4], cosa: 'libros' },
+    'Son $3 + 5 + 4 = 12$ libros y $12 \\div 3 = 4$ en cada pila.', 'Imagina que la pila alta le pasa un libro a la más baja.'),
+  ARI.x('pb-suma-total', 'Cinco amigos hicieron una vaca y pusieron en promedio **10 mil** pesos cada uno. ¿Cuánto reunieron entre todos?', { n: 5, prom: 10, max: 80, paso: 5, quien: 'amigos' },
+    'Es como si cada uno hubiera puesto lo mismo: $5 \\cdot 10 = 50$ mil pesos.', 'Haz de cuenta que todos pusieron justo el promedio.'),
+]);
+ARI.calienta('ari-problemas-2', [
+  ARI.x('pb-bolsa-partes', 'Reparte **60 mil** pesos en la razón **1 : 2 : 3**. ¿Cuánto vale **una parte**?', { total: 60, partes: [1, 2, 3], nombres: ['Eva', 'Tomás', 'Inés'], max: 30, paso: 5 },
+    '$1 + 2 + 3 = 6$ partes y $60 \\div 6 = 10$ mil cada una.', 'Cuenta cuántas partes hay entre las tres personas.'),
+  ARI.x('pb-total-desde-parte', 'Un premio se repartió en la razón **2 : 3**. A Leo, que tenía **dos** partes, le tocaron **20 mil** pesos. ¿De cuánto era el premio?', { r: [2, 3], quien: 'Leo', parte: 20, max: 80, paso: 5 },
+    'Cada parte vale $20 \\div 2 = 10$ mil y son $2 + 3 = 5$ partes: $5 \\cdot 10 = 50$ mil.', 'Parte en dos lo de Leo para saber cuánto vale una sola parte.'),
+]);
+ARI.calienta('ari-problemas-3', [
+  ARI.x('pb-escalera-interes', 'Un préstamo de **200 mil** pesos cobra el **5 % mensual**. Pon la altura del escalón de **un mes**.', { C: 200, r: 5, meses: 3 },
+    'El 5 % de 200 mil es $200 \\cdot 0.05 = 10$ mil pesos, lo mismo cada mes.', 'Son 5 por cada 100, y aquí hay dos veces cien.'),
+  ARI.x('pb-cuantos-meses', 'Un ahorro de **1 000 000** gana el **1 %** cada mes. ¿En cuántos meses habrá ganado **50 mil** pesos?', { C: 1000, r: 1, meta: 50, max: 12 },
+    'Cada mes gana $1\\,000 \\cdot 0.01 = 10$ mil y $50 \\div 10 = 5$ meses.', 'Halla primero cuánto gana en un solo mes.'),
+]);
+ARI.calienta('ari-problemas-4', [
+  ARI.x('pb-barras-veces', 'Leo y Sara tienen **30** láminas entre los dos. Sara tiene el **doble** que Leo. ¿Cuántas tiene Leo?', { veces: 2, total: 30, a: 'Leo', b: 'Sara', max: 40 },
+    'Son $1 + 2 = 3$ bloques iguales y $30 \\div 3 = 10$ láminas para Leo.', 'Dibuja un bloque para Leo y dos iguales para Sara.'),
+  ARI.x('pb-hacia-atras', 'Pensé un número, lo **dupliqué** y le **sumé 5**. Me dio **25**. Arma el camino de vuelta.', { pasos: ['× 2', '+ 5'], fin: '25', metas: ['− 5', '20', '÷ 2', '10'], fichas: ['− 5', '20', '÷ 2', '10', '+ 5', '× 2', '30'],
+    mira: ['Lo último que hice fue sumar 5: eso se deshace primero.', 'A 25 quítale lo que se le sumó.', 'Duplicar se deshace partiendo en dos.', 'Parte en dos lo que quedó.'], trampas: { '0:+ 5': 'Hacia atrás, lo que se sumó se quita.', '2:× 2': 'Duplicar otra vez no lo deshace: hay que partir en dos.', '1:30': 'Volviste a sumar 5: había que quitarlo.' }, ok: '10 · 2 = 20 y 20 + 5 = 25.' },
+    'Desde el final: $25 - 5 = 20$ y $20 \\div 2 = 10$. Comprobación: $10 \\cdot 2 + 5 = 25$.', 'Empieza por lo último que pasó y haz lo contrario.'),
+]);

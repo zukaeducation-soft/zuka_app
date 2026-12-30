@@ -157,3 +157,24 @@ ARI_MUNDOS.push((() => {
       '$(-9)^2 = 81$; $-2^4 = -16$; $(-1)^5 = -1$; y $-(-3)^3 = -(-27) = 27$.', 'Mira qué queda pegado al exponente y cuenta los signos menos.')],
   ]);
 })());
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios amables por lección.
+ARI.calienta('ari-signos-1', [
+  ARI.x('sg-altura', 'El suelo es el **0**. Un nido está **4 m** por encima, una raíz **2 m** por debajo y un topo **5 m** por debajo. Pon cada uno en su altura.',
+    { cero: 'suelo', cosas: [{ n: 'nido', el: 'El nido', v: 4 }, { n: 'raíz', el: 'La raíz', v: -2 }, { n: 'topo', el: 'El topo', v: -5 }] },
+    'El nido está sobre el suelo: $4$. La raíz y el topo están bajo el suelo: $-2$ y $-5$.', 'Lo que está bajo el suelo va del lado de los negativos. Cuenta las marcas desde el 0.'),
+  ARI.x('sg-gemelos', 'Pon los **dos** números que están a **3** pasos del 0.', { d: 3, min: -6, max: 6 },
+    'A 3 pasos del 0 están $-3$, a la izquierda, y $3$, a la derecha. Los dos tienen valor absoluto 3.', 'Desde el 0 se puede caminar hacia dos lados: cuenta los mismos pasos en cada uno.'),
+]);
+ARI.calienta('ari-signos-2', [
+  ARI.x('termometro-cambio', 'Hace **2 °C** y la temperatura **baja 5 °C**. ¿En cuánto queda?', { desde: 2, cambios: [-5], min: -6, max: 6 },
+    'Dos grados la llevan al 0 y los otros tres, bajo cero: $2 - 5 = -3$ °C.', 'Baja primero hasta el 0 y mira cuántos grados faltan por bajar.'),
+  ARI.x('sg-neutros', 'Pon **4 fichas** en total, unas de **+1** y otras de **−1**, que juntas valgan **−2**.', { r: -2, n: 4 },
+    'Con una ficha de $+1$ y tres de $-1$ se cancela una pareja y sobran dos negativas: $1 + (-3) = -2$.', 'Pon primero las negativas que deben sobrar. Las otras fichas forman parejas que se cancelan.'),
+]);
+ARI.calienta('ari-signos-3', [
+  ARI.x('sg-pelicula', 'Un caracol de juguete rueda hacia la **izquierda** a **2 metros** por segundo y ahora pasa por el metro 0. ¿En qué metro estaba **hace 3 segundos**?', { vel: -2, t: -3, min: -9, max: 9 },
+    'Si va hacia la izquierda, antes estaba a la derecha: $(-2) \\cdot (-3) = 6$, en el metro 6.', 'Imagina la película al revés: ¿por qué lado venía? Después cuenta los metros de cada segundo.'),
+  ARI.x('sg-reparte', 'Calcula **−6 ÷ 2**: cuántas veces hay que repetir el salto **2** para caer en −6.', { d: 2, n: -6, L: 12 },
+    '$2 \\cdot (-3) = -6$, así que $-6 \\div 2 = -3$. Los signos son distintos y el cociente es negativo.', 'Halla primero el tamaño, sin signos. Luego mira de qué lado del cero está la meta.'),
+]);

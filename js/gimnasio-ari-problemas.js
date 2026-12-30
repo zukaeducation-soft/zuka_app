@@ -1,64 +1,94 @@
-// Gimnasio de Aritmética · mundo «Problemas del Día a Día» (spec 2026-12-03-aritmetica-revision): dos retos de Fuerza y dos
-// de Élite que cruzan lecciones. Datos propios, distintos de los de las lecciones, la evaluación y la explicación.
+// Gimnasio de Aritmética · mundo «Problemas del Día a Día» (spec 2026-12-28-gimnasio-aritmetica): dos retos de Fuerza, donde el
+// entrenador guía, y dos de Élite, que cruzan descuentos, porcentajes, razones y medidas y terminan en una decisión.
 {
-  const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-a-${id}`, after, level, title, strategy, problem, answer, wrap,
-    steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
+  ariReto({ id: 'problemas-1', level: 2, after: ['ari-problemas-1', 'ari-problemas-2', 'ari-problemas-4'], title: 'La decoración de la fiesta', strategy: 'Del promedio al total y del total al vuelto',
+    problem: 'Laura, Iván y Caro pusieron en promedio 12 mil pesos cada uno para decorar una fiesta. Laura puso 6 mil, Iván 12 mil y Caro lo demás. Compraron 2 bolsas de globos de 6 mil y 4 rollos de serpentina de 3 mil. El vuelto se reparte según lo que puso cada uno. ¿Cuánto recibe cada persona?',
+    steps: [
+      { t: 'Todo lo que pusieron', coach: 'Empieza por el total: sin él no se sabe cuánto puso Caro ni cuánto sobró. El promedio dice cómo sería si los tres hubieran puesto lo mismo.', game: 'pb-suma-total',
+        q: 'Tres personas pusieron en promedio **12 mil** pesos. ¿Cuánto reunieron **entre todas**?', p: { n: 3, prom: 12, max: 60, paso: 3, quien: 'personas' },
+        explain: 'El total no cambia si todos ponen lo mismo: $3 \\cdot 12 = 36$ mil pesos.',
+        hints: ['Haz de cuenta que las tres pusieron justo el promedio.', 'Al repartir el total entre tres debe salir otra vez el promedio: busca el número que lo cumple.'], note: '3 · 12 = 36' },
+      { t: 'Caro y el vuelto', coach: 'Ese total se mira de dos maneras: quién lo puso y en qué se gastó. En las dos, lo que falta sale quitando lo que ya conoces.', game: 'pb-tiro-pasos',
+        q: 'Reunieron **36 mil** pesos. Estira cada barra hasta **lo que falta**: primero lo que puso Caro y después lo que va quedando al comprar.', p: { tiros: [
+          { q: 'De los **36 mil**, Laura puso **6 mil** e Iván **12 mil**. ¿Cuántos miles puso **Caro**?', tipo: 'vueltas', et: 'reunieron', pago: 36, items: [[1, 6], [1, 12]] },
+          { q: 'Con los **36 mil** pagan **2** bolsas de globos de **6 mil**. ¿Cuántos miles les quedan?', tipo: 'vueltas', et: 'tienen', pago: 36, items: [[2, 6]] },
+          { q: 'De los 24 mil que quedan, pagan **4** rollos de serpentina de **3 mil**. ¿Cuántos miles **sobran**?', tipo: 'vueltas', et: 'quedan', pago: 24, items: [[4, 3]] }] },
+        explain: 'Caro puso $36 - 6 - 12 = 18$ mil. Los globos cuestan $2 \\cdot 6 = 12$ mil y las serpentinas $4 \\cdot 3 = 12$ mil: sobran $36 - 24 = 12$ mil.',
+        hints: ['Junta primero los pedazos de la barra que ya conoces; el que tiene la pregunta completa el total.', 'Para comprobar, suma tu respuesta con lo que ya estaba: debe volver a salir toda la plata.'], note: '36 − 24 = 12' },
+      { t: 'A cada uno lo suyo', coach: 'Pon los tres aportes en fila y busca su razón más sencilla. El vuelto se parte con esa misma razón, no en pedazos iguales.', game: 'pb-vaca-vuelto',
+        q: 'Laura puso 6 mil, Iván 12 mil y Caro los otros 18 mil. Reparte los **12 mil** del vuelto **según lo que puso cada uno**.', p: { aportes: [6, 12, 18], nombres: ['Laura', 'Iván', 'Caro'], sobra: 12 },
+        explain: 'Los aportes $6$, $12$ y $18$ están en razón $1 : 2 : 3$: son $6$ partes de $12 \\div 6 = 2$ mil. Reciben $2$, $4$ y $6$ mil.',
+        hints: ['Compara los aportes: Iván puso el doble que Laura, y Caro el triple. En el vuelto debe pasar lo mismo.', 'Cuenta las partes de los tres juntos y mira cuánto vale una sola parte del vuelto.'], note: 'partes 1, 2 y 3: Laura 2, Iván 4 y Caro 6' },
+    ],
+    answer: 'Laura recibe 2 mil, Iván 4 mil y Caro 6 mil: juntos, los 12 mil del vuelto.', wrap: 'El promedio guarda el total, y la razón de los aportes dice cómo repartir lo que sobra.' });
 
-  reto('problemas-1', ['ari-problemas-1', 'ari-problemas-2'], 2, 'La cosecha del sábado', 'Nivelar y repartir por horas',
-    'En una finca cafetera, cuatro recolectores juntan canastos y después tres de ellos cobran por las horas que trabajaron.', [
-      ['El nivel parejo', 'Pasa canastos de las torres altas a las bajas hasta que todas queden iguales.', 'pb-nivela',
-        'Los recolectores llenaron **5, 9, 4 y 6** canastos. Sube o baja la línea hasta el nivel en que todas las torres quedan **iguales**.', { h: [5, 9, 4, 6], cosa: 'canastos' },
-        '$5 + 9 + 4 + 6 = 24$ y $24 \\div 4 = 6$: ese nivel parejo es el promedio.',
-        ['Lo que les sobra a las torres altas debe llenar justo lo que les falta a las bajas.', 'Suma todos los canastos y repártelos en cuatro torres iguales.'], 'promedio = 24 ÷ 4 = 6'],
-      ['El pago por horas', 'Cada hora vale lo mismo: primero el valor de una hora.', 'pb-horas-cosecha',
-        'Tres de ellos trabajaron **4, 5 y 6** horas y el patrón paga **300 000** según las horas. Arrastra cuánto vale una hora y el pago de cada uno.', {
-          horas: [4, 5, 6], nombres: ['Lucía', 'Germán', 'Dora'], total: '300 000', metas: ['20 000', '80 000', '100 000', '120 000'], fichas: ['20 000', '80 000', '100 000', '120 000', '15 000', '60 000', '150 000'],
-          mira: ['Reparte el pago entre todas las horas trabajadas: 4 + 5 + 6.', 'Lucía trabajó 4 horas: multiplica por lo que vale una hora.', 'Germán trabajó 5 horas: multiplica por lo que vale una hora.', 'Dora trabajó 6 horas: multiplica por lo que vale una hora.'],
-          trampas: { '0:15 000': '15 son las horas, no la plata de una hora.', '1:100 000': 'Ese sería un reparto por igual: Lucía trabajó menos horas.', '3:100 000': 'Ese sería un reparto por igual: Dora trabajó más horas.' }, ok: 'Quien trabajó más horas cobra más: 80 000, 100 000 y 120 000.' },
-        'Son $4 + 5 + 6 = 15$ horas: $300\\,000 \\div 15 = 20\\,000$ por hora. Lucía $80\\,000$, Germán $100\\,000$ y Dora $120\\,000$.',
-        ['Primero averigua cuánto se paga por una sola hora.', 'Divide el pago entre el total de horas y multiplica por las horas de cada uno.'], '300 000 ÷ 15 = 20 000 por hora']],
-    'En promedio, 6 canastos por recolector; los pagos son 80 000, 100 000 y 120 000.', 'El promedio nivela lo que hay; el reparto por horas da más a quien trabajó más.');
+  ariReto({ id: 'problemas-2', level: 2, after: ['ari-problemas-2', 'ari-problemas-3', 'ari-problemas-4'], title: 'Las jarras de cerámica', strategy: 'Primero la deuda, después la ganancia',
+    problem: 'Nora pide prestados 300 mil pesos al 4 % mensual, con interés simple, y compra 4 cajas de 12 jarras a 75 mil la caja. En 3 meses vende todas las jarras a 9 mil cada una y paga el préstamo con sus intereses. La ganancia se reparte según las horas de trabajo: Nora 8 horas y Samuel 4. ¿Cuánto recibe cada quien?',
+    steps: [
+      { t: 'Lo que cuesta el préstamo', coach: 'Mira primero un solo mes: con interés simple todos los escalones miden lo mismo, y ese escalón sirve para los tres meses.', game: 'pb-escalera-interes',
+        q: 'La deuda es de **300 mil** pesos al **4 % mensual**. Pon la altura del escalón de **un mes**.', p: { C: 300, r: 4, meses: 3 },
+        explain: 'El $4\\,\\%$ de $300$ mil es $300 \\cdot 0.04 = 12$ mil cada mes. En $3$ meses son $36$ mil de intereses.',
+        hints: ['El 4 % quiere decir 4 por cada 100. ¿Cuántas veces cabe cien en la deuda?', 'Si por cien mil se pagan 4 mil, junta lo de cada una de las centenas de mil.'], note: '300 · 0.04 = 12' },
+      { t: 'La ganancia', coach: 'Sigue el dinero en orden: cuántas jarras hay, cuánto entra por ellas, cuánto se va al préstamo (lo prestado y sus intereses) y cuánto queda.', game: 'pb-plan-tienda',
+        q: 'El préstamo cobró 12 mil en cada uno de los **3 meses**. Completa el plan hasta **lo que queda**.', p: { cajas: 4, por: 12, costo: 75000, precio: 9000, et: ['Jarras que vende', 'Recibe por todas', 'Paga por el préstamo', 'Le queda'], metas: ['48', '432 000', '336 000', '96 000'], fichas: ['48', '432 000', '336 000', '96 000', '16', '312 000', '132 000', '36 000'],
+          mira: ['Cuenta las jarras de todas las cajas.', 'Multiplica las jarras por el precio de cada una.', 'Son los 300 mil prestados y tres meses de intereses.', 'Quítale a lo que entró lo que se pagó.'], trampas: { '0:16': 'Sumaste las cajas con las jarras: en cada caja hay 12.', '2:312 000': 'Contaste los intereses de un solo mes, y fueron tres.', '2:36 000': 'Esos son solo los intereses: también hay que devolver lo prestado.', '3:132 000': 'Falta quitar los intereses del préstamo.' }, ok: 'Las jarras costaron 300 000, lo mismo que pidió: 432 000 − 336 000 = 96 000.' },
+        explain: '$4 \\cdot 12 = 48$ jarras; $48 \\cdot 9\\,000 = 432\\,000$. Se pagan $300\\,000 + 3 \\cdot 12\\,000 = 336\\,000$ y quedan $96\\,000$ pesos.',
+        hints: ['Las cajas ya se pagaron con el préstamo: no las descuentes dos veces.', 'Al banco vuelven los 300 mil y, además, un escalón de intereses por cada mes.'], note: '432 000 − 336 000 = 96 000' },
+      { t: 'El reparto', coach: 'Las horas mandan en el reparto. Cuenta cuántas partes hay en total, las de Nora y la de Samuel, antes de dividir.', game: 'pb-bolsa-partes',
+        q: 'Las horas 8 : 4 equivalen a **2 : 1**. Reparte los **96 mil** pesos: ¿cuánto vale **una parte**?', p: { total: 96, partes: [2, 1], nombres: ['Nora', 'Samuel'], max: 60, paso: 4 },
+        explain: '$8 : 4 = 2 : 1$, son $3$ partes y $96 \\div 3 = 32$ mil. Nora recibe $64$ mil y Samuel $32$ mil.',
+        hints: ['No son dos partes por ser dos personas: cuenta las de Nora y la de Samuel.', 'Cuando sepas cuánto vale una, revisa que todas juntas vacíen la bolsa sin que sobre nada.'], note: '96 ÷ 3 = 32' },
+    ],
+    answer: 'La ganancia es de 96 mil pesos: Nora recibe 64 mil y Samuel 32 mil.', wrap: 'Lo que entra no es lo que se gana: antes de repartir hay que devolver lo prestado y pagar su interés.' });
 
-  reto('problemas-2', ['ari-problemas-2', 'ari-problemas-3'], 2, 'El negocio de las arepas', 'Del pedazo al total y el préstamo',
-    'Dos socias venden arepas, se reparten la ganancia y después piden un préstamo para comprar otra plancha.', [
-      ['La ganancia del mes', 'Si sabes cuánto valen las partes de una socia, sabes cuánto vale una parte.', 'pb-total-desde-parte',
-        'Rocío y Marta reparten la ganancia en la razón **2 : 3**. A Rocío le tocaron **40 000**. Mueve la perilla hasta el **total** repartido.', { r: [2, 3], quien: 'Rocío', parte: 40, max: 150, paso: 5 },
-        'Las 2 partes de Rocío son 40 000: una parte vale $20\\,000$. El total son $5$ partes: $5 \\cdot 20\\,000 = 100\\,000$.',
-        ['Las partes de Rocío te dicen cuánto vale una sola parte.', 'Divide 40 000 entre 2 y multiplica por todas las partes, 2 + 3.'], 'una parte = 20 000; total = 5 · 20 000'],
-      ['El préstamo de la plancha', 'Con interés simple, todos los meses se paga el mismo escalón.', 'pb-escalera-interes',
-        'Para la plancha piden **800 000** al **1 %** mensual de interés simple. Sube el primer escalón hasta el interés de **un mes**.', { C: 800, r: 1, meses: 6 },
-        'El 1 % es 1 de cada 100: $800\\,000 \\cdot 0.01 = 8\\,000$ cada mes; en 6 meses, $48\\,000$.',
-        ['Saca el 1 % de la deuda: parte 800 000 en 100 partes iguales.', 'Una de esas cien partes es el escalón de cada mes.'], '800 000 · 0.01 = 8 000 por mes']],
-    'Se repartieron 100 000, y el préstamo cuesta 8 000 cada mes.', 'Desde una parte se halla el total; el interés simple sube por escalones iguales.');
+  ariReto({ id: 'problemas-3', level: 3, after: ['ari-problemas-3', 'ari-problemas-4'], usa: ['alg-13', 'alg-13c'], title: 'El horno de la panadería', strategy: 'Sigue cada peso hasta el final',
+    problem: 'Un horno de 300 mil pesos pesa 14 kg. De contado tiene 20 % de descuento, pero en la panadería solo hay 120 mil: el resto se pediría prestado por 6 meses, al 30 % anual de interés simple. El almacén también lo vende a crédito: 60 mil de entrada y 6 cuotas de 38 mil. ¿Qué conviene? ¿Y seguiría conviniendo lo mismo si el descuento fuera solo del 10 %?',
+    steps: [
+      { t: 'El precio de contado', coach: 'Dos caminos para el mismo horno. ¿Cuánto se paga en la caja si es de contado? ¿Qué parte del precio queda después del descuento?', game: 'rz-etiqueta-desc',
+        q: 'El horno vale **300 mil** y de contado tiene **20 %** de descuento. Arrastra lo que se paga.', p: { P: 300, d: 20, max: 320, cosa: 'horno' },
+        explain: 'Se paga el $80\\,\\%$: $300 \\cdot 0.8 = 240$ mil pesos.',
+        hints: ['¿Cuánto vale el diez por ciento de ese precio?', 'El descuento es una parte del precio, no veinte mil pesos. Lo que se paga es todo lo que no se descontó.'], note: '300 · 0.8 = 240' },
+      { t: 'El interés del préstamo', coach: '¿Cuánta plata falta para pagar de contado? La tasa es de un año entero: ¿cuánto dura el préstamo?', game: 'pb-ano-en-meses',
+        q: 'En la panadería hay 120 mil de los 240 mil: se prestan los otros **120 mil** al **30 % anual**, por **6 meses**. ¿Cuánto interés se paga?', p: { C: 120, r: 30, meses: 6, max: 45, paso: 3 },
+        explain: 'El $30\\,\\%$ anual es $30 \\div 12 = 2.5\\,\\%$ al mes: $120 \\cdot 0.025 = 3$ mil. En $6$ meses, $18$ mil pesos.',
+        hints: ['¿Cobrarán lo mismo por medio año que por uno completo?', 'Reparte la tasa entre los doce meses del año, o halla el interés del año y toma solo el tiempo que dura.'], note: '6 · 3 = 18' },
+      { t: 'Frente a frente', coach: '¿Qué hay que sumar en cada camino para saber lo que sale del bolsillo hasta el final? Una cuota pequeña puede engañar.', game: 'convierte-unidades',
+        q: 'Escribe cuánto se paga **en total** por cada camino y cuánto se ahorra con el mejor (en miles de pesos).', p: { et: ['Contado con préstamo', 'A cuotas en el almacén', 'Se ahorra'], metas: ['258 mil', '288 mil', '30 mil'], fichas: ['258 mil', '288 mil', '30 mil', '276 mil', '228 mil', '138 mil', '48 mil'],
+          mira: ['Es el precio con descuento más el interés.', 'Es la entrada más las seis cuotas.', 'Compara los dos totales.'], trampas: { '0:276 mil': 'Contaste el interés de un año completo: el préstamo dura la mitad.', '0:138 mil': 'Eso es lo que se devuelve del préstamo: también se pusieron los 120 mil que había.', '1:228 mil': 'Esas son solo las cuotas: falta la entrada.', '2:48 mil': 'Comparaste sin el interés del préstamo.' }, ok: 'El contado cuesta 258 mil y las cuotas, 288 mil.' },
+        explain: 'Contado: $240 + 18 = 258$ mil. A cuotas: $60 + 6 \\cdot 38 = 288$ mil. La diferencia es $288 - 258 = 30$ mil.',
+        hints: ['¿Las seis cuotas son todo lo que recibe el almacén, o hubo algo antes?', 'En el primer camino solo hay dos cosas: el precio rebajado y lo que cobra el préstamo por esperar.'], note: '288 − 258 = 30' },
+      { t: '¿Y si algo cambia?', coach: 'Hoy conviene el contado. ¿Qué tan firme es esa decisión? Cambia un solo dato cada vez, rehaz los dos totales y juzga la respuesta.', game: 'pb-revisa-respuesta',
+        q: 'Cada tarjeta cambia **un solo dato** del problema. Toca las conclusiones que son **ciertas**.', p: { casos: [
+          { t: 'El préstamo dura 12 meses', r: 'cuesta 276 mil: aún conviene', bien: true, c: '240 + 36 = 276, menos que 288' },
+          { t: 'Las cuotas bajan a 33 mil', r: 'gana el almacén', bien: false, c: '60 + 6 · 33 = 258: quedan empatados' },
+          { t: 'No hay descuento y se prestan 180 mil', r: 'cuesta 327 mil: gana el almacén', bien: true, c: '300 + 27 = 327, más que 288' },
+          { t: 'El descuento es solo del 10 %', r: 'sigue ganando el contado', bien: false, c: '270 + 22.5 = 292.5, más que 288' }] },
+        explain: 'A $12$ meses el interés es $36$ mil: $276 < 288$. Sin descuento, $300 + 27 = 327 > 288$. Con $33$ mil de cuota los dos cuestan $258$. Con $10\\,\\%$ de descuento se prestan $150$ mil: $270 + 22.5 = 292.5 > 288$.',
+        hints: ['¿Qué total cambia en cada tarjeta y cuál se queda quieto?', 'Si baja el descuento, no solo sube el precio: también hay que pedir más plata, y eso cobra más interés.'], note: 'ciertas: préstamo de un año y sin descuento' },
+    ],
+    answer: 'Conviene el contado con préstamo: 258 mil contra 288 mil. Pero con un descuento del 10 % ya ganaría el almacén.', wrap: 'Dos ofertas se comparan por el total que se paga. Y una buena decisión sabe con qué cambio dejaría de serlo.' });
 
-  reto('problemas-3', ['ari-problemas-1', 'ari-problemas-4'], 3, 'Notas y ahorros', 'Pesar cada nota y dibujar con barras',
-    'Celia calcula su nota del período y después cuenta con su hermano cuánto ahorraron para un regalo.', [
-      ['La nota que pesa', 'Cada nota se multiplica por su peso en decimal antes de sumar.', 'pb-ponderado',
-        'Las tareas valen **20 %**, el quiz **30 %** y el examen final **50 %**. Celia sacó **5.0**, **3.0** y **4.0**. Arrastra lo que aporta cada nota y la nota del período.', {
-          items: [['tareas', 20, '5.0'], ['quiz', 30, '3.0'], ['examen final', 50, '4.0']], metas: ['1', '0.9', '2', '3.9'], fichas: ['1', '0.9', '2', '3.9', '4', '9', '0.09'],
-          mira: ['Multiplica la nota de las tareas por su peso en decimal: 20 % es 0.20.', 'El quiz pesa 30 %: multiplica su nota por 0.30.', 'El examen final pesa la mitad: multiplica su nota por 0.50.', 'Suma los tres aportes: esa es la nota del período.'],
-          trampas: { '3:4': 'Ese es el promedio simple de las tres notas: aquí cada una pesa distinto.', '1:9': 'Multiplicaste por 3 en vez de por 0.30: el porcentaje se pasa a decimal.', '1:0.09': 'Revisa el decimal: 3.0 por 0.30 da 0.9.' }, ok: 'La nota del período es 3.9: el quiz bajo pesa menos que el examen.' },
-        '$5.0 \\cdot 0.20 = 1$, $3.0 \\cdot 0.30 = 0.9$ y $4.0 \\cdot 0.50 = 2$. Juntos: $1 + 0.9 + 2 = 3.9$.',
-        ['El porcentaje dice cuánto pesa cada nota: pásalo a decimal.', 'Multiplica cada nota por su peso y suma los tres resultados.'], 'nota = 1 + 0.9 + 2 = 3.9'],
-      ['Los ahorros del regalo', 'Dibuja dos barras: la de Celia es la de Rubén más un pedazo.', 'pb-barras-mas',
-        'Rubén y Celia ahorraron **70 000** entre los dos; Celia tiene **20 000** más. Estira la barra de Rubén hasta lo que tiene, en miles.', { total: 70, mas: 20, a: 'Rubén', b: 'Celia', max: 70, paso: 5 },
-        'Sin los 20 000 de más quedan dos barras iguales: $70 - 20 = 50$ y $50 \\div 2 = 25$. Rubén tiene 25 000 y Celia 45 000.',
-        ['Quita primero lo que Celia tiene de más.', 'Lo que queda, 70 − 20, se reparte en dos barras iguales.'], '(70 − 20) ÷ 2 = 25']],
-    'Celia sacó 3.9 en el período; Rubén tiene 25 000 y Celia 45 000.', 'El ponderado multiplica por los pesos; las barras convierten «tanto más» en partes iguales.');
-
-  reto('problemas-4', ['ari-problemas-3', 'ari-problemas-4'], 3, 'Préstamo para la tienda', 'Tasa en meses y un plan por pasos',
-    'Don Álvaro pide un préstamo a nueve meses para surtir la tienda con gaseosas y quiere saber si la venta le deja ganancia.', [
-      ['El interés de nueve meses', 'La tasa es de un año: repártela en 12 meses.', 'pb-ano-en-meses',
-        'El préstamo es de **600 000** al **12 %** anual de interés simple y se paga en **9 meses**. Mueve la perilla hasta el interés de esos 9 meses.', { C: 600, r: 12, meses: 9, max: 90, paso: 3 },
-        'Al mes es $12 \\div 12 = 1\\,\\%$: $600\\,000 \\cdot 0.01 = 6\\,000$. En 9 meses, $9 \\cdot 6\\,000 = 54\\,000$.',
-        ['La tasa es de un año entero y el préstamo dura menos.', 'Halla el interés de un mes y multiplícalo por 9.'], '600 000 · 0.01 · 9 = 54 000'],
-      ['El plan de la venta', 'Antes de calcular, sigue el plan: cuántas, cuánto entra, cuánto costó y la diferencia.', 'pb-plan-tienda',
-        'Compra **5** cajas de **12** gaseosas a **18 000** la caja y vende cada gaseosa a **2 000**. Arrastra el resultado de cada paso.', {
-          cajas: 5, por: 12, costo: 18000, precio: 2000, et: ['gaseosas compradas', 'plata de la venta', 'costo de las cajas', 'ganancia'],
-          metas: ['60', '120 000', '90 000', '30 000'], fichas: ['60', '120 000', '90 000', '30 000', '17', '24 000', '210 000'],
-          mira: ['¿Cuántas gaseosas hay en 5 cajas de 12?', 'Cada gaseosa se vende a 2 000: multiplica por todas.', 'Cada caja costó 18 000: multiplica por las cajas.', 'La ganancia es lo que entra menos lo que costó.'],
-          trampas: { '0:17': '5 + 12 junta cajas y gaseosas: son 5 grupos de 12.', '1:24 000': 'Esa es la venta de una sola caja.', '3:210 000': 'Sumaste venta y costo: la ganancia es la diferencia.' }, ok: 'La venta deja 30 000: 120 000 menos 90 000.' },
-        'Gaseosas: $5 \\cdot 12 = 60$. Venta: $60 \\cdot 2\\,000 = 120\\,000$. Costo: $5 \\cdot 18\\,000 = 90\\,000$. Ganancia: $120\\,000 - 90\\,000 = 30\\,000$.',
-        ['La ganancia es lo que entra menos lo que se pagó.', 'Calcula por separado la venta de las 60 gaseosas y el costo de las 5 cajas.'], 'ganancia = 120 000 − 90 000']],
-    'El préstamo cuesta 54 000 en intereses y cada surtido de gaseosas deja 30 000.', 'Tasa y tiempo en la misma unidad; un plan por pasos evita sumar lo que se resta.');
+  ariReto({ id: 'problemas-4', level: 3, after: ['ari-problemas-1', 'ari-problemas-2', 'ari-problemas-4'], usa: ['ari-fracciones-4', 'alg-12', 'alg-13', 'ari-medidas-1'], title: 'La buseta de la vereda', strategy: 'Un límite que se va llenando',
+    problem: 'En una buseta pequeña van cuatro personas, contando a quien conduce, y pesan en promedio 60 kg. Sube una persona más y el promedio pasa a 64 kg. La buseta mide 5 m de largo y aguanta 500 kg, pero por seguridad solo se usa el 80 %. Lo que queda se llena con arroz, fríjol y panela en la razón 5 : 2 : 1. ¿Cuántos kilos se llevan de cada cosa? Y ya cargada, ¿se pasaría si cambian el arroz por 3 cajas de 17 kg?',
+    steps: [
+      { t: 'Quien acaba de subir', coach: 'El promedio subió cuatro kilos, pero no por una persona de 64. ¿Cuánto pesaba el grupo antes y cuánto pesa ahora?', game: 'pb-entra-sale',
+        q: 'Cuatro personas promedian **60 kg**. Sube otra y el promedio de las cinco es **64 kg**. ¿Cuánto pesa **quien subió**?', p: { n: 4, a: 60, b: 64, modo: 'entra', quien: 'quien sube', u: 'kg', max: 100 },
+        explain: 'Antes pesaban $4 \\cdot 60 = 240$ kg y ahora $5 \\cdot 64 = 320$ kg. Quien subió pesa $320 - 240 = 80$ kg.',
+        hints: ['¿Se pueden restar los promedios, o hay que volver a lo que pesan todos juntos?', 'Un promedio y la cantidad de personas esconden el peso del grupo. Hállalo antes y después de que alguien suba.'], note: '320 − 240 = 80' },
+      { t: 'El espacio para la carga', coach: '¿Hasta cuántos kilos se puede llenar sin peligro? ¿Cuántos ya van sentados? Uno de los datos de la buseta no hace falta.', game: 'op-que-sobra',
+        q: 'La buseta aguanta 500 kg y solo se usa el **80 %**. Completa los pesos hasta saber **cuánta carga cabe**.', p: { et: ['Límite seguro', 'Las cinco personas', 'Queda para la carga'], metas: ['400 kg', '320 kg', '80 kg'], fichas: ['400 kg', '320 kg', '80 kg', '420 kg', '304 kg', '180 kg', '100 kg'],
+          mira: ['Es una parte de lo que aguanta la buseta.', 'El promedio nuevo ya incluye a quien subió.', 'Al límite seguro réstale las personas.'], trampas: { '0:420 kg': 'Restaste 80 kilos: el 80 % es una parte de 500.', '0:100 kg': 'Ese es el margen que se deja libre.', '1:304 kg': 'Mezclaste los dos promedios: el de 64 ya cuenta a las cinco personas.', '2:180 kg': 'Restaste desde lo que aguanta la buseta, no desde el límite seguro.' }, ok: '400 − 320 = 80 kg para la carga.' },
+        explain: 'El límite es $500 \\cdot 0.8 = 400$ kg. Las personas pesan $5 \\cdot 64 = 320$ kg. Quedan $400 - 320 = 80$ kg.',
+        hints: ['¿Cuánto es cada diez por ciento de lo que aguanta la buseta?', 'El peso de las cinco personas ya apareció en el paso anterior. Compáralo con el límite seguro, no con el máximo.'], note: '400 − 320 = 80' },
+      { t: 'Los tres bultos', coach: '¿En cuántas partes iguales se corta la carga? ¿Dónde termina el arroz y dónde termina el fríjol?', game: 'fr-reparto',
+        q: 'Los **80 kg** de carga van en razón **5 : 2 : 1**. La primera cerca cierra el arroz y la segunda, el fríjol. Lo demás es panela.', p: { total: 80, f1: [5, 8], f2: [2, 8], paso: 5, na: 'arroz', nb: 'fríjol', nc: 'panela', u: 'kg' },
+        explain: 'Son $5 + 2 + 1 = 8$ partes de $80 \\div 8 = 10$ kg: arroz $50$, fríjol $20$ y panela $10$ kg. Las cercas van en $50$ y en $70$.',
+        hints: ['¿Cuánto pesa una sola de las partes?', 'La segunda cerca no se mide desde el comienzo: el fríjol empieza donde acaba el arroz.'], note: '5, 2 y 1 partes: arroz 50, fríjol 20 y panela 10' },
+      { t: 'La decisión', coach: 'La buseta quedó justo en el límite. ¿Qué cambio mete más peso del que saca? ¿Están todos escritos en la misma unidad?', game: 'md-pasa-de',
+        q: 'Arroz 50 kg, fríjol 20 kg, panela 10 kg y quien subió, 80 kg: va **justo** en 400 kg. Toca los cambios con los que **se pasa**.', p: { marca: '400 kg', casos: [{ t: 'fríjol por 0.02 t de sal', si: false, no: 'Son 20 kg por 20 kg: sigue justo en el límite.' }, { t: 'arroz por 52 000 g de sal', si: true, no: '' }, { t: 'panela por 9.5 kg de sal', si: false, no: 'Salen 10 kg y entran 9.5: queda más liviana.' }, { t: 'toda la carga por 0.09 t', si: true, no: '' }, { t: '6 personas de 66 kg, solas', si: false, no: 'Son 396 kg y no va nada más: no se pasa.' }, { t: 'arroz por 3 cajas de 17 kg', si: true, no: '' }],
+          falta: 'Falta alguno: pasa a kilogramos lo que entra y compáralo con lo que sale.', ok: 'En los tres entra más peso del que sale.' },
+        explain: '$52\\,000$ g son $52$ kg y $3 \\cdot 17 = 51$ kg: los dos pasan de los $50$ de arroz. $0.09$ t son $90$ kg, más que los $80$ de carga. El fríjol y $0.02$ t pesan lo mismo.',
+        hints: ['Como va justo en el límite, ¿qué tienes que comparar en cada cambio?', 'Una tonelada son mil kilogramos, y un kilogramo, mil gramos. Quedar justo en el límite no es pasarse.'], note: '52 > 50, 90 > 80 y 51 > 50' },
+    ],
+    answer: 'Lleva 50 kg de arroz, 20 de fríjol y 10 de panela. Sí se pasaría: las 3 cajas pesan 51 kg, uno más que el arroz.', wrap: 'Los promedios se vuelven pesos, el porcentaje pone el límite y la razón reparte lo que queda: cada idea entrega el dato de la siguiente.' });
 }

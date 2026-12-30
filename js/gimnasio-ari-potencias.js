@@ -1,0 +1,108 @@
+// Gimnasio de Aritmética · mundo potencias (spec 2026-12-28-gimnasio-aritmetica). Los números 3 y 4 fueron de retos viejos.
+// Fuerza: potencias-5 (las boletas con código) y potencias-6 (el sendero de la huerta). Élite: potencias-7 (la cascada de
+// seda) y potencias-8 (la vara en el cubo).
+{
+  // Fuerza · 4⁴ = (2²)⁴ = 2⁸ = 256 boletas; 32 = 2⁵ por hoja; 2⁵ · 2³ = 2⁸ → 8 hojas.
+  ariReto({ id: 'potencias-5', level: 2, after: ['alg-21a', 'alg-21b'], title: 'Boletas que no se repiten',
+    strategy: 'Pasar todo a la misma base y mirar solo los exponentes',
+    problem: 'Cada boleta de una feria lleva un código de **4 casillas**, y en cada casilla va uno de **4 dibujos**: sol, luna, pez o flor. Se imprime una boleta por cada código posible, sin repetir. Una hoja se dobla por la mitad varias veces, y al abrirla los dobleces marcan **32** boletas del mismo tamaño. ¿Cuántas hojas se necesitan?',
+    steps: [
+      { t: 'Cuenta los códigos', game: 'pt-paquetes', p: { b: 2, a: 2, c: 4, max: 12 },
+        coach: 'En cada casilla hay 4 opciones, y 4 es dos veces el factor 2. Son 4 casillas y las opciones se multiplican: 4 paquetes de dos factores.',
+        q: 'Los códigos son $4 \\cdot 4 \\cdot 4 \\cdot 4 = (2^2)^4$. Escríbelos como **una sola** potencia de 2.',
+        hints: ['Abre los paquetes: ¿cuántos factores 2 trae cada casilla?', 'Son 4 paquetes iguales. No sumes los dos exponentes: cuenta los factores de un paquete tantas veces como paquetes hay.'],
+        explain: '$(2^2)^4 = 2^{2 \\cdot 4} = 2^8$, que son $256$ códigos distintos y por lo tanto 256 boletas.', note: '(2²)⁴: exponente 2 · 4 = 8' },
+      { t: 'Cuenta los dobleces', game: 'pt-doblar', p: { capas: 32, max: 8, que: ['boleta', 'boletas'] },
+        coach: 'Cada doblez por la mitad duplica las partes. Si sabes cuántos dobleces dan 32, también tendrás las boletas de una hoja como potencia de 2.',
+        q: '¿Cuántos **dobleces** por la mitad marcan las **32** boletas de una hoja?',
+        hints: ['Con un doblez hay 2 partes; con otro, el doble. Sigue la lista.', 'Ve duplicando desde 1 hasta llegar a 32 y cuenta cuántas veces duplicaste.'],
+        explain: '$2, 4, 8, 16, 32$: se duplicó 5 veces, así que una hoja da $2^5 = 32$ boletas.', note: '32 = 2⁵: los dobleces son 5' },
+      { t: 'Completa las hojas', game: 'pt-tren', p: { b: 2, a: 5, m: 8, max: 9 },
+        coach: 'Las boletas de una hoja, por el número de hojas, tienen que dar todas las boletas. Con la misma base, los exponentes se suman.',
+        q: 'Una hoja da $2^5$ boletas y se necesitan $2^8$. Las hojas son $2^{\\square}$: ¿qué exponente completa $2^5 \\cdot 2^{\\square} = 2^8$? Después di cuántas **hojas** son.',
+        hints: ['El primer tren ya trae sus vagones: mira cuántos faltan para la meta.', 'Busca el número que sumado con 5 da 8. Al final conviértelo en hojas: es un exponente de 2.'],
+        explain: '$5 + 3 = 8$, así que faltan $2^3 = 8$ hojas. Comprueba: $8 \\cdot 32 = 256$ boletas.', note: '2⁵ · 2³ = 2⁸: el exponente que falta → 3' }],
+    answer: 'Se necesitan **8** hojas: $2^3$ hojas de $2^5$ boletas completan los $2^8 = 256$ códigos.',
+    wrap: 'Con todo en base 2, multiplicar se volvió sumar exponentes. Y cuidado con el final: el exponente 3 no son 3 hojas, sino 2 · 2 · 2.' });
+
+  // Fuerza · √144 = 12; √(81 + 144) = √225 = 15; √(2 · 225) = √450 = 15√2 ≈ 21.2 m.
+  ariReto({ id: 'potencias-6', level: 2, after: ['alg-22a', 'alg-22b'], title: 'El sendero de la huerta',
+    strategy: 'Juntar áreas, nunca lados, y simplificar al final',
+    problem: 'Una familia tiene dos huertas **cuadradas**: una mide **9 m** de lado y la otra tiene **144 m²** de área. Las cambia por una sola huerta, también cuadrada, con la **misma área** que las dos juntas. Van a trazar un sendero recto de una esquina a la opuesta. ¿Cuánto mide el sendero, en su forma más simple?',
+    steps: [
+      { t: 'El lado que falta', game: 'pt-lote', p: { area: 144, max: 20, u: 'm' },
+        coach: 'De una huerta conoces el lado y de la otra el área. Para tener lo mismo de las dos, busca el lado de la que mide 144 m².',
+        q: 'La segunda huerta es cuadrada y tiene **144 m²**. ¿Cuánto mide su **lado**?',
+        hints: ['Busca un número que multiplicado por sí mismo dé el área. No es la mitad del área.', 'Prueba con 10 por 10 y sube de uno en uno hasta llegar a 144.'],
+        explain: '$12 \\cdot 12 = 144$, así que $\\sqrt{144} = 12$ m. Las huertas miden 9 m y 12 m de lado.', note: '√144 = 12 m' },
+      { t: 'Una sola huerta', game: 'pt-junta-cuadrados', p: { a: 9, b: 12, max: 24 },
+        coach: 'Lo que se conserva es el área. Suma primero las dos áreas y solo después pregunta por el lado de la huerta nueva.',
+        q: 'Junta las dos huertas, de 9 m y de 12 m de lado, en una sola huerta **cuadrada**. ¿Cuánto mide su lado?',
+        hints: ['Si sumaras los lados saldría una huerta mucho más grande. Compara las áreas.', 'Las áreas son 81 y 144. Súmalas y busca el número que por sí mismo da ese total.'],
+        explain: '$\\sqrt{81 + 144} = \\sqrt{225} = 15$ m. No es $9 + 12$: la raíz no se reparte en una suma.', note: '√(81 + 144) = √225 = 15 m' },
+      { t: 'El sendero', game: 'pt-saca-parejas', p: { n: 450, max: 20 },
+        coach: 'El cuadrado levantado sobre la diagonal tiene el doble del área de la huerta: 450 m². El sendero es la raíz de ese número, y todavía se puede simplificar.',
+        q: 'El sendero mide $\\sqrt{450}$ m. Simplifica **al máximo**: mueve el número que **sale** de la raíz.',
+        hints: ['Mira los factores del 450 y busca los que vienen en pareja.', 'Hay dos parejas, una de treses y otra de cincos. De cada pareja sale un factor, y los que salen se multiplican.'],
+        explain: '$450 = 3^2 \\cdot 5^2 \\cdot 2$: salen un 3 y un 5, y $\\sqrt{450} = 15\\sqrt2 \\approx 21.2$ m. Es el lado de la huerta por la raíz de 2.', note: '√450 = √(225 · 2): el número que sale → 15' }],
+    answer: 'El sendero mide $15\\sqrt2$ metros, unos **21.2 m**.',
+    wrap: 'Las áreas se suman; los lados, no. Y la raíz simplificada cuenta algo que el 450 escondía: la diagonal es el lado, 15, por la raíz de 2.' });
+
+  // Élite · 1/64 s = 2⁻⁶ y 4 s = 2²: 2⁸ veces más; 4³ · 2ᵏ = 2⁸ → k = 2 (5 filtros, no caben en 4); 4⁻⁴ = 1/256 → 4 oscuros.
+  ariReto({ id: 'potencias-7', level: 3, after: ['alg-21a', 'alg-21b'], usa: ['ari-signos-2', 'ari-fracciones-4'], title: 'La cascada de seda',
+    strategy: 'Contar duplicaciones y armar el mismo exponente de varias formas',
+    problem: 'Una cámara toma bien la foto de una cascada en **1/64 de segundo**. Para que el agua parezca seda, la foto debe durar **4 segundos**: hay que dejar pasar menos luz, en la misma proporción. Nico tiene **3 filtros oscuros**, que dejan pasar 1/4 de la luz, y varios **claros**, que dejan pasar 1/2. En la lente caben a lo sumo **4** filtros; cada uno pesa 20 gramos. ¿Cuántos filtros oscuros tiene que pedir prestados?',
+    steps: [
+      { t: '¿Cuántas duplicaciones?', game: 'sg-salto-falta', p: { de: -6, a: 2, na: '1/64 s', nb: '4 s', min: -8, max: 4 },
+        coach: 'Los dos tiempos son potencias de 2: el exponente de 1/64 es negativo. ¿Cuántas veces hay que duplicar el tiempo para ir de uno al otro?',
+        q: '$\\tfrac{1}{64} = 2^{-6}$ y $4 = 2^2$. ¿Qué número se le **suma** al exponente para pasar de $\\tfrac{1}{64}$ de segundo a 4 segundos?',
+        hints: ['¿Hacia qué lado caminas y qué número tienes que cruzar en el camino?', 'Primero cuenta los pasos que llevan a 1 segundo, donde el exponente es 0, y después los que faltan.'],
+        explain: '$-6 + 8 = 2$: el tiempo se duplica 8 veces, o sea que dura $2^8 = 256$ veces más. Entonces debe pasar $\\tfrac{1}{256}$ de la luz.', note: '2⁻⁶ · 2ⁿ = 2²: n = 2 − (−6) = 8' },
+      { t: 'Con lo que tiene', game: 'pt-balanza', p: { b: 2, a: 3, m: 8, max: 9 },
+        coach: 'Tres filtros oscuros dividen la luz entre 4 tres veces. ¿Cuántas mitades son esas? ¿Cuántos filtros claros faltan para completar las 8 mitades?',
+        q: 'Nico pone sus **3** oscuros y completa con claros. Equilibra $4^3 \\cdot 2^{\\square} = 2^8$: ¿cuántos **claros** faltan?',
+        hints: ['¿Un filtro oscuro equivale a uno claro? Fíjate en que las bases son distintas.', 'Cambia cada 4 por dos factores 2. Cuando todo sea base 2, compara solo los exponentes.'],
+        explain: '$4^3 = (2^2)^3 = 2^6$ y $6 + 2 = 8$: faltan 2 claros. Serían $3 + 2 = 5$ filtros, y en la lente caben 4.', note: '4³ · 2ᵏ = 2⁸: k = 8 − 6 = 2' },
+      { t: 'Otras formas de lo mismo', game: 'pt-valen-igual',
+        p: { meta: '1/256', fichas: [{ t: '4⁻³ · 2⁻²', v: '1/256' }, { t: '4⁻² · 2⁻³', v: '1/128' }, { t: '4⁻⁴', v: '1/256' }, { t: '4⁻³ · 2⁻¹', v: '1/128' }, { t: '2⁻⁸', v: '1/256' }, { t: '4⁻¹ · 2⁻⁴', v: '1/64' }] },
+        coach: 'Ese montaje no cabe. ¿Qué otras mezclas dejan pasar la misma luz? ¿Qué se puede cambiar por qué sin alterar el total de mitades?',
+        q: 'Cada $4^{-1}$ es un filtro oscuro y cada $2^{-1}$, uno claro. Toca **todos** los montajes que dejan pasar $\\tfrac{1}{256}$ de la luz.',
+        hints: ['¿Cuántas mitades hace un oscuro? Escribe cada montaje como una sola potencia de 2.', 'Cada oscuro vale por dos claros. Cuenta las mitades de cada tarjeta: tienen que ser tantas como las duplicaciones del tiempo.'],
+        explain: '$4^{-3} \\cdot 2^{-2} = 2^{-6} \\cdot 2^{-2} = 2^{-8}$ y $4^{-4} = 2^{-8}$: los tres montajes dejan $\\tfrac{1}{256}$, pero usan 5, 4 y 8 filtros.', note: '4⁻³ · 2⁻², 4⁻⁴ y 2⁻⁸ dejan 1/256' },
+      { t: 'El que cabe', game: 'pt-escalera', p: { b: 4, hi: 1, lo: -5, meta: -4, pide: '1/256' },
+        coach: 'En la lente caben pocos filtros. ¿Cuál clase hace más en un solo puesto? Si la llenas con esos, ¿alcanza? ¿Cuántos le faltan a Nico?',
+        q: 'Cada escalón hacia abajo es un filtro **oscuro** más. Lleva el ascensor al escalón que deja $\\tfrac{1}{256}$ de la luz.',
+        hints: ['Sin filtros pasa toda la luz: ese es el escalón del 1. ¿Cuánto queda al bajar uno?', 'Desde el 1 ve dividiendo entre 4 y cuenta los escalones hasta 256 abajo. Después compara con los que Nico ya tiene.'],
+        explain: '$1, \\tfrac14, \\tfrac1{16}, \\tfrac1{64}, \\tfrac1{256}$: son 4 oscuros, $4^{-4} = \\tfrac{1}{256}$, y caben justos. Nico tiene 3: le falta 1.', note: '1/256 = 4⁻⁴: con solo oscuros caben justos' }],
+    answer: 'Tiene que pedir **1** filtro oscuro: con 4 oscuros pasa $4^{-4} = \\tfrac{1}{256}$ de la luz y caben en la lente.',
+    wrap: 'Un exponente negativo cuenta cuántas veces se divide. La misma potencia se puede armar de muchas formas, y el límite de la lente fue el que escogió. El peso de los filtros no cambiaba nada.' });
+
+  // Élite · ∛512 = 8; piso √128, entre 11 y 12 < 13; adentro √192 = 8√3 ≈ 13.9 > 13: la vara solo cabe atravesada.
+  ariReto({ id: 'potencias-8', level: 3, after: ['alg-22a', 'alg-22b'], usa: ['alg-11c', 'ari-decimales-1'], title: 'La vara que no cabía',
+    strategy: 'Del volumen a la arista y de la arista a las dos diagonales',
+    problem: 'Una vara recta de **13 dm** se va a guardar en una caja con forma de **cubo** de **512 dm³**, que pesa 9 kg vacía. Se puede acostar en el piso, de esquina a esquina, o atravesarla por dentro, desde una esquina de abajo hasta la esquina opuesta de arriba. En un cubo, el cuadrado levantado sobre la diagonal del piso tiene el área de **2 caras**, y el levantado sobre la diagonal que cruza por dentro, el de **3 caras**. ¿Cabe la vara? ¿Cómo?',
+    steps: [
+      { t: 'La arista de la caja', game: 'pt-cubo-raiz', p: { n: 512, max: 10 },
+        coach: 'De la caja solo conoces el volumen. ¿Qué número, usado como largo, ancho y alto, lo completa? ¿Sirve dividir entre 3?',
+        q: 'La caja se llena con **512** cubitos de 1 dm de arista. ¿Cuántos van por **arista**?',
+        hints: ['¿Cuántas veces se usa la misma medida para llegar al volumen? Con 10 se llega a mil.', 'Baja desde 10: usa cada número tres veces como factor y detente cuando dé 512. Es un número par.'],
+        explain: '$8 \\cdot 8 \\cdot 8 = 512$, así que $\\sqrt[3]{512} = 8$ dm. Cada cara mide $8 \\cdot 8 = 64$ dm².', note: '∛512 = 8 dm' },
+      { t: '¿Acostada en el piso?', game: 'pt-acota', p: { n: 128, hi: 13 },
+        coach: 'El cuadrado sobre la diagonal del piso vale 2 caras. ¿Qué área es esa? ¿Necesitas la diagonal exacta para saber si la vara de 13 dm cabe acostada?',
+        q: 'La diagonal del piso mide $\\sqrt{128}$ dm. Arrastra el tramo donde cae: entre qué dos **enteros** seguidos.',
+        hints: ['¿10 por 10 llega a 128? Desde ahí, ¿cuánto te falta subir?', 'Busca dos cuadrados seguidos que dejen el 128 en medio. Después compara el borde de arriba con la vara.'],
+        explain: '$11^2 = 121 < 128 < 144 = 12^2$: la diagonal del piso no llega a 12 dm. La vara de 13 dm no cabe acostada.', note: '2 · 64 = 128; √128 está entre 11 y 12' },
+      { t: 'La que cruza por dentro', game: 'pt-ladrillos', p: { r: 3, n: 192, max: 10 },
+        coach: 'Por dentro el cuadrado vale 3 caras. ¿Qué raíz sale? ¿Cuántas veces cabe en ella la raíz de 3? Fíjate si reconoces el número de afuera.',
+        q: 'La diagonal que cruza la caja mide $\\sqrt{192}$ dm. ¿Cuántos ladrillos de $\\sqrt3$ en fila miden lo mismo?',
+        hints: ['¿Basta con dividir 192 entre 3? Recuerda que el número de afuera entra a la raíz al cuadrado.', 'Escribe 192 como un cuadrado perfecto por 3. Ese cuadrado ya lo viste: es el área de una cara.'],
+        explain: '$192 = 64 \\cdot 3$, y $\\sqrt{64 \\cdot 3} = 8\\sqrt3$. La diagonal de adentro es la arista por la raíz de 3.', note: '√192 = √(64 · 3): los ladrillos son 8' },
+      { t: 'Decide en la regla', game: 'cuelga-decimales',
+        p: { min: 110, max: 140, den: 10, rotulos: [110, 120, 130, 140], pie: 'De una marca a la siguiente hay 0.1 dm.', fichas: [{ t: '8\\sqrt3', v: 139 }, { t: '\\text{vara}', v: 130 }, { t: '8\\sqrt2', v: 113 }] },
+        coach: '¿Cómo compruebas las dos respuestas de un vistazo? Pon en la misma regla la diagonal del piso, la de adentro y la vara. ¿Quién queda en el medio?',
+        q: 'Con $\\sqrt2 \\approx 1.414$ y $\\sqrt3 \\approx 1.732,$ cuelga en la regla, a la **décima**, la diagonal del piso $8\\sqrt2$, la de adentro $8\\sqrt3$ y la **vara** de 13 dm.',
+        hints: ['¿Cuánto da 8 por cada raíz? Haz la multiplicación completa y redondea solo al final.', '8 por 1.414 se hace como 8 más 8 por 0.414. Haz lo mismo con 1.732 y mira la segunda cifra después del punto para redondear.'],
+        explain: '$8 \\cdot 1.414 \\approx 11.3$ y $8 \\cdot 1.732 \\approx 13.9$. Como $11.3 < 13 < 13.9$, la vara no cabe en el piso, pero sí atravesada.', note: '11.3 < 13 < 13.9: cabe atravesada' }],
+    answer: 'Sí cabe, pero solo **atravesada por dentro**: la diagonal del piso mide unos 11.3 dm y la que cruza la caja, unos 13.9 dm.',
+    wrap: 'Una sola raíz cúbica abrió todo el problema: la arista, por la raíz de 2, da la diagonal del piso y, por la raíz de 3, la de adentro. El peso de la caja no decía nada sobre lo que cabe en ella.' });
+}

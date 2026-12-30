@@ -1,51 +1,85 @@
-// Gimnasio del mundo ari-divisibilidad de Aritmética (spec 2026-12-01-aritmetica-mundos): dos retos de Fuerza y dos de Élite
-// que cruzan lecciones, con las escenas del mundo y datos propios.
+// Gimnasio de Aritmética · mundo «Divisibilidad y Primos» (spec 2026-12-28-gimnasio-aritmetica): dos retos de Fuerza y dos de
+// Élite. El calentamiento va al final de js/courses/aritmetica-divisibilidad.js.
 {
-  const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-a-${id}`, after, level, title, strategy, problem, answer, wrap,
-    steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
+  ariReto({ id: 'dv-1', level: 2, after: ['ari-divisibilidad-1', 'ari-divisibilidad-2', 'ari-divisibilidad-3'], title: 'La etiqueta borrosa', strategy: 'Recuperar el número y mirar de qué está hecho',
+    problem: 'Una caja de estampillas antiguas trae la etiqueta borrosa: 2_4. Una nota dice que todas llenaban exactas las páginas de un álbum, de a 9 por página. Ese álbum se perdió. En la papelería hay álbumes con páginas de 12, 13, 15, 18, 26 y 27 estampillas. ¿Cuáles se llenarían sin dejar espacios vacíos?',
+    steps: [
+      { t: 'La cifra que se borró', coach: 'Empieza por la nota: páginas de 9 completas quiere decir que el total es múltiplo de 9. Eso se sabe mirando la suma de las cifras.', game: 'dv-cifra-hueco',
+        q: 'La etiqueta dice **2_4** y el total se reparte exacto en páginas de **9**. Mueve la cifra que falta.', p: { a: '2', b: '4', por: 9 },
+        explain: 'Las cifras que se leen suman $2 + 4 = 6$. Faltan 3 para llegar a 9, así que hay 234 estampillas.',
+        hints: ['Suma las dos cifras que sí se leen y mira cuánto falta para llegar a un múltiplo de 9.', 'La suma de las tres cifras debe ser 9 o 18. Con una sola cifra, solo a uno de esos dos se puede llegar.'], note: '2 + 4 + 3 = 9 → hay 234' },
+      { t: 'De qué está hecho', coach: 'Ya sabes cuántas hay. Antes de probar álbum por álbum, desarma el total en primos: con esas piezas se arman todos sus divisores.', game: 'arbol-primos',
+        q: 'Descompón el **234** dividiendo siempre entre el primo **más pequeño** que se pueda: a la izquierda el primo y a la derecha lo que queda.',
+        p: { n: '234', metas: ['2', '117', '3', '39', '3', '13'], fichas: ['2', '117', '3', '39', '3', '13', '9', '26', '7'],
+          mira: ['Mira la última cifra de 234: es par.', 'Calcula la mitad de 234.', 'Lo que queda es impar: suma sus cifras y prueba con el primo que sigue.', 'Divide lo que quedaba entre el primo que pusiste.', 'Suma otra vez las cifras de lo que queda.', 'Divide por última vez: debe quedar un primo.'],
+          trampas: { '0:9': 'El 9 divide a 234, pero no es primo.', '0:3': 'El 3 divide, pero hay un primo más pequeño que también.', '0:13': 'El 13 divide, pero hay primos más pequeños que también.', '2:9': 'El 9 no es primo: se abre en dos treses.', '3:13': 'Eso es dividir entre 9 de una vez: aquí va un primo por paso.' }, ok: '234 = 2 · 3 · 3 · 13.' },
+        explain: '$234 = 2 \\cdot 117$, $117 = 3 \\cdot 39$ y $39 = 3 \\cdot 13$. Entonces $234 = 2 \\cdot 3 \\cdot 3 \\cdot 13$.',
+        hints: ['Empieza por el primo más pequeño: ¿el número es par? Luego revisa el que sigue con la suma de las cifras.', 'Un mismo primo puede salir más de una vez. Sigue hasta que lo que quede ya no se pueda partir.'], note: '234 = 2 · 3 · 3 · 13' },
+      { t: 'Los álbumes que sirven', coach: 'Un tamaño de página sirve si se arma solo con las piezas del total, sin usar ninguna más veces de las que hay.', game: 'dv-quien-divide',
+        q: 'Estas son las piezas primas del **234**. Toca **todos** los tamaños de página que se llenan sin dejar espacios.', p: { bloques: [2, 3, 3, 13], nums: [12, 13, 15, 18, 26, 27], ok: 'Cada uno se arma con las piezas del 234.' },
+        explain: 'Sirven 13, $18 = 2 \\cdot 3 \\cdot 3$ y $26 = 2 \\cdot 13$. El 12 pide dos doses, el 15 pide un cinco y el 27, tres treses.',
+        hints: ['Desarma en primos cada tamaño de página y compáralo con las piezas de arriba.', 'Que el número tenga un 3 no basta: cuenta cuántos treses y cuántos doses pide cada tamaño.'], note: 'sirven 13, 18 y 26' }],
+    answer: 'Hay 234 estampillas y se llenarían los álbumes de 13, de 18 y de 26 por página.', wrap: 'La factorización es la lista de piezas del número: un divisor es cualquier producto que se arma con ellas.' });
 
-  reto('divisibilidad-1', ['ari-divisibilidad-1', 'ari-divisibilidad-2'], 2, 'El candado doble', 'Un criterio a la vez', 'Un candado tiene la clave 4_6, que es divisible entre 9. El segundo candado se abre con el primer número, desde esa clave en adelante, que sea divisible entre 4 y entre 5.', [
-    ['La cifra que falta', 'Empieza por el criterio del 9: lo que decide es la suma de las cifras.', 'dv-cifra-hueco',
-      'Completa la clave **4_6** para que sea divisible entre **9**.', { a: '4', b: '6', por: 9 }, 'Las cifras visibles suman 10 y faltan 8 para llegar a un múltiplo de 9: la clave es 486.',
-      ['Suma las dos cifras que se ven y mira cuánto falta para un múltiplo de 9.', 'El primer múltiplo de 9 que pasa de 10 te dice cuánto debe aportar el hueco.'], '4 + 8 + 6 = 18'],
-    ['El segundo candado', 'Ahora dos condiciones a la vez: primero filtra con la más exigente.', 'dv-odometro',
-      'Avanza desde **486** hasta el primer número divisible entre **4** y entre **5**.', { n: 486, por: [4, 5], max: 20 }, 'Para cumplir ambas debe ser múltiplo de 20; desde 486 el primero está 14 pasos más adelante.',
-      ['Para el 5 debe terminar en 0 o en 5; para el 4 mira las dos últimas cifras.', 'Prueba los finales en 0 que vienen después de la clave y revisa cuál sirve para el 4.'], '486 + 14 = 500']],
-    'La primera clave es 486 y la segunda es 500.', 'Cada criterio mira algo distinto: la suma, el final o las dos últimas cifras.');
+  ariReto({ id: 'dv-2', level: 2, after: ['ari-divisibilidad-1', 'ari-divisibilidad-4', 'ari-divisibilidad-5'], title: 'El taller de pintura', strategy: 'Primero repartir, después esperar la coincidencia',
+    problem: 'Un centro cultural que abre todos los días recibió 18 pinceles y 24 frascos de pintura. Con todo el material arma la mayor cantidad de bolsas iguales, una por equipo. Los equipos usan el taller por turnos, uno cada día. El jurado de la exposición visita el taller cada 9 días y hoy, día 0, encontró al equipo 1. La exposición abre el día 50. ¿Cuál es el primer día después de la apertura en que el jurado vuelve a encontrar a ese equipo?',
+    steps: [
+      { t: 'Cuántos equipos', coach: 'Hay una bolsa por equipo: comienza por las bolsas. Reparte los dos materiales a la vez, sin que sobre nada y en la mayor cantidad posible.', game: 'dv-bolsas',
+        q: 'Arma la **mayor** cantidad de bolsas iguales con **18 pinceles** y **24 frascos**, sin que sobre nada.', p: { a: 18, b: 24, max: 12, na: 'pinceles', nb: 'frascos' },
+        explain: 'El máximo común divisor de 18 y 24 es 6: salen 6 bolsas, cada una con 3 pinceles y 4 frascos. Son 6 equipos.',
+        hints: ['El número de bolsas tiene que dividir exacto a los pinceles y también a los frascos.', 'Haz la lista de divisores de 18 y de 24. Quédate con el más grande que esté en las dos.'], note: 'MCD(18, 24) = 6' },
+      { t: 'La primera coincidencia', coach: 'Con ese número de equipos, el turno del equipo 1 se repite cada tantos días como equipos hay. Ahora busca el primer día que sirve a los dos ritmos.', game: 'dv-calendario',
+        q: 'El **equipo 1** tiene turno cada **6 días** y el jurado llega cada **9**. Marca el **primer** día en que se vuelven a encontrar.', p: { a: 6, b: 9, max: 30, na: 'equipo 1', nb: 'visita' },
+        explain: 'Los turnos caen en 6, 12, 18… y las visitas en 9, 18… El primer día común es el 18: el mínimo común múltiplo de 6 y 9.',
+        hints: ['Recorre los días de visita, que son menos, y mira en cuál de ellos también hay turno.', 'El día debe ser múltiplo de 6 y de 9 a la vez. No hace falta multiplicar los dos números.'], note: 'MCM(6, 9) = 18' },
+      { t: 'Después de la apertura', coach: 'Desde hoy los encuentros se repiten siempre con la misma espera. Avanza de encuentro en encuentro hasta pasar el día de la apertura.', game: 'dv-primer-multiplo',
+        q: 'Cada salto de la rana es la espera entre dos encuentros: **18 días**. El muro es la apertura, el día **50**. ¿Cuántos saltos da para caer en el **primer** encuentro después?', p: { a: 18, muro: 50, max: 5 },
+        explain: 'Con 2 saltos llega al día 36, antes de la apertura. Con 3 saltos cae en $18 \\cdot 3 = 54$: el primer encuentro después del día 50.',
+        hints: ['Escribe los días de encuentro uno tras otro y detente en el primero que deje atrás la apertura.', 'Suma la misma espera una y otra vez desde el día 0. El que buscas pasa del muro por muy poco.'], note: '18 · 3 = 54' }],
+    answer: 'Son 6 equipos, se encuentran cada 18 días y el primer encuentro después de la apertura es el día 54.', wrap: 'Repartir lo más posible pide el MCD; esperar a que dos ritmos coincidan pide el MCM, y desde ahí todo se repite con esa misma espera.' });
 
-  reto('divisibilidad-2', ['ari-divisibilidad-3', 'ari-divisibilidad-4'], 2, 'Las cintas de la fiesta', 'Primos y después reparto', 'Dos rollos de cinta miden 110 cm y 154 cm. Se quieren trozos iguales, lo más largos posible, sin que sobre nada. ¿Cuántos trozos salen?', [
-    ['Los ladrillos de cada rollo', 'Abre las dos medidas en primos y empareja los que se repiten.', 'dv-venn-primos',
-      '$110 = 2 \\cdot 5 \\cdot 11$ y $154 = 2 \\cdot 7 \\cdot 11$. Reparte los primos y escribe el MCD.', { na: 110, nb: 154, izq: ['5'], med: ['2', '11'], der: ['7'], mcd: '22', fichas: ['5', '2', '11', '7', '22', '13', '2'] },
-      'Se emparejan el 2 y el 11: su producto es 22, el máximo común divisor.',
-      ['En el centro van únicamente los primos que aparecen en las dos multiplicaciones.', 'Cuando tengas el centro, multiplica esos primos entre sí.'], '2 · 11 = 22'],
-    ['Cortar', 'Con el largo listo, cuenta cuántas veces cabe en cada rollo.', 'dv-reparte-trozos',
-      'Corta los rollos de **110** y **154 cm** en trozos del largo máximo. Completa.', { a: 110, b: 154, s: 22, et: ['cada trozo', 'de 110', 'de 154', 'en total'], ops: ['', '+', '='], metas: ['22', '5', '7', '12'], fichas: ['22', '5', '7', '12', '11', '2', '14'],
-        mira: ['El largo es el máximo común divisor que acabas de hallar.', 'Divide 110 entre el largo del trozo.', 'Divide 154 entre el largo del trozo.', 'Junta los trozos de los dos rollos.'], ok: 'Cada rollo queda cortado exacto.' },
-      'Del primero salen 5 trozos y del segundo 7: son 12 en total.',
-      ['Divide cada medida entre el largo del trozo.', 'Al final reúne lo que salió de los dos rollos.'], '5 + 7 = 12']],
-    'Salen 12 trozos de 22 cm.', 'Para repartir al máximo: primos comunes, MCD y luego una división por cada cantidad.');
+  ariReto({ id: 'dv-3', level: 3, after: ['ari-divisibilidad-1', 'ari-divisibilidad-2', 'ari-divisibilidad-3'], usa: ['ari-operar-4'], title: 'Las baldosas que sobraron', strategy: 'Descartar, buscar el total y comprobar los riesgos',
+    problem: 'De una obra sobraron 89 baldosas, de 30 cm de lado. Con todas se quiere armar un piso rectangular de varias filas, y se comprarán las menos posibles. Para el dibujo, el total debe partirse por igual en 3 colores y también en 4 secciones. En el patio caben filas de entre 7 y 10 baldosas. Si se rompen algunas, podrían quedar 79, 81, 83, 87, 91 o 93. ¿Cuántas se compran, cómo queda el piso y con cuáles de esos totales no se arma **ningún** rectángulo de varias filas?',
+    steps: [
+      { t: '¿Sirven las que hay?', coach: '¿Se puede armar un rectángulo de varias filas con cualquier cantidad? ¿Hasta dónde vale la pena buscar antes de estar seguro de que no se puede?', game: 'dv-hasta-raiz',
+        q: 'Para saber si **89** baldosas forman un rectángulo de varias filas se prueban primos como divisores. Mueve hasta el **último primo** que hace falta probar.', p: { n: 89, primos: [2, 3, 5, 7, 11, 13] },
+        explain: '$7 \\cdot 7 = 49$ no pasa de 89, pero $11 \\cdot 11 = 121$ sí. Ni 2, ni 3, ni 5, ni 7 dividen a 89: es primo y solo forma una fila.',
+        hints: ['Si un número tiene dos factores, ¿pueden ser los dos muy grandes?', 'Compara 89 con cada primo multiplicado por él mismo: cuando el resultado se pasa, ya no hace falta seguir.'], note: '11 · 11 pasa de 89 → se prueba hasta el 7' },
+      { t: 'El nuevo total', coach: 'El total de ahora no sirve. ¿Qué debe tener un número para partirse por igual de las dos maneras que pide el dibujo? ¿Cuál es el más cercano?', game: 'dv-numero-secreto',
+        q: 'Mueve hasta el **menor** total desde **90** que se parte por igual en **3** colores y también en **4** secciones.', p: { min: 90, max: 107, conds: [['multiplo', 3], ['multiplo', 4]] },
+        explain: 'Debe ser múltiplo de 3 y de 4. Las cifras de 96 suman 15 y $96 = 4 \\cdot 24$: es el primero después de 89. Se compran $96 - 89 = 7$ baldosas.',
+        hints: ['¿Qué mirarías primero: la suma de las cifras o las dos últimas? ¿Cuál de las dos pistas deja menos candidatos?', 'Los múltiplos de 4 que siguen a 89 van de cuatro en cuatro. Revisa en cada uno la suma de las cifras.'], note: '89 + 7 = 96' },
+      { t: 'La forma del piso', coach: '¿Todas las maneras de acomodar ese total caben en el patio? ¿Qué se necesita para que la última fila no quede coja?', game: 'dv-rectangulos',
+        q: 'Con las **96 baldosas**, mueve cuántas van en cada fila para que no sobre ninguna y la fila tenga **entre 7 y 10**.', p: { n: 96, lo: 7, hi: 10, max: 14 },
+        explain: 'Entre 7 y 10, el único divisor de 96 es 8: quedan $96 \\div 8 = 12$ filas de 8 baldosas.',
+        hints: ['¿Cuáles de los tamaños permitidos caben un número exacto de veces en el total?', 'Son pocos candidatos. Descarta los que dejan residuo; el 7, el 9 y el 10 se revisan rápido.'], note: '96 = 12 filas de 8' },
+      { t: 'Los totales peligrosos', coach: 'Si se rompen algunas, el total baja. ¿Qué clase de número vuelve a dejar una sola fila, como al principio? ¿Parecer difícil de dividir es suficiente?', game: 'toca-primos',
+        q: 'Se rompieron algunas de las 96. Toca **todos** los totales con los que ya **no** se puede armar ningún rectángulo de varias filas.', p: { nums: [79, 81, 83, 87, 91, 93], ok: 'Son primos: solo se acomodan en una fila.' },
+        explain: 'El 79 y el 83 son primos. Los otros sí tienen salida: $81 = 9 \\cdot 9$, $87 = 3 \\cdot 29$, $91 = 7 \\cdot 13$ y $93 = 3 \\cdot 31$.',
+        hints: ['¿Hasta qué primo hay que probar con números menores que cien? Lo descubriste en el primer paso.', 'Suma las cifras para revisar el 3, y no te confíes: hay uno que solo se descubre al probar con el 7.'], note: 'sin rectángulo → 79 y 83' }],
+    answer: 'Se compran 7 baldosas para completar 96: 12 filas de 8. Si quedaran 79 u 83, no habría rectángulo de varias filas.', wrap: 'Un primo solo se acomoda en una fila. Para saber si lo es, basta probar primos hasta que su cuadrado se pase del número.' });
 
-  reto('divisibilidad-3', ['ari-divisibilidad-4', 'ari-divisibilidad-5'], 3, 'La feria del colegio', 'Partir y luego juntar', 'En la feria se arman bolsas iguales con 48 dulces y 60 galletas, las más posibles. Además, un juego tiene una rueda de 15 dientes que mueve otra de 20, y se gana cuando las dos marcas vuelven a su sitio.', [
-    ['Las bolsas', 'Repartir en la mayor cantidad de grupos iguales: busca el divisor común más grande.', 'dv-bolsas',
-      'Arma la **mayor** cantidad de bolsas iguales con **48 dulces** y **60 galletas**.', { a: 48, b: 60, max: 15, na: 'dulces', nb: 'galletas' }, 'El máximo común divisor de 48 y 60 es 12: cada bolsa lleva 4 dulces y 5 galletas.',
-      ['El número de bolsas debe dividir exacto las dos cantidades.', 'Prueba desde los números grandes hacia abajo hasta que no sobre nada.'], 'MCD(48, 60) = 12'],
-    ['La rueda', 'Ahora no se parte nada: se espera un encuentro.', 'dv-engranajes',
-      'Rueda pequeña de **15** dientes y grande de **20**. ¿Cuántas vueltas de la pequeña juntan las marcas por primera vez?', { a: 15, b: 20, max: 10 }, 'El primer múltiplo común de 15 y 20 es 60, así que la pequeña da 4 vueltas y la grande, 3.',
-      ['Los dientes que pasan deben ser múltiplo de las dos medidas.', 'Recorre los múltiplos de la rueda grande y mira cuál sirve a la pequeña.'], '15 · 4 = 60'],
-    ['La comprobación', 'Revisa tu encuentro con la relación entre MCD y MCM.', 'dv-balanza-mcm',
-      'El MCD de **15** y **20** es **5**. Equilibra la balanza con su MCM.', { a: 15, b: 20, g: 5, paso: 5, max: 100 }, '$15 \\cdot 20 = 300$ y $300 \\div 5 = 60$: coincide con los dientes que pasaron.',
-      ['El producto de los dos números pesa lo mismo que el MCD por el MCM.', 'Calcula el plato izquierdo y divídelo entre el MCD.'], '15 · 20 ÷ 5 = 60']],
-    '12 bolsas, y las marcas se juntan tras 4 vueltas de la rueda pequeña.', 'Primero decide si la pregunta parte o junta: de ahí sale si es MCD o MCM.');
-
-  reto('divisibilidad-4', ['ari-divisibilidad-1', 'ari-divisibilidad-3', 'ari-divisibilidad-5'], 3, 'Las filas del coro', 'De las pistas al número', 'Un coro tiene entre 60 y 100 voces. En filas de 6 sobran 5, y en filas de 8 también sobran 5. ¿Cómo se puede formar en filas completas?', [
-    ['Los encuentros', 'Quita por un momento las 5 voces que sobran: lo que queda cabe exacto en ambas filas.', 'dv-multiplos-comunes',
-      'Toca los **múltiplos comunes** de **6** y **8**.', { a: 6, b: 8, nums: [32, 48, 54, 60, 72, 80, 84, 96], ok: 'Van de 24 en 24.' }, 'Son múltiplos de 24: 48, 72 y 96.',
-      ['Cada número debe estar en la tabla del 6 y en la del 8.', 'Halla primero el MCM y avanza desde él.'], '24 · 4 = 96'],
-    ['El número del coro', 'Devuelve las voces que sobran y respeta los límites.', 'dv-numero-secreto',
-      'Busca el número **entre 60 y 100** que deja **5** al dividir entre 6 y entre 8.', { min: 60, max: 100, conds: [['sobra', 6, 5], ['sobra', 8, 5]] }, 'A un múltiplo común se le suman las 5 que sobran; el único dentro de los límites es 77.',
-      ['Toma un múltiplo común de 6 y 8 y agrégale lo que sobra.', 'Revisa que el resultado no se salga de los límites del enunciado.'], '72 + 5 = 77'],
-    ['Las filas completas', 'Ahora busca un divisor de ese número.', 'dv-rectangulos',
-      'Forma las **77 voces** en filas completas de **entre 8 y 14**.', { n: 77, lo: 8, hi: 14, max: 16 }, 'Los divisores de 77 son 1, 7, 11 y 77: con filas de 11 salen 7 filas.',
-      ['Descompón el número en primos para ver qué filas son posibles.', 'Entre los divisores, solo uno queda dentro de los límites de la fila.'], '77 ÷ 11 = 7']],
-    'Son 77 voces: 7 filas de 11.', 'Si sobra lo mismo con dos tamaños, quita el sobrante, usa múltiplos comunes y devuélvelo.');
+  ariReto({ id: 'dv-4', level: 3, after: ['ari-divisibilidad-3', 'ari-divisibilidad-4', 'ari-divisibilidad-5'], usa: ['ari-operar-2', 'ari-operar-4'], title: 'Los faroles del parque', strategy: 'La solución más grande no siempre se permite',
+    problem: 'Un parque rectangular mide 84 m por 60 m. En todo el borde se pondrán faroles de 3 m de alto, a la misma distancia uno del otro y con uno en cada esquina. Se quieren usar los menos posibles, pero entre dos vecinos no puede haber más de 10 m, para que no queden tramos oscuros. Se numeran desde el 1; cada sexto farol lleva banderín y cada octavo, parlante. ¿Cuántos faroles son y cuáles llevan las dos cosas?',
+    steps: [
+      { t: 'Lo que comparten los lados', coach: 'Olvida por un momento los tramos oscuros. ¿Qué tiene que pasar con la distancia para que caiga un farol justo en cada esquina?', game: 'dv-venn-primos',
+        q: 'Descompón **84** y **60** en primos. Pon en el centro los que **comparten**, a cada lado los que **sobran** y al final el MCD.', p: { na: 84, nb: 60, izq: ['7'], med: ['2', '2', '3'], der: ['5'], mcd: '12', fichas: ['7', '2', '2', '3', '5', '12', '6', '2', '3'] },
+        explain: '$84 = 2 \\cdot 2 \\cdot 3 \\cdot 7$ y $60 = 2 \\cdot 2 \\cdot 3 \\cdot 5$. Comparten $2 \\cdot 2 \\cdot 3 = 12$: es la mayor distancia que cabe exacta en los dos lados.',
+        hints: ['¿Qué primos aparecen en las dos listas, y cuántas veces se puede emparejar cada uno?', 'Los dos lados son pares, y sus mitades también. Eso ya dice algo sobre cuántos doses comparten.'], note: '2 · 2 · 3 = 12' },
+      { t: 'Todas las distancias posibles', coach: 'La mayor distancia, ¿respeta la regla de los tramos oscuros? Si no, ¿qué otras dejan un farol en cada esquina?', game: 'dv-comunes',
+        q: 'Toca **todas** las distancias, en metros, que dejan un farol en **cada esquina** del parque de **84** por **60**, aunque alguna no cumpla lo de la luz.', p: { a: 84, b: 60, nums: [2, 4, 5, 6, 7, 8, 10, 12], ok: 'Todas dividen al máximo común divisor.' },
+        explain: 'Los divisores comunes que hay en la lista son 2, 4, 6 y 12. El 5 y el 10 no dividen a 84, el 7 no divide a 60 y el 8 no divide a ninguno.',
+        hints: ['¿Puede servir una distancia que cabe exacta en un lado pero no en el otro?', 'Las distancias que sirven para los dos lados se arman con los primos que quedaron en el centro.'], note: 'divisores comunes: 2, 4, 6 y 12' },
+      { t: 'El pedido', coach: 'De las que sirven, ¿cuál gasta menos faroles sin romper la regla de la luz? Y al dar la vuelta completa, ¿el farol de una esquina es de un lado o de los dos?', game: 'dv-reparte-trozos',
+        q: 'Usa la **mayor** distancia permitida, con **máximo 10 m** entre vecinos. ¿En cuántos tramos queda cada lado y cuántos faroles hay en todo el borde?',
+        p: { a: 84, b: 60, s: 6, et: ['lado de 84', 'lado de 60', 'todo el borde'], metas: ['14', '10', '48'], fichas: ['14', '10', '48', '7', '5', '24', '52'],
+          mira: ['Reparte los 84 m con la mayor distancia común que no pase de 10 m.', 'Reparte los 60 m con esa misma distancia.', 'El borde tiene cuatro lados, y al cerrarse hay tantos faroles como tramos.'],
+          trampas: { '0:7': 'Así los faroles quedan a 12 m: hay tramos oscuros.', '1:5': 'Así los faroles quedan a 12 m: hay tramos oscuros.', '2:24': 'Eso es un lado largo y uno corto: falta la otra mitad del borde, o los faroles quedaron muy lejos.', '2:52': 'Contaste dos veces los faroles de las esquinas: cada uno pertenece a dos lados.' }, ok: 'Cada 6 m: 14 y 10 tramos por lado, 48 en toda la vuelta.' },
+        explain: 'La mayor distancia que no pasa de 10 m es 6. Quedan $84 \\div 6 = 14$ y $60 \\div 6 = 10$ tramos; en los cuatro lados, $14 + 10 + 14 + 10 = 48$. En un borde cerrado hay tantos faroles como tramos.',
+        hints: ['¿Cuál de tus distancias es la más grande que no deja tramos oscuros?', 'Dibuja un cuadrado con un farol en cada esquina: cuatro tramos, ¿y cuántos faroles? Con más pasa igual.'], note: '14 + 10 + 14 + 10 = 48' },
+      { t: 'Banderín y parlante', coach: '¿Qué tienen en común los números de los faroles que llevan las dos cosas? ¿Cada cuántos faroles se repite?', game: 'dv-multiplos-comunes',
+        q: 'Los 48 faroles van numerados. Toca los que llevan **banderín** (cada sexto) y también **parlante** (cada octavo).', p: { a: 6, b: 8, nums: [12, 16, 18, 24, 30, 32, 40, 48], ok: 'Se repiten cada 24 faroles.' },
+        explain: 'El mínimo común múltiplo de 6 y 8 es 24. Hasta 48 hay dos múltiplos: el farol 24 y el 48.',
+        hints: ['¿En qué lugar coinciden por primera vez una cuenta de seis en seis y otra de ocho en ocho?', 'Recorre primero los del parlante, que son menos. Mira cuáles están también en la cuenta del banderín.'], note: 'las dos cosas: farol 24 y farol 48' }],
+    answer: 'Van 48 faroles, uno cada 6 m, y llevan las dos cosas el 24 y el 48.', wrap: 'El MCD da la mayor distancia, pero si una condición la descarta, las otras opciones son sus divisores. Y en un borde cerrado hay tantos postes como tramos.' });
 }

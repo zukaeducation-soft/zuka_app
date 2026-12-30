@@ -205,3 +205,29 @@
       '$\\tfrac{10}{\\sqrt5} \\cdot \\tfrac{\\sqrt5}{\\sqrt5} = \\tfrac{10\\sqrt5}{5} = 2\\sqrt5$.', 'Multiplica arriba y abajo por √5 y simplifica.')],
   ]);
 })();
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios amables por lección.
+ARI.calienta('alg-21a', [
+  ARI.x('pt-doblar', 'Un mapa de papel se dobla por la mitad varias veces. ¿Cuántos **dobleces** hacen falta para que tenga **16** capas?', { capas: 16, max: 6 },
+    'Cada doblez duplica las capas: 2, 4, 8, 16. Son 4 dobleces, porque $2^4 = 16$.', 'Ve duplicando desde 1 y cuenta cuántas veces duplicaste.'),
+  ARI.x('pt-valen-igual', 'Toca **todas** las expresiones que valen **9**.', { meta: 9, fichas: [{ t: '3²', v: 9 }, { t: '(−3)²', v: 9 }, { t: '−3²', v: -9 }, { t: '9¹', v: 9 }, { t: '2³', v: 8 }, { t: '9⁰', v: 1 }] },
+    '$3^2$, $(-3)^2$ y $9^1$ valen 9. En $-3^2$ el menos queda por fuera de la potencia y da $-9$.', 'Desarma cada potencia en su multiplicación y mira si el menos está dentro del paréntesis.'),
+]);
+ARI.calienta('alg-21b', [
+  ARI.x('pt-tren', 'Completa el tren de factores: $a^3 \\cdot a^{\\square} = a^8$.', { b: 'a', a: 3, m: 8, max: 10 },
+    'Los exponentes se suman: $3 + 5 = 8$, así que faltan 5 factores.', 'El primer tren ya trae 3 vagones: cuenta los que faltan para la meta.'),
+  ARI.x('pt-paquetes', 'Escribe como **una sola** potencia: $(10^3)^2 = 10^{\\square}$.', { b: 10, a: 3, c: 2, max: 10 },
+    'Son 2 paquetes de 3 factores: $(10^3)^2 = 10^{3 \\cdot 2} = 10^6$, un millón.', 'Abre los dos paquetes y cuenta todos los factores 10 de adentro.'),
+]);
+ARI.calienta('alg-22a', [
+  ARI.x('pt-lote', 'Un salón cuadrado tiene **49 m²** de piso. Mueve su **lado**.', { area: 49, max: 12, u: 'm' },
+    '$7 \\cdot 7 = 49$, así que $\\sqrt{49} = 7$ m.', 'Busca un número que multiplicado por sí mismo dé 49.'),
+  ARI.x('pt-acota', 'Arrastra el tramo donde cae $\\sqrt{20}$: entre qué dos **enteros** seguidos está.', { n: 20, hi: 7 },
+    '$4^2 = 16 < 20 < 25 = 5^2$: $\\sqrt{20}$ está entre 4 y 5.', 'Escribe los cuadrados 1, 4, 9, 16, 25, 36 y mira entre cuáles queda el 20.'),
+]);
+ARI.calienta('alg-22b', [
+  ARI.x('pt-ladrillos', 'Cada ladrillo mide $\\sqrt2$ de largo. ¿Cuántos ladrillos en fila miden **lo mismo** que una viga de $\\sqrt{18}$?', { r: 2, n: 18, max: 6 },
+    '$\\sqrt{18} = \\sqrt{9 \\cdot 2} = 3\\sqrt2$: caben 3 ladrillos.', 'Escribe 18 como un cuadrado perfecto por 2 y saca la raíz de ese cuadrado.'),
+  ARI.x('pt-saca-parejas', 'Simplifica $\\sqrt{12}$ **al máximo**: mueve el número que sale de la raíz.', { n: 12, max: 6 },
+    '$12 = 2 \\cdot 2 \\cdot 3$: de la pareja de doses sale un 2 y queda $\\sqrt{12} = 2\\sqrt3$.', 'Busca en los factores de 12 una pareja de números iguales.'),
+]);
