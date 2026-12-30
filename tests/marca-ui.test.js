@@ -22,9 +22,9 @@ test('la hoja va de última, en la página y en la caché del service worker', (
   assert.ok(sw.includes("'css/marca-ui.css'"));
 });
 
-test('los dos temas definen el degradado de la marca, del azul al verde', () => {
-  for (const b of [dark, light]) {
-    for (const k of ['--grad', '--brand', '--on-brand', '--card-sh']) assert.ok(v(b, k), k);
+test('el degradado de la marca va del azul al verde (el mismo en los dos temas)', () => {
+  for (const b of [dark, light]) for (const k of ['--brand', '--on-brand', '--card-sh']) assert.ok(v(b, k), k);
+  for (const b of [dark]) {
     const s = stops(v(b, '--grad'));
     assert.ok(s.length >= 3, 'tres colores o más');
     const [r0, g0, b0] = [1, 3, 5].map(i => parseInt(s[0].slice(i, i + 2), 16));
@@ -105,9 +105,7 @@ test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas 
   assert.ok(fs.existsSync(path.join(ROOT, 'tests/robot-contraste.js')));
 });
 
-test('platillos y láminas con la identidad: la evaluación en degradado, pozo azul profundo y láminas sobre azul profundo', () => {
-  const aro = (css.match(/\.node\.exam[^{]*\{[^}]*--pl-aro: (linear-gradient\([^;]+\));/) || [])[1] || '';
-  for (const c of ['#0066ff', '#00c9ef', '#00c990', '#78e600']) assert.ok(aro.includes(c), `el aro lleva ${c}`);
+test('platillos y láminas con la identidad: platos lisos y láminas sobre azul profundo', () => {
   assert.match(css, /:is\(\.node, \.hc-plato, \.comp-plato, \.fin-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
   assert.match(css, /\.node\.locked[^{]*\{ --pl-aro: linear-gradient\(var\(--pl\), var\(--pl\)\)/, 'el cerrado sigue gris');
   // el número se lee sobre el pozo en cada estado
@@ -117,14 +115,14 @@ test('platillos y láminas con la identidad: la evaluación en degradado, pozo a
 });
 
 test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {
-  assert.match(css, /\.hm-aro \.aro \{ --c: #00c9ef; \}/, 'el anillo de la meta ya no es dorado');
+  assert.match(css, /\.hm-aro \.aro, \.pm-hoy \.aro \{ --c: var\(--hecho\); \}/, 'el anillo de la meta es avance: turquesa');
   assert.match(css, /\.pm-l \{ background: var\(--hecho\); \}/);
   assert.match(css, /\.td-ahorro \{ background: #78e600; color: #082344; \}/);
   assert.ok(ratio('#082344', '#78e600') >= 4.5 && ratio('#ffffff', '#0066ff') >= 4.5);
   assert.match(css, /\.lx \{ --lx2: #00c990; --lx3: #78e600; \}/);
   const kit = read('js/games/kit.js');
-  assert.match(kit, /brand: '#00C9EF', bg: '#05162E'/);
-  assert.match(kit, /brand: '#0061F2', bg: '#F5F8FC'/);
+  assert.match(kit, /brand: '#8FBCFF', bg: '#0D1D33'/);
+  assert.match(kit, /brand: '#0057D9', bg: '#F2F5FA'/);
   for (const sel of ['.td-paq', '.td-curso', '.tu-mat', '.pf-c', '.lg-b', '.gym-item']) assert.ok(css.includes(`${sel}`), sel);
   assert.match(css, /:is\(\.td-paq, \.td-curso, \.td-banda, \.td-hora, \.gym-item\):hover \{ translate: 0 -4px;/);
   for (const f of ['tests/robot-gama.js', 'tests/robot-contraste.js']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);

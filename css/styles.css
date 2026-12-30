@@ -3,7 +3,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 /* Tema oscuro (por defecto) */
 :root {
-  --bg: #05162e; --bg2: #0c0e19; --card: #10131f; --card2: #191d2e; --line: #262b44;
+  --bg: #0d1d33; --bg2: #0c0e19; --card: #10131f; --card2: #191d2e; --line: #262b44;
   --ink: #edf1ff; --mute: #8b93b8; --brand: #6fd3ff; --on-brand: #04121d;
   --ok: #3ddc97; --bad: #ff6178; --gold: #f2cf73; --fire: #ff8f4d;
   --ok-ink: #3ddc97; --bad-ink: #ff6178; --gold-ink: #f2cf73; --fire-ink: #ff8f4d;   /* los mismos, para letra: en tema claro son más oscuros */
@@ -21,7 +21,7 @@
 }
 /* Tema claro */
 :root[data-theme="light"] {
-  --bg: #f5f8fc; --bg2: #ffffff; --card: #ffffff; --card2: #e9edf6; --line: #d9deec;
+  --bg: #f2f5fa; --bg2: #ffffff; --card: #ffffff; --card2: #e9edf6; --line: #d9deec;
   --ink: #0a1230; --mute: #58618a; --brand: #0b5ed7; --on-brand: #ffffff;
   --ok: #12a865; --bad: #e23d5b; --gold: #c98a00; --fire: #ec6a12;
   --ok-ink: #0a6239; --bad-ink: #ad1f3b; --gold-ink: #6f4a00; --fire-ink: #9a3d00;   /* letra: 4.5:1 o más sobre fondo, tarjeta, aviso y píldora */
@@ -1387,7 +1387,7 @@ button.set-row:active { opacity: .7; }
 .gym-world h2 small { font-family: var(--font); font-size: max(13px, var(--lm)); letter-spacing: 0; color: color-mix(in srgb, var(--c, var(--brand)) 75%, var(--ink)); font-weight: 600; }
 .gym-list { display: grid; gap: 10px; }
 .gym-stars { display: inline-flex; gap: 2px; font-style: normal; }
-.gym-stars i { font-style: normal; color: var(--line); font-size: 15px; }
+.gym-stars i { font-style: normal; color: var(--line-ctl, var(--line)); font-size: 15px; }
 .gym-stars i.on { color: var(--gold); }
 
 /* el reto en curso */
@@ -1506,7 +1506,7 @@ button.set-row:active { opacity: .7; }
   border: 1px solid var(--line);
 }
 .hc-card:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); }
-.hc-card:focus-visible, .mc-row:focus-visible, .ch-back:focus-visible, .gym-fab:focus-visible { outline: 2px solid var(--c, var(--brand)); outline-offset: 3px; }
+.hc-card:focus-visible, .mc-row:focus-visible, .ch-back:focus-visible { outline: 2px solid var(--c, var(--brand)); outline-offset: 3px; }
 .hc-art .cart.xl { width: 104px; height: 104px; }
 .hc-body { display: grid; gap: 6px; width: 100%; }
 .hc-body small { font-size: max(13px, var(--lm)); font-weight: 600; letter-spacing: 0; color: var(--c-ink); }
@@ -1542,27 +1542,7 @@ button.set-row:active { opacity: .7; }
 .learn .next-card { margin-top: 4px; border-color: color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 20px; }
 
 /* Gimnasio flotante: dentro de un mundo, abajo a la derecha, por encima del menú inferior. */
-.gym-fab {
-  position: fixed; z-index: 6; right: max(18px, calc((calc(100 * var(--dvw)) - 480px) / 2 + 18px)); bottom: calc(var(--tabbar-h, 64px) + 18px);
-  width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; color: var(--c-on);
-  padding: 0; border: 0; cursor: pointer; background: none;
-  /* la base toma los tonos del tema y un poco del color del curso: se funde con el fondo en los dos temas */
-  --gb1: color-mix(in srgb, var(--c) 14%, color-mix(in srgb, var(--ink) 26%, var(--bg)));
-  --gb2: color-mix(in srgb, var(--c) 8%, color-mix(in srgb, var(--ink) 9%, var(--bg)));
-  --gd1: color-mix(in srgb, var(--ink) 4%, var(--bg));
-  --gd2: color-mix(in srgb, var(--c) 10%, color-mix(in srgb, var(--ink) 18%, var(--bg)));
-  --grim: color-mix(in srgb, var(--c) 45%, transparent);
-  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--c) 30%, transparent));
-  animation: gym-fab-in .35s ease both;
-}
-.gym-fab .gf-art { width: 74px; height: 74px; overflow: visible; }
-.gym-fab .gf-db { animation: none; }
-@keyframes gym-fab-bob { 50% { transform: translateY(-2.5px); } }
-.gym-fab:active { transform: scale(.94); }
-.gym-fab-n { position: absolute; top: 2px; right: 0; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; font-size: max(12px, var(--lm)); font-weight: 600; color: #fff; background: var(--bad); border: 2px solid var(--bg); }
-@keyframes gym-fab-in { from { opacity: 0; transform: translateY(12px) scale(.9); } }
-@media (prefers-reduced-motion: reduce) { .gym-fab, .gym-fab .gf-db { animation: none; } }
-.learn.has-fab { padding-bottom: 110px; }
+
 .hk-acts .btn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
 
 /* ---- Gimnasio cerebral por niveles (spec 2026-11-19-gimnasio-niveles) ---- */
@@ -1587,7 +1567,7 @@ button.set-row:active { opacity: .7; }
 .gh-stats { display: flex; gap: 20px; }
 .gh-stats > span { display: flex; align-items: baseline; gap: 6px; font-size: max(14px, var(--lm)); color: var(--mute); }
 .gh-stats b { font: 600 21px/1 var(--display); color: var(--ink); } .gh-stats b small { font-size: max(14px, var(--lm)); color: var(--mute); font-weight: 500; }
-.gh-star { font-style: normal; color: var(--gold); margin-right: 3px; }
+.gh-star { font-style: normal; color: var(--gold-ink, var(--gold)); margin-right: 3px; }
 
 /* la zona de pesas: el personaje sube la barra con los discos del nivel */
 .gb-escena { position: relative; height: 218px; overflow: hidden; }
@@ -1719,14 +1699,18 @@ body:not([data-tab=learn]):not([data-tab=gym]) #view { padding-top: env(safe-are
 .soon li span { font-size: max(13px, var(--lm)); line-height: 1.45; color: var(--mute); }
 /* Interfaz compacta en computador (spec 2026-11-25-interfaz-compacta): lo que antes se veía con el navegador al 80 %. `data-compacta` lo pone
    js/ui.js (y admin/panel.js) si el navegador mide bien con zoom. Alto y ancho de pantalla: --dvh y --dvw, nunca dvh/vw directos. En JS, zk(). */
-:root { --z: 1; --dvh: 1dvh; --dvw: 1vw; --lm: calc(12px / var(--z)); }   /* --lm: letra mínima, 12 px reales también con la escala de computador; la usan la app, el panel y el portal */
+:root { --z: 1; --dvh: 1dvh; --dvw: 1vw; --lm: calc(12px / var(--z)); }
+/* Los seis tamaños de letra (spec 2026-12-30-interfaz-nueva): dato, apoyo, lectura, sección, tarjeta principal y página. En px reales: la escala de
+   computador no los encoge. */
+body, .tour { --t1: calc(12px / var(--z)); --t2: calc(14px / var(--z)); --t3: calc(16px / var(--z)); --t4: calc(20px / var(--z)); --t5: calc(22px / var(--z)); --t6: calc(26px / var(--z)); }
+@media (min-width: 1000px) { body, .tour { --t5: calc(26px / var(--z)); --t6: calc(32px / var(--z)); } }   /* --lm: letra mínima, 12 px reales también con la escala de computador; la usan la app, el panel y el portal */
 @media (min-width: 1000px) {
   :root[data-compacta] { --z: .88; --dvh: calc(1dvh / var(--z)); --dvw: calc(1vw / var(--z)); }
   :root[data-compacta] body { zoom: var(--z); }
   /* La portada, la landing (y la entrada sobre ella) y la luz del recorrido se quedan a tamaño completo. */
   :root[data-compacta] :is(#boot, #landing, .tour, body:has(#landing) > #auth, body:has(#landing) > .toast) { zoom: calc(1 / var(--z)); --dvh: 1dvh; --dvw: 1vw; --lm: 12px; }
 }
-@media (min-width: 1200px) { :root[data-compacta] { --z: .8; } }
+@media (min-width: 1200px) { :root[data-compacta] { --z: .9; } }
 /* Silueta de carga (2026-11-26; la misma del panel y el portal): bloques del tono de las tarjetas que laten con opacidad. */
 .sk-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sk { display: grid; gap: 10px; }

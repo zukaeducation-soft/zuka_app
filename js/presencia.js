@@ -6,7 +6,7 @@ const PRES_LATE = 45000, PRES_MIN = 5000;
 // Un latido activo vale 100 s (dos latidos y algo de red); después, y con latidos de pausa, es pausa hasta los 3 min.
 const PRES_LINEA = 100000, PRES_PAUSA = 180000;
 const PRES_DONDE = /^[a-z0-9][a-z0-9:_-]{0,79}$/;
-const PRES_LUGAR = { home: 'En el inicio', learn: 'En sus cursos', cursos: 'En sus cursos', gym: 'En el gimnasio', clips: 'Viendo clips', profile: 'En su perfil',
+const PRES_LUGAR = { home: 'En el inicio', learn: 'En sus cursos', cursos: 'En sus cursos', practicar: 'Practicando', gym: 'En el gimnasio', clips: 'Viendo clips', profile: 'En su perfil',
   tienda: 'En la tienda', tutorias: 'En tutorías', portal: 'En el portal del colegio', prueba: 'En una evaluación o un reto' };
 
 // Pura: lo que dice el latido.

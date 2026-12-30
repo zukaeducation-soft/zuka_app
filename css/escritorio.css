@@ -94,7 +94,7 @@
 
   /* ---- dentro de un curso (spec 2026-11-24-escritorio-curso): a la izquierda la portada y por dónde se va; a la
      derecha los componentes, los mundos o las lecciones, en rejilla ---- */
-  .learn, .learn.has-fab { padding: 32px var(--gut) 120px; }
+  .learn { padding: 32px var(--gut) 120px; }
   .learn.cv, .learn.cv-world { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 40px; align-items: start; }
   .cv-side { display: grid; gap: 16px; position: sticky; top: 24px; min-width: 0; justify-items: start; }
   .cv-main { display: block; min-width: 0; }
@@ -169,7 +169,6 @@
   .cv-meta { display: block; margin-top: 4px; font-size: max(13.5px, var(--lm)); font-weight: 500; color: var(--mute); }
   .node-wrap .start-bubble { position: static; grid-column: 3; grid-row: 1; transform: none; animation: none; }
   .node-wrap:last-child:nth-of-type(odd) { grid-column: 1 / -1; }   /* la última sola llena su fila */
-  .gym-fab { right: max(24px, calc(var(--gut) - 96px)); bottom: 32px; }
 
   /* ---- Clips: el video vertical en el centro ---- */
   body[data-tab=clips] #view { background: #000; }

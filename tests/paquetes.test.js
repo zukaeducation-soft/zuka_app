@@ -251,7 +251,8 @@ test('el arranque pesa la sexta parte que antes (9.75 MB): sin juegos, sin expli
   // al arranque solo su esqueleto (3 a 8 KB): si esto falla, algo con contenido volvió a quedarse en el arranque.
   // 2026-12-04: tope de 1750 a 1800 KB por interfaz (figuras de los componentes del Preicfes y su pantalla), no por contenido.
   // 2026-12-07: tope de 1800 a 1900 KB: entran dos cursos nuevos (Álgebra Lineal y Cálculo Integral) con su esqueleto y 10 láminas.
-  assert.ok(KB(lista.arranque) < 1900, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
+  // 2026-12-30: 1920 por la pantalla Practicar (interfaz); el sendero de cursos y la nave salen en las etapas 2 y 3.
+  assert.ok(KB(lista.arranque) < 1920, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
   const dentro = lista.arranque.flatMap(dentroDe);
   assert.deepEqual(dentro.filter(f => f.startsWith('js/games/') || /^js\/explora/.test(f)).sort(), [...EN_ARRANQUE].sort());
   assert.deepEqual(dentro.filter(f => f.startsWith('js/courses/') || f === 'js/data.js' || /^js\/alg-practica/.test(f)), ['js/courses/preicfes-base.js'], 'el contenido de los cursos va en sus paquetes de datos');

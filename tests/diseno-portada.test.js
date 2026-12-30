@@ -20,7 +20,7 @@ test('un color, un significado: acción azul, siguiente paso lima, hecho turques
 
 test('el tema oscuro es azul profundo y se lee; los juegos usan las mismas superficies', () => {
   const [bg, card, card2, ink, mute, ctl] = ['--bg', '--card', '--card2', '--ink', '--mute', '--line-ctl'].map(k => v(root, k));
-  assert.equal(bg, '#05162e');
+  assert.equal(bg, '#0d1d33');   // azul noche (spec 2026-12-30-interfaz-nueva)
   for (const f of [bg, card, card2]) { assert.ok(ratio(ink, f) >= 7, `tinta sobre ${f}`); assert.ok(ratio(mute.slice(0, 7), f) >= 4.5, `apoyo sobre ${f}`); }
   assert.ok(ratio(ctl.slice(0, 7), card) >= 3);
   const kit = read('js/games/kit.js').toLowerCase();
@@ -34,9 +34,9 @@ test('el degradado queda para lo especial: ni botones, ni barras, ni pestañas, 
   const sin = css.replace(/\/\*[\s\S]*?\*\//g, '');
   for (const m of sin.matchAll(/([^{}]+)\{([^{}]*var\(--grad\)[^{}]*)\}/g)) assert.fail(`degradado en ${m[1].trim()}`);
   assert.match(css, /\.mini-bar i \{ background: var\(--hecho\); \}/);
-  assert.match(css, /\.node\.done[^{]*\{[^}]*--pl-aro: linear-gradient\(#00c990, #00c990\)/);
+  assert.match(css, /\.node\.done[^{]*\{[^}]*--pl-aro: linear-gradient\(var\(--hecho\), var\(--hecho\)\)/);
   assert.match(css, /\.node\.current[^{]*\{[^}]*--pl-aro: linear-gradient\(#78e600, #78e600\)/);
-  assert.match(css, /\.node\.exam:not\(\.locked\):not\(\.done\)[^{]*\{[^}]*#0066ff 0%, #00c9ef/);
+  assert.doesNotMatch(css, /\.node\.exam[^{]*\{[^}]*#00c9ef/, 'la evaluación tampoco: el degradado es del logo');
 });
 
 test('el Inicio empieza por la lección que sigue, no por la fecha', () => {
@@ -46,7 +46,7 @@ test('el Inicio empieza por la lección que sigue, no por la fecha', () => {
   assert.ok(en('hm-hero') < en('${hmSigueHTML(mine)') && en('${hmSigueHTML(mine)') < en('hm-dia'));
   assert.ok(en('hm-dia') < en('hm-cursos') && en('hm-cursos') < en('${rutasHTML()}') && en('${rutasHTML()}') < en('install-banner'));
   assert.match(ini, /Elige tu primer curso/);
-  assert.match(css, /--btn: var\(--paso\)/, '«Continuar» va en lima');
+  assert.doesNotMatch(css, /--btn: var\(--paso\)/, '«Continuar» es azul: la lima solo dice «Aquí vas»');
 });
 
 test('página del curso: la lección que sigue va antes de los mundos', () => {

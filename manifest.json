@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#07080f",
-  "theme_color": "#05162e",
+  "theme_color": "#f2f5fa",
   "lang": "es",
   "categories": [
     "education"
@@ -35,9 +35,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Entrenar en el gimnasio",
-      "short_name": "Gimnasio",
-      "url": "./index.html?tab=gym",
+      "name": "Practicar",
+      "short_name": "Practicar",
+      "url": "./index.html?tab=practicar",
       "icons": [
         {
           "src": "icons/zuka-color-192.png",

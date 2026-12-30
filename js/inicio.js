@@ -1,7 +1,6 @@
-// Inicio, Mis cursos y gimnasio flotante (spec 2026-11-19-inicio-mis-cursos, pruebas tests/inicio-mis-cursos.test.js).
+// Aprender (Inicio), la lista de cursos y la portada de un curso (spec 2026-11-19-inicio-mis-cursos, pruebas tests/inicio-mis-cursos.test.js).
 // Inicio muestra los cursos en grande y lo que se estudia ahora; Mis cursos, los cursos en que está inscrito el estudiante;
-// la vista de un curso (pestaña interna 'learn', en app.js) empieza con una portada limpia, y en todo el curso (portada,
-// mapa y mundos) flota el botón del gimnasio con los retos del nivel que lleva el estudiante.
+// la vista de un curso (pestaña interna 'learn', en app.js) empieza con una portada limpia. El gimnasio está en Practicar (js/practicar.js).
 
 if (typeof ICON !== 'undefined') ICON.book = svg('<path d="M5 5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19a2 2 0 0 0 2 2h12v-4"/><path d="M9 7.5h6"/>');
 
@@ -22,19 +21,6 @@ function courseLevelUi(c, block, s) {
 function enrolledIds(s, courses) {
   const mine = new Set(s.misCursos || []), done = s.done || {};
   return courses.filter(c => mine.has(c.id) || c.units.some(u => u.lessons.some(l => done[l.id]))).map(c => c.id);
-}
-
-// Los retos del gimnasio para el mundo ui del curso c: los de este mundo (abiertos o no) y, para repasar, los abiertos de
-// mundos anteriores del mismo componente. pending = abiertos de este mundo que aún no se han superado.
-function gymWorld(c, ui, done, unlockAll, mine = {}) {
-  const u = c.units[ui], fab = !!u;   // en todos los cursos (spec 2026-11-19-inicio-mis-cursos)
-  const groups = typeof gymRetos === 'function' ? gymRetos(c) : [];
-  const here = (groups.find(g => g.ui === ui)?.retos || []).map(r => ({ r, open: gymOpen(r, done, unlockAll) }));
-  const review = groups.filter(g => g.ui < ui && c.units[g.ui].block === u?.block).flatMap(g => g.retos).filter(r => gymOpen(r, done, unlockAll));
-  // Más adelante: los primeros retos de los mundos que siguen (del mismo componente), para que la hoja nunca quede vacía.
-  const ahead = groups.filter(g => g.ui > ui && c.units[g.ui].block === u?.block).flatMap(g => g.retos).slice(0, 3)
-    .map(r => ({ r, open: gymOpen(r, done, unlockAll) }));
-  return { fab, here, review, ahead, pending: here.filter(x => x.open && !mine[x.r.id]).length };
 }
 
 const courseExercises = c => c.units.reduce((t, u) => t + u.lessons.reduce((s, l) => s + l.ex.length, 0), 0);
@@ -81,7 +67,7 @@ function hmSigueHTML(mine) {
   const sg = hmSigue(mine);
   if (!sg) return `<div class="hm-primer"><h2>${mine.length ? '¿Qué quieres aprender ahora?' : 'Elige tu primer curso'}</h2><p>${mine.length ? 'Vas al día. Abre otro curso o repasa uno tuyo.' : 'Cada lección se aprende moviendo las cosas, desde cero.'}</p><button class="btn" type="button" data-hm-cursos>Ver los cursos</button></div>`;
   const blk = typeof blockOf === 'function' && sg.c.blocks ? blockOf(sg.c, sg.cur) : null, ls = lessonsOf(sg.c).filter(l => !blk || blockOf(sg.c, l) === blk);
-  return `<div class="hm-sigue" style="--c:${sg.c.color}">${continueCardHTML(sg.c, sg.cur, ls, true)}<button class="hm-vertodos" type="button" data-dk-cursos>Ver todos mis cursos ${ICON.right}</button></div>`;
+  return `<div class="hm-sigue" style="--c:${sg.c.color}">${continueCardHTML(sg.c, sg.cur, ls, true)}<button class="hm-vertodos" type="button" data-dk-cursos>Ver todos tus cursos ${ICON.right}</button></div>`;
 }
 
 // Saludo según la hora. Pura.
@@ -104,7 +90,7 @@ const aroHTML = (p, dentro, cls = '') => `<span class="aro ${cls}" style="--p:${
 
 function renderHome() {
   if (rolEquipo()) return renderHomeEquipo();   // js/equipo.js: docentes y gestores
-  const mine = cursosInscritos(), now = new Date(), hoy = todayXP(), goalP = Math.min(1, hoy / S.goal), name = (S.name || '').trim().split(/\s+/)[0], racha = streakNow();
+  const mine = cursosInscritos(), sg = hmSigue(mine), now = new Date(), hoy = todayXP(), goalP = Math.min(1, hoy / S.goal), name = (S.name || '').trim().split(/\s+/)[0], racha = streakNow();
   const y = $('.hm', view) ? view.scrollTop : 0, sem = dkSemana(dkActive(now), now).map(x => (x.today && hoy ? { ...x, lit: true } : x)), b = activeTutorias(S.tutorias, +now)[0], nx = b ? null : nextFree(+now, []);
   const tarjeta = c => {
     const ls = lessonsOf(c), d = ls.filter(isDone).length, inscrito = mine.includes(c);
@@ -118,7 +104,7 @@ function renderHome() {
   };
   view.innerHTML = `<div class="home"><div class="hm">
     <section class="hm-hero"><header class="home-head"><p>${hmFecha(now)}</p><h1>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</h1></header>
-      <span class="hm-robot" aria-hidden="true">${mascotSVG(goalP >= 1 ? 'cheer' : 'hola')}</span>
+      ${sg ? `<span class="hm-lam wnode-art" aria-hidden="true">${(WORLDS[sg.c.units.find(u => u.lessons.includes(sg.cur))?.world] || {}).art || ''}</span>` : `<span class="hm-robot" aria-hidden="true">${mascotSVG(mine.length ? 'cheer' : 'hola')}</span>`}
       ${hmSigueHTML(mine)}</section>
     <section class="hm-dia" aria-label="Tu día">
       <button class="hm-aro" type="button" data-dk="streak" data-inclina aria-label="Meta de hoy: ${hoy} de ${S.goal} XP. Ver tu actividad">${aroHTML(goalP, `<span class="hm-xp"><b>${hoy}</b> de ${S.goal} XP</span>`, goalP >= 1 ? 'lleno' : '')}</button>
@@ -140,7 +126,6 @@ function renderHome() {
     </section>` : ''}
   </div></div>`;
   metasBind(view); simulacrosBind(view); simIcfBind(view);
-  const sg = hmSigue(mine);
   $('.hm-sigue [data-continue]', view)?.addEventListener('click', () => startLesson(sg.c, sg.cur));
   $('.hm-sigue [data-dk-cursos]', view)?.addEventListener('click', () => go('cursos'));
   $('[data-hm-cursos]', view)?.addEventListener('click', () => $('.hm-cursos', view).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
@@ -185,7 +170,7 @@ function renderMyCourses() {
   if (va !== mcVe.va) Object.assign(mcVe, { c: null, b: {}, u: {}, va });
   if (!mine.some(c => c.id === mcVe.c)) mcVe.c = (mine.find(c => c.id === S.course) || mine[0])?.id || null;
   view.innerHTML = `<div class="mycourses"><div class="mc">
-    <header class="home-head mc-head"><div><h1>Mis cursos</h1>${mine.length ? '' : `<p>${cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p>`}</div><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? '+ Más cursos' : 'Ver la tienda'}</button></header>
+    <header class="home-head mc-head"><div><h1>Tus cursos</h1>${mine.length ? '' : `<p>${cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p>`}</div><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? '+ Más cursos' : 'Ver la tienda'}</button></header>
     ${mine.length ? `<div class="mc-list${mine.length > 1 ? '' : ' solo'}" role="group" aria-label="Tus cursos">${mine.map(c => {
       const ls = lessonsOf(c), d = ls.filter(isDone).length;
       return `<button class="mc-row" type="button" data-ve="${c.id}" style="--c:${c.color}">${cursoEscena(c)}<span class="mc-body"><b>${esc(c.name)}</b><small>${d} de ${ls.length}</small><span class="mini-bar" aria-hidden="true"><i style="width:${(d / ls.length) * 100}%"></i></span></span></button>`;
@@ -257,7 +242,7 @@ function courseHeadHTML(c, block) {
   const ls = block ? lessonsOf(c).filter(l => c.units.find(u => u.lessons.includes(l))?.block === block.id) : lessonsOf(c);
   const units = block ? c.units.filter(u => u.block === block.id) : c.units;
   const ex = units.reduce((t, u) => t + u.lessons.reduce((s, l) => s + l.ex.length, 0), 0), d = ls.filter(isDone).length;
-  return `${block ? '' : `<button class="ch-back" data-courses>${ICON.back}<span>Mis cursos</span></button>`}
+  return `${block ? '' : `<button class="ch-back" data-courses>${ICON.back}<span>Aprender</span></button>`}
     <header class="course-head">
       ${courseArt(c, 'xl')}
       ${block ? `<p class="ch-eyebrow">Componente ${c.blocks.indexOf(block) + 1} · ${esc(c.name)}</p>` : c.level ? `<p class="ch-eyebrow">${esc(c.level)}</p>` : ''}
@@ -267,9 +252,9 @@ function courseHeadHTML(c, block) {
       ${d ? `<div class="ch-prog"><span class="mini-bar"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d}/${ls.length}</small></div>` : ''}
     </header>`;
 }
-function bindCourseHead() { $('[data-courses]', view)?.addEventListener('click', () => go('cursos')); }
+function bindCourseHead() { $('[data-courses]', view)?.addEventListener('click', () => go(menuActivo('learn', panelGestor()))); }
 
-// ---- gimnasio flotante (dentro de un mundo) ----
+// ---- la pesa del gimnasio ----
 // Mancuerna en relieve sobre una base (pedido del 2026-11-19): discos con costado y cara, en los colores del curso
 // (--g1..--g4, de ART_PAL; ver gymFabColors); la base toma los tonos del tema (--gb*, --gd*, en css/styles.css).
 // Se dibuja con el eje horizontal y luego se inclina; la cara visible de los discos mira a la izquierda.
@@ -310,17 +295,3 @@ function gymFabColors(c) {
   const p = (typeof ART_PAL !== 'undefined' && ART_PAL[c.id]) || {};
   return `--c:${c.color};--g1:${p.soft || c.color};--g2:${p.blue || c.color};--g3:${p.sun || c.color};--g4:${p.deep || c.color}`;
 }
-function gymFabHTML(c, ui) {
-  const g = gymWorld(c, ui, S.done, S.unlockAll, S.gym || {});
-  if (!g.fab) return '';
-  return `<button class="gym-fab" data-gym-fab data-ui="${ui}" style="${gymFabColors(c)}" aria-label="Gimnasio: retos guiados de tu nivel${g.pending ? `, ${g.pending} por hacer` : ''}">
-    ${GYM_3D}${g.pending ? `<span class="gym-fab-n" aria-hidden="true">${g.pending}</span>` : ''}</button>`;
-}
-function bindGymFab(c) {
-  const b = $('[data-gym-fab]', view);
-  if (!b) return;
-  b.closest('.learn')?.classList.add('has-fab');   // espacio abajo para el botón (sin depender de :has)
-  // Las pesas abren la página del gimnasio en el mundo del nivel del estudiante (spec 2026-11-19-gimnasio-niveles).
-  b.addEventListener('click', () => { gymFocus = { course: c.id, ui: +b.dataset.ui }; go('gym'); });
-}
-

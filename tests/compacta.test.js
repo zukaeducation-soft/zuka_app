@@ -8,7 +8,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const css = read('css/styles.css');
 
 test('se reduce solo en computador y la landing queda a tamaño completo', () => {
-  assert.match(css, /@media \(min-width: 1200px\) \{ :root\[data-compacta\] \{ --z: \.8; \} \}/);
+  assert.match(css, /@media \(min-width: 1200px\) \{ :root\[data-compacta\] \{ --z: \.9; \} \}/);
   assert.match(css, /body \{ zoom: var\(--z\); \}/);
   assert.match(css, /#boot, #landing, .tour, .*zoom: calc\(1 \/ var\(--z\)\)/);
 });

@@ -413,7 +413,7 @@ function tiendaPinta(foco = '', mueve = true) {
   if (!LIBROS_VER.venta && Tienda.vista === 'libros') Tienda.vista = 'todo';
   const tabs = $('.td-tabs', el)?.scrollLeft || 0, FILAS = '.td-paqs, .td-cursos, .td-libros, .td-mundos', corrido = el.dataset.vista === Tienda.vista ? [...el.querySelectorAll(FILAS)].map(x => x.scrollLeft) : [];
   el.dataset.vista = Tienda.vista;
-  el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Tienda</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
+  el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Explorar</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
     <nav class="td-tabs" aria-label="Secciones de la tienda">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
     <div class="td-in">${tiendaVistaHTML()}</div>
     <div class="td-carrohueco">${tiendaCarroHTML()}</div></div>`;

@@ -747,7 +747,7 @@ function simIcfPresenta(s, pr, cur) {
   function tecla(e) { if (listo || document.querySelector('dialog[open], .dialog')) return; const b = e.target.closest?.('[data-o]'); if (b && ['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); const j = (+b.dataset.o + (e.key === 'ArrowDown' ? 1 : 3)) % 4; resp[k] = -1; marca(j); ops(j); } else if (/^[a-d]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { const j = SIM_L.indexOf(e.key.toUpperCase()); resp[k] = -1; marca(j); ops(j); } }
   const quita = () => { clearInterval(timer); document.removeEventListener('keydown', tecla); };
   function cierra() { quita(); ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; }
-  lessonClose = async () => { if (listo) return cierra(); if (await ask({ title: '¿Salir de la prueba?', text: 'El reloj sigue corriendo. Puedes volver desde el curso mientras te quede tiempo.', ok: 'Salir', cancel: 'Seguir', danger: true })) { if (listo) return; cierra(); go('learn'); } };
+  lessonClose = async () => { if (listo) return cierra(); if (await ask({ title: '¿Salir de la prueba?', text: 'El reloj sigue corriendo. Puedes volver desde el curso mientras te quede tiempo.', ok: 'Salir', cancel: 'Seguir', danger: true })) { if (listo) return; cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); } };
   $('[data-close]', ov).onclick = () => lessonClose();
   document.addEventListener('keydown', tecla);
   timer = setInterval(tick, 500); pinta(); tick();
@@ -764,7 +764,7 @@ function simIcfRevisa(s, pr, resp, pct, recien) {
     ${L.map((p, i) => { const o = resp[i], bien = o === p.r; return `<details class="er-q ${bien ? 'ok' : 'bad'}"><summary><span class="er-ic">${bien ? ICON.check : o < 0 ? '–' : ICON.x}</span><span><small>Pregunta ${i + 1} · ${bien ? 'Correcta' : o < 0 ? 'Sin responder' : 'Incorrecta'}</small>${simMate(p.q)}</span></summary><div class="er-q-body">${p.d != null ? simTextoIcf(s.textos[p.d], false) : ''}<ol class="simu-op2">${p.o.map((x, j) => `<li class="${j === p.r ? 'ok' : j === o ? 'mal' : ''}"><b>${SIM_L[j]}</b><span>${simMate(x)}${j === p.r ? '<small>Correcta</small>' : j === o ? '<small>La que marcaste</small>' : ''}</span></li>`).join('')}</ol><p class="fb-exp">${simMate(p.e)}</p></div></details>`; }).join('')}
     </div></div><div class="lesson-foot"><button class="btn main" type="button">Continuar</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
-  const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; go('learn'); };
+  const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; go(tab === 'practicar' ? 'practicar' : 'learn'); };
   lessonClose = cierra; $('[data-close]', ov).onclick = cierra; $('.lesson-foot .btn', ov).onclick = cierra;
   ov.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => {
     const c = C_PREICFES(), i = c.units.findIndex(u => u.world === b.dataset.w); cierra();
@@ -1070,7 +1070,7 @@ function diagPresenta(pr) {
     diagAlPanel(pr, res.puntaje); save(); diagSube(); if (typeof estadoPronto === 'function') estadoPronto(); cierra(); diagResultado(pr, true);
   }
   function cierra() { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; }
-  lessonClose = async () => { if (listo) return cierra(); pasa(); save(); if (await ask({ title: '¿Salir del diagnóstico?', text: 'Lo que llevas queda guardado. Sigues desde esta pregunta cuando vuelvas.', ok: 'Salir', cancel: 'Seguir' })) { cierra(); go('learn'); } else desde = Date.now(); };
+  lessonClose = async () => { if (listo) return cierra(); pasa(); save(); if (await ask({ title: '¿Salir del diagnóstico?', text: 'Lo que llevas queda guardado. Sigues desde esta pregunta cuando vuelvas.', ok: 'Salir', cancel: 'Seguir' })) { cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); } else desde = Date.now(); };
   $('[data-close]', ov).onclick = () => lessonClose();
   save(); pinta();
 }
@@ -1092,7 +1092,7 @@ function diagResultado(pr, recien) {
     </div></div><div class="lesson-foot dg-pie">${puede ? '<button class="btn ghost" type="button" data-rep>Repetir sección</button>' : ''}<button class="btn main" type="button" data-sig>${faltan.length ? `Seguir con ${esc(faltan[0][1])}` : 'Ver mi informe y mi plan'}</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
   const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; };
-  lessonClose = () => { cierra(); go('learn'); }; $('[data-close]', ov).onclick = lessonClose;
+  lessonClose = () => { cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); }; $('[data-close]', ov).onclick = lessonClose;
   $('[data-sig]', ov).onclick = () => { cierra(); faltan.length ? diagAbre(faltan[0][0]) : diagInforme(); };
   const rep = $('[data-rep]', ov); if (rep) rep.onclick = () => { cierra(); diagAbre(pr, true); };
   if (recien) Sfx.win?.();
@@ -1115,7 +1115,7 @@ function diagInforme() {
   ov.classList.add('open'); document.body.classList.add('in-lesson');
   const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; };
   const abre = id => { const f = findLesson(id); if (f) { cierra(); startLesson(f.c, f.l); } };
-  lessonClose = () => { cierra(); go('learn'); }; $('[data-close]', ov).onclick = lessonClose;
+  lessonClose = () => { cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); }; $('[data-close]', ov).onclick = lessonClose;
   ov.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => abre(b.dataset.l); });
   ov.querySelectorAll('[data-ver]').forEach(b => { b.onclick = () => { cierra(); diagResultado(b.dataset.ver, false); }; });
   ov.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => { cierra(); diagAbre(b.dataset.ir); }; });
@@ -1129,7 +1129,7 @@ PI_SIMULACROS.push(...JSON.parse('[{"id":"icf-sim-1","titulo":"Simulacro 1","tex
 ;
 //#archivo js/portal.js
 // El portal de la institución dentro de la app (spec 2026-11-25-portal-en-la-app): es una sección más del menú («Portal»). Se abre en un
-// marco propio, a pantalla completa, que trae el mismo menú con sus opciones; desde él se vuelve a Inicio, Mis cursos o Tú sin recargar.
+// marco propio, a pantalla completa, que trae el mismo menú con sus opciones; desde él se vuelve a Aprender o a Tú sin recargar.
 // También recorta, para un docente responsable, los componentes del Preicfes que no dirige.
 const enEquipo = () => Cuenta.inst.equipo || [];
 const portalPuede = () => !!Cuenta.user && ((Cuenta.perfil || {}).rol === 'gestor' || enEquipo().length > 0);
@@ -1156,6 +1156,7 @@ function portalMarca() {
   const b = document.querySelector('#tabbar [data-tab="portal"]'); if (b) b.hidden = !portalPuede();
   // Gestor: un solo panel. El «Inicio» de la app se esconde y el del panel toma su nombre (el docente no cambia).
   const unico = typeof panelGestor === 'function' && panelGestor(), ini = document.querySelector('#tabbar [data-tab="home"]'); if (ini) ini.hidden = unico;
+  const cu = document.querySelector('#tabbar [data-tab="cursos"]'); if (cu) cu.hidden = !unico;   // su «Aprender»: los cursos como los ve un estudiante
   document.body.classList.toggle('gestor-unico', !!unico);   // su «Inicio» (el panel) va de primero en el menú
   const rot = b && [...b.childNodes].filter(n => n.nodeType === 3).pop(); if (rot) rot.nodeValue = unico ? 'Inicio' : 'Portal';
   portalRecorta();
@@ -1389,7 +1390,7 @@ const HEART_MS = 20 * 60 * 1000; // una vida cada 20 minutos
 const DEFAULTS = () => ({
   name: '', xp: 0, done: {}, exams: {}, watched: {}, likes: {}, saved: {}, course: 'aritmetica',
   streak: 0, maxStreak: 0, days: {}, lastDay: null, hearts: 5, heartsAt: Date.now(), today: { day: null, xp: 0 },
-  goal: 30, correct: 0, answered: 0, voice: false, sfx: true, theme: 'system', hideInstall: false, videoQuality: 'auto', videoMuted: false, videoSpeed: 1,
+  goal: 30, correct: 0, answered: 0, voice: false, sfx: true, theme: 'light', hideInstall: false, videoQuality: 'auto', videoMuted: false, videoSpeed: 1,
   // Modo revisión: todas las lecciones abiertas y sin perder vidas, para revisar el contenido mientras
   // se construye. Se apaga en Perfil → Ajustes (o aquí, con false, antes de abrirla a estudiantes).
   unlockAll: true,
@@ -1400,10 +1401,16 @@ const DEFAULTS = () => ({
   secs: {},          // segundos vistos del video de cada lección
 });
 
+// La app abre en claro (spec 2026-12-30-interfaz-nueva). «Según el sistema» era el valor de fábrica: quien lo tenía sin elegirlo pasa a
+// claro una sola vez; si lo vuelve a elegir en Ajustes, se respeta. Oscuro se queda oscuro. index.html aplica la misma regla al pintar.
+const temaClaro = s => {
+  if (s.theme === 'system' && !s.temaClaro) s.theme = 'light';
+  s.temaClaro = true; return s;
+};
 let S = (() => {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* almacenamiento no disponible */ }
-  return Object.assign(DEFAULTS(), s || {});
+  return temaClaro(Object.assign(DEFAULTS(), s || {}));
 })();
 // Si el almacenamiento está lleno o cerrado (modo privado), el avance de la sesión no queda: se avisa una vez.
 let saveFallo = false;
@@ -1423,7 +1430,7 @@ function applyTheme() {
   // La portada abre en claro; solo va oscura si alguien eligió el tema oscuro.
   const t = S.theme === 'system' ? (darkQuery.matches && !presentacionClara() ? 'dark' : 'light') : S.theme;
   document.documentElement.dataset.theme = t;
-  $('meta[name="theme-color"]').content = t === 'dark' ? '#05162e' : '#f5f8fc';
+  $('meta[name="theme-color"]').content = t === 'dark' ? '#0d1d33' : '#f2f5fa';
   setGameTheme(t);   // los minijuegos abiertos se repintan con la paleta del tema
 }
 darkQuery.addEventListener('change', () => S.theme === 'system' && applyTheme());
@@ -1533,6 +1540,9 @@ const clipSecs = l => clipsOf(l).reduce((t, c) => t + (c.duration ?? c.scenes.re
 let tab = 'learn', cleanup = null;
 // Cierra la clase abierta (pide confirmación si hay progreso); null cuando no hay clase.
 let lessonClose = null;
+// Qué botón del menú se marca (spec 2026-12-30-interfaz-nueva): un curso y la lista de cursos son «Aprender» (para el gestor de un colegio,
+// cuyo Inicio es su panel, «Cursos»); el gimnasio es parte de «Practicar».
+const menuActivo = (t, gestor) => (t === 'learn' || t === 'cursos' ? (gestor ? 'cursos' : 'home') : t === 'gym' ? 'practicar' : t);
 function go(t) {
   if (['tienda', 'tutorias'].includes(t) && cuentaDeColegio()) t = 'home';   // un estudiante de colegio no compra ni separa asesorías
   if (t === 'home' && typeof panelGestor === 'function' && panelGestor()) t = 'portal';   // el Inicio del gestor es su panel de gestión
@@ -1541,10 +1551,9 @@ function go(t) {
   cleanup?.(); cleanup = null;
   tab = t;
   document.body.dataset.tab = t;
-  // La vista de un curso ('learn') no tiene botón propio: se marca «Mis cursos» (spec 2026-11-19-inicio-mis-cursos).
-  document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === (t === 'learn' || t === 'gym' ? 'cursos' : t)));
+  document.querySelectorAll('#tabbar button').forEach(b => { const on = b.dataset.tab === menuActivo(t, panelGestor()); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   renderTop();
-  ({ home: renderHome, cursos: renderMyCourses, learn: renderLearn, gym: renderGym, clips: renderClips, tienda: renderTienda, portal: renderPortal, tutorias: renderTutorias, profile: renderProfile })[t]();
+  ({ home: renderHome, cursos: renderMyCourses, learn: renderLearn, practicar: renderPracticar, gym: renderGym, clips: renderClips, tienda: renderTienda, portal: renderPortal, tutorias: renderTutorias, profile: renderProfile })[t]();
 }
 
 // Números largos de la barra de arriba: 12450 → «12.4 k», para que quepa el nombre del curso.
@@ -1805,7 +1814,6 @@ function renderComponents(c) {
     }).join('')}</div>
     ${doneN === ls.length && !soonOf(c).length ? `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>` : ''}
     ${simIcfHTML(c)}</div>
-    ${gymFabHTML(c, courseLevelUi(c, null, { done: S.done, last: S.lastLesson }))}
   </div>`;
   view.querySelectorAll('[data-comp]').forEach(b => b.onclick = () => {   // se despliega aquí mismo; tocar la abierta la cierra
     compAbre = { course: c.id, id: compAbre.id === b.dataset.comp ? '' : b.dataset.comp };
@@ -1822,12 +1830,12 @@ function renderComponents(c) {
     openBlock = { course: c.id, id: c.units[i].block }; openWorld = { course: c.id, i }; renderLearn(); $('[data-back]', view)?.focus({ preventScroll: true });
   });
   $('[data-continue]', view)?.addEventListener('click', () => startLesson(c, cur));
-  bindCourseHead(); bindAccesoAviso(); bindGymFab(c); bindLibros(view); simIcfBind(view); diagIcfBind(view);
+  bindCourseHead(); bindAccesoAviso(); bindLibros(view); simIcfBind(view); diagIcfBind(view);
   view.scrollTop = 0;
 }
 function renderLearn() {
   const c = courseById(S.course);
-  enroll(c.id);   // el curso que se ve queda en Mis cursos (recorrido, canje, ?tab=learn…)
+  enroll(c.id);   // el curso que se ve queda inscrito (recorrido, canje, ?tab=learn…)
   if (openWorld?.course === c.id && c.units[openWorld.i]) return renderWorld(c, openWorld.i);
   openWorld = null;
   if (c.blocks && openBlock?.course !== c.id) return renderComponents(c);
@@ -1867,7 +1875,6 @@ function renderLearn() {
       <button class="btn brand sm" data-install>Instalar</button>
       <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
     </section>` : ''}</div>
-    ${gymFabHTML(c, courseLevelUi(c, block, { done: S.done, last: S.lastLesson }))}
   </div>`;
   view.querySelectorAll('.wnode').forEach(b => b.onclick = () => {
     openWorld = { course: c.id, i: +b.dataset.world }; renderLearn(); $('[data-back]', view).focus({ preventScroll: true });
@@ -1880,7 +1887,7 @@ function renderLearn() {
   });
   $('[data-install]', view)?.addEventListener('click', promptInstall);
   $('[data-hide-install]', view)?.addEventListener('click', () => { S.hideInstall = true; save(); renderLearn(); });
-  bindCourseHead(); bindAccesoAviso(); bindGymFab(c); bindLibros(view); if (typeof gvaPruebasBind === 'function') gvaPruebasBind(view, c); if (typeof cursoPruebasBind === 'function') cursoPruebasBind(view, c);
+  bindCourseHead(); bindAccesoAviso(); bindLibros(view); if (typeof gvaPruebasBind === 'function') gvaPruebasBind(view, c); if (typeof cursoPruebasBind === 'function') cursoPruebasBind(view, c);
   view.scrollTop = 0;   // arriba queda «Sigue aquí»; el mapa de mundos está debajo
 }
 
@@ -1950,9 +1957,7 @@ function renderWorld(c, ui) {
     : summaryOf(u) ? `<a class="world-summary" href="${summaryOf(u)}" download="Zuka - ${esc(w.name)} (resumen).pdf" target="_blank" rel="noopener">
       <span class="ws-icon">${ICON.doc}</span><span class="ws-text"><b>Resumen del mundo</b><small>PDF con la teoría, gráficas y un taller de 10 ejercicios · se descarga con conexión</small></span>${ICON.download}</a>` : ''}
     ${ui + 1 < c.units.length && c.units[ui + 1].block === u.block ? `<button class="world-next" data-next>Siguiente: Mundo ${worldNo(c, ui + 1)} · ${esc((WORLDS[c.units[ui + 1].world] || c.units[ui + 1]).name || c.units[ui + 1].title)} ${ICON.right}</button>` : ''}
-    ${gymFabHTML(c, ui)}
   </div>`;
-  bindGymFab(c);
   view.querySelectorAll('.node[data-id]').forEach(b => b.onclick = () => openLessonSheet(c, findLesson(b.dataset.id).l));
   $('[data-exam]', view)?.addEventListener('click', () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)));
   $('[data-summary-lock]', view)?.addEventListener('click', () => openBloqueo(`resumen-${u.world}`));
@@ -2423,7 +2428,7 @@ function startLesson(c, l) {
 
 // ---- pestaña Perfil ----
 // Lo que «Reiniciar progreso» no toca.
-const RESET_KEEP = ['tourDone', 'carne', 'simIcf', 'diagIcf', 'tutorias', 'cuenta', 'unlockAll', 'theme', 'name', 'goal', 'voice', 'sfx', 'videoQuality', 'videoMuted', 'videoSpeed', 'hideInstall', 'guides', 'ruta'];
+const RESET_KEEP = ['tourDone', 'carne', 'simIcf', 'diagIcf', 'tutorias', 'cuenta', 'unlockAll', 'theme', 'temaClaro', 'name', 'goal', 'voice', 'sfx', 'videoQuality', 'videoMuted', 'videoSpeed', 'hideInstall', 'guides', 'ruta'];
 let profileSub = null;   // 'settings': pantalla de Ajustes dentro de la pestaña Perfil (null = el perfil)
 function renderProfile() {
   if (profileSub === 'settings') return renderSettings();
@@ -2512,11 +2517,10 @@ function renderSettings() {
 
 // ---- arranque ----
 document.querySelectorAll('#tabbar button').forEach(b => {
-  b.insertAdjacentHTML('afterbegin', ICON[{ home: 'learn', cursos: 'book', gym: 'gym', clips: 'clips', tienda: 'bag', tutorias: 'calendar', portal: 'school' }[b.dataset.tab] || 'user']);
+  b.insertAdjacentHTML('afterbegin', ICON[{ home: 'learn', cursos: 'book', practicar: 'gym', gym: 'gym', clips: 'clips', tienda: 'explora', tutorias: 'calendar', portal: 'school' }[b.dataset.tab] || 'user']);
   b.onclick = () => {
     if (lessonClose) return lessonClose(b.dataset.tab);
-    if (tab === 'learn' && b.dataset.tab === 'learn') { if (openWorld) openWorld = null; else openBlock = null; }   // tocar Aprender otra vez: un paso arriba (mundo → mapa → componentes)
-    profileSub = null;   // el menú siempre lleva al Perfil, no a Ajustes
+    profileSub = null; prSub = null;   // el menú siempre lleva a la portada de cada sección, no a donde se quedó
     go(b.dataset.tab);
   };
 });

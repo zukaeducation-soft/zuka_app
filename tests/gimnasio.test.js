@@ -166,8 +166,8 @@ test('estrellas: 3 sin ayudas, 2 con ayudas, 1 si se mostró una solución', () 
   assert.equal(gymStars([0, 3]), 1);
 });
 
-test('Clips ya no está en el menú y el gimnasio se abre desde el botón flotante del curso (spec 2026-11-19-inicio-mis-cursos)', () => {
-  assert.match(html, /<button data-tab="cursos">Mis cursos<\/button>\s*<button data-tab="portal" hidden>Portal<\/button>\s*<button data-tab="tutorias">/);
+test('Clips ya no está en el menú y el gimnasio se abre desde Practicar (spec 2026-12-30-interfaz-nueva)', () => {
+  assert.match(html, /<button data-tab="practicar">Practicar<\/button>\s*<button data-tab="tutorias">/);
   assert.doesNotMatch(html, /data-tab="clips"/);
   assert.match(html, /<script defer src="js\/gimnasio.js"><\/script>/);
   assert.match(sw, /'js\/gimnasio.js'/);
@@ -175,7 +175,7 @@ test('Clips ya no está en el menú y el gimnasio se abre desde el botón flotan
   assert.match(app, /gym: renderGym/);
   assert.match(app, /gym: 'gym'/);
   assert.match(read('js/pwa.js'), /'gym'/);
-  assert.match(read('manifest.json'), /tab=gym/);
+  assert.match(read('manifest.json'), /tab=practicar/);
 });
 
 test('Ecuaciones con contexto tiene retos en el Preuniversitario y en Álgebra', () => {

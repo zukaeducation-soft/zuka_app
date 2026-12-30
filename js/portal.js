@@ -1,5 +1,5 @@
 // El portal de la institución dentro de la app (spec 2026-11-25-portal-en-la-app): es una sección más del menú («Portal»). Se abre en un
-// marco propio, a pantalla completa, que trae el mismo menú con sus opciones; desde él se vuelve a Inicio, Mis cursos o Tú sin recargar.
+// marco propio, a pantalla completa, que trae el mismo menú con sus opciones; desde él se vuelve a Aprender o a Tú sin recargar.
 // También recorta, para un docente responsable, los componentes del Preicfes que no dirige.
 const enEquipo = () => Cuenta.inst.equipo || [];
 const portalPuede = () => !!Cuenta.user && ((Cuenta.perfil || {}).rol === 'gestor' || enEquipo().length > 0);
@@ -26,6 +26,7 @@ function portalMarca() {
   const b = document.querySelector('#tabbar [data-tab="portal"]'); if (b) b.hidden = !portalPuede();
   // Gestor: un solo panel. El «Inicio» de la app se esconde y el del panel toma su nombre (el docente no cambia).
   const unico = typeof panelGestor === 'function' && panelGestor(), ini = document.querySelector('#tabbar [data-tab="home"]'); if (ini) ini.hidden = unico;
+  const cu = document.querySelector('#tabbar [data-tab="cursos"]'); if (cu) cu.hidden = !unico;   // su «Aprender»: los cursos como los ve un estudiante
   document.body.classList.toggle('gestor-unico', !!unico);   // su «Inicio» (el panel) va de primero en el menú
   const rot = b && [...b.childNodes].filter(n => n.nodeType === 3).pop(); if (rot) rot.nodeValue = unico ? 'Inicio' : 'Portal';
   portalRecorta();

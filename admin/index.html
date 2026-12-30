@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#05162e">
+  <meta name="theme-color" content="#f2f5fa">
   <title>Zuka · Administración</title>
   <link rel="icon" href="../icons/zuka-color-favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="../icons/zuka-color-favicon.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
     // /admin sin barra final rompería las rutas relativas (admin.js, admin.css): se corrige la dirección.
     if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
     (function () {
-      var t = 'system';
-      try { t = (JSON.parse(localStorage.getItem('zuka-v1')) || {}).theme || 'system'; } catch (e) {}
+      var t = 'light';
+      try { var s = JSON.parse(localStorage.getItem('zuka-v1')) || {}; t = s.theme || 'light'; if (t === 'system' && !s.temaClaro) t = 'light'; } catch (e) {}
       if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.dataset.theme = t;
     })();
@@ -21,14 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Jost:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/styles.css?v=3">
+  <link rel="stylesheet" href="../css/styles.css?v=4">
   <link rel="stylesheet" href="../css/acceso.css?v=2">
   <link rel="stylesheet" href="admin.css?v=10">
   <link rel="stylesheet" href="panel.css?v=6">
   <link rel="stylesheet" href="tablero.css?v=3">
   <link rel="stylesheet" href="bento.css?v=9">
   <link rel="stylesheet" href="bi.css?v=2">
-  <link rel="stylesheet" href="aspecto.css?v=5">
+  <link rel="stylesheet" href="aspecto.css?v=6">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js?sri" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
   <script defer src="../js/acceso.js"></script>
   <script defer src="../js/presencia.js?v=1"></script>

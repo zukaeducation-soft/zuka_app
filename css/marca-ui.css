@@ -1,8 +1,7 @@
 /* Zuka · interfaz con los colores de la marca (spec 2026-12-01-interfaz-marca; referencias del usuario del 2026-12-01).
-   Capa que va DESPUÉS de las demás hojas: cambia el acento hielo por el degradado del logo (azul → cian → menta), da
-   títulos con más peso, tarjetas con relieve suave (claro) o borde fino que se enciende (oscuro), botones con el
-   degradado de la marca y respuesta al pasar el cursor o tocar. El color de cada curso sigue igual: solo se usa para
-   reconocerlo en el mapa y el inicio. Pruebas: tests/marca-ui.test.js. */
+   Capa que va DESPUÉS de las demás hojas. Desde el 2026-12-30 (spec 2026-12-30-interfaz-nueva): claro de entrada, neutros y azul
+   como único color de acción, tarjetas sin borde ni sombra y el degradado solo en el logo. El color de cada curso solo sirve
+   para reconocerlo. Pruebas: tests/marca-ui.test.js, tests/diseno-portada.test.js y tests/interfaz-nueva.test.js. */
 
 /* ---------- tokens ---------- */
 /* Identidad visual de Zuka (2026-12-01): azul #0066FF, cian #00C9EF, turquesa #00C990, verde lima #78E600 y azul profundo
@@ -10,50 +9,51 @@
 :root {
   --display: 'Plus Jakarta Sans', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;   /* títulos: la misma familia del texto (2026-12-01). Jost sigue en los juegos y los videos */
   --z-azul: #0066ff; --z-cian: #00c9ef; --z-turquesa: #00c990; --z-lima: #78e600; --z-profundo: #082344;
-  --bg: #05162e; --bg2: #071c3a; --card: #0b2648; --card2: #113058; --line: #1d4372;
-  --ink: #f2f7ff; --mute: #aebfda;   /* 4.5 : 1 también sobre tarjetas teñidas con el color de un curso */
-  --brand: #00c9ef; --on-brand: #041225;           /* cian: enlaces, anillos, lo elegido (el verde se confundiría con --ok) */
+  --bg: #0d1d33; --bg2: #15294a; --card: #15294a; --card2: #1c3459; --line: #27406a;
+  --ink: #eaf1fb; --mute: #a9bbd4;   /* 4.5 : 1 también sobre tarjetas teñidas con el color de un curso */
+  --brand: #8fbcff; --on-brand: #082344;           /* azul claro: enlaces, anillos, lo elegido */
   --brand2: #0066ff;                               /* azul: segundo acento (lo activo del menú) */
-  --line-ctl: #6488b8;                             /* borde de campos: 3 : 1 sobre tarjeta y fondo */
+  --line-ctl: #7a99c4;                             /* borde de campos: 3 : 1 sobre tarjeta y fondo */
   /* movimiento: tres duraciones y dos curvas para toda la capa (llegar frena, salir acelera) */
   --mk-rapido: .12s; --mk-medio: .2s; --mk-lento: .32s;
   --mk-llega: cubic-bezier(.2, .8, .2, 1); --mk-sale: cubic-bezier(.4, 0, 1, 1);
   --grad: linear-gradient(100deg, #0066ff 0%, #00c9ef 36%, #00c990 68%, #78e600 100%);
   /* un color, un significado (2026-12-28): azul = tocar, lima = tu siguiente paso, turquesa = hecho */
   --btn: #0066ff; --btn-ink: #ffffff; --paso: #78e600; --paso-ink: #082344; --hecho: #00c990;
-  --campo: #0a3068;                                /* el campo azul de la portada: Inicio y «Continuar» de un curso */
+  --campo: #0a2f66;                                /* el azul profundo de la marca: donde va la lámina de una lección */
   --grad-btn: linear-gradient(var(--btn), var(--btn));
-  --locked: #7d93b8;
+  --locked: #8399bd;
   --grad-soft: linear-gradient(100deg, color-mix(in srgb, #0066ff 22%, transparent), color-mix(in srgb, #78e600 14%, transparent));
   --card-sh: none;
-  --card-sh-hi: 0 18px 34px -22px rgba(0, 8, 24, .8);
+  --card-sh-hi: 0 14px 30px -20px rgba(0, 8, 24, .7);
   --zg0: #0066ff; --zg1: #00c9ef; --zg2: #00c9c0; --zg3: #00c990; --zg4: #4fdc40; --zg5: #78e600;   /* el logo, con la misma gama */
 }
 :root[data-theme="light"] {
-  --bg: #f5f8fc; --bg2: #ffffff; --card: #ffffff; --card2: #eef3fa; --line: #e1e8f2;
-  --ink: #082344; --mute: #55678a;
-  --brand: #0061f2; --on-brand: #ffffff;        /* el azul de la identidad, un punto más hondo: como letra da 4.7 : 1 sobre --card2 */
+  --bg: #f2f5fa; --bg2: #ffffff; --card: #ffffff; --card2: #e9eff7; --line: #dde5ef;
+  --ink: #082344; --mute: #51637d;
+  --brand: #0057d9; --on-brand: #ffffff;        /* el azul de la identidad, un punto más hondo para que se lea como letra */
   --brand2: #0066ff;
   --line-ctl: #7f8da6;                          /* borde de campos: 3 : 1 sobre tarjeta y fondo */
-  --grad: linear-gradient(100deg, #0066ff 0%, #00b4e0 38%, #00c990 70%, #6fd400 100%);
   --hecho: #00a577; --campo: #082344; --locked: #7685a3;
   --grad-soft: linear-gradient(100deg, color-mix(in srgb, #0066ff 10%, transparent), color-mix(in srgb, #78e600 12%, transparent));
-  --card-sh: 0 1px 2px rgba(8, 35, 68, .05), 0 10px 28px -18px rgba(8, 35, 68, .22);
-  --card-sh-hi: 0 2px 4px rgba(8, 35, 68, .06), 0 22px 44px -22px rgba(8, 35, 68, .32);
+  --card-sh: none;
+  --card-sh-hi: 0 10px 26px -16px rgba(8, 35, 68, .28);
   --zuka-tinta: #082344;
   --zg0: #0066ff; --zg1: #00a8e0; --zg2: #00b8a8; --zg3: #00b97f; --zg4: #4fc81a; --zg5: #6fd400;
 }
 
 /* ---------- letra ---------- */
 h1, h2, .home-h2, .sheet-title { font-weight: 700; letter-spacing: -.012em; }
+:is(.home, .mycourses, .tutorias, .profile, .settings, .gym, .pr) h1 { font-size: var(--t6); line-height: 1.2; letter-spacing: -.02em; }
+:is(.home, .mycourses, .tutorias, .profile) .home-h2, .learn.cv .cv-title { font-size: var(--t4); line-height: 1.3; }
 h3 { font-weight: 600; }
 
 /* ---------- botones: azul sólido con letra blanca (2026-12-28) ---------- */
 /* Con :where el peso es el de .btn: cualquier regla más precisa (aviso de actualización, portada) sigue mandando.
-   --top es el relleno: el azul de acción; solo acierto, error y peligro ponen el suyo, y «Continuar» la lima (--btn: var(--paso)). */
+   --top es el relleno: el azul de acción; solo acierto, error y peligro ponen el suyo. */
 .btn:where(:not(:disabled):not(.ghost):not(.danger)) {
   --top: var(--btn);
-  background: var(--top); color: var(--btn-ink); border-radius: 14px;
+  background: var(--top); color: var(--btn-ink); border-radius: 12px;
   transition: transform .14s cubic-bezier(.22, 1, .36, 1), filter .14s, box-shadow .2s;
 }
 .btn.brand:where(:not(:disabled)) { --top: var(--btn); color: var(--btn-ink); }
@@ -66,7 +66,7 @@ h3 { font-weight: 600; }
 .btn:where(:not([hidden])):has(> .i) { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .btn > .i { flex: none; }
 @media (hover: hover) { .btn:where(:not(:disabled):not(.ghost):not(.danger)):hover { filter: brightness(1.1); } }
-.btn.ghost:where(:not(#landing *)) { border-radius: 14px; transition: border-color .2s, background-color .2s, transform .14s; }
+.btn.ghost:where(:not(#landing *)) { border-radius: 12px; transition: border-color .2s, background-color .2s, transform .14s; }
 @media (hover: hover) { .btn.ghost:where(:not(#landing *)):hover:not(:disabled) { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); background: color-mix(in srgb, var(--brand) 7%, transparent); } }
 
 /* ---------- barras de avance: turquesa, lo que ya está hecho ---------- */
@@ -80,12 +80,11 @@ h3 { font-weight: 600; }
 @media (hover: hover) { button.tb-stat:hover, .tb-stat:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--brand) 80%, transparent); } }
 
 /* ---------- barra inferior del celular ---------- */
-@media (max-width: 999px) { body:not([data-tab=clips]) #tabbar { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } }
+@media (max-width: 999px) { body:not([data-tab=clips]) #tabbar { background: var(--bg2); } }
 #tabbar button { transition: color .2s; }
 #tabbar button .i { transition: background-color .25s, transform .25s cubic-bezier(.2, 1.4, .4, 1); }
 #tabbar button.on { color: var(--brand); }
-#tabbar button.on .i { color: var(--brand); background: color-mix(in srgb, var(--brand) 15%, transparent); transform: translateY(-1px); }
-:root[data-theme="light"] #tabbar button.on .i { background: color-mix(in srgb, var(--brand) 11%, transparent); }
+#tabbar button.on .i { color: inherit; background: color-mix(in srgb, var(--brand) 12%, transparent); }
 #tabbar button:active .i { transform: scale(.9); }
 
 /* ---------- celular: el inicio lleva arriba el logo, la racha y la experiencia (como en la referencia) ---------- */
@@ -102,22 +101,20 @@ h3 { font-weight: 600; }
 
 /* ---------- tarjetas del inicio ---------- */
 .hm-dia, .hm-ase, .hm .hc-card { border-color: var(--line); box-shadow: var(--card-sh); }
-:root[data-theme="light"] :is(.hm-dia, .hm-ase, .hm .hc-card) { border-color: #e6ecf4; }
+:root[data-theme="light"] :is(.hm-dia, .hm-ase, .hm .hc-card) { border-color: transparent; }
 
-/* ---------- el campo azul (2026-12-28): la bienvenida del Inicio y «Continuar» de un curso, como la portada ----------
-   Dentro del campo las tintas son claras en los dos temas y el botón va en lima: es el único lima grande de la pantalla. */
-.hm-hero, .learn.cv .home-continue {
-  --ink: #f2f7ff; --mute: #bdcfec; --line: rgba(234, 243, 255, .22); --card: #123a73; --brand: #a9dcff; --c-ink: #bdcfec; --hecho: #3fe0ae;
-  --btn: var(--paso); --btn-ink: var(--paso-ink);
-  background: var(--campo); color: var(--ink); border: 0; box-shadow: none; }
-:is(.hm-hero, .learn.cv .home-continue) .mini-bar { background: rgba(234, 243, 255, .2); }
-.hm-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 20px 12px; align-items: center; padding: 22px 20px 20px; border-radius: 24px; overflow: hidden; }
-.hm-hero .home-head { grid-column: 1; min-width: 0; }
+/* ---------- «Continuar»: la bienvenida de Aprender y la de un curso ----------
+   Una tarjeta clara con el único botón azul de la pantalla y, al lado, la lámina del mundo sobre el azul profundo de la marca. */
+.hm-hero, .learn.cv .home-continue { background: var(--card); color: var(--ink); border: 0; box-shadow: none; }
+.hm-hero .wnode-art, .pr-hoy .wnode-art, :root[data-theme="light"] :is(.hm-hero, .pr-hoy) .wnode-art { --plate-bg0: var(--campo); --plate-bg1: var(--campo); --plate-ink: #eaf3ff; --plate-g0: #5b9bff; --plate-ac: #2fd0f5; --plate-g2: #2fd0f5; --plate-g3: #78e600; --plate-luz: 0; }
+.hm-lam, .pr-lam, .hm-lam.wnode-art, .pr-lam.wnode-art { display: block; overflow: hidden; width: auto; aspect-ratio: auto; border: 0; border-radius: 0; background: var(--campo); } .hm-lam > svg, .pr-lam > svg { display: block; width: 100%; height: 100%; }
+.hm-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 16px 12px; align-items: center; padding: 20px; border-radius: 16px; overflow: hidden; }
+.hm-hero .home-head { grid-column: 1; min-width: 0; } .hm-hero:has(.hm-lam) .home-head { grid-column: 1 / -1; }
+.hm-lam.wnode-art { grid-column: 1 / -1; height: 150px; border-radius: 12px; }
 .hm-hero .home-head p { color: var(--mute); font-size: max(14.5px, var(--lm)); }
-.hm-hero .home-head h1 { margin: 4px 0 0; font-size: clamp(26px, 7.4vw, 34px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-/* el robot sobre la mancha lima de la portada */
+.hm-hero .home-head h1 { margin: 4px 0 0; font-size: var(--t6); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+/* el robot solo saluda a quien aún no tiene una lección que seguir */
 .hm-robot { grid-column: 2; grid-row: 1; position: relative; justify-self: end; width: 92px; aspect-ratio: 1; }
-.hm-robot::before { content: ''; position: absolute; inset: 12% 0 0; border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%; background: var(--paso); }
 .hm-robot img.mascot { position: absolute; left: 11%; bottom: 3%; width: 78%; height: 100%; aspect-ratio: auto; filter: none; }
 .hm-sigue, .hm-primer { grid-column: 1 / -1; display: grid; gap: 4px; min-width: 0; }
 .hm-sigue .home-continue { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; gap: 12px; }
@@ -169,12 +166,12 @@ h3 { font-weight: 600; }
   :root[data-theme="light"] #topbar { background: #ffffff; }
   #tabbar button, body[data-tab=clips] #tabbar button { position: relative; border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s; }
   #tabbar button .i { transition: transform .25s cubic-bezier(.2, 1.4, .4, 1); }
-  @media (hover: hover) { #tabbar button:hover .i { transform: translateX(2px); } }
   /* Lo elegido: azul en los dos temas, como en el celular. */
-  #tabbar button.on, body[data-tab=clips] #tabbar button.on { color: var(--ink); font-weight: 600; background: color-mix(in srgb, #0066ff 38%, var(--bg2)); }
-  #tabbar button.on .i, body[data-tab=clips] #tabbar button.on .i { color: var(--ink) !important; }
-  :root[data-theme="light"] #tabbar button.on { background: #e4eeff; color: #0a3f9e; }
-  :root[data-theme="light"] #tabbar button.on .i { color: #0061f2 !important; }
+  #tabbar button, #tabbar .tab-admin:not([hidden]) { min-height: 48px; padding-block: 0; font-size: var(--t3); border-radius: 12px; align-items: center; }
+  #tabbar button.on, body[data-tab=clips] #tabbar button.on { color: var(--brand); font-weight: 600; background: color-mix(in srgb, var(--z-azul) 10%, var(--bg2)); }
+  :root[data-theme="dark"] #tabbar button.on { background: color-mix(in srgb, var(--z-azul) 24%, var(--bg2)); color: #b9d4ff; }
+  #tabbar button.on .i, body[data-tab=clips] #tabbar button.on .i { color: inherit !important; }
+  body #tabbar button[data-tab="profile"] { min-height: 56px; border-color: transparent; } body #tabbar button[data-tab="profile"].on { border-color: transparent; }
   #topbar .tb-stat { background: var(--card); }
   :root[data-theme="light"] #topbar .tb-stat { background: var(--bg); }
 }
@@ -182,16 +179,17 @@ h3 { font-weight: 600; }
 /* ---------- Inicio en computador ---------- */
 @media (min-width: 1000px) {
   .hm { gap: 32px; }
-  .hm-hero { grid-template-columns: minmax(0, 1fr) 250px; gap: 22px 40px; padding: 36px 44px; border-radius: 28px; }
+  .hm-hero { grid-template-columns: minmax(0, 1fr) 40%; gap: 20px 40px; padding: 36px 40px; border-radius: 16px; min-height: 320px; }
+  .hm-hero:has(.hm-lam) .home-head { grid-column: 1; } .hm-hero .hm-lam.wnode-art { grid-column: 2; grid-row: 1 / 3; align-self: stretch; height: auto; min-height: 0; margin: -36px -40px -36px 0; border-radius: 0; position: relative; } .hm-lam > svg { position: absolute; inset: 0; margin: auto; height: auto; aspect-ratio: 2 / 1; }
   .hm-hero .home-head p { font-size: 16px; }
-  .hm-hero .home-head h1 { font-size: clamp(38px, 3.3vw, 50px); }
+  .hm-hero .home-head h1 { font-size: var(--t6); }
   .hm-robot { grid-row: 1 / 3; width: 250px; align-self: center; }
   .hm-sigue, .hm-primer { grid-column: 1; }
   .hm-sigue { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 20px; }
   .hm-sigue .home-continue { display: contents; }
   .hm-sigue :is(.hk-top, .hk-prog) { grid-column: 1 / -1; } .hm-sigue .hk-prog { max-width: 520px; margin: 14px 0 20px; }
   .hm-sigue .hk-eyebrow, .hm-sigue .hk-sub, .hm-sigue .hk-prog small, .hm-primer p { font-size: 16px; }
-  .hm-sigue .hk-title, .hm-primer h2 { font-size: 28px; }
+  .hm-sigue .hk-title, .hm-primer h2 { font-size: var(--t5); }
   .hm-sigue .btn, .hm-primer .btn { width: auto; min-width: 240px; justify-self: start; padding: 16px 32px; font-size: 17px; }
   .hm-vertodos { justify-self: start; font-size: 16px; }
 
@@ -202,7 +200,7 @@ h3 { font-weight: 600; }
 
   /* filtros como pestañas: cajas finas; la elegida, rellena de tinta con una raya del degradado debajo */
   .hm-cursos { gap: 24px; }
-  .hm .home-h2 { font-size: 28px; }
+  .hm .home-h2 { font-size: var(--t4); }
   .hm-filtros { gap: 12px; }
   .hm-filtros button { position: relative; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 500; box-shadow: var(--card-sh);
     transition: background-color .2s, color .2s, border-color .2s, translate .2s; }
@@ -214,7 +212,7 @@ h3 { font-weight: 600; }
   .hm .home-courses { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
   .hm .hc-card, .hm .hc-card.mio { grid-column: auto; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto; align-items: center; column-gap: 16px;
     padding: 16px 20px 16px 16px; border-radius: 18px; border: 1px solid var(--line); }
-  :root[data-theme="light"] .hm .hc-card { border-color: #e6ecf4; }
+  :root[data-theme="light"] .hm .hc-card { border-color: transparent; }
   .hm .hc-esc, .hm .mio .hc-esc { height: 96px; min-height: 0; border-radius: 16px; }
   .hm .hc-plato, .hm .mio .hc-plato { width: 70px; height: 24px; bottom: 12px; }
   .hm .hc-art, .hm .mio .hc-art { bottom: 23px; } .hm .hc-art .cart.xl { width: 56px; height: 56px; }
@@ -228,17 +226,17 @@ h3 { font-weight: 600; }
 
 /* ---------- pantalla del curso en computador (referencia del 2026-12-01: «Fundamentos de Álgebra») ----------
    Arriba a lo ancho: rótulo, título grande, descripción y la figura del curso a la derecha. Debajo, los mundos en
-   tarjetas horizontales (lámina, rótulo, nombre y barra). Antes de ellos, «Continuar» en el campo azul. */
+   tarjetas horizontales (lámina, rótulo, nombre y barra). Antes de ellos, «Continuar». */
 @media (min-width: 1000px) {
   .learn.cv { grid-template-columns: minmax(0, 1fr); grid-template-areas: "back" "head" "cont" "main"; gap: 0; }
   .learn.cv > .cv-side { display: contents; }
   .learn.cv .ch-back { grid-area: back; justify-self: start; margin: 0 0 6px; }
   .learn.cv .course-head { grid-area: head; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "eye art" "tit art" "sub art" "sta art"; align-content: center; column-gap: 32px; row-gap: 0;
-    width: 100%; min-height: 190px; padding: 4px 0 24px; text-align: left; justify-items: start; }
-  .learn.cv .course-head .cart.xl { grid-area: art; align-self: center; width: 170px; height: 170px; margin: 0 24px 0 0; filter: none; }
+    width: 100%; padding: 4px 0 24px; text-align: left; justify-items: start; }
+  .learn.cv .course-head .cart.xl { grid-area: art; align-self: center; width: 112px; height: 112px; margin: 0 24px 0 0; filter: none; }
   .learn.cv .ch-eyebrow { grid-area: eye; margin: 0 0 6px; font-size: max(14px, var(--lm)); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-  .learn.cv .course-head h1 { grid-area: tit; font-size: clamp(40px, 3.6vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -.025em; }
+  .learn.cv .course-head h1 { grid-area: tit; font-size: var(--t6); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
   .learn.cv .ch-sub { grid-area: sub; max-width: 640px; margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--mute); }
   .learn.cv .ch-stats { grid-area: sta; margin-top: 16px; justify-content: flex-start; }
 
@@ -248,7 +246,7 @@ h3 { font-weight: 600; }
   .learn.cv .wnode-wrap { grid-template: "art lab" auto "bar bar" auto / 96px minmax(0, 1fr); align-items: center; column-gap: 16px;
     padding: 16px 20px 16px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--card-sh);
     transition: translate .25s cubic-bezier(.2, .9, .3, 1), box-shadow .25s, border-color .25s; }
-  :root[data-theme="light"] .learn.cv .wnode-wrap { border-color: #e6ecf4; }
+  :root[data-theme="light"] .learn.cv .wnode-wrap { border-color: transparent; }
   .learn.cv .wnode, .learn.cv .wnode.current { grid-area: art; }
   .learn.cv .wnode-art { width: 96px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; display: block; }
   .learn.cv .wnode-art svg { width: 100%; height: 100%; display: block; }
@@ -286,8 +284,8 @@ h3 { font-weight: 600; }
 .start-bubble { --edge: var(--paso); letter-spacing: 0; text-transform: none; font-size: max(13px, var(--lm)); background: var(--paso); color: var(--paso-ink); border-color: var(--paso); }
 .start-bubble::after { background: var(--paso); }
 /* Perfil al pie del menú: iniciales sobre lima. */
-@media (min-width: 1000px) { #tabbar .yo-ini { border-radius: 50%; background: #78e600; color: #082344; }
-  #tabbar button .yo-ini .i, #tabbar button.on .yo-ini .i { color: #082344 !important; } }
+@media (min-width: 1000px) { #tabbar .yo-ini { border-radius: 50%; background: var(--ink); color: var(--bg2); }
+  #tabbar button .yo-ini .i, #tabbar button.on .yo-ini .i { color: var(--bg2) !important; } }
 
 /* ---------- pasada con las reglas de ui-ux-pro-max (2026-12-01; spec 2026-12-01-identidad-zuka, «Auditoría») ----------
    Accesibilidad y toque primero; después cifras, movimiento y ritmo. Robot: tests/robot-contraste.js. */
@@ -329,26 +327,30 @@ h3 { font-weight: 600; }
 }
 
 /* ---------- platillos y láminas con la identidad (pedido del 2026-12-01; spec 2026-12-01-identidad-zuka) ----------
-   Desde el 2026-12-28 el aro dice en qué va cada nivel: por hacer azul, el que toca lima, hecho turquesa, cerrado gris; la
-   evaluación es lo especial y lleva el degradado. El pozo es azul profundo (o blanco en claro) y la lámina va sobre azul
+   Desde el 2026-12-28 el aro dice en qué va cada nivel: por hacer azul, el que toca lima, hecho turquesa, cerrado gris. El pozo es azul profundo (o blanco en claro) y la lámina va sobre azul
    profundo con su dibujo en tinta clara. */
 .node, .hc-plato, .comp-plato, .fin-plato {
   --pl-aro: linear-gradient(#2079ff, #2079ff); --pl-canto: linear-gradient(#0047b3, #0047b3); --pl-borde: rgba(3, 10, 20, .4);
 }
-:is(.node, .hc-plato, .comp-plato, .fin-plato) .pl-lado { background: var(--pl-canto); }
+.pl-lado { display: none; }
+/* discos redondos: la elipse solo tenía sentido con el canto en 3D */
+.node, .fin-plato, .hm-plato, .md-plato, .ls-cab .node.ls-plato { aspect-ratio: 1; } .pl-cara, .hm-plato .pl-cara, .md-plato .pl-cara { padding-top: 0; }
+.node { width: 72px; height: 72px; } .node.exam, .node.boss { width: 84px; height: 84px; } .ls-cab .node.ls-plato { width: 60px; height: 60px; margin-bottom: 0; }
+.fin-plato.node { width: 40px; height: 40px; } .fin-plato .pl-cara { padding-top: 0; } .md-plato { width: 28px; height: 28px; margin-bottom: 0; } .md-lecs .ya .md-plato::after { inset: -4px; }
+.mc-mundo { width: 80px; height: 80px; margin: -40px 0 0 -40px; } .mc-mundo .mm-art { inset: 5px; }
+.hc-plato, .comp-plato { display: none; }   /* la figura del curso va suelta sobre su fondo */
+@media (min-width: 1000px) { .node, .node.current, .node.boss, .node.exam { width: 60px; height: 60px; } }
 :is(.node, .hc-plato, .comp-plato, .fin-plato) .pl-cara { background:
-    radial-gradient(40% 22% at 36% 20%, rgba(255, 255, 255, .3), transparent 70%),
-    radial-gradient(34% 32% at 50% 56%, var(--pl-pozo) 0 88%, var(--pl-borde) 97%, transparent 100%),
-    var(--pl-aro); }
+    radial-gradient(circle closest-side at 50% 50%, var(--pl-pozo) 0 calc(100% - 5px), transparent calc(100% - 4px)),
+    var(--pl-aro); inset: 0; box-shadow: none; }
 /* niveles: por hacer, el que toca, hecho y cerrado */
-.node { --pl-pozo: #0b2648; --pl-tinta: #f2f7ff; }
+.node { --pl-pozo: #15294a; --pl-tinta: #f2f7ff; }
 :root[data-theme="light"] .node { --pl-pozo: #ffffff; --pl-tinta: #082344; --pl-borde: rgba(8, 35, 68, .28); }
 .node.current, :root[data-theme="light"] .node.current { --pl-aro: linear-gradient(#78e600, #78e600); --pl-canto: linear-gradient(#488a00, #488a00); --pl-pozo: #f4ffe8; --pl-tinta: #082344; }
-.node.done, :root[data-theme="light"] .node.done { --pl-aro: linear-gradient(#00c990, #00c990); --pl-canto: linear-gradient(#00785a, #00785a); --pl-pozo: #082344; --pl-tinta: #ffffff; }
-.node.exam:not(.locked):not(.done) { --pl-aro: linear-gradient(100deg, #0066ff 0%, #00c9ef 36%, #00c990 68%, #78e600 100%); --pl-canto: linear-gradient(90deg, #003d99 0%, #00788f 36%, #007856 68%, #488a00 100%); }
+.node.done, :root[data-theme="light"] .node.done { --pl-aro: linear-gradient(var(--hecho), var(--hecho)); --pl-pozo: var(--hecho); --pl-tinta: #082344; }
 .node.locked, :root[data-theme="light"] .node.locked { --pl-aro: linear-gradient(var(--pl), var(--pl)); --pl-canto: linear-gradient(color-mix(in srgb, var(--pl) 60%, #000), color-mix(in srgb, var(--pl) 60%, #000));
   --pl-pozo: var(--bg); --pl-tinta: var(--locked); }
-.node.current::after { border-color: #78e600; }
+.node.current::after { display: none; }
 /* el platillo bajo la figura de un curso o de un componente es un pie sobrio: no dice nada del avance */
 .hc-plato, .comp-plato { --pl-aro: linear-gradient(#2c5a94, #2c5a94); --pl-canto: linear-gradient(#1a3d69, #1a3d69); --pl-pozo: #15396a; }
 :root[data-theme="light"] :is(.hc-plato, .comp-plato) { --pl-aro: linear-gradient(#c3d6f0, #c3d6f0); --pl-canto: linear-gradient(#93aed2, #93aed2); --pl-pozo: #eaf4ff; --pl-borde: rgba(8, 35, 68, .16); }
@@ -384,9 +386,8 @@ img.mascot.gana { animation: m-hop 1.1s cubic-bezier(.3, .7, .3, 1) 2; }
 /* perfil: en el carné va entero */
 .cn-foto img.mascot { width: 100%; height: 100%; aspect-ratio: auto; }
 /* meta de hoy: el anillo y el rayo de la experiencia */
-.hm-aro .aro { --c: #00c9ef; } .hm-aro .aro.lleno { --c: #00c990; } .pm-hoy .aro { --c: #00c9ef; } .pm-hoy .aro-in .i { color: #00c9ef; }
-:root[data-theme="light"] .hm-aro .aro { --c: #0061f2; } :root[data-theme="light"] .hm-aro .aro.lleno { --c: #00a577; } :root[data-theme="light"] .pm-hoy .aro { --c: #0061f2; } :root[data-theme="light"] .pm-hoy .aro-in .i { color: #0061f2; }
-.hm-total .i { color: #78e600; } :root[data-theme="light"] .hm-total .i { color: #3f8a00; }
+.hm-aro .aro, .pm-hoy .aro { --c: var(--hecho); } .pm-hoy .aro-in .i { color: var(--hecho); }
+.hm-total .i { color: var(--mute); }
 /* calendario de la asesoría: cabecera azul, no roja */
 .hm-cal small { background: #0066ff; color: #ffffff; }
 /* perfil: el riel de la meta diaria */
@@ -399,17 +400,11 @@ img.mascot.gana { animation: m-hop 1.1s cubic-bezier(.3, .7, .3, 1) 2; }
 .td-hero { background: #0a3068; } .vt-fondo { background: #0a3068; }
 #tienda .btn.main.brand, .tienda .btn.main.brand, #lector .btn.main.brand, .td-estante .btn.main { color: var(--btn-ink); }
 /* comprar es el siguiente paso de la vitrina */
-.tienda .vt .vt-acc .btn.main, .tienda .vt .vt-acc .btn.main.brand { background: var(--paso); color: var(--paso-ink); }
-/* la pesa que abre el Gimnasio: un disco sólido y más pequeño, que no deja ver el texto de atrás */
-.gym-fab { width: 60px; height: 60px; background: var(--card); border: 1.5px solid var(--line-ctl); filter: none; box-shadow: 0 10px 22px -10px rgba(0, 12, 34, .55); }
-.gym-fab .gf-art { width: 58px; height: 58px; translate: 0 5px; } .gym-fab .gf-art > ellipse { display: none; }
-.gym-fab-n { top: -4px; right: -4px; }
-
 /* ---------- las demás vistas responden igual que el Inicio (Tienda, Tutorías, Perfil, Gimnasio, Mis cursos) ----------
    Misma superficie, mismo levantarse al pasar el cursor, misma respuesta al presionar y mismo anillo de foco. La entrada
    escalonada de arriba ya las incluye. */
 :is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .mc-esc, .cn-zona) { border-color: var(--line); box-shadow: var(--card-sh); }
-:root[data-theme="light"] :is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .mc-esc, .cn-zona) { border-color: #e6ecf4; }
+:root[data-theme="light"] :is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .mc-esc, .cn-zona) { border-color: transparent; }
 :is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .gym-item, .gym-lv, .lg-b, .mc-row) {
   transition: translate var(--mk-medio) var(--mk-llega), scale var(--mk-rapido) var(--mk-sale), box-shadow var(--mk-medio), border-color var(--mk-medio), background-color var(--mk-medio); }
 @media (hover: hover) {
@@ -484,3 +479,32 @@ img.mascot.gana { animation: m-hop 1.1s cubic-bezier(.3, .7, .3, 1) 2; }
 @media (prefers-reduced-motion: reduce) {
   .hm .hc-card, .btn { transition: none; }
 }
+
+/* ---------- Practicar (js/practicar.js, spec 2026-12-30-interfaz-nueva) ---------- */
+.pr { display: grid; gap: 20px; align-content: start; width: 100%; padding: 24px 20px 40px; }
+.pr-cab { display: grid; gap: 14px; } .pr-cab p { color: var(--mute); font-size: var(--t3); margin-top: -10px; }
+.pr .world-back { justify-self: start; margin: 0; }
+.pr-cursos { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px; scrollbar-width: none; } .pr-cursos::-webkit-scrollbar { display: none; }
+.pr-cursos button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--card); color: var(--ink); font-size: var(--t2); font-weight: 600; white-space: nowrap; }
+.pr-cursos [aria-pressed="true"] { background: var(--ink); color: var(--bg2); }
+.pr-hoy { display: grid; border-radius: 16px; overflow: hidden; background: var(--card); } .pr-lam.wnode-art { height: 140px; }
+.pr-hoy > div { display: grid; gap: 6px; align-content: center; padding: 20px; } .pr-hoy h2 { font-size: var(--t4); line-height: 1.3; text-wrap: balance; }
+.pr-hoy p { color: var(--mute); font-size: var(--t3); line-height: 1.5; max-width: 56ch; } .pr-hoy .btn { margin-top: 14px; }
+.pr-lista { list-style: none; margin: 0; padding: 0; border-radius: 16px; overflow: hidden; background: var(--card); }
+.pr-lista li + li { border-top: 1px solid var(--line); }
+.pr-lista button { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; gap: 16px; align-items: center; width: 100%; min-height: 80px; padding: 14px 20px; text-align: left; color: var(--ink); transition: background-color var(--mk-medio); }
+.pr-lista button > span { display: grid; gap: 2px; } .pr-lista b { font-size: var(--t3); font-weight: 600; line-height: 1.35; } .pr-lista small { font-size: var(--t2); line-height: 1.4; color: var(--mute); }
+.pr-lista .i { width: 22px; height: 22px; } .pr-lista button > .i { color: var(--mute); } .pr-i { display: grid; color: var(--brand); }
+@media (hover: hover) { .pr-lista button:hover { background: color-mix(in srgb, var(--brand) 5%, transparent); } }
+.pr-lista button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; } .pr-cursos button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.pr-vacio { display: grid; justify-items: center; gap: 12px; padding: 28px 20px; border-radius: 16px; background: var(--card); text-align: center; } .pr-vacio img.mascot { width: 140px; }
+.pr-vacio div { display: grid; gap: 8px; } .pr-vacio h2 { font-size: var(--t4); } .pr-vacio p { color: var(--mute); font-size: var(--t3); max-width: 44ch; } .pr-vacio .btn { margin-top: 10px; }
+@media (min-width: 1000px) {
+  .pr { max-width: 1080px; margin: 0 auto; padding: 40px 32px 72px; gap: 28px; }
+  .pr-cursos { margin: 0; padding: 2px; flex-wrap: wrap; }
+  .pr-hoy { grid-template-columns: minmax(0, 1fr) 40%; } .pr-lam.wnode-art { order: 2; height: auto; min-height: 240px; position: relative; } .pr-lam > svg { position: absolute; inset: 0; margin: auto; height: auto; aspect-ratio: 2 / 1; }
+  .pr-hoy > div { padding: 32px 40px; } .pr-hoy h2 { font-size: var(--t5); } .pr-hoy .btn { width: auto; min-width: 200px; justify-self: start; }
+  .pr-vacio { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; gap: 32px; padding: 40px; } .pr-vacio .btn { width: auto; justify-self: start; }
+}
+/* menú angosto (1000 a 1199 px): icono arriba y nombre pequeño debajo */
+@media (min-width: 1000px) and (max-width: 1199px) { #tabbar button, #tabbar .tab-admin:not([hidden]) { min-height: 60px; gap: 4px; padding: 8px 2px; font-size: var(--t1); justify-content: center; align-content: center; } }

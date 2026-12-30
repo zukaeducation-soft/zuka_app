@@ -560,7 +560,7 @@ function checkOnReturn(reg, doc = document, now = Date.now, cada = 3600000) {
 // - watchConnection: avisa cuando se va o vuelve la red, en vez de fallar en silencio.
 // - keepData: pide al navegador que no borre el progreso (localStorage) cuando falte espacio.
 
-const TABS = ['home', 'cursos', 'learn', 'gym', 'clips', 'tienda', 'tutorias', 'profile'];
+const TABS = ['home', 'cursos', 'learn', 'practicar', 'gym', 'clips', 'tienda', 'tutorias', 'profile'];
 
 function tabFromURL(search) {
   const m = /[?&]tab=([^&#]*)/.exec(search || '');
@@ -606,7 +606,7 @@ function backStep(s) {
   if (s.sheet) return 'sheet';         // hoja inferior: se cierra
   if (s.lesson) return 'lesson';       // lección o evaluación: se sale (pregunta si hay progreso)
   if (s.world) return 'world';         // dentro de un mundo: vuelve al mapa
-  if (s.tab !== 'home') return 'tab';  // un curso vuelve a Mis cursos; otra pestaña, a Inicio (spec 2026-11-19-inicio-mis-cursos)
+  if (s.tab !== 'home') return 'tab';  // un curso u otra pestaña vuelven a Aprender; el gimnasio, a Practicar
   return 'ask-exit';
 }
 
@@ -630,7 +630,7 @@ function setupBack() {
     if (typeof portalAtras === 'function' && portalAtras()) { cover(); return; }   // js/portal.js
     const step = backStep({
       exitAsk, tab, dialog: dialogOpen(), tour: tourOpen(), guide: typeof guideOpen !== 'undefined' && !!guideOpen, sheet: sheetIsOpen,
-      lesson: !!lessonClose, world: (tab === 'learn' && (!!openWorld || !!openBlock)) || (tab === 'profile' && !!profileSub),   // Ajustes vuelve al Perfil por su [data-back]
+      lesson: !!lessonClose, world: (tab === 'learn' && (!!openWorld || !!openBlock)) || (tab === 'profile' && !!profileSub) || (tab === 'practicar' && !!prSub),   // Ajustes vuelve al Perfil por su [data-back]
     });
     if (step === 'exit') { exitAsk = false; dismissDialog(); history.back(); return; }
     if (step === 'ask-exit') {
@@ -654,7 +654,7 @@ function setupBack() {
     else if (step === 'sheet') closeSheet();
     else if (step === 'lesson') lessonClose();
     else if (step === 'world') { const b = $('[data-back]', view); if (b) b.click(); else if (tab === 'profile') { profileSub = null; renderProfile(); } else { openWorld = null; openBlock = null; renderLearn(); } }   // como «Mundos» o «Componentes»: un paso atrás
-    else go(tab === 'learn' ? 'cursos' : tab === 'gym' ? 'learn' : 'home');
+    else go(tab === 'learn' ? menuActivo('learn', panelGestor()) : tab === 'gym' ? 'practicar' : 'home');
   });
 }
 ;
@@ -669,7 +669,7 @@ const TOUR_STEPS = [
   { id: 'hola', view: 'map', art: 'mascot', title: 'Te damos la bienvenida',
     text: 'En un minuto verás cómo se usa Zuka: elegir tu curso, ver los videos y resolver los ejercicios.' },
   { id: 'curso', view: 'map', target: ['.course-head'], title: 'Tu curso',
-    text: 'Esta es la portada de tu curso. Para cambiar de curso o inscribirte en otro, ve a Inicio o a Mis cursos: tu avance se guarda aparte en cada uno.' },
+    text: 'Esta es la portada de tu curso. Para cambiar de curso o inscribirte en otro, ve a Aprender: tu avance se guarda aparte en cada uno.' },
   { id: 'mundos', view: 'map', target: ['.wnode.current', '.wnode'], title: 'El camino de mundos',
     text: 'Cada curso es un camino y cada mundo, un tema. Toca un mundo para entrar y ver sus niveles.' },
   { id: 'niveles', view: 'world', target: ['.path .node.current', '.path .node'], title: 'Cada nivel es una lección',
@@ -681,8 +681,8 @@ const TOUR_STEPS = [
   { id: 'progreso', view: 'world', target: ['.tb-stats'], title: 'Racha y experiencia',
     text: 'La llama cuenta tus días seguidos y el rayo tu experiencia (XP). Dentro de cada lección verás tus vidas: cada error cuesta una y vuelven solas con el tiempo.',
     review: 'La llama cuenta tus días seguidos y el rayo tu experiencia (XP). Tus vidas están dentro de cada lección; en modo revisión, como ahora, no las pierdes al fallar.' },
-  { id: 'gimnasio', view: 'world', target: ['.gym-fab'], title: 'Gimnasio: entrena con guía',
-    text: 'En cada curso flota este botón: retos un poco más difíciles sobre lo que ya viste, con un entrenador que te sugiere el procedimiento paso a paso.' },
+  { id: 'gimnasio', view: 'world', target: ['#tabbar [data-tab="practicar"]'], title: 'Practicar',
+    text: 'Entrenamientos cortos con lo que ya viste, retos con un entrenador que te guía paso a paso, evaluaciones y simulacros.' },
   { id: 'tutorias', view: 'world', target: ['#tabbar [data-tab="tutorias"]'], title: 'Tutorías: ayuda en vivo',
     text: '¿Te trabaste? Separa una asesoría virtual: eliges la materia, los temas que quieres reforzar, el día y la hora.' },
   { id: 'perfil', view: 'world', target: ['#tabbar [data-tab="profile"]'], title: 'Tú',
@@ -1570,7 +1570,7 @@ function renderGym() {
 
   view.innerHTML = `<div class="gym${gymLx(c) ? ' lx' : ''}" style="${gymColors(c)}">
     <header class="gym-top">
-      <button class="world-back" data-back-course>${ICON.back}<span>Volver al curso</span></button>
+      <button class="world-back" data-back-pr>${ICON.back}<span>Practicar</span></button>
       <div class="gym-tit"><span class="gh-art">${GYM_3D}</span><div><h1>Gimnasio cerebral</h1><p>${esc(c.name)}${blockName ? ` · ${esc(blockName)}` : ''}</p></div></div>
       <div class="gh-stats"><span><b>${passed}<small>/${all.length}</small></b>superados</span><span><b><i class="gh-star">★</i>${stars}</b>estrellas</span></div>
     </header>
@@ -1620,7 +1620,7 @@ function renderGym() {
     pintaLista();
     if (anima && !quieto) { lev.classList.remove('sube'); void lev.offsetWidth; lev.classList.add('sube'); }
   };
-  $('[data-back-course]', view).onclick = () => go('learn');
+  $('[data-back-pr]', view).onclick = () => go('practicar');
   q('[data-ir]').onclick = () => actual && abre(actual.id);
   q('[data-dado]').onclick = () => { const ab = byLevel(gymFocus.lvl).filter(r => isOpen(r) && r.id !== actual?.id); if (ab.length) abre(ab[Math.floor(Math.random() * ab.length)].id); };
   G.querySelectorAll('[data-ver]').forEach(b => { b.onclick = () => { gymFocus.ver = b.dataset.ver; pintaLista(); }; });

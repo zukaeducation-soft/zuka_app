@@ -15,7 +15,7 @@ const v = (b, name) => (b.match(new RegExp(`${name}:\\s*([^;]+);`)) || [])[1];
 const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim(), body: m[2] }));
 
 test('los dos temas traen el fondo negro azulado, el acento hielo y las variables nuevas', () => {
-  assert.equal(v(dark, '--bg'), '#05162e');
+  assert.equal(v(dark, '--bg'), '#0d1d33');
   assert.equal(v(dark, '--brand'), '#6fd3ff');
   assert.equal(v(dark, '--on-brand'), '#04121d');
   assert.equal(v(light, '--on-brand'), '#ffffff');
@@ -25,9 +25,9 @@ test('los dos temas traen el fondo negro azulado, el acento hielo y las variable
 
 test('el documento, la portada, theme-color y el manifiesto usan el --bg de cada tema', () => {
   const d = v(dark, '--bg'), l = v(light, '--bg');
-  assert.ok(index.includes(`<meta name="theme-color" content="${d}">`));
+  assert.ok(index.includes(`<meta name="theme-color" content="${l}">`), 'la app abre en claro (spec 2026-12-30-interfaz-nueva)');
   assert.ok(app.includes(`t === 'dark' ? '${d}' : '${l}'`), 'applyTheme');
-  assert.equal(manifest.theme_color, d);
+  assert.equal(manifest.theme_color, l);
   assert.equal(manifest.background_color, '#07080f', 'la pantalla de inicio de Android es el fondo del icono');
 });
 

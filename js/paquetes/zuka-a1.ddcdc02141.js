@@ -59,6 +59,7 @@ const ICON = {
   learn: svg('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
   clips: svg('<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 9l5 3-5 3z"/>'),
   calendar: svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/>'),
+  explora: svg('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
   bag: svg('<path d="M5 8h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/>'),
   user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
   flame: svg('<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/>', true),
@@ -2243,11 +2244,11 @@ const PALETTE = { ...PALETTES.dark };
 const LECCION_PALETA = {
   // Identidad de Zuka (2026-12-01): cian (azul en claro) de acento, turquesa y lima de apoyo, sobre las superficies de la interfaz.
   dark: {
-    brand: '#00C9EF', bg: '#05162E', card: '#0B2648', line: '#1D4372', ink: '#F2F7FF', mute: '#AEBFDA',
+    brand: '#8FBCFF', bg: '#0D1D33', card: '#15294A', line: '#27406A', ink: '#EAF1FB', mute: '#A9BBD4',
     mint: '#00C990', sky: '#78E600', cream: '#F2F7FF', creamD: '#AEBFDA', night: '#05162E', star: '#113058', halo: '#071C3A',
   },
   light: {
-    brand: '#0061F2', bg: '#F5F8FC', card: '#FFFFFF', line: '#E1E8F2', ink: '#082344', mute: '#55678A',
+    brand: '#0057D9', bg: '#F2F5FA', card: '#FFFFFF', line: '#DDE5EF', ink: '#082344', mute: '#51637D',
     mint: '#008F68', sky: '#3F8A00', creamD: '#CBD6E6', night: '#082344', star: '#E1E8F2', halo: '#EEF3FA',
   },
 };
@@ -2256,9 +2257,9 @@ const COURSE_PALETTES = Object.fromEntries(
 // Lecciones con explicación Explora (js/explora.js): sus juegos usan el fondo, las superficies, las líneas y la tinta de la
 // interfaz (los mismos valores de css/marca-ui.css :root; --ok y --bad, de css/styles.css) para verse como la explicación; el acento sigue siendo el del curso.
 const EXPLORA_TOKENS = {
-  dark: { bg: '#05162e', card: '#0B2648', line: '#1D4372', ink: '#f2f7ff', mute: '#aebfda', ok: '#3ddc97', bad: '#ff6178',
+  dark: { bg: '#0d1d33', card: '#15294a', line: '#27406a', ink: '#eaf1fb', mute: '#a9bbd4', ok: '#3ddc97', bad: '#ff6178',
     night: '#05162e', halo: '#0B2648', star: '#1D4372' },
-  light: { bg: '#f5f8fc', card: '#ffffff', line: '#e1e8f2', ink: '#082344', mute: '#55678a', ok: '#12a865', bad: '#e23d5b',
+  light: { bg: '#f2f5fa', card: '#ffffff', line: '#dde5ef', ink: '#082344', mute: '#51637d', ok: '#12a865', bad: '#e23d5b',
     night: '#082344', halo: '#eef3fa', star: '#e1e8f2' },
 };
 let gameTheme = 'dark', gameCourse = null, gameExplora = false;

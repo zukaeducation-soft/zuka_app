@@ -89,6 +89,6 @@ test('cada curso tiene su entrada y todos juegan con la paleta de lección (el a
   const COURSES = get(loadScripts(all), 'COURSES');
   assert.equal(Object.keys(COURSE_PALETTES).sort().join(), COURSES.map(c => c.id).sort().join());
   for (const c of COURSES) for (const theme of ['dark', 'light'])
-    assert.equal(COURSE_PALETTES[c.id][theme].brand, theme === 'dark' ? '#00C9EF' : '#0061F2', `${c.id} ${theme}`);
+    assert.equal(COURSE_PALETTES[c.id][theme].brand, theme === 'dark' ? '#8FBCFF' : '#0057D9', `${c.id} ${theme}`);
   assert.equal(new Set(Object.values(COURSE_PALETTES).map(p => p.dark.bg)).size, 1, 'el mismo fondo en todos');
 });

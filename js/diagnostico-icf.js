@@ -295,7 +295,7 @@ function diagPresenta(pr) {
     diagAlPanel(pr, res.puntaje); save(); diagSube(); if (typeof estadoPronto === 'function') estadoPronto(); cierra(); diagResultado(pr, true);
   }
   function cierra() { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; }
-  lessonClose = async () => { if (listo) return cierra(); pasa(); save(); if (await ask({ title: '¿Salir del diagnóstico?', text: 'Lo que llevas queda guardado. Sigues desde esta pregunta cuando vuelvas.', ok: 'Salir', cancel: 'Seguir' })) { cierra(); go('learn'); } else desde = Date.now(); };
+  lessonClose = async () => { if (listo) return cierra(); pasa(); save(); if (await ask({ title: '¿Salir del diagnóstico?', text: 'Lo que llevas queda guardado. Sigues desde esta pregunta cuando vuelvas.', ok: 'Salir', cancel: 'Seguir' })) { cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); } else desde = Date.now(); };
   $('[data-close]', ov).onclick = () => lessonClose();
   save(); pinta();
 }
@@ -317,7 +317,7 @@ function diagResultado(pr, recien) {
     </div></div><div class="lesson-foot dg-pie">${puede ? '<button class="btn ghost" type="button" data-rep>Repetir sección</button>' : ''}<button class="btn main" type="button" data-sig>${faltan.length ? `Seguir con ${esc(faltan[0][1])}` : 'Ver mi informe y mi plan'}</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
   const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; };
-  lessonClose = () => { cierra(); go('learn'); }; $('[data-close]', ov).onclick = lessonClose;
+  lessonClose = () => { cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); }; $('[data-close]', ov).onclick = lessonClose;
   $('[data-sig]', ov).onclick = () => { cierra(); faltan.length ? diagAbre(faltan[0][0]) : diagInforme(); };
   const rep = $('[data-rep]', ov); if (rep) rep.onclick = () => { cierra(); diagAbre(pr, true); };
   if (recien) Sfx.win?.();
@@ -340,7 +340,7 @@ function diagInforme() {
   ov.classList.add('open'); document.body.classList.add('in-lesson');
   const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; };
   const abre = id => { const f = findLesson(id); if (f) { cierra(); startLesson(f.c, f.l); } };
-  lessonClose = () => { cierra(); go('learn'); }; $('[data-close]', ov).onclick = lessonClose;
+  lessonClose = () => { cierra(); go(tab === 'practicar' ? 'practicar' : 'learn'); }; $('[data-close]', ov).onclick = lessonClose;
   ov.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => abre(b.dataset.l); });
   ov.querySelectorAll('[data-ver]').forEach(b => { b.onclick = () => { cierra(); diagResultado(b.dataset.ver, false); }; });
   ov.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => { cierra(); diagAbre(b.dataset.ir); }; });
