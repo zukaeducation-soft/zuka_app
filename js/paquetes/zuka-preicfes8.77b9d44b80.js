@@ -5227,5 +5227,11 @@ XPD.celula = (stage, p, s, api) => {
     L.practica['Un problema real'] = ['caza-error'];
     L.pasos.at(-1).texto = 'Esto fue lo que construiste. Te falta encontrar el error de otra persona, como en el examen.';
   }
+  // Los pasos de la célula traen su propio «Comprobar» junto a la escena; los otros dos usan el de abajo.
+  EXPLORA[E].pasos.forEach(p => { if (p.tipo === 'celula') delete p.revisa; });
+  xpAvisa(E, [
+    ['Mira letra por letra: ¿con quién hace pareja cada base del ADN? Recuerda que en el ARN no hay T.', []],
+    ['Al juntarse dos gametos, el hijo debe quedar con los mismos cromosomas que tú. Mira cuánto da ahora la suma.', []],
+  ]);
   inmSuma(E, { 'Qué tan pequeñas son': [inmHaz('microscopio', 'Acércate paso a paso hasta que el **virus**, de 0.1 µm, ocupe al menos la **cuarta parte** del campo.', { hasta: r => 0.1 / r.w >= 0.25, sol: { z: 9 }, predice: { q: 'Cuando el virus se ve grande, ¿qué pasa con la célula de cebolla?', ops: ['Se ve entera, muy grande', 'Ya no cabe en el campo', 'Se ve del mismo tamaño'], bien: 1, porque: 'La célula mide 50 µm: unas 500 veces más que el virus. El campo ya es mucho más pequeño que ella.' } }, 'Célula, bacteria y virus no son «igual de chiquitos»: entre la célula de cebolla y el virus hay unas 500 veces.')] });
 }

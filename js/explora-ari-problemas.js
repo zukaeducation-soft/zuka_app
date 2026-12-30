@@ -191,7 +191,7 @@
           ['El atajo: juntar todo y repartir en partes iguales.', { a: 2, b: 9, c: 7 }, '$\\tfrac{2 + 9 + 7 + 6}{4} = \\tfrac{24}{4} = 6$'],
         ], '**Promedio**: el nivel parejo. Se suma todo y se divide entre cuántos son.'),
         simHaz('nr-pb-torres', 'Ahora son cinco respuestas: **3, 4, 12, 5 y 6**. Mueve la línea hasta que lo que sobra llene justo lo que falta.',
-          { v: { n: 5, a: 3, b: 4, c: 12, d: 5, e: 6, lv: 2 }, hasta: (c, v) => v.lv === 6, sol: { lv: 6 }, predice: { q: '¿Dónde quedará el nivel?', ops: ['5', '6', '7.5'], bien: 1, porque: '7.5 es la mitad entre 3 y 12, pero solo hay una torre alta. 30 ÷ 5 = 6.' } }, 'El promedio cuenta **todas** las torres, no solo la más baja y la más alta.')],
+          { v: { n: 5, a: 3, b: 4, c: 12, d: 5, e: 6, lv: 2 }, hasta: (c, v) => v.lv === 6, sol: { lv: 6 }, predice: { q: '¿Dónde queda el nivel?', ops: ['5', '6', '7.5'], bien: 1, porque: '7.5 es la mitad entre 3 y 12, pero solo hay una torre alta. 30 ÷ 5 = 6.' } }, 'El promedio cuenta **todas** las torres, no solo la más baja y la más alta.')],
       ['La suma escondida', ['pb-suma-total', 'pb-cual-promedio'],
         simMira('nr-pb-corral', 'En la feria también hay corderos. Alguien te dice solo esto: «los **cinco** promedian **40** kilos».', {}, [
           ['No sabes cuánto pesa cada uno. Imagina que todos pesan lo mismo.', {}],

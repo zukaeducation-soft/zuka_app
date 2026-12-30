@@ -131,7 +131,7 @@
       ['Solo son doce dobleces. ¿Por qué cuesta tanto?', { piz: 0, q: 1 }],
     ], 'La respuesta está en **cuántas capas** hay después de cada doblez.'),
     recuerda: xpLazo('ari-operar-4', simHaz('nr-pt-doblez', 'Una tira de 1 200 m. Cada doblez la **divide entre 2**. Llévale el borde a la izquierda hasta que mida 150 m.',
-      { v: { ver: 'm' }, hasta: (c, v) => v.n === 3, sol: { n: 3 }, predice: { q: '¿Cuántos dobleces harán falta?', ops: ['3', '4', '8'], bien: 0, porque: '1 200, 600, 300, 150: tres mitades. Entre 8 queda dividida, pero en tres pasos.' } }, 'Tres veces entre 2 es lo mismo que una vez entre 8.')),
+      { v: { ver: 'm' }, hasta: (c, v) => v.n === 3, sol: { n: 3 }, predice: { q: '¿Cuántos dobleces hacen falta?', ops: ['3', '4', '8'], bien: 0, porque: '1 200, 600, 300, 150: tres mitades. Entre 8 queda dividida, pero en tres pasos.' } }, 'Tres veces entre 2 es lo mismo que una vez entre 8.')),
     ideas: [
       ['Doblar es multiplicar', ['pt-doblar'],
         simMira('nr-pt-doblez', 'Ahora no mires el largo. Cuenta las **capas** de papel.', {}, [
@@ -142,7 +142,7 @@
           ['Repetir el mismo factor se escribe corto, con un número pequeño arriba.', {}, '$2 \\cdot 2 \\cdot 2 = 2^3$'],
         ], 'Cada doblez **multiplica por 2**. Multiplicar repetido se llama **potencia**.'),
         simHaz('nr-pt-doblez', 'Dobla la tira hasta que tenga **16 capas**.',
-          { hasta: c => c.capas === 16, sol: { n: 4 }, predice: { q: '¿Cuántos dobleces serán?', ops: ['4', '8', '16'], bien: 0, porque: '8 es la mitad de 16, pero cada doblez duplica: 2, 4, 8, 16. Van cuatro.' } }, '$2^4 = 16$: cuatro dobleces, dieciséis capas.')],
+          { hasta: c => c.capas === 16, sol: { n: 4 }, predice: { q: '¿Cuántos dobleces son?', ops: ['4', '8', '16'], bien: 0, porque: '8 es la mitad de 16, pero cada doblez duplica: 2, 4, 8, 16. Van cuatro.' } }, '$2^4 = 16$: cuatro dobleces, dieciséis capas.')],
       ['Base y exponente', ['pt-base-exp', 'pt-lado-area-vol'],
         simMira('nr-pt-rollos', 'Para tanto papel hacen falta **rollos**. Empácalos y aparecen otras potencias.', { k: 2, d: 1 }, [
           ['Una fila de 2 rollos.', { t: '2¹' }, '$2^1 = 2$'],
@@ -152,7 +152,7 @@
           ['Con 4 por lado, un piso lleva 4 por 4.', { k: 4, d: 2, t: '4²' }, '$4^2 = 16$'],
         ], '**Base**: el factor que se repite. **Exponente**: cuántas veces se repite.'),
         simHaz('nr-pt-rollos', 'Alarga la arista de la caja hasta **3 rollos** de largo, 3 de fondo y 3 de alto.',
-          { hasta: (c, v) => v.k === 3, sol: { k: 3 }, predice: { q: '¿Cuántos rollos llevará la caja?', ops: ['9', '27', '6'], bien: 1, porque: 'Un piso lleva 3 · 3 = 9, y son 3 pisos: 27. El exponente no multiplica a la base.' } }, '$3^3 = 27$, y no $3 \\cdot 3 = 9$.'),
+          { hasta: (c, v) => v.k === 3, sol: { k: 3 }, predice: { q: '¿Cuántos rollos lleva la caja?', ops: ['9', '27', '6'], bien: 1, porque: 'Un piso lleva 3 · 3 = 9, y son 3 pisos: 27. El exponente no multiplica a la base.' } }, '$3^3 = 27$, y no $3 \\cdot 3 = 9$.'),
         xpHaz('casillas', 'Escribe cada multiplicación como **potencia**.', { filas: [{ tex: '$6 \\cdot 6 \\cdot 6 \\cdot 6$', r: '6⁴' }, { tex: '$10 \\cdot 10 \\cdot 10$', r: '10³' }], fichas: ['6⁴', '4⁶', '10³', '30', '24'], pista: 'Cuenta cuántas veces aparece el factor: ese número es el exponente.' }, 'El factor es la base; las veces, el exponente.')],
       ['El signo y los paréntesis', ['pt-signo'],
         simMira('nr-pt-voltea', 'Doblar pasa el papel **al otro lado** de la raya. Eso hace también un factor negativo.', {}, [
@@ -163,7 +163,7 @@
           ['Con base −1 solo importa si las vueltas son pares.', { par: 1, n: 4, b: '1' }, '$(-1)^{100} = 1 \\quad (-1)^{101} = -1$'],
         ], 'Base negativa: exponente **par** da positivo e **impar**, negativo. Sin paréntesis, el menos va al final.'),
         xpLazo('ari-signos-3', simHaz('nr-pt-voltea', 'Lleva la punta de la cinta hasta $(-2)^4$: **cuatro** vueltas.',
-          { hasta: (c, v) => v.n === 4, sol: { n: 4 }, predice: { q: '¿Dónde va a terminar?', ops: ['−16', '−8', '16'], bien: 2, porque: 'Cuatro vueltas son dos parejas, y cada pareja de menos da más: 4 · 4 = 16.' } }, 'Menos por menos da más: por eso los signos se cancelan **de dos en dos**.'))],
+          { hasta: (c, v) => v.n === 4, sol: { n: 4 }, predice: { q: '¿Dónde termina?', ops: ['−16', '−8', '16'], bien: 2, porque: 'Cuatro vueltas son dos parejas, y cada pareja de menos da más: 4 · 4 = 16.' } }, 'Menos por menos da más: por eso los signos se cancelan **de dos en dos**.'))],
       ['Cero dobleces', ['pt-valen-igual'],
         simMira('nr-pt-doblez', '¿Y si vas **hacia atrás**, desdoblando? Cada paso divide entre 2.', { n: 3 }, [
           ['Tres dobleces, ocho capas.', {}, '$2^3 = 8$'],
@@ -173,7 +173,7 @@
           ['Pasa con toda base que no sea cero. Aparte: uno por uno sigue dando 1, y cero por cero, 0.', { ver: 'f' }, '$1^9 = 1 \\quad 0^4 = 0$'],
         ], '$a^1 = a$ y $a^0 = 1$: sin dobleces, la hoja **sigue ahí**. ($0^0$ queda por fuera.)'),
         simHaz('nr-pt-escalon', 'En esta escalera la base es **5**. Baja la marca hasta el exponente **0**.',
-          { hasta: c => c.e === 0, sol: { k: 0 }, predice: { q: '¿Cuánto valdrá 5⁰?', ops: ['0', '5', '1'], bien: 2, porque: '125, 25, 5… y 5 entre 5 da 1. El exponente 0 no vuelve cero a la potencia.' } }, '125, 25, 5, **1**: cada escalón divide entre la base.')],
+          { hasta: c => c.e === 0, sol: { k: 0 }, predice: { q: '¿Cuánto vale 5⁰?', ops: ['0', '5', '1'], bien: 2, porque: '125, 25, 5… y 5 entre 5 da 1. El exponente 0 no vuelve cero a la potencia.' } }, '125, 25, 5, **1**: cada escalón divide entre la base.')],
       ['Exponente negativo', ['pt-escalera', 'pt-recorte'],
         simMira('nr-pt-escalon', 'La escalera **sigue bajando** después del 1. ¿Qué hay ahí?', { b: '2', k: 0 }, [
           ['Desde 1 se sigue dividiendo entre 2: un medio.', { k: -1 }, '$2^{-1} = \\tfrac12$'],
@@ -184,7 +184,7 @@
         xpLazo('ari-fracciones-4', simHaz('nr-pt-doblez', 'Mira el **ancho** que queda: la mitad, la mitad de la mitad… Dobla hasta tener **1/8** del ancho.',
           { v: { ver: 'f' }, hasta: (c, v) => v.n === 3, sol: { n: 3 }, predice: { q: '¿Qué potencia de 2 es 1/8?', ops: ['2⁻³', '2⁻⁸', '−2³'], bien: 0, porque: '1/8 es 1 entre 2 · 2 · 2: tres mitades seguidas. No es un número negativo.' } }, 'El mismo doblez hace dos cosas: $2^3$ capas y $2^{-3}$ del ancho.')),
         simHaz('nr-pt-escalon', 'Otra vez la base **5**. Baja hasta el exponente **−2**.',
-          { v: { k: 0 }, hasta: c => c.e === -2, sol: { k: -2 }, predice: { q: '¿Cuánto valdrá 5⁻²?', ops: ['−25', '1/25', '−10'], bien: 1, porque: '1 entre 5 y otra vez entre 5: 1/25. Es pequeño, pero sigue siendo positivo.' } }, '$5^{-2} = \\tfrac{1}{5^2} = \\tfrac{1}{25}$')],
+          { v: { k: 0 }, hasta: c => c.e === -2, sol: { k: -2 }, predice: { q: '¿Cuánto vale 5⁻²?', ops: ['−25', '1/25', '−10'], bien: 1, porque: '1 entre 5 y otra vez entre 5: 1/25. Es pequeño, pero sigue siendo positivo.' } }, '$5^{-2} = \\tfrac{1}{5^2} = \\tfrac{1}{25}$')],
     ],
     aparece: simMira('nr-pt-v1', 'Duplicar una y otra vez: así trabajan también **el cuerpo** y las máquinas.', {}, [
       ['Empezaste siendo una célula. Se partió en dos, y cada una en dos: 2, 4, 8…', {}, '$2^3 = 8$'],
@@ -196,7 +196,7 @@
       { hasta: c => c.a === c.b, sol: { n: 2 }, predice: { q: '¿Cuándo dan lo mismo 2 · n y 2ⁿ?', ops: ['Siempre', 'Solo en 1 y 2', 'Nunca'], bien: 1, porque: 'Con 1 doblez hay 2 y con 2 hay 4. Desde el tercero, multiplicar deja atrás a sumar.' } }, 'El exponente dice **cuántas veces**, no es otro factor: $2^3 = 8$.'),
     errorJuegos: [],
     problema: simHaz('nr-pt-altura', 'Una hoja tiene 0.1 mm de grueso. Dóblala hasta que la pila **pase** a una persona de 1.60 m.',
-      { hasta: (c, v) => v.n === 14, sol: { n: 14 }, predice: { q: '¿Cuántos dobleces apuestas?', ops: ['14', '160', '16 000'], bien: 0, porque: 'Con 13 mide 82 cm y el 14 la duplica: 1.64 m. Hacen falta 16 000 capas, no dobleces.' } }, '$2^{14} = 16\\,384$ capas de 0.1 mm: 1.64 m.'),
+      { hasta: (c, v) => v.n === 14, sol: { n: 14 }, predice: { q: '¿Cuántos dobleces hacen falta?', ops: ['14', '160', '16 000'], bien: 0, porque: 'Con 13 mide 82 cm y el 14 la duplica: 1.64 m. Hacen falta 16 000 capas, no dobleces.' } }, '$2^{14} = 16\\,384$ capas de 0.1 mm: 1.64 m.'),
     final: simMira('nr-pt-salon', 'Vuelve con **Britney**. Ya sabes a qué se enfrentaba.', { q: 1, piz: 0, n: 4 }, [
       ['Hizo primero las cuentas: cada doblez duplica las capas y gasta papel en la curva.', {}],
       ['La salida: una tira larguísima y delgada. Papel higiénico, unos 1 200 metros.', { tira: 1, q: 0 }],
@@ -272,7 +272,7 @@
         + H.t(70 + u * v.k / 2, 18, f ? `${K0}/${d}` : K0 === 1 ? 'a' : `${K0}a`, 'b hl') + H.t(270, 74, f ? 'del cuadrado' : 'cabe', 'hm') + H.t(270, 102, f ? `${c.n}/${d * d}` : `${c.n === 1 ? '' : c.n}a²`, 'B ho');
     },
     lee: (v, c) => (v.modo === 'f' ? `$\\left(\\tfrac{${N(v.k)}}{${v.d}}\\right)^2 = \\tfrac{${c.n}}{${v.d * v.d}}$` : `$(${N(v.k) === 1 ? '' : N(v.k)}a)^2 = ${c.n === 1 ? '' : c.n}a^2$`),
-    dice: (v, c) => (v.modo === 'f' ? `${N(v.k)} partes por lado: ${c.n} de ${v.d * v.d} cuadritos.` : `Caben ${c.n} ${c.n === 1 ? 'baldosa' : 'baldosas'} de lado a.`),
+    dice: (v, c) => (v.modo === 'f' ? `${N(v.k)} ${v.k === 1 ? 'parte' : 'partes'} por lado: ${c.n} de ${v.d * v.d} cuadritos.` : `${c.n === 1 ? 'Cabe' : 'Caben'} ${c.n} ${c.n === 1 ? 'baldosa' : 'baldosas'} de lado a.`),
   };
   // Piezas de b² que se parten en dos de b.
   M['nr-pt-parte'] = {
@@ -388,7 +388,7 @@
           ['Tres bolsas de dos: seis factores. Un millón de veces más arena.', { g: 2.99 }, '$(10^2)^3 = 10^{2 \\cdot 3} = 10^6$'],
         ], 'Potencia de potencia: **se multiplican**, $(a^m)^n = a^{m \\cdot n}$'),
         simHaz('nr-pt-bolsas', 'Cada bolsa lleva $10^8$, la última palabra griega. Baja hasta tener **tres** bolsas.',
-          { hasta: (c, v) => v.g === 3, sol: { g: 3 }, predice: { q: '¿Cuánto será (10⁸)³?', ops: ['10¹¹', '10²⁴', '10⁵¹²'], bien: 1, porque: 'Son 8 factores repetidos 3 veces: 8 · 3 = 24. Sumar 8 + 3 sirve para juntar dos cuerdas.' } }, '$(10^8)^3 = 10^{24}$')],
+          { hasta: (c, v) => v.g === 3, sol: { g: 3 }, predice: { q: '¿Cuánto es (10⁸)³?', ops: ['10¹¹', '10²⁴', '10⁵¹²'], bien: 1, porque: 'Son 8 factores repetidos 3 veces: 8 · 3 = 24. Sumar 8 + 3 sirve para juntar dos cuerdas.' } }, '$(10^8)^3 = 10^{24}$')],
       ['El exponente se reparte', ['pt-reparte-exp'],
         simMira('nr-pt-mosaico', 'Un mosaico cuadrado de lado **3a**. ¿Cuántas baldosas de lado a lleva?', {}, [
           ['Una baldosa de lado a mide a².', {}, '$a^2$'],
@@ -566,7 +566,7 @@
       ['La idea era buena. ¿Cuánto tarda ese planeta?', { mal: 0, q: 1 }],
     ], 'La respuesta pide caminar una potencia **hacia atrás**.'),
     recuerda: xpLazo('alg-21a', simHaz('nr-pt-lado', 'Un cuadrado de lado 6 es una **potencia**: 6². Jala la esquina hasta el lado 6.',
-      { hasta: (c, v) => v.s === 6, sol: { s: 6 }, predice: { q: '¿Cuántas baldosas tendrá?', ops: ['12', '36', '24'], bien: 1, porque: 'Son 6 filas de 6: 36. El 12 es 6 · 2, y el 24 es el borde.' } }, 'Del lado al área: se eleva al **cuadrado**.')),
+      { hasta: (c, v) => v.s === 6, sol: { s: 6 }, predice: { q: '¿Cuántas baldosas tiene?', ops: ['12', '36', '24'], bien: 1, porque: 'Son 6 filas de 6: 36. El 12 es 6 · 2, y el 24 es el borde.' } }, 'Del lado al área: se eleva al **cuadrado**.')),
     ideas: [
       ['Del área al lado', ['pt-lote'],
         simMira('nr-pt-lado', 'Ahora al revés: se conoce el **área** y falta el lado.', { s: 7, q: 'lado' }, [
@@ -617,7 +617,7 @@
           ['El número de abajo es el índice; el de arriba, la potencia.', { paso: 0.99 }, '$8^{2/3} = (\\sqrt[3]{8})^2 = 2^2 = 4$'],
         ], '**Abajo** el índice, **arriba** la potencia: $a^{m/n} = (\\sqrt[n]{a})^m$'),
         simHaz('nr-pt-ley', 'Aleja el planeta hasta la distancia **16**. Su año será $16^{3/2}$.',
-          { hasta: c => c.a === 16, sol: { r: 4 }, predice: { q: '¿Cuántos años tardará?', ops: ['24', '64', '16'], bien: 1, porque: 'La raíz de 16 es 4, y 4 al cubo es 64. El 24 es 16 por 3/2: multiplica, no eleva.' } }, '$16^{3/2} = (\\sqrt{16})^3 = 4^3 = 64$'),
+          { hasta: c => c.a === 16, sol: { r: 4 }, predice: { q: '¿Cuántos años tarda?', ops: ['24', '64', '16'], bien: 1, porque: 'La raíz de 16 es 4, y 4 al cubo es 64. El 24 es 16 por 3/2: multiplica, no eleva.' } }, '$16^{3/2} = (\\sqrt{16})^3 = 4^3 = 64$'),
         xpHaz('casillas', 'Primero la **raíz**, después la potencia.', { filas: [{ tex: '$8^{1/3}$', r: '2' }, { tex: '$32^{3/5}$', r: '8' }, { tex: '$9^{1/2}$', r: '3' }], fichas: ['2', '8', '3', '8/3', '4.5'], pista: 'El de abajo es el índice de la raíz. No se divide ni se multiplica.' }, '$8^{1/3}$ es $\\sqrt[3]{8} = 2$, y **no** $8 \\div 3$.')],
     ],
     aparece: simMira('nr-pt-v3', 'Muchas cosas de la naturaleza van al ritmo de una **raíz**.', {}, [
@@ -779,7 +779,7 @@
       ['¿Qué largo tiene la que nunca cambia?', { r: 1.5, med: 0, q: 1 }],
     ], 'Hay **una sola** forma que lo logra, y esconde una raíz.'),
     recuerda: xpLazo('alg-12', simHaz('nr-pt-dobla', 'La forma es una **razón**: largo entre ancho. Acorta la hoja hasta que entera y doblada den lo mismo.',
-      { hasta: c => c.r === c.m, sol: { r: 1.4 }, predice: { q: '¿Cuántas veces el ancho será el largo?', ops: ['1.5', '1.4', '1.2'], bien: 1, porque: 'Con 1.5, doblada da 1.3. Con 1.4 da 1.4: la misma forma.' } }, 'Si r es la razón, doblada es 2 ÷ r. Iguales: $r \\cdot r = 2$, o sea $r = \\sqrt{2}$.')),
+      { hasta: c => c.r === c.m, sol: { r: 1.4 }, predice: { q: '¿Cuántas veces el ancho es el largo?', ops: ['1.5', '1.4', '1.2'], bien: 1, porque: 'Con 1.5, doblada da 1.3. Con 1.4 da 1.4: la misma forma.' } }, 'Si r es la razón, doblada es 2 ÷ r. Iguales: $r \\cdot r = 2$, o sea $r = \\sqrt{2}$.')),
     ideas: [
       ['Ladrillos de raíz', ['pt-ladrillos'],
         simMira('nr-pt-hilera', '√2 no cabe en decimales, pero sí es un **largo**. Úsalo como ladrillo.', {}, [
@@ -790,7 +790,7 @@
           ['Con tres: 9 por 2 son 18.', { m: 3 }, '$3\\sqrt{2} = \\sqrt{9 \\cdot 2} = \\sqrt{18}$'],
         ], 'Para entrar a la raíz, **se eleva**: $k\\sqrt{n} = \\sqrt{k^2 n}$'),
         simHaz('nr-pt-hilera', 'Arma con ladrillos de √2 el largo **√32**.',
-          { mueve: ['m'], hasta: (c, v) => v.m === 4, sol: { m: 4 }, predice: { q: '¿Cuántos ladrillos serán?', ops: ['4', '16', '30'], bien: 0, porque: '16 · 2 = 32, y el 16 es 4 al cuadrado: son 4 ladrillos.' } }, '$4\\sqrt{2} = \\sqrt{16 \\cdot 2} = \\sqrt{32}$')],
+          { mueve: ['m'], hasta: (c, v) => v.m === 4, sol: { m: 4 }, predice: { q: '¿Cuántos ladrillos son?', ops: ['4', '16', '30'], bien: 0, porque: '16 · 2 = 32, y el 16 es 4 al cuadrado: son 4 ladrillos.' } }, '$4\\sqrt{2} = \\sqrt{16 \\cdot 2} = \\sqrt{32}$')],
       ['Sacar parejas', ['pt-saca-parejas'],
         simMira('nr-pt-salen', 'Ahora al revés: lo que está adentro puede **salir** si tiene pareja.', {}, [
           ['Adentro está 72, partido en primos.', {}, '$\\sqrt{72} = \\sqrt{2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 2}$'],
@@ -848,7 +848,7 @@
       { hasta: c => Math.abs(c.x - 3.1) < 0.05, sol: { x: 3.1 }, predice: { q: '¿Cuánto mide √2 + √3?', ops: ['2.2', '3.1', '5'], bien: 1, porque: 'Con décimas: 1.4 + 1.7 = 3.1. La raíz de 5 mide apenas 2.2.' } }, '$\\sqrt{2} + \\sqrt{3} \\approx 1.4 + 1.7 = 3.1$, y $\\sqrt{5} \\approx 2.2$.')),
     errorJuegos: ['pt-mide-suma'],
     problema: simHaz('nr-pt-a4', 'Una hoja A4 mide 210 mm de ancho. Alárgala hasta que, doblada, tenga la **misma forma**.',
-      { hasta: (c, v) => Math.abs(v.L - 297) < 2, sol: { L: 297 }, predice: { q: '¿Cuánto será 210 · √2?', ops: ['252 mm', '297 mm', '420 mm'], bien: 1, porque: '210 · 1.414 da casi 297. Con 420 la hoja sería el doble de larga.' } }, '$210\\sqrt{2} \\approx 297$ mm: eso mide una hoja **A4**. La hoja carta tiene otra forma.'),
+      { hasta: (c, v) => Math.abs(v.L - 297) < 2, sol: { L: 297 }, predice: { q: '¿Cuánto es 210 · √2?', ops: ['252 mm', '297 mm', '420 mm'], bien: 1, porque: '210 · 1.414 da casi 297. Con 420 la hoja sería el doble de larga.' } }, '$210\\sqrt{2} \\approx 297$ mm: eso mide una hoja **A4**. La hoja carta tiene otra forma.'),
     final: simMira('nr-pt-carta', '**Lichtenberg** cuenta en su carta lo que encontró.', { r: 1.5, hoja: 1, carta: 0, q: 1 }, [
       ['La hoja debía medir, de largo, √2 veces su ancho.', { r: 1.414, q: 0, si: 1 }, '$r^2 = 2$'],
       ['Y entonces vino la sorpresa: el papel en que escribía ya tenía esa forma.', { hoja: 0, si: 0, carta: 1 }],

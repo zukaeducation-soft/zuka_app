@@ -81,7 +81,7 @@
       }
     } else for (const k of s.tiros) {
       const g = $$('.xg-per svg'), o = G.perilla(p.tiros[0], p);
-      ev(g, 'pointerdown', ...enRiel(g, o.min, o.min, o.max)); ev(g, 'pointermove', ...enRiel(g, k, o.min, o.max)); ev(g, 'pointerup', ...enRiel(g, k, o.min, o.max)); await esp(4600);
+      ev(g, 'pointerdown', ...enRiel(g, o.min, o.min, o.max)); ev(g, 'pointermove', ...enRiel(g, k, o.min, o.max)); ev(g, 'pointerup', ...enRiel(g, k, o.min, o.max)); $$('.xg-probar:not([disabled])')?.click(); await esp(4600);
     }
   };
   const errada = (G, p) => {

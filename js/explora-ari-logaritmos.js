@@ -193,7 +193,7 @@
           ['Cuatro. Ese número, cuántas veces se multiplica, es un logaritmo.', { n: 4 }, '$2^{4} = 16$'],
         ], '**Logaritmo**: cuántas veces hay que multiplicar por un mismo número, desde el 1, para llegar a otro.'),
         simHaz('nr-lg-avisos', 'En un edificio trabajan **128** personas. Arrastra las rondas hasta que sepan todas.',
-          { hasta: (c, v) => v.n === 7, sol: { n: 7 }, predice: { q: '¿Cuántas rondas harán falta?', ops: ['64', '12', '7'], bien: 2, porque: '64 sería 128 ÷ 2. Pero cada ronda duplica, y duplicar crece rápido.' } }, 'Se llega a 128 duplicando **7** veces.')],
+          { hasta: (c, v) => v.n === 7, sol: { n: 7 }, predice: { q: '¿Cuántas rondas hacen falta?', ops: ['64', '12', '7'], bien: 2, porque: '64 sería 128 ÷ 2. Pero cada ronda duplica, y duplicar crece rápido.' } }, 'Se llega a 128 duplicando **7** veces.')],
       ['Cómo se escribe', ['lg-arma-frase'],
         simMira('nr-lg-escribe', 'La pregunta por el exponente tiene su propia **escritura**. Usa las mismas tres piezas.', {}, [
           ['Dieciséis personas avisadas: el 2, multiplicado cuatro veces.', {}, '$2^4 = 16$'],
@@ -483,7 +483,7 @@
           ['Ningún número cambió. Solo cambió cómo se escribe la cuenta.', {}],
         ], 'Lo que multiplica **suma**; lo que divide, **resta**.'),
         simHaz('nr-lg-abre', 'Abre este logaritmo: **sube o baja** cada número hasta donde le toca.',
-          { hasta: (c, v) => v.a === 3 && v.b === 1 && v.c === -1, sol: { a: 3, b: 1, c: -1 }, predice: { q: '¿Quién va a quedar abajo del piso?', ops: ['El 2', 'El 11', 'El 13'], bien: 2, porque: 'El 13 está dividiendo, y dividir se vuelve restar.' } }, 'Abierto: tres veces log 2, más log 11, menos log 13.')],
+          { hasta: (c, v) => v.a === 3 && v.b === 1 && v.c === -1, sol: { a: 3, b: 1, c: -1 }, predice: { q: '¿Quién queda abajo del piso?', ops: ['El 2', 'El 11', 'El 13'], bien: 2, porque: 'El 13 está dividiendo, y dividir se vuelve restar.' } }, 'Abierto: tres veces log 2, más log 11, menos log 13.')],
     ],
     aparece: simMira('nr-lg-v2', 'Cambiar multiplicaciones por sumas sirvió para **mucho**.', {}, [
       ['Dos reglas con marcas de logaritmos se deslizan y multiplican. Una así viajó en misiones Apolo.', {}],

@@ -40,6 +40,7 @@ window.__gimAri = (() => {
       while (bien < p.tiros.length && fallos < 2) {
         const t = p.tiros[bien], o = G.perilla(t, p), m = G.meta(t, p), v = mal ? (m === o.max ? m - (o.paso || 1) : o.max) : m, g = await espera(() => $('.xg-per svg'));
         await lleva(g, g, riel(g, o.min, o.min, o.max), riel(g, v, o.min, o.max));
+        $('.xg-probar:not([disabled])')?.click();   // en Aritmética se lanza con «Probar»
         mal ? fallos++ : bien++; await w(2250);
       }
       return true;

@@ -206,19 +206,23 @@ Object.assign(XG, (() => {
         return v === d.meta(p.tiros[s.n], p) ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
       },
       texto: p => p.tiros.map(t => `${d.cuenta(t, p)}`).join('; '),
+      // Por qué falló el último tiro (solo donde se lanza con «Probar»): lo dice la app al dejar intentar otra vez.
+      aviso: (s, p) => (s.ult != null && p.tiros[s.n] ? d.falla(p.tiros[s.n], s.ult, p) : ''),
       tiros: true, perilla: (t, p) => d.perilla(t, p), meta: (t, p) => d.meta(t, p), dib: (t, v, K, p, f) => d.dib(t, v, K, p, f), falla: (t, v, p) => d.falla(t, v, p),
       monta(stage, p, ui) {
         const G = GAMES[name];
-        stage.innerHTML = '<div class="xg-pide"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona"></div><div class="xg-perillas"></div>';
-        const [pide, dots, box, per] = stage.children, svg = lona(box, d.alto);
+        const aparte = G.aparte;   // la perilla solo se pone; el tiro sale con «Probar» (Aritmética)
+        stage.innerHTML = `<div class="xg-pide"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona"></div><div class="xg-perillas"></div>${aparte ? '<button type="button" class="btn ghost xg-probar" disabled>Probar</button>' : ''}`;
+        const [pide, dots, box, per, probar] = stage.children, svg = lona(box, d.alto);
         svg.style.overflow = 'hidden';   // lo que se pasa sale del cuadro, no de la lona
-        let vuela = false, pe = null;
+        let vuela = false, pe = null, enfoca = false;
         const tiro = () => p.tiros[Math.min(ui.s.n, p.tiros.length - 1)];
         const punto = () => { dots.innerHTML = p.tiros.map((_, k) => `<i class="${k < ui.s.n ? 'done' : k === ui.s.n ? 'now' : ''}"></i>`).join(''); };
         const pone = () => {
-          const t = tiro(), o = d.perilla(t, p), foco = per.contains(document.activeElement);   // el foco sigue en la perilla nueva
+          const t = tiro(), o = d.perilla(t, p), foco = enfoca || per.contains(document.activeElement);   // el foco sigue en la perilla nueva
           punto(); pide.innerHTML = tex(t.q); svg.innerHTML = d.dib(t, null, XPK, p, 0); per.innerHTML = '';
-          pe = XG.perilla(ui, per, { ...o, v: o.min, lee: v => (v === o.min ? 'estira y suelta' : o.lee(v)), quieta: () => vuela || G.listo(ui.s, p), on() {}, suelta: lanza });
+          pe = XG.perilla(ui, per, { ...o, v: o.min, lee: v => (v === o.min ? (aparte ? 'mueve la perilla' : 'estira y suelta') : o.lee(v)), quieta: () => vuela || G.listo(ui.s, p), on(v) { if (aparte) probar.disabled = v === o.min; }, suelta: aparte ? undefined : lanza });
+          if (aparte) { probar.disabled = true; probar.hidden = G.listo(ui.s, p); }
           if (foco) pe.svg.focus({ preventScroll: true });
         };
         const corre = (t, v, fin) => { let u = -1; ui.tween(0, 1, d.ms || 1500, f => { const k = Math.floor(f * 6); if (k !== u) { u = k; XS.tick(k * 2); } svg.innerHTML = d.dib(t, v, XPK, p, f); }, () => { svg.innerHTML = d.dib(t, v, XPK, p, 1); fin(); }); };
@@ -226,19 +230,23 @@ Object.assign(XG, (() => {
           const t = tiro();
           if (vuela || G.listo(ui.s, p) || v === d.perilla(t, p).min) return;
           vuela = true; ui.nota('');
+          if (aparte) { enfoca = document.activeElement === probar; probar.disabled = true; }
           corre(t, v, () => {
             if (ui.locked) return;
             const antes = ui.s, s = G.tira(antes, v, p), bien = s.n > antes.n;
-            ui.set(s); bien ? XS.merge() : XS.nope();
+            ui.set(aparte && !bien ? { ...s, ult: v } : s); bien ? XS.merge() : XS.nope();
             ui.lee(bien ? d.cuenta(t, p) : '');
             ui.nota(bien ? (s.n >= p.tiros.length ? 'Ya están todos. Comprueba.' : 'Justo.') : d.falla(t, v, p), !bien);
-            if (!bien && s.fallos >= MAXF) ui.espera(1700, () => !ui.locked && ui.nota('Se acabaron los intentos. Comprueba para ver cómo era.', true));
-            if (G.listo(s, p)) { vuela = false; return punto(); }
+            if (!bien && s.fallos >= MAXF) ui.espera(1700, () => !ui.locked && ui.nota(aparte ? 'Se acabaron los intentos. Toca «Comprobar».' : 'Se acabaron los intentos. Comprueba para ver cómo era.', true));
+            if (G.listo(s, p)) { vuela = false; if (aparte) probar.hidden = true; return punto(); }
             ui.espera(2000, () => { vuela = false; ui.lee(''); ui.nota(bien ? 'Siguiente tiro.' : 'Otra vez: ya no puedes fallar más.'); pone(); });
           });
         }
-        pone(); ui.nota(d.pie || 'Estira hasta el valor y suelta.');
+        if (aparte) probar.onclick = () => lanza(pe.v);
+        const pie = d.pie || 'Estira hasta el valor y suelta.';
+        pone(); ui.nota(aparte ? pie.replace(' y suelta', ' y toca «Probar»') : pie);
         return ok => {
+          if (aparte) probar.hidden = true;
           ui.nota(ok ? 'Todos justos.' : 'Mira cómo era.');
           if (ok) return;
           const t = tiro(), m = d.meta(t, p);

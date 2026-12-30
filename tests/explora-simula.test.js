@@ -108,7 +108,7 @@ test('cada paso con simulación se puede cumplir con sus mandos y no nace cumpli
       assert.ok(p.predice.ops.length === 3 && p.predice.bien >= 0 && p.predice.bien < 3, `${id}: tres predicciones`);
       assert.ok(p.predice.q.length <= 90 && p.predice.porque.length <= 92, `${id}: predicción corta (${p.predice.porque.length})`);
       assert.equal(t.ok({ ...t.sol(p), pred: null }, p), false, `${id}: primero se predice`);
-      assert.match(t.dice({ ...t.sol(p), pred: (p.predice.bien + 1) % 3 }, p), /^No era eso\. /, 'el error se explica');
+      if (!p.revisa) assert.match(t.dice({ ...t.sol(p), pred: (p.predice.bien + 1) % 3 }, p), /^No era eso\. /, 'el error se explica');
       assert.ok(t.dice({ ...t.sol(p), pred: 1 }, p).length <= 110);
     }
   }
