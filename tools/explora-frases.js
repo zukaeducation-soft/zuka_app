@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { hablar } = require('./explora-habla');
+const { hablarAri, LECCIONES } = require('./explora-habla-ari');   // Aritmética lee mejor fracciones, logaritmos y unidades
 
 const ROOT = path.join(__dirname, '..');
 // La explicación de una lección: js/explora-<id>.js o, si el archivo trae varias, el que la define con xpLec.
@@ -40,7 +41,7 @@ function frases(id, { soloBase = false } = {}) {
     out.push(p.texto);
     for (const m of p.momentos || []) out.push(m.dice);
   }
-  return [...new Set(out)].map(t => ({ t, h: hablar(t) }));
+  return [...new Set(out)].map(t => ({ t, h: (LECCIONES.test(id) ? hablarAri : hablar)(t) }));
 }
 
 if (require.main === module) process.stdout.write(JSON.stringify(frases(process.argv[2] || 'pu-cm-1'), null, 1));

@@ -8,15 +8,15 @@
 // celular) puede mostrar una mezcla de voces. Orden: audios → lista → comprobación en el CDN (huella y CORS) → y solo entonces
 // js/explora-voces.js, que es lo que la app lee. Lo ya subido no se vuelve a subir; si se corta, se corre otra vez.
 // Nada se borra en Bunny: los celulares que aún no se actualizan siguen usando la lista anterior.
-// Llave: ~/.zuka/bunny_storage_key.txt (la Password de la zona). Nunca en el repositorio ni en pantalla.
+// Llave: ~/.zuka/bunny_voz_key.txt (la Password de la zona). Nunca en el repositorio ni en pantalla.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
-const ZONA = 'https://ny.storage.bunnycdn.com/zukavozprueba/';
-const CDN = 'https://zukavozprueba.b-cdn.net/';
+const ZONA = 'https://ny.storage.bunnycdn.com/zuka-voz-lecciones/';
+const CDN = 'https://zuka-voz-lecciones.b-cdn.net/';
 const VOCES = path.join(ROOT, 'js', 'explora-voces.js');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -65,7 +65,7 @@ async function porTandas(xs, n, f) {
 }
 
 function llave() {
-  const f = path.join(os.homedir(), '.zuka', 'bunny_storage_key.txt');
+  const f = path.join(os.homedir(), '.zuka', 'bunny_voz_key.txt');
   const k = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/^﻿/, '').trim() : '';
   if (!k) throw new Error(`Falta la llave en ${f}`);
   if (!/^[\w-]+$/.test(k)) throw new Error(`La llave de ${f} tiene algo más que la contraseña: deja solo la Password de la zona`);
@@ -81,7 +81,7 @@ async function comprueba(id, nombre, huella) {
     catch (e) { por = e.message; await espera(1500 * k); continue; }
     const cors = r.headers.get('access-control-allow-origin');
     if (!r.ok) por = `responde ${r.status}`;
-    else if (cors !== '*') por = `sin CORS (añade ${path.extname(nombre).slice(1)} en CDN → zukavozprueba → Headers)`;
+    else if (cors !== '*') por = `sin CORS (añade ${path.extname(nombre).slice(1)} en CDN → zuka-voz-lecciones → Headers)`;
     else if (huella && sha(datos) !== huella) por = 'contenido distinto';
     else return datos;
     await espera(1500 * k);

@@ -1,5 +1,18 @@
 // GENERADO por tools/subir-voz.js: no editar a mano. Lecciones narradas → su lista de audios en Bunny (EXPLORA_VOZ).
 const EXPLORA_VOCES = {
+  "alg-0a": "voz-9918f71c28ac.json",
+  "alg-0b": "voz-cf4a993ec29f.json",
+  "alg-0c": "voz-df20d499773c.json",
+  "ari-divisibilidad-1": "voz-025375e26804.json",
+  "ari-divisibilidad-2": "voz-800d75d34d9a.json",
+  "ari-divisibilidad-3": "voz-3c87932708f8.json",
+  "ari-divisibilidad-4": "voz-36e270ea13eb.json",
+  "ari-divisibilidad-5": "voz-7824e87ddf26.json",
+  "ari-operar-1": "voz-76b16ca0dd3f.json",
+  "ari-operar-2": "voz-35e2c395a68c.json",
+  "ari-operar-3": "voz-86ea5779b1bc.json",
+  "ari-operar-4": "voz-f49365e516a1.json",
+  "ari-operar-5": "voz-67d5c9953ba6.json",
   "icf-cn-atomo-1": "voz-7a068e25fc18.json",
   "icf-cn-atomo-2": "voz-3f2aa25b6752.json",
   "icf-cn-celula-1": "voz-f5fb4447fc7e.json",
