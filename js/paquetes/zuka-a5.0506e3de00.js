@@ -177,12 +177,12 @@ function renderMyCourses() {
   if (va !== mcVe.va) Object.assign(mcVe, { c: null, b: {}, u: {}, va });
   if (!mine.some(c => c.id === mcVe.c)) mcVe.c = (mine.find(c => c.id === S.course) || mine[0])?.id || null;
   view.innerHTML = `<div class="mycourses"><div class="mc">
-    <header class="home-head mc-head"><div><h1>Tus cursos</h1>${mine.length ? '' : `<p>${cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p>`}</div><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? '+ Más cursos' : 'Ver la tienda'}</button></header>
+    <header class="home-head mc-head"><div><h1>Tus cursos</h1>${mine.length ? '' : `<p>${cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p>`}</div><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? '+ Más cursos' : 'Explorar cursos'}</button></header>
     ${mine.length ? `<div class="mc-list${mine.length > 1 ? '' : ' solo'}" role="group" aria-label="Tus cursos">${mine.map(c => {
       const ls = lessonsOf(c), d = ls.filter(isDone).length;
       return `<button class="mc-row" type="button" data-ve="${c.id}" style="--c:${c.color}">${cursoEscena(c)}<span class="mc-body"><b>${esc(c.name)}</b><small>${d} de ${ls.length}</small><span class="mini-bar" aria-hidden="true"><i style="width:${(d / ls.length) * 100}%"></i></span></span></button>`;
     }).join('')}</div><section class="mc-esc" aria-live="off"></section>`
-    : `<div class="m-empty">${mascotSVG('duda')}<p>${cuentaDeColegio() ? 'Cuando tu institución te asigne un curso, aparecerá aquí con todos sus mundos.' : cursosConAcceso().length ? 'Tu prueba está en el Inicio. Cuando compres un curso, aparecerá aquí con todos sus mundos.' : 'Cuando compres un curso, aparecerá aquí con todos sus mundos.'}</p></div>`}
+    : `<div class="m-empty">${mascotSVG('duda')}<p>${cuentaDeColegio() ? 'Cuando tu institución te asigne un curso, aparecerá aquí con todos sus mundos.' : cursosConAcceso().length ? 'Tu prueba está en Aprender. Cuando compres un curso, aparecerá aquí con todos sus mundos.' : 'Cuando compres un curso, aparecerá aquí con todos sus mundos.'}</p></div>`}
   </div></div>`;
   $('[data-home]', view).onclick = () => openTienda('cursos');
   view.querySelectorAll('[data-ve]').forEach(b => b.onclick = () => { mcVe.c = b.dataset.ve; mcPinta(mine); });
@@ -316,27 +316,29 @@ const prHoy = (rec, hayLeccion) => {
   return abierto ? { tipo: 'reto', item: it } : { tipo: hayLeccion ? 'leccion' : 'nada' };
 };
 // Las formas de practicar que tiene un curso, cada una con su nombre y lo que dice debajo. Pura.
-function prFilas({ retos = 0, hechos = 0, examen = null, diag = false, diagN = 0, sims = 0 }) {
+function prFilas({ retos = 0, hechos = 0, examen = null, diag = false, diagN = 0, sims = 0, simsDe = 'prueba' }) {
   return [
-    retos && { id: 'gimnasio', ico: 'gym', t: 'Gimnasio', s: `${hechos} de ${retos} retos superados` },
+    retos && { id: 'gimnasio', ico: 'gym', t: 'Gimnasio', s: hechos ? `Llevas ${hechos} ${hechos === 1 ? 'reto superado' : 'retos superados'}` : 'Retos por nivel, con un entrenador que te guía' },
     examen && { id: 'examen', ico: 'trophy', t: `Evaluación de ${examen.nombre}`, s: examen.best != null ? `Tu mejor resultado: ${examen.best} %` : 'Con reloj y un informe al final' },
     diag && { id: 'diagnostico', ico: 'target', t: 'Diagnóstico de entrada', s: diagN >= 5 ? 'Mira tu informe y tu plan' : diagN ? `Llevas ${diagN} de 5 secciones` : 'Descubre tu punto de partida' },
-    sims && { id: 'simulacros', ico: 'clock', t: 'Simulacros', s: `${sims} ${sims === 1 ? 'prueba' : 'pruebas'} con reloj` },
+    sims && { id: 'simulacros', ico: 'clock', t: 'Simulacros', s: `${sims} ${simsDe}${sims === 1 ? '' : 's'} con reloj` },
   ].filter(Boolean);
 }
 
-// Cursos en los que se puede practicar: los comprados y los que ya se están estudiando.
-const prCursos = () => { const ids = new Set([...myCourses(), ...cursosInscritos()].map(c => c.id)); return cursosVisibles().filter(c => ids.has(c.id)); };
+// Cursos en los que se puede practicar: los comprados, los de prueba o del colegio y los que ya se están estudiando.
+const prCursos = () => { const ids = new Set([...myCourses(), ...cursosConAcceso(), ...cursosInscritos()].map(c => c.id)); return cursosVisibles().filter(c => ids.has(c.id)); };
+const prCurso = (cs = prCursos()) => cs.find(x => x.id === S.course) || cs[0] || null;   // el que pinta la pantalla
 const prPruebas = c => (c.id === 'preicfes' ? PI_SIMULACROS.length : c.id === 'geo' ? GVA_PRUEBAS.length : (c.pruebas || []).length);
 
 function renderPracticar() {
-  const cs = prCursos(), c = cs.find(x => x.id === S.course) || cs[0];
+  const cs = prCursos(), c = prCurso(cs);
   if (!c) {
     prSub = null;
+    const cole = cuentaDeColegio();
     view.innerHTML = `<div class="pr"><header class="pr-cab"><h1>Practicar</h1></header>
-      <section class="pr-vacio">${mascotSVG('think')}<div><h2>Primero elige un curso</h2><p>Cuando hagas tu primera lección, aquí tendrás entrenamientos y retos con lo que ya viste.</p>
-      <button class="btn" type="button" data-pr-ir>Ver los cursos</button></div></section></div>`;
-    $('[data-pr-ir]', view).onclick = () => go(menuActivo('cursos', panelGestor()));
+      <section class="pr-vacio">${mascotSVG('think')}<div><h2>${cole ? 'Aún no tienes cursos' : 'Primero elige un curso'}</h2><p>${cole ? 'Cuando tu institución te asigne uno, aquí podrás practicar lo que aprendas.' : 'Cuando hagas tu primera lección, aquí tendrás entrenamientos y retos con lo que ya viste.'}</p>
+      ${cole ? '' : '<button class="btn" type="button" data-pr-ir>Ver los cursos</button>'}</div></section></div>`;
+    const ir = $('[data-pr-ir]', view); if (ir) ir.onclick = () => go(menuActivo('cursos', panelGestor()));
     return;
   }
   if (prSub === 'simulacros' && prPruebas(c)) return prSimulacros(c);
@@ -345,9 +347,9 @@ function renderPracticar() {
   const hoy = prHoy(gymRecommend(c, ui, S.done, S.unlockAll, mine), !!cur), W = i => (WORLDS[c.units[i]?.world] || {}).name || c.units[i]?.title || '';
   const retos = gymRetos(c).flatMap(g => g.retos), rUi = hoy.item ? gymUi(c, hoy.item) : ui;
   const filas = prFilas({ retos: retos.length, hechos: retos.filter(r => mine[r.id]).length, examen: u?.exam ? { nombre: W(ui), best: S.exams[u.exam.id]?.best ?? null } : null,
-    diag: c.id === 'preicfes', diagN: c.id === 'preicfes' ? diagHechas().length : 0, sims: prPruebas(c) });
+    diag: c.id === 'preicfes', diagN: c.id === 'preicfes' ? diagHechas().length : 0, sims: prPruebas(c), simsDe: c.id === 'preicfes' ? 'simulacro' : 'prueba' });
   const tit = hoy.tipo === 'reto' ? (hoy.item.warm ? 'Entrenamiento de hoy' : hoy.item.title) : hoy.tipo === 'leccion' ? 'Empieza con una lección' : 'Vas al día';
-  const dice = hoy.tipo === 'reto' ? (hoy.item.warm ? `${hoy.item.steps.length} ejercicios de lo que ya viste en ${esc(W(rUi))}.` : `Un reto de ${esc(W(rUi))} en ${hoy.item.steps.length} pasos, con tu entrenador.`)
+  const dice = hoy.tipo === 'reto' ? (hoy.item.warm ? `${hoy.item.steps.length} ejercicios ${c.units[rUi]?.lessons.some(isDone) ? 'de lo que ya viste en' : 'para entrar en calor en'} ${esc(W(rUi))}.` : `Un reto de ${esc(W(rUi))} en ${hoy.item.steps.length} pasos, con tu entrenador.`)
     : hoy.tipo === 'leccion' ? `Aquí se practica lo que ya aprendiste. Haz «${esc(cur.title)}» y vuelve.` : 'Repasa con el gimnasio o mide lo que sabes con una evaluación.';
   view.innerHTML = `<div class="pr">
     <header class="pr-cab"><h1>Practicar</h1>${cs.length > 1 ? `<div class="pr-cursos" role="group" aria-label="Curso">${cs.map(x => `<button type="button" data-pr-c="${x.id}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</div>` : `<p>${esc(c.name)}</p>`}</header>
@@ -355,6 +357,7 @@ function renderPracticar() {
       <div><h2>${esc(tit)}</h2><p>${dice}</p>${hoy.tipo === 'nada' ? '' : `<button class="btn" type="button" data-pr-hoy>${hoy.tipo === 'reto' ? 'Entrenar' : 'Ir a la lección'}</button>`}</div></section>
     ${filas.length ? `<ul class="pr-lista">${filas.map(f => `<li><button type="button" data-pr="${f.id}"><i class="pr-i" aria-hidden="true">${ICON[f.ico] || ICON.target}</i><span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span>${ICON.right}</button></li>`).join('')}</ul>` : ''}
   </div>`;
+  $('.pr-cursos [aria-pressed="true"]', view)?.scrollIntoView({ inline: 'center', block: 'nearest' });   // con muchos cursos, el elegido siempre a la vista
   view.querySelectorAll('[data-pr-c]').forEach(b => { b.onclick = () => { S.course = b.dataset.prC; save(); renderPracticar(); $(`[data-pr-c="${S.course}"]`, view)?.focus({ preventScroll: true }); }; });
   const h = $('[data-pr-hoy]', view); if (h) h.onclick = () => { S.course = c.id; save(); if (hoy.tipo === 'reto') startReto(c, hoy.item); else startLesson(c, cur); };
   const A = {
@@ -1582,7 +1585,7 @@ function cuentaCard() {
         : a.estado === 'prueba' ? `Primer mundo abierto${a.hasta ? ` hasta el ${fechaCorta(a.hasta)}` : ''}.` : `Terminó el ${fechaCorta(a.hasta)}. Tu avance sigue guardado.`}</p>
         ${x.institucion ? `<p class="muted">Con ${esc(x.institucion)}</p>` : x.incluido ? `<p class="muted">Incluido con ${esc(cursoNombre(x.incluido))}.</p>` : `<button class="btn sm ${a.estado === 'pago' ? 'ghost' : 'main brand'}" type="button" data-acct="comprar" data-curso="${esc(x.curso)}">${x.tipo === 'pago' ? 'Renovar' : 'Comprar acceso'}</button>`}</li>`;
     }).join('')}</ul>` : '<p class="muted">Aún no tienes cursos en tu cuenta.</p>'}
-    ${admin ? `<nav class="adm-atajos" aria-label="Administración">${[['estudiantes', 'Estudiantes', 'user'], ['codigos', 'Códigos', 'lock'], ['solicitudes', 'Solicitudes', 'bag'], ['pedidos', 'Pedidos', 'doc'], ['asesorias', 'Asesorías', 'calendar'], ['ventas', 'Ventas', 'trophy']].map(([h, t, i]) => `<a href="admin/#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav><a class="btn brand" href="admin/">Panel de administración</a>` : `<div class="acct-actions"><button class="btn brand" data-acct="tienda">Tienda</button><button class="btn ghost" data-acct="canje">Añadir código</button></div>`}
+    ${admin ? `<nav class="adm-atajos" aria-label="Administración">${[['estudiantes', 'Estudiantes', 'user'], ['codigos', 'Códigos', 'lock'], ['solicitudes', 'Solicitudes', 'bag'], ['pedidos', 'Pedidos', 'doc'], ['asesorias', 'Asesorías', 'calendar'], ['ventas', 'Ventas', 'trophy']].map(([h, t, i]) => `<a href="admin/#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav><a class="btn brand" href="admin/">Panel de administración</a>` : `<div class="acct-actions"><button class="btn brand" data-acct="tienda">Explorar cursos</button><button class="btn ghost" data-acct="canje">Añadir código</button></div>`}
     <div class="acct-foot">${admin || cuentaFija() ? '<span></span>' : '<button class="link-btn" data-acct="datos">Mis datos</button>'}<button class="link-btn" data-acct="salir">Cerrar sesión</button></div></section>`;
 }
 async function cuentaSalir() {
@@ -2329,7 +2332,7 @@ function tiendaPinta(foco = '', mueve = true) {
   const tabs = $('.td-tabs', el)?.scrollLeft || 0, FILAS = '.td-paqs, .td-cursos, .td-libros, .td-mundos', corrido = el.dataset.vista === Tienda.vista ? [...el.querySelectorAll(FILAS)].map(x => x.scrollLeft) : [];
   el.dataset.vista = Tienda.vista;
   el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Explorar</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
-    <nav class="td-tabs" aria-label="Secciones de la tienda">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
+    <nav class="td-tabs" aria-label="Secciones">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
     <div class="td-in">${tiendaVistaHTML()}</div>
     <div class="td-carrohueco">${tiendaCarroHTML()}</div></div>`;
   [...el.querySelectorAll(FILAS)].forEach((x, i) => { if (corrido[i]) x.scrollLeft = corrido[i]; });
@@ -2387,7 +2390,7 @@ function tiendaPedir() {
   const fis = tiendaFisicos(items, Tienda.arts);
   const clave = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join('');   // si se reintenta, es el mismo pedido
   let zona = Tienda.envios.find(z => z.id === (S.envio || {}).zona) || null;
-  el.innerHTML = `<header class="td-bar"><button class="icon-btn" type="button" data-td="volver" aria-label="Volver a la tienda">${ICON.back}</button><h1 tabindex="-1">Tu pedido</h1></header>
+  el.innerHTML = `<header class="td-bar"><button class="icon-btn" type="button" data-td="volver" aria-label="Volver a Explorar">${ICON.back}</button><h1 tabindex="-1">Tu pedido</h1></header>
     <div class="td-cuerpo"><form class="td-in td-form acct-form" novalidate>
       ${tiendaPasos(fis ? 2 : 3, !!fis)}
       <section><div class="td-rcab"><h2>Resumen</h2><button class="link-btn" type="button" data-td="volver">Editar carrito</button></div><ul class="td-res">${items.map(x => { const a = Tienda.arts.find(y => y.id === x.id); return `<li><span>${x.cantidad > 1 ? `${x.cantidad} × ` : ''}${esc(a.nombre)}</span><b>${cop(tiendaPrecio(a, conPlan()) * x.cantidad)}</b></li>`; }).join('')}</ul></section>

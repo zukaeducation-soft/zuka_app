@@ -175,14 +175,13 @@ for (const n of ['diagAbre', 'diagResultado']) {
 }
 // Al abrir un curso se baja lo suyo con la pantalla ya pintada: sus lecciones abren en el acto y quedan para usarlas sin
 // conexión. Sin avisos: si falla, lo dirá la lección al abrirla.
-if (typeof renderLearn === 'function') {
-  const pintaCurso = renderLearn;
-  renderLearn = function () {
-    const r = pintaCurso.apply(this, arguments);
-    if (CARGA.P && typeof S !== 'undefined' && S.course) {
-      const id = S.course;
-      setTimeout(() => { CARGA.curso(id).catch(() => {}); }, 300);
-    }
+// Practicar hace lo mismo con el curso que muestra (js/practicar.js).
+for (const [n, cual] of [['renderLearn', () => S.course], ['renderPracticar', () => prCurso()?.id]]) {
+  if (typeof globalThis[n] !== 'function') continue;
+  const pinta = globalThis[n];
+  globalThis[n] = function () {
+    const r = pinta.apply(this, arguments), id = CARGA.P && typeof S !== 'undefined' && cual();
+    if (id) setTimeout(() => { CARGA.curso(id).catch(() => {}); }, 300);
     return r;
   };
 }

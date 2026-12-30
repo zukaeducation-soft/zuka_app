@@ -414,7 +414,7 @@ function tiendaPinta(foco = '', mueve = true) {
   const tabs = $('.td-tabs', el)?.scrollLeft || 0, FILAS = '.td-paqs, .td-cursos, .td-libros, .td-mundos', corrido = el.dataset.vista === Tienda.vista ? [...el.querySelectorAll(FILAS)].map(x => x.scrollLeft) : [];
   el.dataset.vista = Tienda.vista;
   el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Explorar</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
-    <nav class="td-tabs" aria-label="Secciones de la tienda">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
+    <nav class="td-tabs" aria-label="Secciones">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
     <div class="td-in">${tiendaVistaHTML()}</div>
     <div class="td-carrohueco">${tiendaCarroHTML()}</div></div>`;
   [...el.querySelectorAll(FILAS)].forEach((x, i) => { if (corrido[i]) x.scrollLeft = corrido[i]; });
@@ -472,7 +472,7 @@ function tiendaPedir() {
   const fis = tiendaFisicos(items, Tienda.arts);
   const clave = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join('');   // si se reintenta, es el mismo pedido
   let zona = Tienda.envios.find(z => z.id === (S.envio || {}).zona) || null;
-  el.innerHTML = `<header class="td-bar"><button class="icon-btn" type="button" data-td="volver" aria-label="Volver a la tienda">${ICON.back}</button><h1 tabindex="-1">Tu pedido</h1></header>
+  el.innerHTML = `<header class="td-bar"><button class="icon-btn" type="button" data-td="volver" aria-label="Volver a Explorar">${ICON.back}</button><h1 tabindex="-1">Tu pedido</h1></header>
     <div class="td-cuerpo"><form class="td-in td-form acct-form" novalidate>
       ${tiendaPasos(fis ? 2 : 3, !!fis)}
       <section><div class="td-rcab"><h2>Resumen</h2><button class="link-btn" type="button" data-td="volver">Editar carrito</button></div><ul class="td-res">${items.map(x => { const a = Tienda.arts.find(y => y.id === x.id); return `<li><span>${x.cantidad > 1 ? `${x.cantidad} × ` : ''}${esc(a.nombre)}</span><b>${cop(tiendaPrecio(a, conPlan()) * x.cantidad)}</b></li>`; }).join('')}</ul></section>

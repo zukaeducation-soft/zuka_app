@@ -10,27 +10,29 @@ const prHoy = (rec, hayLeccion) => {
   return abierto ? { tipo: 'reto', item: it } : { tipo: hayLeccion ? 'leccion' : 'nada' };
 };
 // Las formas de practicar que tiene un curso, cada una con su nombre y lo que dice debajo. Pura.
-function prFilas({ retos = 0, hechos = 0, examen = null, diag = false, diagN = 0, sims = 0 }) {
+function prFilas({ retos = 0, hechos = 0, examen = null, diag = false, diagN = 0, sims = 0, simsDe = 'prueba' }) {
   return [
-    retos && { id: 'gimnasio', ico: 'gym', t: 'Gimnasio', s: `${hechos} de ${retos} retos superados` },
+    retos && { id: 'gimnasio', ico: 'gym', t: 'Gimnasio', s: hechos ? `Llevas ${hechos} ${hechos === 1 ? 'reto superado' : 'retos superados'}` : 'Retos por nivel, con un entrenador que te guía' },
     examen && { id: 'examen', ico: 'trophy', t: `Evaluación de ${examen.nombre}`, s: examen.best != null ? `Tu mejor resultado: ${examen.best} %` : 'Con reloj y un informe al final' },
     diag && { id: 'diagnostico', ico: 'target', t: 'Diagnóstico de entrada', s: diagN >= 5 ? 'Mira tu informe y tu plan' : diagN ? `Llevas ${diagN} de 5 secciones` : 'Descubre tu punto de partida' },
-    sims && { id: 'simulacros', ico: 'clock', t: 'Simulacros', s: `${sims} ${sims === 1 ? 'prueba' : 'pruebas'} con reloj` },
+    sims && { id: 'simulacros', ico: 'clock', t: 'Simulacros', s: `${sims} ${simsDe}${sims === 1 ? '' : 's'} con reloj` },
   ].filter(Boolean);
 }
 
-// Cursos en los que se puede practicar: los comprados y los que ya se están estudiando.
-const prCursos = () => { const ids = new Set([...myCourses(), ...cursosInscritos()].map(c => c.id)); return cursosVisibles().filter(c => ids.has(c.id)); };
+// Cursos en los que se puede practicar: los comprados, los de prueba o del colegio y los que ya se están estudiando.
+const prCursos = () => { const ids = new Set([...myCourses(), ...cursosConAcceso(), ...cursosInscritos()].map(c => c.id)); return cursosVisibles().filter(c => ids.has(c.id)); };
+const prCurso = (cs = prCursos()) => cs.find(x => x.id === S.course) || cs[0] || null;   // el que pinta la pantalla
 const prPruebas = c => (c.id === 'preicfes' ? PI_SIMULACROS.length : c.id === 'geo' ? GVA_PRUEBAS.length : (c.pruebas || []).length);
 
 function renderPracticar() {
-  const cs = prCursos(), c = cs.find(x => x.id === S.course) || cs[0];
+  const cs = prCursos(), c = prCurso(cs);
   if (!c) {
     prSub = null;
+    const cole = cuentaDeColegio();
     view.innerHTML = `<div class="pr"><header class="pr-cab"><h1>Practicar</h1></header>
-      <section class="pr-vacio">${mascotSVG('think')}<div><h2>Primero elige un curso</h2><p>Cuando hagas tu primera lección, aquí tendrás entrenamientos y retos con lo que ya viste.</p>
-      <button class="btn" type="button" data-pr-ir>Ver los cursos</button></div></section></div>`;
-    $('[data-pr-ir]', view).onclick = () => go(menuActivo('cursos', panelGestor()));
+      <section class="pr-vacio">${mascotSVG('think')}<div><h2>${cole ? 'Aún no tienes cursos' : 'Primero elige un curso'}</h2><p>${cole ? 'Cuando tu institución te asigne uno, aquí podrás practicar lo que aprendas.' : 'Cuando hagas tu primera lección, aquí tendrás entrenamientos y retos con lo que ya viste.'}</p>
+      ${cole ? '' : '<button class="btn" type="button" data-pr-ir>Ver los cursos</button>'}</div></section></div>`;
+    const ir = $('[data-pr-ir]', view); if (ir) ir.onclick = () => go(menuActivo('cursos', panelGestor()));
     return;
   }
   if (prSub === 'simulacros' && prPruebas(c)) return prSimulacros(c);
@@ -39,9 +41,9 @@ function renderPracticar() {
   const hoy = prHoy(gymRecommend(c, ui, S.done, S.unlockAll, mine), !!cur), W = i => (WORLDS[c.units[i]?.world] || {}).name || c.units[i]?.title || '';
   const retos = gymRetos(c).flatMap(g => g.retos), rUi = hoy.item ? gymUi(c, hoy.item) : ui;
   const filas = prFilas({ retos: retos.length, hechos: retos.filter(r => mine[r.id]).length, examen: u?.exam ? { nombre: W(ui), best: S.exams[u.exam.id]?.best ?? null } : null,
-    diag: c.id === 'preicfes', diagN: c.id === 'preicfes' ? diagHechas().length : 0, sims: prPruebas(c) });
+    diag: c.id === 'preicfes', diagN: c.id === 'preicfes' ? diagHechas().length : 0, sims: prPruebas(c), simsDe: c.id === 'preicfes' ? 'simulacro' : 'prueba' });
   const tit = hoy.tipo === 'reto' ? (hoy.item.warm ? 'Entrenamiento de hoy' : hoy.item.title) : hoy.tipo === 'leccion' ? 'Empieza con una lección' : 'Vas al día';
-  const dice = hoy.tipo === 'reto' ? (hoy.item.warm ? `${hoy.item.steps.length} ejercicios de lo que ya viste en ${esc(W(rUi))}.` : `Un reto de ${esc(W(rUi))} en ${hoy.item.steps.length} pasos, con tu entrenador.`)
+  const dice = hoy.tipo === 'reto' ? (hoy.item.warm ? `${hoy.item.steps.length} ejercicios ${c.units[rUi]?.lessons.some(isDone) ? 'de lo que ya viste en' : 'para entrar en calor en'} ${esc(W(rUi))}.` : `Un reto de ${esc(W(rUi))} en ${hoy.item.steps.length} pasos, con tu entrenador.`)
     : hoy.tipo === 'leccion' ? `Aquí se practica lo que ya aprendiste. Haz «${esc(cur.title)}» y vuelve.` : 'Repasa con el gimnasio o mide lo que sabes con una evaluación.';
   view.innerHTML = `<div class="pr">
     <header class="pr-cab"><h1>Practicar</h1>${cs.length > 1 ? `<div class="pr-cursos" role="group" aria-label="Curso">${cs.map(x => `<button type="button" data-pr-c="${x.id}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</div>` : `<p>${esc(c.name)}</p>`}</header>
@@ -49,6 +51,7 @@ function renderPracticar() {
       <div><h2>${esc(tit)}</h2><p>${dice}</p>${hoy.tipo === 'nada' ? '' : `<button class="btn" type="button" data-pr-hoy>${hoy.tipo === 'reto' ? 'Entrenar' : 'Ir a la lección'}</button>`}</div></section>
     ${filas.length ? `<ul class="pr-lista">${filas.map(f => `<li><button type="button" data-pr="${f.id}"><i class="pr-i" aria-hidden="true">${ICON[f.ico] || ICON.target}</i><span><b>${esc(f.t)}</b><small>${esc(f.s)}</small></span>${ICON.right}</button></li>`).join('')}</ul>` : ''}
   </div>`;
+  $('.pr-cursos [aria-pressed="true"]', view)?.scrollIntoView({ inline: 'center', block: 'nearest' });   // con muchos cursos, el elegido siempre a la vista
   view.querySelectorAll('[data-pr-c]').forEach(b => { b.onclick = () => { S.course = b.dataset.prC; save(); renderPracticar(); $(`[data-pr-c="${S.course}"]`, view)?.focus({ preventScroll: true }); }; });
   const h = $('[data-pr-hoy]', view); if (h) h.onclick = () => { S.course = c.id; save(); if (hoy.tipo === 'reto') startReto(c, hoy.item); else startLesson(c, cur); };
   const A = {

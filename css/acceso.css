@@ -115,7 +115,6 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 
 /* Estudiante de un colegio: solo Inicio, Mis cursos y Tú; sin compras ni asesorías (spec 2026-11-25-estudiante-colegio) */
 .de-colegio :is(#tabbar [data-tab="tienda"], #tabbar [data-tab="tutorias"], .hm-ase, .mc-more, [data-tut], [data-renueva], [data-comprar], [data-tienda], [data-dk="tienda"], [data-dk="tutorias"], [data-acct="tienda"], [data-acct="canje"], [data-acct="comprar"]) { display: none !important; }
-.de-colegio #tabbar { grid-template-columns: repeat(3, 1fr); }
 
 /* Portal dentro de la app (spec 2026-11-25-portal-en-la-app): un marco a pantalla completa con su propio menú */
 #portal { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; border: 0; background: var(--bg); } #portal[hidden], #tabbar [data-tab][hidden] { display: none !important; }

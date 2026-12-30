@@ -80,3 +80,16 @@ test('los platos de los niveles son lisos y «Continuar» es azul sobre blanco',
   assert.doesNotMatch(css, /\.hm-hero, \.learn\.cv \.home-continue \{[^}]*--btn: var\(--paso\)/);
   assert.match(read('js/inicio.js'), /class="hm-lam wnode-art"/);
 });
+
+test('revisión de la etapa 1: el docente también tiene Practicar en el portal y ningún texto manda a sitios con otro nombre', () => {
+  const vivo = read('instituciones/portal/vivo.js');
+  assert.match(vivo, /app\('practicar', 'Practicar'\)/); assert.match(vivo, /APP_ICO = \{ practicar:/);
+  assert.match(read('js/portal.js'), /\['home', 'cursos', 'practicar', 'profile'\]\.includes\(t\)/);
+  for (const f of ['js/inicio.js', 'js/simulacros.js', 'instituciones/portal/docente.js', 'instituciones/portal/portal.js'])
+    assert.doesNotMatch(read(f), /(ve|lee|resultados|desde|está) en (el )?Inicio|desde Inicio|Ver la tienda/, f);
+});
+
+test('Practicar muestra el curso elegido aunque haya muchos, y adelanta la descarga de ese curso', () => {
+  assert.match(read('js/practicar.js'), /aria-pressed="true"\]', view\)\?\.scrollIntoView/);
+  assert.match(read('js/carga.js'), /\['renderPracticar', \(\) => prCurso\(\)\?\.id\]/);
+});

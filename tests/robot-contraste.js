@@ -37,7 +37,7 @@
       const f = rgb(cs.color), bs = fondos(el);
       if (!f || !bs) continue;
       const k = Math.min(...bs.map(b => { const c = sobre(f, b), [x, y] = [lum(c), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }));
-      const px = parseFloat(cs.fontSize), grande = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700), min = grande ? 3 : 4.5;
+      const px = parseFloat(cs.fontSize), grande = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700), min = grande || t === '★' ? 3 : 4.5;   // una estrella es un dibujo, no texto
       if (k < min) mal.push({ k: +k.toFixed(2), min, px, t: t.slice(0, 28), el: el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : ''), color: cs.color });
     }
     return mal;
@@ -47,7 +47,7 @@
     const out = {}, tema0 = document.documentElement.dataset.theme;
     const quieto = document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '*, *::before, *::after { transition: none !important; animation: none !important; }' }));
     const vistas = [['inicio', () => go('home')], ['mis cursos', () => go('cursos')], ['curso', () => openCourse(curso)], ['mundo', () => document.querySelector('.wnode, .comp-mundo')?.click()],
-      ['tutorías', () => go('tutorias')], ['tienda', () => go('tienda')], ['perfil', () => go('profile')]];
+      ['practicar', () => go('practicar')], ['gimnasio', () => go('gym')], ['tutorías', () => go('tutorias')], ['tienda', () => go('tienda')], ['perfil', () => go('profile')]];
     for (const tema of ['light', 'dark']) {
       document.documentElement.dataset.theme = tema;
       for (const [nom, abre] of vistas) {

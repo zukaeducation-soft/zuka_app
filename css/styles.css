@@ -1541,7 +1541,6 @@ button.set-row:active { opacity: .7; }
 .ch-prog { width: min(260px, 100%); margin-top: 4px; }
 .learn .next-card { margin-top: 4px; border-color: color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 20px; }
 
-/* Gimnasio flotante: dentro de un mundo, abajo a la derecha, por encima del menú inferior. */
 
 .hk-acts .btn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
 
