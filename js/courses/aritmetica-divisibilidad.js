@@ -220,3 +220,35 @@ ARI_MUNDOS.push((() => {
 
   return mundo('ari-divisibilidad', [l1, l2, l3, l4, l5], items);
 })());
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios amables por lección.
+ARI.calienta('ari-divisibilidad-1', [
+  ARI.x('dv-sobrantes', 'Hay **17 naranjas** y cada bolsa lleva **5**. Quita **lo menos posible** para que las demás queden en bolsas completas.', { n: 17, k: 5, max: 7, obj: 'naranjas' },
+    'Caben 3 bolsas de 5, que son 15 naranjas. Sobran $17 - 15 = 2$: hay que quitar esas 2.', 'Cuenta de 5 en 5 sin pasarte de 17 y mira cuántas naranjas quedan por fuera.'),
+  ARI.x('dv-toca-multiplos', 'Toca todos los **múltiplos de 5** que hay entre el **10** y el **29**.', { desde: 10, k: 5, ok: 'De 5 en 5: 10, 15, 20 y 25.' },
+    'Los múltiplos de 5 van de 5 en 5: 10, 15, 20 y 25. Todos terminan en 0 o en 5.', 'Empieza en el primer número de la fila y avanza siempre los mismos pasos.'),
+]);
+ARI.calienta('ari-divisibilidad-2', [
+  ARI.x('tabla-criterios', 'Mira la última cifra y toca las casillas en las que la división es **exacta**.', { f: [20, 35, 48], c: [2, 5, 10], ok: 'Bastó con mirar la última cifra.' },
+    '20 termina en 0: se divide entre 2, 5 y 10. 35 termina en 5: solo entre 5. 48 es par: solo entre 2.', 'Los pares se dividen entre 2; para el 5 y para el 10 hay que mirar en qué cifra terminan.'),
+  ARI.x('dv-dos-puertas', 'Toca los números que se dividen entre **6**: son **pares** y sus cifras suman un múltiplo de **3**.', { nums: [12, 15, 18, 20, 21, 24], ok: 'Pares y con suma de cifras múltiplo de 3.' },
+    '12, 18 y 24 son pares y sus cifras suman 3, 9 y 6. El 15 y el 21 son impares, y las cifras de 20 suman 2.', 'Descarta primero los impares. A los que queden, súmales las cifras.'),
+]);
+ARI.calienta('ari-divisibilidad-3', [
+  ARI.x('toca-primos', 'Toca los números **primos**: los que tienen justo dos divisores, el 1 y ellos mismos.', { nums: [2, 4, 5, 7, 9, 10], ok: 'Solo se dividen entre 1 y entre ellos mismos.' },
+    'El 2, el 5 y el 7 son primos. Los demás se parten: $4 = 2 \\cdot 2$, $9 = 3 \\cdot 3$ y $10 = 2 \\cdot 5$.', 'Pregunta en cada uno si se puede acomodar en varias filas iguales. Ser par o impar no decide.'),
+  ARI.x('dv-ladrillos', 'Arma el **12** multiplicando ladrillos de **2**, de **3** y de **5**. Puede haber un ladrillo que no uses.', { n: 12, primos: [2, 3, 5], max: 4 },
+    '$12 = 2 \\cdot 6$ y $6 = 2 \\cdot 3$. Van dos ladrillos del 2, uno del 3 y ninguno del 5.', 'Parte 12 por la mitad, y otra vez por la mitad, hasta que quede un número que ya no se pueda partir.'),
+]);
+ARI.calienta('ari-divisibilidad-4', [
+  ARI.x('dv-comunes', 'Toca todos los números que dividen a **8** y **también** a **12**.', { a: 8, b: 12, nums: [1, 2, 3, 4, 5, 6, 8, 12], ok: 'Comunes: 1, 2 y 4.' },
+    'Los divisores de 8 son 1, 2, 4 y 8; de ellos, 1, 2 y 4 también dividen a 12.', 'Escribe los divisores del más pequeño y revisa cuáles sirven también para el otro.'),
+  ARI.x('dv-bolsas', 'Arma la **mayor** cantidad de bolsas iguales con **6 galletas** y **9 dulces**, sin que sobre nada.', { a: 6, b: 9, max: 9, na: 'galletas', nb: 'dulces' },
+    'El 3 es el mayor número que divide a 6 y a 9: salen 3 bolsas, cada una con 2 galletas y 3 dulces.', 'Busca un número de bolsas que reparta exacto las galletas y también los dulces.'),
+]);
+ARI.calienta('ari-divisibilidad-5', [
+  ARI.x('saltos-cada-una', 'Una rana avanza de **3 en 3** y otra de **4 en 4**. Mueve los saltos de cada una hasta el **primer** lugar en que se encuentran.', { a: 3, b: 4, max: 6 },
+    'Una cae en 3, 6, 9, 12 y la otra en 4, 8, 12. Se encuentran en el 12: 4 saltos de 3 y 3 saltos de 4.', 'Di en voz baja la tabla del 3 y la del 4 hasta oír el mismo número en las dos.'),
+  ARI.x('dv-calendario', 'Una planta se riega **cada 2 días** y otra **cada 3**. Hoy, día 0, se regaron las dos. Marca el **próximo** día en que se riegan juntas.', { a: 2, b: 3, max: 18, na: 'la primera', nb: 'la segunda' },
+    'La primera toca en 2, 4, 6… y la segunda en 3, 6… El primer día común es el 6.', 'Recorre los días de la segunda planta y mira en cuál también toca regar la primera.'),
+]);

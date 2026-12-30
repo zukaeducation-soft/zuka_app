@@ -131,3 +131,23 @@ ARI_MUNDOS.push((() => {
       '$36\\,000 \\div 3\\,600 = 10$ m/s.', 'Cambia las dos unidades por separado y divide.')],
   ]);
 })());
+
+// Calentamiento del gimnasio: dos ejercicios amables por lección (spec 2026-12-28-gimnasio-aritmetica).
+ARI.calienta('ari-medidas-1', [
+  ARI.x('md-tabla-punto', 'Una cinta mide **3.4 m**. Corre el punto hasta leer esa medida en **centímetros**.', { n: '3.4', de: 'm', a: 'cm', us: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'] },
+    'De metros a centímetros se bajan dos escalones, y cada uno multiplica por 10: $3.4 \\cdot 100 = 340$ cm.', 'Cuenta cuántas columnas hay de m a cm: el punto se corre una por cada escalón.'),
+  ARI.x('md-balanza-bolsas', 'En un plato hay **1 kg** de arroz. Equilíbralo con bolsas de **200 g**.', { total: 1000, bolsa: 200, max: 10, et: '1 kg', cada: '200 g', que: 'arroz' },
+    'Un kilogramo son $1\\,000$ g y $1\\,000 \\div 200 = 5$ bolsas.', 'Escribe el kilogramo en gramos antes de contar bolsas.'),
+]);
+ARI.calienta('ari-medidas-2', [
+  ARI.x('md-pinta-dm', 'Este piso mide **1 m²** y tiene 100 baldosas de 1 dm². Pinta **0.6 m²**.', { m2: '0.6', k: 60 },
+    'En un metro cuadrado caben 100 decímetros cuadrados: $0.6 \\cdot 100 = 60$ baldosas.', 'Seis décimas del piso: piensa en cuántas filas de diez baldosas son.'),
+  ARI.x('md-tanque-litros', 'Un balde rectangular tiene la base de **3 dm por 2 dm**. Échale **24 litros**.', { a: 3, b: 2, litros: 24, max: 6 },
+    'Un litro es un decímetro cúbico. Cada capa lleva $3 \\cdot 2 = 6$ L y $24 \\div 6 = 4$ dm de altura.', 'Mira cuántos litros caben en una capa de un decímetro de alto.'),
+]);
+ARI.calienta('ari-medidas-3', [
+  ARI.x('md-bloques-hora', 'Un viaje en bus dura **130 minutos**. Ármalo con horas completas y minutos sueltos.', { total: 130 },
+    '$130 = 2 \\cdot 60 + 10$: dos horas y 10 minutos.', 'Llena bloques de 60 minutos hasta que no quepa otro.'),
+  ARI.x('md-rapidez-hora', 'Alguien trota **20 km en 2 horas**, siempre al mismo ritmo. ¿Cuántos kilómetros avanza en cada hora?', { d: 20, t: 2, max: 25 },
+    'El camino se reparte por igual entre las horas: $20 \\div 2 = 10$ km en cada hora.', 'Reparte todo el camino en tramos iguales, uno por cada hora.'),
+]);

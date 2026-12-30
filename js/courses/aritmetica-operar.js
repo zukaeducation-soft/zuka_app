@@ -222,3 +222,34 @@ ARI_MUNDOS.push((() => {
       '$4^2 = 16$ y $4 \\times 5 = 20$: son 36 baldosas, un cuadrado de lado 6.', 'Calcula primero la potencia y la multiplicación, cada una por su lado.')],
   ]);
 })());
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios por lección, con números amables.
+ARI.calienta('ari-operar-1', [
+  ARI.x('op-bloques-arma', 'Arma el número **243** con placas de cien, barras de diez y cuadritos sueltos.', { n: 243 },
+    '$243 = 200 + 40 + 3$: 2 placas de cien, 4 barras de diez y 3 cuadritos sueltos.', 'Lee el número cifra por cifra: la primera dice cuántos cientos hay.'),
+  ARI.x('op-redondea-marca', 'Una rifa vendió **38** boletas. Redondea a la **decena**: lleva el punto a la marca más cercana.', { n: 38, a: 10, min: 10, max: 60 },
+    '38 está entre 30 y 40. Hasta 40 hay 2 y hasta 30 hay 8: $38 \\approx 40$.', 'Mira entre cuáles dos marcas está el número y cuál le queda más cerca.')]);
+ARI.calienta('ari-operar-2', [
+  ARI.x('op-junta-bloques', 'En un álbum hay **26** láminas y llegan **17** más. Arma el total **sin dejar 10 o más** cuadritos sueltos.', { a: 26, b: 17 },
+    'Los sueltos son $6 + 7 = 13$: diez forman una barra y quedan 3. Las barras son $2 + 1 + 1 = 4$. En total, $26 + 17 = 43$.', 'Junta primero los cuadritos sueltos y cambia diez de ellos por una barra.'),
+  ARI.x('op-ajusta-salto', 'Calcula **45 + 19** con un atajo: ya saltaste **20**. Mueve el punto hasta donde cae la suma de verdad.', { a: 45, b: 19, r: 20 },
+    '19 es 1 menos que 20: se salta 20 y se devuelve 1. $45 + 20 - 1 = 64$.', 'Compara lo que había que sumar con lo que saltaste: ¿te pasaste o te faltó?')]);
+ARI.calienta('ari-operar-3', [
+  ARI.x('op-rectangulo', 'Acomoda **15** fotos en un rectángulo de **varias filas**, con **más fotos en cada fila que filas**. Arrastra la esquina.', { n: 15 },
+    'Con varias filas, y más fotos en cada una que filas, quedan 3 filas de 5: $3 \\times 5 = 15$.', 'Prueba con dos filas, luego con tres, y mira cuándo se completa sin que sobre.'),
+  ARI.x('op-parte-rectangulo', 'Para calcular **4 × 13**, el rectángulo se cortó en 10 y 3. Pon cuánto vale cada parte y el total.', { a: 4, corte: [10, 3], metas: ['40', '12', '52'], fichas: ['40', '12', '52', '7', '43'],
+    mira: ['La parte grande tiene 4 filas de 10.', 'La parte pequeña tiene 4 filas de 3.', 'Junta las dos partes.'], trampas: { '1:7': 'Sumaste 4 y 3: son 4 filas de 3.', '2:43': 'El 4 también multiplica a la parte pequeña.' }, ok: 'Las dos partes juntas forman el rectángulo completo.' },
+    '$4 \\times 10 = 40$ y $4 \\times 3 = 12$. Juntas: $40 + 12 = 52$, que es $4 \\times 13$.', 'El 4 multiplica a cada parte. Después se suman las dos.')]);
+ARI.calienta('ari-operar-4', [
+  ARI.x('op-reparte-platos', 'Reparte **13** galletas entre **3** platos: la misma cantidad en cada uno y **la mayor posible**.', { total: 13, n: 3, cosa: 'galletas' },
+    'Con 4 en cada plato se usan $3 \\times 4 = 12$ y sobra 1. Con 5 harían falta 15, y no hay tantas.', 'Da una galleta a cada plato, ronda por ronda, hasta que no alcance para otra ronda.'),
+  ARI.x('op-residuos-valen', 'Se guardan medias en cajones de **4**. Toca **todas** las cantidades que **pueden sobrar**.', { d: 4, nums: [0, 1, 3, 4, 5, 8] },
+    'Lo que sobra siempre es menor que 4: puede ser 0, 1 o 3. Con 4, 5 u 8 todavía se llenaría otro cajón.', 'Si con lo que sobra se puede llenar otro cajón, entonces no es lo que sobra.')]);
+ARI.calienta('ari-operar-5', [
+  ARI.x('op-primero-toca', 'En esta cuenta, toca el **signo** de la operación que se hace **primero**.', { expr: '9 − 2 × 3', va: [1], mira: ['La resta espera: antes va la multiplicación.', ''], ok: 'La multiplicación va antes que la resta, aunque esté más a la derecha.' },
+    'La multiplicación va antes que la resta: primero $2 \\times 3 = 6$ y después $9 - 6 = 3$.', 'Cuando no hay paréntesis, por y entre van antes que más y menos.'),
+  ARI.x('op-tiro-orden', 'Calcula en orden y lanza la bola al resultado. Puedes fallar **una** vez.', { tiros: [
+    { q: 'Sin paréntesis', e: '3 + 2 × 2', tex: '3 + 2 \\times 2', r: 7, err: { 10: 'Sumaste primero: la multiplicación va antes.' } },
+    { q: 'Con paréntesis', e: '(3 + 2) × 2', tex: '(3 + 2) \\times 2', r: 10, err: { 7: 'Con el paréntesis, la suma se hace primero.' } },
+    { q: 'Mira quién va antes', e: '8 − 6 ÷ 2', tex: '8 - 6 \\div 2', r: 5, err: { 1: 'Restaste primero: la división va antes.' } }] },
+    '$3 + 2 \\times 2 = 3 + 4 = 7$. Con el paréntesis se suma primero: $(3 + 2) \\times 2 = 5 \\times 2 = 10$. En la última, $8 - 6 \\div 2 = 8 - 3 = 5$.', 'Antes de calcular, busca un paréntesis; si no hay, busca una multiplicación o una división.')]);

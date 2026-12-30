@@ -53,7 +53,8 @@ test('el calentamiento sirve en todos los cursos', () => {
 });
 
 test('gymFind encuentra retos guiados y calentamientos', () => {
-  assert.equal(gymFind(PU, 'gym-obra').id, 'gym-obra');
+  const uno = gymRetos(PU)[0].retos[0].id;
+  assert.equal(gymFind(PU, uno).id, uno);
   assert.equal(gymFind(PU, `cal-preuda-0`, { 'pu-cm-1': true }, false, {}).level, 1);
   assert.equal(gymFind(PU, 'no-existe'), undefined);
 });
@@ -165,4 +166,9 @@ test('el gimnasio usa el color de cada mundo y una sola rejilla de retos', () =>
   assert.match(run, /<div class="gym-done" style="--c:\$\{gymTinta\(c, rUi\)\}">/);
   assert.match(run, /<div class="fin-stats">/, 'el final del reto con fichas, como el de la lección');
   for (const sel of ['.gym-banda', '.gi-mundo', '.gym-cuenta']) assert.ok(css.includes(`${sel} {`), sel);
+});
+
+test('reintentar un juego que ya gastó sus intentos (tiros) lo monta de nuevo: si no, el paso queda trabado', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../js/gimnasio.js'), 'utf8');
+  assert.match(src, /'Intentar de nuevo', \(\) => \{[^\n]*if \(sinReintento\(s\.ex\)\) monta\(s\);/);
 });

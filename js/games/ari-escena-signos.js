@@ -204,7 +204,7 @@
     manijas: () => [{ k: 'p', min: 0, max: 10, paso: 1, et: 'fichas de +1' }, { k: 'q', min: 0, max: 10, paso: 1, et: 'fichas de −1' }],
     ok: (v, p) => v.p + v.q === p.n && v.p - v.q === p.r,
     sol: p => ({ p: (p.n + p.r) / 2, q: (p.n - p.r) / 2 }),
-    texto: p => `${(p.n + p.r) / 2} fichas de +1 y ${(p.n - p.r) / 2} fichas de −1`,
+    texto: p => [[(p.n + p.r) / 2, '+1'], [(p.n - p.r) / 2, '−1']].map(([k, s]) => `${k} ${k === 1 ? 'ficha' : 'fichas'} de ${s}`).join(' y '),
     alto: () => 232, pie: 'Mueve las dos perillas para poner fichas en la mesa.',
     dib(v, K, p, f) {
       const a = Math.round(v.p), b = Math.round(v.q), par = Math.min(a, b), k = Math.floor(par * clip(f * 1.15) + 0.001);
@@ -216,7 +216,7 @@
       return h;
     },
     lee: v => `$${Math.round(v.p)} + (${v.q ? '-' : ''}${Math.round(v.q)}) = ${Math.round(v.p) - Math.round(v.q)}$`,
-    aviso: (v, p) => (v.p + v.q !== p.n ? `Van ${v.p + v.q} fichas en la mesa y deben ser ${p.n}.` : 'Son las fichas justas, pero al cancelar las parejas no queda lo pedido: mira cuáles deben sobrar.'),
+    aviso: (v, p) => (v.p + v.q !== p.n ? `${v.p + v.q === 1 ? "Va 1 ficha" : `Van ${v.p + v.q} fichas`} en la mesa y deben ser ${p.n}.` : 'Son las fichas justas, pero al cancelar las parejas no queda lo pedido: mira cuáles deben sobrar.'),
     bien: (v, p) => `Cada pareja de +1 y −1 vale 0: al final quedan ${M(p.r)}.`,
   });
   ariGuia('sg-neutros', 'figura');

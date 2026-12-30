@@ -1,88 +1,87 @@
-// Gimnasio de Aritmética (spec 2026-12-01-aritmetica-mundos): dos retos de Fuerza y dos de Élite del mundo «Magnitudes y
-// Medidas», y uno de cada nivel más para «Teoría de Conjuntos», que solo tenía dos. Con escenas y datos propios.
+// Gimnasio de Aritmética · mundo «Magnitudes y Medidas» (spec 2026-12-28-gimnasio-aritmetica): dos retos de Fuerza, donde el
+// entrenador guía, y dos de Élite, que piden porcentajes y fracciones de los mundos anteriores y terminan en una decisión.
 {
-  const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-a-${id}`, after, level, title, strategy, problem, answer, wrap,
-    steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
-  const UNIDADES = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'];
+  ariReto({ id: 'medidas-1', level: 2, after: ['ari-medidas-1', 'ari-medidas-2'], title: 'La gelatina del bazar', strategy: 'Una sola unidad de principio a fin',
+    problem: 'Para el bazar mezclan 1.5 L de agua, 650 mL de jugo y 0.25 L de leche condensada. La gelatina cuaja en un solo molde, que debe quedar lleno justo hasta el borde, y luego se reparte en vasos de 200 g. Cada mililitro de la mezcla pesa cerca de 1 g. Hay moldes de 20 × 15 × 8, 20 × 20 × 8, 30 × 20 × 4, 25 × 12 × 10, 24 × 10 × 10 y 18 × 15 × 8 cm. ¿Cuáles sirven y cuántos vasos salen?',
+    steps: [
+      { t: 'Cuánta mezcla hay', coach: 'Empieza por el total: los otros dos pasos dependen de él. Como hay litros y mililitros, primero deja las tres cantidades en mililitros.', game: 'md-jarra-mezcla',
+        q: 'Deja en la jarra **toda la mezcla**: 1.5 L de agua, 650 mL de jugo y 0.25 L de leche condensada.', p: { partes: [['agua', '1.5 L', 1500], ['jugo', '650 mL', 650], ['leche', '0.25 L', 250]], max: 3000, paso: 50 },
+        explain: '$1.5$ L son $1\\,500$ mL y $0.25$ L son $250$ mL. En total, $1\\,500 + 650 + 250 = 2\\,400$ mL.',
+        hints: ['Un litro son mil mililitros: el jugo ya está listo, cambia solo los otros dos.', 'Un cuarto de litro es la cuarta parte de mil. Con las tres en mililitros, súmalas.'], note: '1 500 + 650 + 250 = 2 400' },
+      { t: 'Los moldes que sirven', coach: 'Un mililitro ocupa un centímetro cúbico, así que ya sabes cuánto espacio debe tener el molde. Halla el volumen de cada uno.', game: 'md-envases-litro',
+        q: 'La mezcla ocupa **2 400 cm³**. Toca todos los moldes que quedan **llenos hasta el borde**, sin que falte ni se riegue.', p: { meta: 2400, pide: '2 400 cm³', casos: [[20, 15, 8], [20, 20, 8], [30, 20, 4], [25, 12, 10], [24, 10, 10], [18, 15, 8]], falta: 'Falta algún molde: uno bajito y ancho puede guardar lo mismo que uno alto.', ok: 'Tres formas distintas y el mismo volumen.' },
+        explain: '$20 \\cdot 15 \\cdot 8$, $30 \\cdot 20 \\cdot 4$ y $24 \\cdot 10 \\cdot 10$ dan los tres $2\\,400$ cm³. Los demás dan $3\\,200$, $3\\,000$ y $2\\,160$.',
+        hints: ['Multiplica largo por ancho para tener una capa, y luego por el alto.', 'No los descartes por la forma: compara solo el resultado de las tres medidas con lo que ocupa la mezcla.'], note: '20 · 15 · 8 = 30 · 20 · 4 = 24 · 10 · 10 = 2 400' },
+      { t: 'Los vasos', coach: 'Ahora importa el peso: cada mililitro pesa un gramo. La balanza muestra kilogramos y los vasos van en gramos, así que iguala las unidades.', game: 'md-balanza-bolsas',
+        q: 'Toda la gelatina pesa **2.4 kg**. ¿Cuántos vasos de **200 g** la equilibran?', p: { total: 2400, bolsa: 200, max: 16, et: '2.4 kg', cada: '200 g', que: 'gelatina', uno: 'vaso' },
+        explain: '$2.4$ kg son $2\\,400$ g y $2\\,400 \\div 200 = 12$ vasos.',
+        hints: ['Escribe los kilogramos en gramos: es el mismo número que hallaste en la jarra.', 'Con cinco vasos se junta un kilogramo. Piensa cuántos hacen falta para dos, y luego para lo que sobra.'], note: '2 400 ÷ 200 = 12' },
+    ],
+    answer: 'Sirven los moldes de 20 × 15 × 8, 30 × 20 × 4 y 24 × 10 × 10 cm, y salen 12 vasos.', wrap: 'Mililitros, centímetros cúbicos y gramos de agua van de la mano: con todo en la misma unidad, las tres preguntas usan un solo número.' });
 
-  // ----------------------------------------------------------------------------------------------- Magnitudes y Medidas
-  reto('medidas-1', ['ari-medidas-1', 'ari-medidas-2'], 2, 'La pecera del salón', 'Un litro, un decímetro cúbico y un kilo',
-    'Una pecera tiene el fondo de 5 dm por 3 dm y debe quedar con 60 L. El agua se lleva en baldes, y un litro de agua tiene 1 kg de masa.', [
-    ['La altura del agua', 'Cada decímetro de altura es una capa. Mira cuántos litros trae una sola.', 'md-tanque-litros',
-      'El fondo mide **5 dm por 3 dm**. Sube el agua hasta que haya **60 L**.', { a: 5, b: 3, litros: 60, max: 8 }, '$5 \\cdot 3 = 15$ L por capa y $60 \\div 15 = 4$ dm.',
-      ['Calcula los litros de una capa de un decímetro.', 'Reparte los litros pedidos en capas iguales.'], '60 ÷ 15 litros por capa = 4'],
-    ['Los baldes', 'Primero piensa la masa de toda el agua y escríbela en gramos, como los baldes.', 'md-balanza-bolsas',
-      'Los 60 L de agua tienen **60 kg** de masa. Pon baldes de agua de **5 kg** hasta equilibrar.', { total: 60000, bolsa: 5000, max: 15, et: '60 kg', cada: '5 kg', que: 'toda el agua', uno: 'balde' }, '$60 \\div 5 = 12$ baldes.',
-      ['La masa total y la de un balde ya están en kilos.', 'Mira cuántas veces cabe la masa de un balde en el total.'], '60 kg ÷ 5 kg por balde = 12']],
-    'El agua sube 4 dm y hacen falta 12 baldes.', 'En decímetros el volumen da litros, y cada litro de agua pesa un kilo.');
+  ariReto({ id: 'medidas-2', level: 2, after: ['ari-medidas-1', 'ari-medidas-3'], title: 'La salida al mirador', strategy: 'Del ritmo al reloj',
+    problem: 'Un grupo entrena en una ciclovía cuya vuelta mide 7 500 m: da 4 vueltas en 2 horas, siempre al mismo ritmo. El domingo irá con ese ritmo hasta un mirador que queda a 45 km y parará 40 minutos a desayunar. Quiere llegar a las 12:10. ¿A qué hora debe salir?',
+    steps: [
+      { t: 'La vuelta en kilómetros', coach: 'El viaje está en kilómetros y la ciclovía en metros. Arregla eso primero, para poder comparar las dos distancias.', game: 'md-tabla-punto',
+        q: 'La vuelta mide **7 500 m**. Corre el punto hasta leerla en **kilómetros**.', p: { n: '7500', de: 'm', a: 'km', us: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'] },
+        explain: 'De metros a kilómetros se suben tres escalones: $7\\,500 \\div 1\\,000 = 7.5$ km.',
+        hints: ['El kilómetro es más grande que el metro: el número tiene que quedar más pequeño.', 'Cuenta las columnas que hay desde m hasta km y corre el punto una por cada escalón.'], note: '7 500 ÷ 1 000 = 7.5' },
+      { t: 'El ritmo', coach: 'Junta las cuatro vueltas para saber cuánto pedalearon. Después reparte ese camino entre las horas: eso es el ritmo del grupo.', game: 'md-rapidez-hora',
+        q: 'Cuatro vueltas de 7.5 km son **30 km**, y las hicieron en **2 horas**. ¿Cuántos kilómetros avanzan en cada hora?', p: { d: 30, t: 2, max: 40 },
+        explain: '$4 \\cdot 7.5 = 30$ km y $30 \\div 2 = 15$ km en cada hora: $15$ km/h.',
+        hints: ['En las dos horas avanzaron lo mismo: parte el camino en dos tramos iguales.', 'Prueba un valor y mira si dos tramos de ese tamaño completan los 30 km.'], note: '30 ÷ 2 = 15' },
+      { t: 'La hora de salida', coach: 'Con el ritmo ya sabes cuánto tardan en hacer 45 km. Súmale el desayuno y camina hacia atrás desde la hora de llegada.', game: 'md-reloj-antes',
+        q: 'A 15 km/h, los 45 km toman 3 horas; con el desayuno, **3 h 40 min** en total. Si llegan a las **12:10**, ¿a qué hora salieron?', p: { fin: [12, 10], dura: [3, 40] },
+        explain: '$45 \\div 15 = 3$ h, más $40$ min de desayuno. Las $12{:}10$ son $11$ h $70$ min; al quitar $3$ h $40$ min quedan las $8{:}30$.',
+        hints: ['Retrocede primero las tres horas completas y después los minutos del desayuno.', 'A diez minutos no se les pueden quitar cuarenta: cambia una hora por sesenta minutos.'], note: '12:10 − 3:40 = 8:30' },
+    ],
+    answer: 'Deben salir a las 8:30: tres horas de pedaleo y 40 minutos de desayuno.', wrap: 'El ritmo es el puente entre la distancia y el reloj: con él, cualquier camino se vuelve tiempo.' });
 
-  reto('medidas-2', ['ari-medidas-1', 'ari-medidas-3'], 2, 'La caminata al mirador', 'Convierte, reparte y suma',
-    'Un grupo camina 8 000 metros hasta un mirador. Anda dos horas a ritmo parejo y además descansa 25 minutos.', [
-    ['En kilómetros', 'Del metro al kilómetro se suben tres escalones de la tabla.', 'md-tabla-punto',
-      'En la tabla están los **8 000 m** del camino. Corre el punto para leerlos en **kilómetros**.', { n: '8000', de: 'm', a: 'km', us: UNIDADES }, '$8\\,000 \\div 1\\,000 = 8$ km.',
-      ['El punto va justo después de la columna del kilómetro.', 'Mil metros forman un kilómetro.'], '8 000 m ÷ 1 000 = 8'],
-    ['El ritmo', 'La distancia se reparte por igual entre las horas caminadas.', 'md-rapidez-hora',
-      'Caminan **8 km** en **2 horas**. ¿Cuántos kilómetros hacen en cada hora?', { d: 8, t: 2, max: 12 }, '$8 \\div 2 = 4$ km/h.',
-      ['Divide la distancia entre el tiempo.', 'Las dos horas avanzan exactamente lo mismo.'], 'distancia ÷ tiempo = 4'],
-    ['La llegada', 'Al tiempo de caminar súmale el descanso antes de mirar la hora.', 'md-linea-llegada',
-      'Salen a las **8:50**, caminan 2 h y descansan 25 min. Pon la bandera en la hora de llegada.', { sale: 530, dura: [2, 25], desde: 480, hasta: 780 }, '$8{:}50 + 2$ h son las $10{:}50$; con 25 minutos más, las $11{:}15$.',
-      ['Suma primero las horas completas.', 'Después avanza hasta la hora en punto y pon el resto de los minutos.'], '10:50 y 25 minutos más → las once y cuarto']],
-    'Son 8 km, a 4 km por hora, y llegan a las 11:15.', 'Primero una sola unidad; luego se reparte y se suma el tiempo de 60 en 60.');
+  ariReto({ id: 'medidas-3', level: 3, after: ['ari-medidas-1', 'ari-medidas-2'], usa: ['ari-decimales-3', 'alg-13'], title: 'El aguacero guardado', strategy: 'Seguir el agua y mirar por dónde se escapa',
+    problem: 'Un techo plano mide 5 m por 4 m y está a 3 m del suelo. Caen 15 mm de lluvia: un litro por metro cuadrado en cada milímetro. El 20 % se pierde por goteras; el resto baja a un tanque vacío con base de 8 dm por 5 dm y un desagüe abierto a 50 cm del fondo. ¿Para cuáles no alcanza el agua guardada: 4 días de 60 L, 25 baldes de 8 L, llenar 0.21 m³, 130 botellas de 1.5 L, 500 vasos de 250 mL o 14 tarros de 15 L?',
+    steps: [
+      { t: 'Lo que cae', coach: 'No todos los datos sirven para el agua. ¿Qué medidas del techo deciden cuánta lluvia recibe? ¿Y cuánta cae en un solo metro cuadrado?', game: 'convierte-unidades',
+        q: 'Pon cada cantidad: el **área** del techo, la lluvia que cae en **un metro cuadrado** y la que cae en **todo el techo**.', p: { et: ['Área del techo', 'Agua en 1 m²', 'Agua en todo el techo'], metas: ['20 m²', '15 L', '300 L'], fichas: ['20 m²', '15 L', '300 L', '18 m²', '60 m³', '35 L', '1.5 L'],
+          mira: ['El área cuenta cuadros de un metro: filas por columnas.', 'Cada milímetro de lluvia deja un litro en ese cuadro.', 'Todos los cuadros reciben la misma lluvia.'], trampas: { '0:18 m²': 'Esos son los metros del borde del techo, no el área.', '0:60 m³': 'Usaste también la altura a la que está el techo: no cambia la lluvia que recibe.', '2:35 L': 'Sumaste cuadros con litros: cada cuadro recibe toda esa lluvia.' }, ok: '20 cuadros de 15 litros: 300 litros.' },
+        explain: 'El área es $5 \\cdot 4 = 20$ m². En cada metro cuadrado caen $15$ L, así que en el techo caen $20 \\cdot 15 = 300$ L. La altura del techo sobra.',
+        hints: ['Imagina el techo cubierto de cuadros de un metro. ¿Importa qué tan alto está?', 'Mira un solo cuadro y cuántos milímetros le cayeron. Después piensa en todos los cuadros a la vez.'], note: '20 · 15 = 300' },
+      { t: 'Lo que no se pierde', coach: 'Las goteras se llevan una parte de cada cien. ¿Qué porcentaje es el que de verdad llega al tanque?', game: 'rz-tanque-porc',
+        q: 'Cayeron **300 L** y por las goteras se pierde el **20 %**. Sube el nivel hasta los litros que **llegan** al tanque.', p: { cap: 300, pc: 80, paso: 5, et: 'cayeron 300 L', arriba: 'se pierde el 20 %' },
+        explain: 'Llega el $80\\,\\%$: $300 \\cdot 0.8 = 240$ L. Se perdieron $60$ L.',
+        hints: ['¿Cuántos litros vale cada diez por ciento de lo que cayó?', 'Puedes hallar lo que se pierde y quitarlo, o ir derecho a la parte que llega: los dos caminos deben coincidir.'], note: '300 · 0.8 = 240' },
+      { t: 'Hasta dónde subiría', coach: 'Todavía no pienses en el desagüe. Si estuviera tapado, ¿a qué altura llegaría el agua? ¿Cuántos litros hay en una capa de un decímetro?', game: 'md-tanque-litros',
+        q: 'Llegan **240 L** a un tanque con base de **8 dm por 5 dm**. Sube el agua hasta donde llegaría con el desagüe **tapado**.', p: { a: 8, b: 5, litros: 240, max: 8 },
+        explain: 'Cada capa de $1$ dm lleva $8 \\cdot 5 = 40$ L y $240 \\div 40 = 6$ dm. Eso son $60$ cm: ¡más arriba del desagüe!',
+        hints: ['Un litro es un cubo de un decímetro. ¿Cuántos de esos cubos cubren el fondo?', 'Compara los litros que llegan con los de una sola capa: ¿cuántas capas se arman?'], note: '240 ÷ 40 = 6' },
+      { t: 'La decisión', coach: 'El desagüe está abierto, a 50 cm. ¿Cuántas capas de agua se quedan de verdad? Con esos litros, revisa cada plan en una sola unidad.', game: 'md-pasa-de',
+        q: 'El desagüe está **abierto**, a **50 cm** del fondo, y cada capa de 1 dm lleva 40 L. Toca los planes para los que el agua que se queda **no alcanza**.', p: { marca: 'el agua que se queda', casos: [{ t: '4 días de 60 L', si: true, no: '' }, { t: '25 baldes de 8 L', si: false, no: 'Gasta justo lo guardado: sí alcanza.' }, { t: 'llenar 0.21 m³', si: true, no: '' }, { t: '130 botellas de 1.5 L', si: false, no: 'Son 195 L: sí alcanza.' }, { t: '500 vasos de 250 mL', si: false, no: 'Son 125 000 mL, o sea 125 L: sí alcanza.' }, { t: '14 tarros de 15 L', si: true, no: '' }],
+          falta: 'Falta alguno: pasa cada plan a litros. Un metro cúbico son mil litros.', ok: 'Con el desagüe tapado, los 240 L habrían alcanzado para cualquiera de los tres.' },
+        explain: 'Se quedan $5$ capas: $5 \\cdot 40 = 200$ L. Los tres planes piden $4 \\cdot 60 = 240$ L, $0.21$ m³ $= 210$ L y $14 \\cdot 15 = 210$ L: más de $200$. Los $25$ baldes gastan exactamente lo que hay.',
+        hints: ['¿En qué unidad están los litros guardados? Lleva cada plan a esa misma unidad antes de juzgarlo.', 'Un plan que gasta justo lo guardado sí se puede hacer. Y un metro cúbico tiene mil cubos de un litro.'], note: '4 · 60 L, 0.21 m³ y 14 · 15 L pasan de lo guardado' },
+    ],
+    answer: 'Quedan 200 L. No alcanzan para 4 días de 60 L, para llenar 0.21 m³ ni para 14 tarros de 15 L.', wrap: 'La cuenta decía 240 litros, pero el desagüe tenía la última palabra: un resultado se revisa contra la situación antes de decidir.' });
 
-  reto('medidas-3', ['ari-medidas-2', 'ari-medidas-1'], 3, 'La huerta de la vereda', 'Del terreno al agua',
-    'Una huerta ocupa una hectárea y tiene 40 m de ancho. En cada riego, cada metro cuadrado recibe 2 litros de agua.', [
-    ['El largo', 'Escribe la hectárea en metros cuadrados y repártela entre el ancho.', 'md-hectarea',
-      'La huerta tiene **40 m** de ancho. Estira su largo hasta completar **una hectárea**.', { ancho: 40, max: 300, paso: 10 }, '$10\\,000 \\div 40 = 250$ m.',
-      ['Una hectárea es el área de un cuadrado de cien metros de lado.', 'Largo por ancho debe dar toda el área.'], '10 000 ÷ 40 = 250'],
-    ['El agua', 'Multiplica el área por los litros de cada metro y después sube de litros a metros cúbicos.', 'convierte-unidades',
-      'Cada metro cuadrado recibe **2 L**. Completa el agua de la huerta.', { et: ['Litros en un riego', 'Eso mismo en m³', 'Tres riegos, en m³'], metas: ['20 000 L', '20 m³', '60 m³'], fichas: ['20 000 L', '20 m³', '60 m³', '2 000 L', '200 m³', '6 m³'],
-        mira: ['Son diez mil metros cuadrados y cada uno recibe dos litros.', 'Mil litros hacen un metro cúbico.', 'Es el agua de un riego, tres veces.'], trampas: {}, ok: 'Área por litros, y de mil en mil hasta metros cúbicos.' },
-      '$10\\,000 \\cdot 2 = 20\\,000$ L, que son $20$ m³; tres riegos son $60$ m³.',
-      ['La huerta entera tiene diez mil metros cuadrados.', 'Para pasar de litros a metros cúbicos divide entre mil.'], '20 m³ por riego, por tres = 60']],
-    'La huerta mide 250 m de largo y tres riegos gastan 60 m³.', 'El área dice cuántas veces se repite el gasto; mil litros son un metro cúbico.');
-
-  reto('medidas-4', ['ari-medidas-3', 'ari-medidas-1'], 3, 'El domicilio en moto', 'Una sola unidad para todo',
-    'Una moto de reparto va a 54 km/h en un tramo recto y mantiene ese ritmo. Hay que saber distancias y tiempos cortos.', [
-    ['En metros por segundo', 'Cambia por separado los kilómetros a metros y la hora a segundos.', 'md-puente-vel',
-      'Pasa los **54 km/h** de la moto a metros por segundo.', { v: 54, metas: ['54 000', '3 600', '15'], fichas: ['54 000', '3 600', '15', '5 400', '60', '194'],
-        mira: ['Cada kilómetro tiene mil metros.', 'Una hora son 60 minutos de 60 segundos.', 'Reparte los metros entre los segundos.'], trampas: { '2:194': 'Se multiplicó por 3.6: para llegar a m/s se divide.' }, ok: 'Ya sabes cuántos metros avanza en cada segundo.' },
-      '$54\\,000 \\div 3\\,600 = 15$ m/s.', ['Halla los metros y los segundos de una hora de viaje.', 'Divide los metros entre los segundos.'], '54 000 ÷ 3 600 = 15'],
-    ['Distancias y tiempos', 'Usa los metros por segundo: para la distancia se multiplica y para el tiempo se divide.', 'md-lanza-carro',
-      'La moto va a **15 m/s**. Responde cada tiro. Puedes fallar **una** vez.', { tiros: [
-        { q: 'En **20 segundos**, ¿cuántos **metros** avanza?', r: 300, paso: 10, max: 400, u: 'm', c: '15 \\cdot 20 = 300 \\text{ m}' },
-        { q: '¿En cuántos **segundos** recorre **600 m**?', r: 40, paso: 1, max: 60, u: 's', c: '600 \\div 15 = 40 \\text{ s}' },
-        { q: '¿En cuántos **minutos** recorre **2.7 km**?', r: 3, paso: 1, max: 10, u: 'min', c: '2\\,700 \\div 15 = 180 \\text{ s} = 3 \\text{ min}', e: { 5: 'Pasa los kilómetros a metros, divide y cambia los segundos a minutos.' } }] },
-      '$15 \\cdot 20 = 300$ m, $600 \\div 15 = 40$ s y $2\\,700 \\div 15 = 180$ s, que son 3 minutos.',
-      ['Distancia: lo de un segundo repetido. Tiempo: la distancia repartida.', 'En el último tiro cambia primero los kilómetros a metros.'], '180 segundos ÷ 60 = 3']],
-    '15 m/s: 300 m en 20 s, 600 m en 40 s y 2.7 km en 3 min.', 'Con todo en metros y segundos, la cuenta es una sola multiplicación o división.');
-
-  // ------------------------------------------------------------------------------------------------- Teoría de Conjuntos
-  reto('conjuntos-3', ['alg-0a', 'alg-0c'], 2, 'Las balotas de la rifa', 'Dos preguntas por elemento',
-    'En una rifa del barrio se separan balotas en dos grupos: las de número par y las de número mayor que 6.', [
-    ['Cada balota en su sitio', 'A cada número hazle las dos preguntas antes de moverlo.', 'ubica-cada',
-      'Un círculo reúne los **pares** y el otro los **mayores que 6**. Arrastra cada balota a su zona.',
-      { a: 'pares', b: 'mayores que 6', els: [{ t: '3', z: 3 }, { t: '4', z: 0 }, { t: '9', z: 2 }, { t: '12', z: 1 }], pr: 'pregunta si es par y si pasa de seis.' },
-      'El 3 queda afuera, el 4 es solo par, el 9 solo pasa de 6 y el 12 cumple las dos cosas.', ['Un número que cumple las dos va donde los círculos se cruzan.', 'El que no cumple ninguna también tiene lugar: fuera de los círculos.'], 'cada balota en una sola zona'],
-    ['La diferencia', 'La diferencia empieza en el primer grupo y le quita lo que también esté en el segundo.', 'pinta-operacion',
-      'A son los pares y B los mayores que 6. Pinta en el dibujo la zona de **A − B**: la que usarías para premiar.',
-      { zonas: ['a'], mira: { o: 'Afuera no hay ningún elemento de A: la diferencia parte de A.', a: 'Falta la parte de A que no toca a B.', i: 'El cruce también está en B, y eso se quita.', b: 'Esa zona es de B sin A: la diferencia parte de A.' },
-        ok: 'Solo la parte de A que no toca a B.', texto: 'la zona de A que queda fuera de B' },
-      'A − B es lo de A que no está en B. De las balotas movidas, solo la 4 es par sin pasar de 6.', ['Parte del círculo A y descarta lo que comparte.', 'Una balota que cumple las dos cosas no entra en la diferencia.'], 'lo de A sin lo de B: queda la balota 4']],
-    'En A − B queda solo la balota 4.', 'Para la diferencia se parte de un conjunto y se quita lo que comparte con el otro.');
-
-  reto('conjuntos-4', ['alg-0b', 'alg-0c'], 3, 'Los tres talleres', 'Del centro hacia afuera',
-    'En una casa de la cultura, 20 personas van a danza, 18 a coro y 15 a teatro. Van a danza y coro 8; a danza y teatro 7; a coro y teatro 5; a los tres, 3.', [
-    ['Las zonas', 'Parte de quienes van a los tres. A cada pareja quítale ese centro y deja los totales para el final.', 'tres-circulos',
-      'Danza **20**, Coro **18**, Teatro **15**; en parejas **8**, **7** y **5**; los tres, **3**. Llena cada zona.',
-      { e: ['Danza', 'Coro', 'Teatro'], c: '3', metas: ['5', '4', '2', '8', '8', '6'], fichas: ['5', '4', '2', '8', '8', '6', '7', '20', '11'],
-        mira: ['Los que van a danza y coro incluyen a los del centro.', 'Los que van a danza y teatro incluyen a los del centro.', 'Los que van a coro y teatro incluyen a los del centro.', 'A danza quítale las otras tres zonas de su círculo.', 'A coro quítale las otras tres zonas de su círculo.', 'A teatro quítale las otras tres zonas de su círculo.'],
-        ok: 'Cada persona quedó contada una sola vez.' },
-      'Parejas sin el centro: 5, 4 y 2. Solo danza $20 - 5 - 4 - 3 = 8$, solo coro 8 y solo teatro 6.', ['A cada pareja réstale los tres del centro.', 'Cada círculo suma su total: resta las tres zonas ya llenas.'], 'del centro a las puntas: cada zona una vez'],
-    ['Las cuentas', 'Cada pregunta junta algunas zonas: decide cuáles antes de sumar.', 'sube-union',
-      'Usa tus zonas: parejas **5, 4, 2**; solos **8, 8, 6**; centro **3**. Responde cada tiro.', { tiros: [
-        { q: '¿Cuántos van a exactamente dos talleres?', r: 11, c: '5 + 4 + 2', e: { 20: 'Esas son las parejas con el centro incluido en cada una.' } },
-        { q: '¿Cuántos van a exactamente un taller?', r: 22, c: '8 + 8 + 6' },
-        { q: '¿Cuántas personas van al menos a un taller?', r: 36, c: '22 + 11 + 3', e: { 33: 'Quitaste las tres parejas completas: el centro quedó sin contar.' } }] },
-      '$5 + 4 + 2 = 11$, $8 + 8 + 6 = 22$ y $22 + 11 + 3 = 36$.', ['Exactamente dos son las zonas de dos círculos, sin la del centro.', 'Al menos uno es todo lo que está dentro de algún círculo.'], 'solos, parejas y centro juntos = 36']],
-    '11 van a dos talleres, 22 a uno solo y 36 a alguno.', 'Cuando se llenan las zonas desde el centro, cualquier pregunta es una suma de zonas.');
+  ariReto({ id: 'medidas-4', level: 3, after: ['ari-medidas-1', 'ari-medidas-3'], usa: ['ari-fracciones-4', 'ari-decimales-3', 'alg-12'], title: 'Que no se pierda el frío', strategy: 'Parte el viaje en tramos',
+    problem: 'Una camioneta lleva vacunas a un pueblo que queda a 160 km. La nevera pesa 18 kg y conserva el frío 4 horas y 36 minutos. Los dos primeros quintos del camino son trocha, y ahí va a 40 km/h. Al terminar la trocha se detiene 1 hora a entregar una parte. ¿A más de qué rapidez debe ir por el pavimento para llegar antes de que se acabe el frío?',
+    steps: [
+      { t: 'La trocha', coach: 'El camino tiene dos partes muy distintas. ¿Cuántos kilómetros mide la primera? Aún no pienses en el tiempo.', game: 'fr-de-cantidad',
+        q: 'De los **160 km**, los $\\tfrac{2}{5}$ son trocha. Marca **cuántos kilómetros** mide.', p: { total: 160, f: [2, 5], paso: 4, u: ' km' },
+        explain: '$160 \\div 5 = 32$ km cada quinto, y dos quintos son $2 \\cdot 32 = 64$ km de trocha.',
+        hints: ['¿Cuánto mide uno solo de los cinco tramos iguales?', 'El denominador dice en cuántos tramos se parte la ruta; el numerador, cuántos de ellos son trocha.'], note: '2 · 32 = 64' },
+      { t: 'El tiempo en la trocha', coach: 'Los 64 km no caben en una hora, pero tampoco llenan dos. ¿Qué significan los decimales cuando se habla de horas?', game: 'md-dial-hora',
+        q: 'A 40 km/h, los 64 km toman $64 \\div 40 = 1.6$ horas. La hora completa ya está contada: pinta en el reloj los **minutos** de las **0.6 horas** que faltan.', p: { h: '0.6', m: 36 },
+        explain: '$0.6 \\cdot 60 = 36$ minutos. La trocha dura $1$ h $36$ min, no «una hora y seis».',
+        hints: ['Una hora no tiene cien minutos. ¿Cuántos minutos vale cada décima de hora?', 'Parte la vuelta del reloj en diez pedazos iguales y toma los que piden los decimales.'], note: '0.6 · 60 = 36' },
+      { t: 'La rapidez justa', coach: '¿Cuánto camino falta? ¿Cuánto plazo queda después de la trocha y de la parada? Con esas dos respuestas sale la rapidez que llega en el último segundo.', game: 'op-que-sobra',
+        q: 'La trocha tomó 1 h 36 min y la parada 1 hora. Completa lo que **falta** del viaje y la rapidez que llega **justo** al acabarse el frío.', p: { et: ['Camino de pavimento', 'Tiempo que le queda', 'Rapidez para llegar justo'], metas: ['96 km', '2 h', '48 km/h'], fichas: ['96 km', '2 h', '48 km/h', '64 km', '3 h', '32 km/h', '80 km/h'],
+          mira: ['Es toda la ruta menos la trocha.', 'Al plazo de la nevera réstale la trocha y la parada.', 'Reparte lo que falta de camino entre las horas que quedan.'], trampas: { '0:64 km': 'Esa es la trocha, la parte que ya recorrió.', '1:3 h': 'Falta descontar la parada: quieta también gasta frío.', '2:32 km/h': 'Repartiste entre tres horas: la parada también gastó tiempo.', '2:80 km/h': 'Repartiste la ruta entera: la trocha ya quedó atrás.' }, ok: '96 km en 2 horas: 48 km en cada hora.' },
+        explain: 'Faltan $160 - 64 = 96$ km. De $4$ h $36$ min se gastaron $1$ h $36$ min y $1$ h: quedan $2$ h. Entonces $96 \\div 2 = 48$ km/h.',
+        hints: ['¿La nevera deja de gastar frío mientras la camioneta está quieta?', 'Quita del plazo las dos cosas que ya pasaron. Lo que falta de camino se reparte entre lo que falta de tiempo.'], note: '96 ÷ 2 = 48' },
+      { t: 'La decisión', coach: 'Ese ritmo llega justo cuando el frío se acaba. ¿Sirve llegar justo, o hay que ir más rápido? ¿Cómo comparas ritmos escritos de otra forma?', game: 'md-mas-rapido',
+        q: 'Para llegar **antes** hay que ir a **más de 48 km/h**. Toca todos los ritmos que sirven.', p: { limite: 48, casos: [{ t: '25 km en 30 min', v: 50, no: '' }, { t: '13 m/s', v: 46.8, no: 'En una hora avanza 13 · 3 600 = 46 800 m, o sea 46.8 km.' }, { t: '14 m/s', v: 50.4, no: '' }, { t: '0.8 km cada minuto', v: 48, no: 'En una hora hace justo 48 km: llega cuando el frío se acaba, no antes.' }, { t: '33 km en 45 min', v: 44, no: 'En 15 min hace 11 km: en una hora, 44 km.' }, { t: '150 km en 3 h', v: 50, no: '' }],
+          falta: 'Falta alguno: escribe cuánto avanza cada uno en una hora completa.', ok: 'Los tres avanzan más de 48 km en una hora.' },
+        explain: '$25$ km en media hora y $150$ km en $3$ horas son $50$ km/h; $14$ m/s son $14 \\cdot 3.6 = 50.4$ km/h. Con $0.8$ km cada minuto hace $48$ km/h: llega justo, no antes.',
+        hints: ['¿Cuánto avanzaría cada uno si siguiera igual durante una hora entera?', 'Una hora tiene 60 minutos y 3 600 segundos. Los metros se juntan de a mil para volverlos kilómetros.'], note: '14 · 3.6 = 50.4' },
+    ],
+    answer: 'Debe ir a más de 48 km/h. Le sirven, por ejemplo, 25 km en 30 min, 14 m/s y 150 km en 3 h.', wrap: 'Un plazo se gasta aunque no te muevas: al descontar lo que ya pasó, lo que queda dice qué tan rápido hay que ir.' });
 }

@@ -2,7 +2,7 @@
 // de gimnasio.js y antes de los demás gimnasio-*.js.
 GYM_RETOS.push(
   {
-    id: 'gym-concreto', after: ['alg-12', 'alg-12e', 'pu-pr-1'], level: 2,
+    id: 'gym-concreto', after: ['pu-pr-1'], level: 2,
     title: 'Concreto para la losa', strategy: 'Partes iguales y después el factor',
     problem: 'Para una losa se mezclan cemento, arena y grava en la razón $1 : 3 : 4$ y se preparan 480 kg. El ingeniero pide un 25 % más de mezcla, con la misma receta. ¿Cuánta arena habrá en total?',
     steps: [
@@ -26,7 +26,7 @@ GYM_RETOS.push(
     wrap: 'Con una razón de varios números: primero las partes iguales (total ÷ suma de la razón), luego cada cantidad. Un cambio porcentual se aplica como un factor, y da igual hacerlo antes o después de repartir.',
   },
   {
-    id: 'gym-obra', after: ['alg-12f', 'pu-pr-2'], level: 3,
+    id: 'gym-obra', after: ['pu-pr-2'], level: 3,
     title: 'La obra que se adelanta', strategy: 'Contar el trabajo en obreros·día',
     problem: '6 obreros harían una obra en 30 días. Después de 10 días de trabajo, el dueño pide entregarla 8 días antes de lo previsto. ¿Cuántos obreros hay que contratar además de los que hay?',
     steps: [
@@ -45,7 +45,7 @@ GYM_RETOS.push(
     wrap: 'Cuando cambian los trabajadores o el plazo a mitad del camino, mide el trabajo en una unidad que no cambie (obreros·día), separa lo hecho de lo que falta y reparte solo lo que falta. Al final, relee qué se pregunta: aquí, los que hay que contratar además.',
   },
   {
-    id: 'gym-bus', after: ['pu-pr-3', 'alg-12f'], level: 2,
+    id: 'gym-bus', after: ['pu-pr-3'], level: 2,
     title: 'Alcanzar al bus', strategy: 'Ventaja ÷ diferencia de velocidades',
     problem: 'Un bus sale de Medellín a 60 km/h. Hora y media después sale un carro por la misma vía a 90 km/h. ¿Cuánto tarda el carro en alcanzarlo y a cuántos kilómetros de Medellín?',
     steps: [
@@ -69,7 +69,7 @@ GYM_RETOS.push(
     wrap: 'En una persecución: calcula la ventaja, divídela entre la diferencia de velocidades y obtienes el tiempo. La posición sale de cualquiera de los dos; calcularla con los dos es la mejor comprobación.',
   },
   {
-    id: 'gym-muro', after: ['pu-pr-3', 'alg-12f'], level: 3,
+    id: 'gym-muro', after: ['pu-pr-3'], level: 3,
     title: 'Pintar a dos manos', strategy: 'Sumar rapideces, no tiempos',
     problem: 'Ana pinta un muro sola en 6 horas y Beto en 3 horas. Pintan juntos durante una hora y luego Beto se va. ¿Cuánto tarda Ana en terminar sola?',
     steps: [
@@ -93,7 +93,7 @@ GYM_RETOS.push(
     wrap: 'En trabajo conjunto se suman las rapideces (lo hecho en una hora). Si el equipo cambia a mitad del trabajo, parte el trabajo en unidades iguales, cuenta lo hecho y reparte lo que falta con la rapidez del nuevo equipo.',
   },
   {
-    id: 'gym-tele', after: ['alg-13c', 'alg-13d', 'pu-pr-5'], level: 2,
+    id: 'gym-tele', after: ['pu-pr-5'], level: 2,
     title: 'Sube y luego rebaja', strategy: 'Encadenar factores',
     problem: 'Una tienda sube un 20 % el precio de un televisor de 1 500 000 pesos y una semana después lo anuncia con 20 % de descuento. ¿Quedó al precio de antes? ¿Cuál fue el cambio total?',
     steps: [
@@ -117,7 +117,7 @@ GYM_RETOS.push(
     wrap: 'Varios cambios porcentuales seguidos se encadenan multiplicando sus factores (1 + p/100). Por eso subir y bajar el mismo porcentaje nunca deja el precio igual. Para deshacer un cambio se divide por su factor.',
   },
   {
-    id: 'gym-chaqueta', after: ['alg-13c', 'pu-pr-5'], level: 3,
+    id: 'gym-chaqueta', after: ['pu-pr-5'], level: 3,
     title: 'La chaqueta con impuesto y rebaja', strategy: 'Deshacer los cambios en reversa',
     problem: 'A una chaqueta le sumaron un 25 % de impuesto y después, en temporada de rebajas, le quitaron un 30 %. Pagaste 70 mil pesos. ¿Cuál era su precio sin impuesto?',
     steps: [

@@ -186,3 +186,25 @@
       'Toman algo $40 - 6 = 34$. Como $24 + 20 = 44$, se contaron dos veces $44 - 34 = 10$: toman las dos.', 'Quita primero a los que no toman nada y compara con la suma de los dos grupos.')],
   ]);
 })();
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios por lección, con números amables.
+ARI.calienta('alg-0a', [
+  ARI.x('cj-lonchera', 'Hoy Vale solo empaca **bebidas** en su lonchera L. Arrastra adentro lo que pertenece a L.', { nombre: 'L', regla: 'solo bebidas', nota: '¡bebidas!', ok: 'En L quedó solo lo que se bebe.', els: [
+    { t: 'jugo', z: 0, por: 'es una bebida, así que entra a L.' }, { t: 'pan', z: 1, por: 'no es una bebida, así que se queda afuera.' }, { t: 'agua', z: 0, por: 'es una bebida, así que entra a L.' }, { t: 'uva', z: 1, por: 'es una fruta, no una bebida: se queda afuera.' }] },
+    'El jugo y el agua son bebidas: $\\text{jugo} \\in L$ y $\\text{agua} \\in L$. El pan y la uva no cumplen la regla: $\\text{pan} \\notin L$.', 'Pregúntale a cada cosa si se bebe. Si la respuesta es sí, entra a la lonchera.'),
+  ARI.x('cj-sin-repetir', 'C es el conjunto de las letras de **CASA**. Mueve la perilla hasta $n(C)$, su número de elementos.', { w: 'CASA', nombre: 'C', max: 5 },
+    'CASA tiene 4 letras, pero la a está dos veces y cuenta una sola: $C = \\{c, a, s\\}$ y $n(C) = 3$.', 'Di las letras de una en una y no vuelvas a contar la que ya dijiste.')]);
+ARI.calienta('alg-0b', [
+  ARI.x('cj-camisetas', 'En el equipo de Vale juegan las camisetas **2, 5, 7 y 8**. Solo el **5** hizo gol. El **11** es del rival. Arrastra cada camiseta a su zona.', { na: 'hicieron gol', nb: 'equipo de Vale', ok: 'Quien hizo gol también es del equipo: A cabe en B.', els: [
+    { t: '5', z: 0, por: 'el 5 hizo gol, y es del equipo.' }, { t: '2', z: 1, por: 'el 2 es del equipo, pero no hizo gol.' }, { t: '7', z: 1, por: 'el 7 es del equipo, pero no hizo gol.' }, { t: '8', z: 1, por: 'el 8 es del equipo, pero no hizo gol.' }, { t: '11', z: 2, por: 'el 11 es del equipo rival.' }] },
+    '$A = \\{5\\}$ queda dentro de $B = \\{2, 5, 7, 8\\}$, porque quien hizo gol es del equipo: $A \\subseteq B$. El 11 queda fuera de B.', 'Primero decide si la camiseta es del equipo. Si lo es, pregúntate si hizo gol.'),
+  ARI.x('cj-cabe-en', '$B = \\{1, 2, 3\\}$. Toca **todos** los conjuntos que son subconjuntos de B.', { B: '{1, 2, 3}', casos: [
+    { t: '{1, 2}', si: true }, { t: '{2, 4}', si: false, no: 'El 4 no está en B: con uno afuera ya no cabe.' }, { t: '{3}', si: true, falta: 'El conjunto {3} también cabe: su único elemento está en B.' }, { t: '∅', si: true, falta: 'El vacío también cabe: no tiene nada que se salga de B.' }] },
+    'Los elementos de $\\{1, 2\\}$ y de $\\{3\\}$ están en B, y $\\varnothing$ no tiene ninguno que se salga. $\\{2, 4\\}$ no cabe por culpa del 4.', 'Busca cada elemento de la tarjeta dentro de B. Con uno que falte, no es subconjunto.')]);
+ARI.calienta('alg-0c', [
+  ARI.x('cj-jugos', 'Vale hace jugo con **fresa y uva**; Tomás, con **uva y pera**. En la nevera también hay **kiwi**. Arrastra cada fruta a su zona.', { na: 'Vale', nb: 'Tomás', ok: 'La fruta que comparten quedó en el cruce.', els: [
+    { t: 'fresa', z: 0, por: 'solo Vale le echa fresa.' }, { t: 'uva', z: 1, por: 'la uva va en los dos jugos.' }, { t: 'pera', z: 2, por: 'solo Tomás le echa pera.' }, { t: 'kiwi', z: 3, por: 'el kiwi está en la nevera, pero en ningún jugo.' }] },
+    'La uva está en los dos jugos: $A \\cap B = \\{\\text{uva}\\}$. La unión es $\\{\\text{fresa}, \\text{uva}, \\text{pera}\\}$ y el kiwi queda por fuera.', 'Busca primero la fruta que está en los dos jugos: esa va en el centro.'),
+  ARI.x('cj-opera', 'A son las letras de **SOL** y B, las de **SAL**. Arrastra el resultado de cada operación.', { wa: 'SOL', wb: 'SAL', ops: [['A ∪ B', ['a', 'i', 'b']], ['A ∩ B', ['i']]], metas: ['{s, o, l, a}', '{s, l}'], fichas: ['{s, o, l, a}', '{s, l}', '{o, a}', '{s}'],
+    mira: ['La unión junta las letras de las dos palabras, sin repetir.', 'La intersección tiene solo las letras que están en las dos palabras.'], trampas: { '0:{o, a}': 'Esas son las que no comparten: también van las comunes.', '1:{o, a}': 'Esas están en una sola palabra.', '1:{s}': 'Hay otra letra que también está en las dos.' }, ok: 'La unión junta y la intersección deja lo común.' },
+    '$A = \\{s, o, l\\}$ y $B = \\{s, a, l\\}$. Juntas dan $\\{s, o, l, a\\}$ y en común tienen $\\{s, l\\}$.', 'Escribe una palabra debajo de la otra y encierra las letras que se repiten.')]);

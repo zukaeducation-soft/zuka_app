@@ -2,7 +2,8 @@
 // guiados por un entrenador. Cada reto es un problema de varios pasos; cada paso es un juego gráfico ya existente con una sola
 // ronda armada para ese paso, una sugerencia del entrenador (qué hacer y por qué) y dos ayudas que salen al fallar. Lo que sale
 // bien queda escrito en el cuaderno: al final se ve el procedimiento completo y la estrategia. Aquí no se pierden vidas.
-// Reto nuevo = solo datos en GYM_RETOS; `after` son las lecciones que lo abren (basta una hecha).
+// Reto nuevo = solo datos en GYM_RETOS; `after` son las lecciones que lo abren (basta una hecha, o todas con `todas: true`);
+// `usa`, lecciones de otros mundos cuya idea hace falta (la portada las nombra).
 
 if (typeof ICON !== 'undefined') ICON.gym = svg('<path d="M6.5 6v12M17.5 6v12M3.5 9v6M20.5 9v6M6.5 12h11"/>');
 
@@ -22,7 +23,8 @@ function gymRetos(c) {
   });
   return out;
 }
-const gymOpen = (r, done, unlockAll) => !!unlockAll || r.after.some(id => !!(done || {})[id]);
+// Con `todas` (Aritmética, spec 2026-12-28-gimnasio-aritmetica) hace falta haber hecho todas las lecciones que el reto usa.
+const gymOpen = (r, done, unlockAll) => !!unlockAll || r.after[r.todas ? 'every' : 'some'](id => !!(done || {})[id]);
 // helps: ayudas usadas en cada paso (3 = se mostró la solución del paso).
 const gymStars = helps => (helps.some(h => h >= 3) ? 1 : helps.some(h => h > 0) ? 2 : 3);
 const gymStarsHTML = n => `<span class="gym-stars" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
@@ -67,8 +69,8 @@ function gymWarmup(c, ui, done, unlockAll, n = 0) {
     // con el esqueleto del curso y el contenido (pista, explicación) llega al abrir el reto (js/carga.js).
     steps.push({
       title: seen[l.id] > 1 ? `${l.title} (${seen[l.id]})` : l.title,
-      coach: `Calentamiento con «${l.title}». Antes de mover nada, recuerda la idea del video y lee bien qué pide el enunciado.`,
-      get hints() { return [ex.hint || 'Lee el enunciado otra vez: ¿qué te pide exactamente?', `La idea está en el video de «${l.title}»: piensa cómo la usaba allí.`]; },
+      coach: `Calentamiento con «${l.title}». Antes de mover nada, recuerda la idea de la lección y lee bien qué pide el enunciado.`,
+      get hints() { return [ex.hint || 'Lee el enunciado otra vez: ¿qué te pide exactamente?', `La idea está en la explicación de «${l.title}»: piensa cómo se usaba allí.`]; },
       get note() {
         let first = String(ex.explain || '').split(/\.\s/)[0];
         if ((first.match(/\$/g) || []).length % 2) first = '';   // no cortar dentro de una fórmula
@@ -79,7 +81,7 @@ function gymWarmup(c, ui, done, unlockAll, n = 0) {
   }
   return {
     id: gymCal(c, ui), level: 1, warm: true, ui, after: u.lessons.map(l => l.id), open: steps.length > 0,
-    title: `Calentamiento · ${w.name}`, strategy: 'Recuerda la idea del video antes de mover nada.',
+    title: `Calentamiento · ${w.name}`, strategy: 'Recuerda la idea de la lección antes de mover nada.',
     problem: 'Tres juegos de las lecciones que ya hiciste en este mundo, para entrar en calor antes de los retos.',
     answer: '', wrap: 'Ya calentaste. Cuando quieras, sube a Fuerza: retos más largos con el entrenador a tu lado.', steps,
   };
@@ -136,6 +138,8 @@ const gymDisco = n => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle class
 const gymUi = (c, r) => (r.warm ? r.ui : gymRetos(c).find(g => g.retos.includes(r))?.ui ?? -1);
 const gymTinta = (c, ui) => (ui >= 0 && typeof mundoColor === 'function' ? mundoColor(c, ui) : 'var(--brand)');
 // Cabecera de un reto: «Mundo N · nombre» del mundo donde va.
+// «También usa»: las lecciones de otros mundos que el reto necesita.
+const gymUsa = (c, r) => { const l = (r.usa || []).map(id => lessonsOf(c).find(x => x.id === id)).filter(Boolean); return l.length ? `<p class="gym-usa"><small>También usa</small>${l.map(x => `<span>${esc(x.title)}</span>`).join('')}</p>` : ''; };
 const gymDonde = (c, ui) => (ui >= 0 ? `Mundo ${worldNo(c, ui)} · ${esc((WORLDS[c.units[ui].world] || {}).name || c.units[ui].title)}` : '');
 
 // gymFocus: curso, mundo del nivel del estudiante, nivel elegido y filtro; lo pone el botón de las pesas.
@@ -167,7 +171,7 @@ function renderGym() {
 
   // Tarjeta de un reto: la lámina de su mundo en el color del mundo, el disco del nivel y lo que pide.
   const item = r => {
-    const open = isOpen(r), best = mine[r.id]?.best, key = !r.warm && lessonsOf(c).find(l => r.after.includes(l.id)), i = uiDe(r);
+    const open = isOpen(r), best = mine[r.id]?.best, key = !r.warm && lessonsOf(c).find(l => r.after.includes(l.id) && !(r.todas && (S.done || {})[l.id])), i = uiDe(r);
     const de = r.warm ? [...new Set(r.steps.map(x => x.title.replace(/ \(\d+\)$/, '')))].join(' · ') : r.strategy;
     const sub = open ? esc(de) : r.warm ? 'Haz una lección de este mundo para abrirlo' : `Termina «${esc(key?.title || 'la lección')}» para abrirlo`;
     return `<button class="gym-item lv${r.level}${open ? '' : ' locked'}${best ? ' done' : ''}" data-reto="${r.id}"${open ? '' : ' aria-disabled="true"'} style="--c:${gymTinta(c, i)}">
@@ -328,7 +332,7 @@ function startReto(c, r) {
       ${rW.art ? `<div class="gym-banda lv${r.level}" aria-hidden="true"><span class="world-art">${rW.art}</span><span class="gb-disco">${gymDisco(r.level)}</span></div>` : ''}
       <p class="gym-eyebrow lv${r.level}">${r.warm ? 'Calentamiento' : `Nivel ${r.level} · ${GYM_LEVELS[r.level - 1].name}`}${rUi >= 0 ? ` · ${gymDonde(c, rUi)}` : ''}</p>
       <h2>${esc(r.title)}</h2>
-      <div class="gym-cols"><div class="gym-problem">${tex(r.problem)}</div>
+      <div class="gym-cols"><div class="gym-problem">${tex(r.problem)}${gymUsa(c, r)}</div>
       <div class="gym-ruta">${strat()}<h3>El plan · ${r.steps.length} ${r.warm ? 'juegos' : 'pasos'}</h3>${plan(-1)}</div></div>
       <p class="gym-calma"><span>${mascotSVG('think')}</span>Voy contigo en cada paso. Si te equivocas no pierdes vidas: te doy una ayuda y lo intentas otra vez.</p>
     </div>`;
@@ -360,8 +364,16 @@ function startReto(c, r) {
     if (cb) cb.onclick = () => { cb.classList.remove('pulse'); closeConcept?.(); closeConcept = CON.open(root, s.concept); };
     coach(s.coach, `Paso ${pos + 1} · ${s.title}`);
     btn.textContent = 'Comprobar'; btn.disabled = true;
-    handle = renderExercise($('.gym-ex', body), s.ex, ok => { btn.disabled = !ok; });
+    monta(s);
     btn.onclick = check;
+  }
+
+  // Deja el juego del paso listo desde cero (al llegar al paso, o al reintentar uno que ya gastó sus intentos).
+  function monta(s) {
+    handle?.destroy?.();
+    const caja = $('.gym-ex', body);
+    caja.innerHTML = '';
+    handle = renderExercise(caja, s.ex, ok => { btn.disabled = !ok; });
   }
 
   function showFb(kind, html, label, then) {
@@ -387,9 +399,11 @@ function startReto(c, r) {
     helps[pos]++;
     if (helps[pos] <= s.hints.length) {
       const h = s.hints[helps[pos] - 1];
+      // En Aritmética (`todas`), antes de la ayuda va lo que falla en esa respuesta: el aviso del juego.
+      const dice = r.todas && typeof errorTipico === 'function' ? errorTipico(s.ex, handle.state?.()) : '';
       $('[data-concept]', body)?.classList.add('pulse');   // atascado: el concepto está a un toque
       return showFb('bad', `<div class="fb-head"><span class="fb-icon">${ICON.bulb}</span><h4>Todavía no. Te ayudo</h4></div>
-        <p class="fb-exp">${tex(h)}</p>`, 'Intentar de nuevo', () => { btn.disabled = true; coach(h,`Ayuda ${helps[pos]} de ${s.hints.length} · ${s.title}`); });
+        ${dice ? `<p class="fb-exp gym-dice">${tex(dice)}</p>` : ''}<p class="fb-exp">${tex(h)}</p>`, 'Intentar de nuevo', () => { btn.disabled = true; if (sinReintento(s.ex)) monta(s); coach(h,`Ayuda ${helps[pos]} de ${s.hints.length} · ${s.title}`); });
     }
     handle.lock(false);
     notes.push(s.note);

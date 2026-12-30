@@ -339,9 +339,9 @@
   // Encuesta: cuántos hacen las dos cosas.  params { T, a, b, n, na, nb }   v { k }
   figura('cj-encuesta', {
     ini: () => ({ k: 0 }), alto: () => 232, ms: 1500, pie: 'Mueve la perilla: el cruce crece.',
-    manijas: p => [{ k: 'k', min: 0, max: Math.min(p.a, p.b), paso: 1, et: 'hacen las dos cosas' }],
+    manijas: p => [{ k: 'k', min: 0, max: Math.min(p.a, p.b), paso: 1, et: p.dos || 'hacen las dos cosas' }],
     ok: (v, p) => p.a + p.b - v.k + p.n === p.T, sol: p => ({ k: p.a + p.b + p.n - p.T }),
-    texto: p => { const k = p.a + p.b + p.n - p.T; return `$${p.a} + ${p.b} - ${k} + ${p.n} = ${p.T}$: ${k} hacen las dos`; },
+    texto: p => { const k = p.a + p.b + p.n - p.T; return `$${p.a} + ${p.b} - ${k} + ${p.n} = ${p.T}$: ${k} ${p.dos || 'hacen las dos'}`; },
     dib(v, K, p, f) {
       const k = R(v.k), m = Math.min(p.a, p.b), d = 62 - 48 * k / m, tot = p.a + p.b - k + p.n;
       let h = K.r(14, 6, 312, 160, 'fc', 10) + K.c(170 - d, 94, 56, 'fa') + K.c(170 + d, 94, 56, 'fg');

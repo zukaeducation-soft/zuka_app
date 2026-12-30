@@ -23,10 +23,11 @@
   // ============================================================================== 1 · potencias y exponentes
   // Doblar una hoja: cada doblez duplica las capas.  params { capas, max }   v { n }
   const lg2 = c => R(Math.log2(c));
+  const capa = (p, n) => (p.que || ['capa', 'capas'])[n === 1 ? 0 : 1];   // que: [singular, plural], en femenino
   figura('pt-doblar', {
     ini: () => ({ n: 0 }), manijas: p => [{ k: 'n', min: 0, max: p.max, paso: 1, et: 'dobleces por la mitad' }],
     ok: (v, p) => v.n === lg2(p.capas), sol: p => ({ n: lg2(p.capas) }),
-    texto: p => `$${lg2(p.capas)}$ dobleces: $2^{${lg2(p.capas)}} = ${p.capas}$ capas`, alto: () => 222, ms: 1600, pie: 'Mueve cuántas veces se dobla.',
+    texto: p => `$${lg2(p.capas)}$ dobleces: $2^{${lg2(p.capas)}} = ${p.capas}$ ${capa(p, 2)}`, alto: () => 222, ms: 1600, pie: 'Mueve cuántas veces se dobla.',
     dib(v, K, p, f) {
       const n = R(v.n), cols = 2 ** Math.ceil(n / 2), filas = 2 ** Math.floor(n / 2), x0 = 50, y0 = 18, W = 240, H = 120, w = W / cols, h = H / filas;
       let s = K.r(x0, y0, W, H, 'fn d', 4) + K.r(x0, y0, w + (W - w) * f, h + (H - h) * f, 'fa', 2);
@@ -35,11 +36,11 @@
       for (let i = 1; i < filas; i++) g += K.l(x0, y0 + i * h, x0 + W, y0 + i * h, 'lm');
       s += K.f(f, g);
       if (!f) return s + K.t(170, 162, `${n} ${n === 1 ? 'doblez' : 'dobleces'}: la hoja doblada`, 's tm');
-      return s + K.f(f, K.t(170, 162, `al abrirla: 2${sup(n)} = ${2 ** n} ${2 ** n === 1 ? 'capa' : 'capas'}`, 2 ** n === p.capas ? 'b to' : 'b tf'));
+      return s + K.f(f, K.t(170, 162, `al abrirla: 2${sup(n)} = ${2 ** n} ${capa(p, 2 ** n)}`, 2 ** n === p.capas ? 'b to' : 'b tf'));
     },
     lee: v => `$2^{${R(v.n)}} = ${2 ** R(v.n)}$`,
-    aviso: (v, p) => (v.n === 0 ? 'Sin doblar hay una sola capa: hay que doblar varias veces.' : 2 ** v.n < p.capas ? `Con ${v.n} dobleces hay ${2 ** v.n} capas: todavía faltan dobleces.` : `Con ${v.n} dobleces ya hay ${2 ** v.n} capas: te pasaste.`),
-    bien: (v, p) => `Cada doblez duplica las capas: ${v.n} dobleces dan 2${sup(v.n)} = ${p.capas}.`,
+    aviso: (v, p) => (v.n === 0 ? `Sin doblar hay una sola ${capa(p, 1)}: hay que doblar varias veces.` : 2 ** v.n < p.capas ? `Con ${v.n} dobleces hay ${2 ** v.n} ${capa(p, 2)}: todavía faltan dobleces.` : `Con ${v.n} dobleces ya hay ${2 ** v.n} ${capa(p, 2)}: te pasaste.`),
+    bien: (v, p) => `Cada doblez duplica las ${capa(p, 2)}: ${v.n} dobleces dan 2${sup(v.n)} = ${p.capas}.`,
   });
 
   // Cajas dentro de cajas: base, exponente y total.  params { k, n (2 o 3), et: [afuera, adentro, más adentro], metas, fichas, mira, trampas, ok }

@@ -135,3 +135,20 @@ ARI_MUNDOS.push((() => {
       '$\\sqrt{144} = 12$, así que el cuadrado debe valer $52 + 12 = 64$ y el número es 8.', 'Halla primero la raíz que se conoce y piensa cuánto debe valer el cuadrado.')],
   ]);
 })());
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios amables por lección.
+ARI.calienta('ari-logaritmos-1', [
+  ARI.x('lg-dobla-papel', 'Cada doblez **duplica** las capas de una hoja. ¿Cuántos dobleces hacen falta para tener **8 capas**?', { meta: 8, max: 6 },
+    'De 1 a 2, de 2 a 4 y de 4 a 8: son 3 dobleces, así que $\\log_2 8 = 3$.', 'Empieza en 1 capa y duplica hasta llegar; cuenta cuántas veces lo hiciste.'),
+  ARI.x('crece-factor', 'Cada ronda **multiplica por 5**, empezando en 1. ¿Cuántas rondas hacen falta para llegar a **25**?', { base: 5, meta: 25, max: 5 },
+    '$1 \\cdot 5 = 5$ y $5 \\cdot 5 = 25$: son 2 rondas, así que $\\log_5 25 = 2$.', 'Multiplica por 5 desde el 1 y cuenta cada multiplicación.')]);
+ARI.calienta('ari-logaritmos-2', [
+  ARI.x('lg-junta-factores', 'Halla $\\log_2 (4 \\cdot 8)$ **sin multiplicar**: cuenta los doses de cada número y júntalos.', { b: 2, m: 2, n: 3, max: 10 },
+    '4 tiene dos factores 2 y 8 tiene tres: $\\log_2 (4 \\cdot 8) = 2 + 3 = 5$.', 'Escribe el 4 y el 8 con puros doses multiplicados y cuéntalos todos.'),
+  ARI.x('lg-tacha-factores', 'Halla $\\log_2 (32 \\div 4)$ **sin dividir**: cada 2 de abajo tacha un 2 de arriba.', { b: 2, m: 5, n: 2, max: 8 },
+    '32 tiene cinco factores 2 y 4 tiene dos: quedan $5 - 2 = 3$.', 'Escribe el 32 y el 4 con puros doses, tacha por parejas y cuenta los que quedan.')]);
+ARI.calienta('ari-logaritmos-3', [
+  ARI.x('lg-parte-raiz', 'Halla $\\log_2 \\sqrt[3]{64}$: la raíz cúbica **reparte** los doses de 64 en tres partes iguales.', { b: 2, n: '64', e: 6, r: 3, rad: '∛', max: 8 },
+    '$64 = 2^6$ tiene seis doses. En tres partes iguales quedan $6 \\div 3 = 2$ en cada una.', 'Cuenta primero los doses de 64 y después repártelos en tres grupos.'),
+  ARI.x('lg-hueco-justo', 'Escoge el número del hueco para que $\\sqrt{\\square} + \\log 10$ valga **5**.', { f: 'raiz', opciones: [1, 4, 9, 16, 25, 36], k: ['log 10', 1], op: '+', T: 5 },
+    '$\\log 10 = 1$, así que la raíz debe valer 4: el número es 16, porque $4 \\cdot 4 = 16$.', 'Halla el logaritmo que sí se conoce y mira cuánto le falta para llegar a 5.')]);
