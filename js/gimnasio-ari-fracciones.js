@@ -1,59 +1,80 @@
-// Gimnasio de Aritmética · mundo «Fracciones» (spec 2026-12-01-aritmetica-mundos): dos retos de Fuerza y dos de Élite que
-// cruzan lecciones. Datos propios, distintos de los de las lecciones.
+// Gimnasio de Aritmética · mundo ari-fracciones (spec 2026-12-28-gimnasio-aritmetica): la cinta de luces y el jugo para la
+// excursión (Fuerza); el tanque de la vereda y el bosque de guayacanes (Élite).
 {
-  const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-a-${id}`, after, level, title, strategy, problem, answer, wrap,
-    steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
+  ariReto({ id: 'fracciones-1', level: 2, after: ['ari-fracciones-1', 'ari-fracciones-2', 'ari-fracciones-3'], title: 'La cinta de luces', strategy: 'Igualar pedazos, juntar y comparar',
+    problem: 'Para decorar un cuarto hay un rollo de **3 m** de cinta de luces. El techo lleva $1\\,\\tfrac{2}{3}$ m y el espejo, $\\tfrac{3}{4}$ m. Con lo que sobre se quiere iluminar una sola cosa más: la repisa, que mide $\\tfrac{1}{2}$ m, o la ventana, que mide $\\tfrac{2}{3}$ m. ¿Para cuál alcanza?',
+    steps: [
+      { t: 'Pedazos del mismo tamaño', coach: 'Un tramo está en tercios y el otro en cuartos: así no se pueden juntar. Primero busca un pedazo que sirva para medir los dos.', game: 'fr-comun',
+        q: 'Busca el número **más pequeño** de pedazos por metro que sirve para $\\tfrac{2}{3}$ y para $\\tfrac{3}{4}$.', p: { a: [2, 3], b: [3, 4], max: 24 },
+        explain: '12 es el primer número que se divide exacto entre 3 y entre 4. Así, $\\tfrac{2}{3} = \\tfrac{8}{12}$ y $\\tfrac{3}{4} = \\tfrac{9}{12}$.',
+        hints: ['Los cortes nuevos deben caer justo sobre las rayas de las dos barras, sin romper ningún pedazo.', 'Recorre los múltiplos de 4 y detente en el primero que también se divida exacto entre 3.'], note: 'pedazos por metro = 12' },
+      { t: 'La cinta que se usa', coach: 'Ya puedes medir todo con el mismo pedazo. Pasa el metro completo del techo a esos pedazos, súmale los demás y marca hasta dónde llega el corte.', game: 'fr-cinta',
+        q: 'El techo usa $1\\,\\tfrac{2}{3}$ m y el espejo, $\\tfrac{3}{4}$ m. Arrastra el corte hasta donde llega la cinta **usada**. Cada rayita es $\\tfrac{1}{12}$ de metro.', p: { d: 12, hi: 3, u: [20, 9], t: ['1 2/3', '3/4'] },
+        explain: 'El techo usa $\\tfrac{12}{12} + \\tfrac{8}{12} = \\tfrac{20}{12}$ y el espejo, $\\tfrac{9}{12}$. Juntos son $\\tfrac{29}{12}$. El rollo tiene $\\tfrac{36}{12}$: sobran $\\tfrac{7}{12}$ de metro.',
+        hints: ['El metro entero del techo también cuenta: conviértelo en pedazos iguales a los otros.', 'Un metro son 12 pedazos y dos tercios de metro son 8. Falta agregar los pedazos del espejo.'], note: '20/12 + 9/12 = 29/12' },
+      { t: 'Para cuál alcanza', coach: 'Mira cuánta cinta quedó después del corte. Compárala con lo que pide cada cosa: solo sirve la que pida menos de lo que hay.', game: 'fr-signos',
+        q: 'Sobran $\\tfrac{7}{12}$ de metro. Compara la cinta que sobra (izquierda) con la **repisa** (arriba) y con la **ventana** (abajo).', p: { pares: [[[7, 12], [1, 2]], [[7, 12], [2, 3]]], metas: ['>', '<'], fichas: ['>', '<', '=', '>', '<'],
+          mira: ['Piensa cuántos doceavos hacen la mitad de un metro.', 'Pasa los dos tercios a doceavos y compara los números de arriba.'], trampas: { '1:>': 'Un 7 arriba no basta para ganar: los pedazos de la izquierda son mucho más pequeños.' }, ok: 'La cinta alcanza para la repisa y no para la ventana.' },
+        explain: 'La repisa pide $\\tfrac{1}{2} = \\tfrac{6}{12}$: alcanza y sobra $\\tfrac{1}{12}$ de metro. La ventana pide $\\tfrac{2}{3} = \\tfrac{8}{12}$: falta $\\tfrac{1}{12}$.',
+        hints: ['No compares los números de arriba mientras los pedazos sean de distinto tamaño.', 'Escribe la medida de la repisa y la de la ventana en doceavos y compara con lo que sobra.'], note: 'alcanza para la repisa, no para la ventana' }],
+    answer: 'Alcanza para la repisa. Sobran 7/12 de metro: la repisa pide 6/12 y la ventana, 8/12.', wrap: 'Con pedazos del mismo tamaño, sumar, restar y comparar es solo contar pedazos.' });
 
-  reto('fracciones-1', ['ari-fracciones-1', 'ari-fracciones-2'], 2, 'La torta de la panadería', 'Armar enteros y simplificar',
-    'Una panadería guarda porciones sueltas de torta y quiere contar cuántas tortas tiene.', [
-      ['Enteras y sueltas', 'Forma grupos del tamaño de una torta y mira qué sobra.', 'fr-mixto',
-        'Hay $\\tfrac{17}{6}$ de torta: porciones de un sexto. Arma las tortas **completas** y las porciones **sueltas**.', { n: 17, d: 6, maxE: 3 },
-        '$17 = 2 \\cdot 6 + 5$: dos tortas completas y cinco sextos sueltos.',
-        ['Cada torta completa gasta seis porciones de un sexto.', 'Cuenta de seis en seis hasta pasar lo que hay y quédate con el grupo anterior.'], '17/6 = 2 · 6 + las sueltas = 2 y 5/6'],
-      ['La torta empezada', 'Ahora cambia el tamaño del pedazo sin cambiar la cantidad.', 'fr-simplifica',
-        'La torta empezada se cortó en 24 trocitos y quedan 20. Agrúpalos en bloques del **mayor tamaño** posible.', { n: 20, d: 24 },
-        'Con bloques de 4, $\\tfrac{20}{24} = \\tfrac{5}{6}$: es la misma parte suelta.',
-        ['El bloque debe dividir exacto a los trocitos que quedan y a todos los que tiene la torta.', 'Prueba tamaños grandes primero y quédate con el mayor que no deje bloques mezclados.'], '20/24 = 5/6']],
-    'Hay dos tortas completas y cinco sextos de otra.', 'Un número mixto se arma agrupando; simplificar muestra la misma parte con pedazos más grandes.');
+  ariReto({ id: 'fracciones-2', level: 2, after: ['ari-fracciones-4', 'ari-fracciones-5'], title: 'Jugo para la excursión', strategy: 'Repetir, ver cuántas veces cabe y tomar una parte',
+    problem: 'Cuatro personas exprimen naranjas para pagar una excursión. Cada una llena un vaso grande de $\\tfrac{5}{8}$ de litro y juntan todo. Después sirven el jugo en vasos pequeños de $\\tfrac{1}{4}$ de litro y venden cada uno a **4 mil** pesos. Guardan $\\tfrac{3}{5}$ de la venta para la excursión. ¿Cuánta plata guardan?',
+    steps: [
+      { t: 'Todo el jugo', coach: 'Empieza por saber cuánto jugo hay. Los cuatro vasos grandes traen lo mismo, así que una cantidad se repite: cuenta los octavos.', game: 'fr-veces',
+        q: 'Echa en las jarras los **4** vasos de $\\tfrac{5}{8}$ de litro. ¿Cuántos **octavos** de litro hay?', p: { a: [5, 8], m: 4 },
+        explain: '$4 \\cdot \\tfrac{5}{8} = \\tfrac{20}{8}$ de litro. Al dividir arriba y abajo entre 4 queda $\\tfrac{5}{2}$: dos litros y medio.',
+        hints: ['Cada vaso aporta la misma cantidad de octavos. El tamaño del pedazo no cambia al repetirlo.', 'Multiplica solo los octavos de un vaso por la cantidad de vasos; el 8 de abajo se queda igual.'], note: '4 · 5/8 = 20/8' },
+      { t: 'Vasos para vender', coach: 'Ahora el jugo se reparte en vasos pequeños. Pregúntate cuántas veces cabe un vaso pequeño en todo el jugo.', game: 'fr-cabe',
+        q: 'Hay $\\tfrac{5}{2}$ litros de jugo. ¿Cuántos vasos de $\\tfrac{1}{4}$ de litro se llenan?', p: { a: [5, 2], b: [1, 4], max: 14 },
+        explain: 'En cada litro caben 4 vasos. En dos litros y medio caben $\\tfrac{5}{2} \\div \\tfrac{1}{4} = \\tfrac{5}{2} \\cdot 4 = 10$ vasos.',
+        hints: ['Mira primero cuántos vasos pequeños salen de un solo litro.', 'De cada litro salen 4 vasos. Cuenta los de dos litros y agrega los del medio litro.'], note: '5/2 ÷ 1/4 = 10' },
+      { t: 'Lo que se guarda', coach: 'La venta completa es el nuevo todo. Pártela en tantas partes iguales como diga el número de abajo y toma las que diga el de arriba.', game: 'fr-de-cantidad',
+        q: 'Vendieron los 10 vasos a 4 mil cada uno: **40 mil** pesos. Marca cuánto son $\\tfrac{3}{5}$ de esa venta.', p: { total: 40, f: [3, 5], paso: 2, u: ' mil' },
+        explain: '$40 \\div 5 = 8$ mil vale cada parte, y $3 \\cdot 8 = 24$ mil. Los otros 16 mil pagan las naranjas y los vasos.',
+        hints: ['Halla primero cuánto vale una sola de las cinco partes.', 'Reparte los 40 mil en cinco partes iguales y junta tres de ellas.'], note: '3/5 de 40 = 24' }],
+    answer: 'Guardan 24 mil pesos: salen 10 vasos, la venta es de 40 mil y tres quintos son 24 mil.', wrap: 'Repetir es multiplicar, ver cuántas veces cabe es dividir y tomar una parte de un total es multiplicar por la fracción.' });
 
-  reto('fracciones-2', ['ari-fracciones-2', 'ari-fracciones-3'], 2, 'La receta del arequipe', 'Igualar el tamaño y juntar',
-    'Para un dulce se mezclan dos tercios de taza de leche y un quinto de taza de crema.', [
-      ['El tamaño común', 'Busca el pedazo que sirve para las dos medidas.', 'fr-comun',
-        'Busca el número **más pequeño** de pedazos que sirve para $\\tfrac{2}{3}$ y para $\\tfrac{1}{5}$.', { a: [2, 3], b: [1, 5], max: 30 },
-        'El primer número que se divide entre 3 y entre 5 es 15.',
-        ['Ese número se debe poder dividir exacto entre 3 y entre 5.', 'Escribe los múltiplos de 5 y mira cuál es el primero que también se divide entre 3.'], 'múltiplo común de 3 y 5 = 15'],
-      ['Juntar las medidas', 'Cambia las dos fracciones al tamaño común y después suma.', 'fr-suma-arma',
-        'Cambia $\\tfrac{2}{3}$ y $\\tfrac{1}{5}$ al tamaño común y escribe cuánto líquido hay.', { a: [2, 3], b: [1, 5], d: 15, metas: ['10/15', '3/15', '13/15'], fichas: ['10/15', '3/15', '13/15', '3/8', '2/15', '12/15'],
-          mira: ['Por cuánto se multiplica 3 para llegar a ese tamaño: hazlo arriba también.', 'Por cuánto se multiplica 5 para llegar a ese tamaño: hazlo arriba también.', 'Junta los dos primeros.'], trampas: { '2:3/8': 'Sumaste también los de abajo.' }, ok: 'La receta usa trece quinceavos de taza.' },
-        '$\\tfrac{2}{3} = \\tfrac{10}{15}$ y $\\tfrac{1}{5} = \\tfrac{3}{15}$; juntos, $\\tfrac{13}{15}$.',
-        ['Cambia primero cada fracción al tamaño común multiplicando arriba y abajo por el mismo número.', 'Cuando los pedazos sean del mismo tamaño, solo se suman los de arriba.'], '10/15 + 3/15 = 13/15']],
-    'La receta usa trece quinceavos de taza de líquido.', 'Solo se suman pedazos del mismo tamaño.');
+  ariReto({ id: 'fracciones-3', level: 3, after: ['ari-fracciones-1', 'ari-fracciones-2', 'ari-fracciones-3'], usa: ['ari-operar-4', 'ari-divisibilidad-5'], title: 'El tanque de la vereda', strategy: 'Reconstruir el día que nadie anotó',
+    problem: 'El tanque de una vereda guarda 2 400 litros. El lunes al amanecer estaba en $\\tfrac{5}{6}$ y el jueves al amanecer, en $\\tfrac{3}{8}$. El lunes se gastó $\\tfrac{1}{8}$ del tanque y el martes, $\\tfrac{1}{6}$. El miércoles nadie anotó. Desde el jueves, cada día se gastará lo mismo que el miércoles. El carrotanque llega el **domingo** al amanecer. ¿Alcanza el agua?',
+    steps: [
+      { t: 'Lo que bajó en tres días', coach: 'Hay muchos datos y uno que no hace falta. ¿Cuáles dos te dicen cuánto bajó el agua en total, sin saber nada de cada día?', game: 'resta-falta',
+        q: 'Arma la fracción del tanque que se gastó **entre el lunes y el jueves**, los dos al amanecer.', p: { de: [5, 6], queda: [3, 8], max: 24 },
+        explain: 'El 24 es el primer múltiplo común de 6 y 8. $\\tfrac{5}{6} - \\tfrac{3}{8} = \\tfrac{20}{24} - \\tfrac{9}{24} = \\tfrac{11}{24}$ del tanque. Los litros no se necesitan.',
+        hints: ['Dibuja el nivel del lunes y el del jueves. ¿Qué pedazo hay entre las dos rayas?', 'Sextos y octavos no se pueden restar así: busca un pedazo que mida los dos niveles.'], note: '5/6 − 3/8 = 11/24' },
+      { t: 'El día sin anotar', coach: '¿Qué deben completar juntos los tres días? Dos de los pedazos ya los conoces. ¿Cuál puede ser el del miércoles?', game: 'piezas-exactas',
+        q: 'Lunes, martes y miércoles sumaron $\\tfrac{11}{24}$. Pon los dos gastos anotados y descubre el del **miércoles**.', p: { meta: [11, 24], den: 24, k: 3, piezas: [[1, 3], [1, 8], [1, 6], [1, 4], [1, 6]] },
+        explain: 'Lunes y martes suman $\\tfrac{3}{24} + \\tfrac{4}{24} = \\tfrac{7}{24}$. Hasta $\\tfrac{11}{24}$ faltan $\\tfrac{4}{24} = \\tfrac{1}{6}$: el miércoles se gastó lo mismo que el martes.',
+        hints: ['Pon primero los dos gastos que sí se anotaron. ¿Cuánto espacio queda hasta la marca?', 'Mide todos los pedazos con veinticuatroavos y busca el que llena justo el espacio que falta.'], note: '1/8 + 1/6 + 1/6 = 11/24' },
+      { t: 'Lo que queda, con otra medida', coach: 'Vas a comparar lo que queda con el gasto de un día. ¿Están los dos medidos con pedazos del mismo tamaño?', game: 'fr-tiro-equivale',
+        q: 'Escribe en **veinticuatroavos** el nivel del lunes, el gasto de un día y lo que queda el jueves. Puedes fallar **una** vez.', p: { tiros: [{ q: 'Nivel del lunes: $\\tfrac{5}{6}$, con **24** abajo', a: [5, 6], d: 24 }, { q: 'Gasto de un día: $\\tfrac{1}{6}$, con **24** abajo', a: [1, 6], d: 24 }, { q: 'Queda el jueves: $\\tfrac{3}{8}$, con **24** abajo', a: [3, 8], d: 24 }] },
+        explain: 'Cada sexto se corta en 4 pedazos: $\\tfrac{5}{6} = \\tfrac{20}{24}$ y $\\tfrac{1}{6} = \\tfrac{4}{24}$. Cada octavo se corta en 3: $\\tfrac{3}{8} = \\tfrac{9}{24}$. Ya se pueden comparar.',
+        hints: ['Si cada pedazo se vuelve a cortar para llegar a veinticuatro en total, ¿qué les pasa a los pintados?', 'Arriba y abajo cambian por el mismo factor: busca cuál lleva el 6 hasta el 24 y cuál lleva el 8.'], note: '3/8 = 9/24' },
+      { t: '¿Llega al domingo?', coach: '¿Cuántos días hay que cubrir desde el jueves hasta el amanecer del domingo? ¿Y cuántos cubre de verdad el agua que queda?', game: 'op-llena-cajas',
+        q: 'Quedan **9** veinticuatroavos y cada día gasta **4**. Cada caja es un día. ¿Cuántos días **completos** se cubren?', p: { total: 9, caja: 4, cosa: 'veinticuatroavos' },
+        explain: '$9 = 4 \\times 2 + 1$: el agua cubre jueves y viernes. Para el sábado queda $\\tfrac{1}{24}$ del tanque y se necesitan $\\tfrac{4}{24}$. No alcanza hasta el domingo.',
+        hints: ['Un día que se queda sin agua a la mitad, ¿cuenta como día cubierto?', 'Arma grupos del gasto diario con lo que queda. Lo que sobra no completa otro día.'], note: '9 ÷ 4 → 2 días completos' }],
+    answer: 'No alcanza: el agua cubre jueves y viernes, y el sábado se acaba. El carrotanque debe llegar un día antes.', wrap: 'El dato que nadie anotó estaba escondido entre el total y los demás. Y al final decide el residuo: un día a medias no es un día cubierto.' });
 
-  reto('fracciones-3', ['ari-fracciones-3', 'ari-fracciones-4'], 3, 'El jugo de la fiesta', 'Repetir, quitar y ver cuántas veces cabe',
-    'Para una fiesta se preparan tres jarras de jugo y una parte se derrama antes de servir.', [
-      ['Todo lo preparado', 'Cada jarra aporta la misma cantidad.', 'fr-veces',
-        'Se preparan **3** jarras de $\\tfrac{3}{4}$ de litro. Mueve la perilla hasta tener **todo** el jugo, en cuartos de litro.', { a: [3, 4], m: 3 },
-        '$3 \\cdot \\tfrac{3}{4} = \\tfrac{9}{4}$ de litro.',
-        ['Repite la cantidad de una jarra tantas veces como jarras haya.', 'Cuenta cuántos cuartos aporta cada jarra y multiplícalos por las jarras.'], '3 · 3/4 = 9/4'],
-      ['Servir lo que queda', 'Quita lo derramado antes de contar los vasos.', 'fr-cabe',
-        'Se derraman $\\tfrac{3}{4}$ de litro. Con lo que queda, ¿cuántos vasos de $\\tfrac{1}{4}$ de litro se llenan?', { a: [3, 2], b: [1, 4], max: 10, oculta: true },
-        'Quedan $\\tfrac{9}{4} - \\tfrac{3}{4} = \\tfrac{3}{2}$ de litro, y en él caben $\\tfrac{3}{2} \\div \\tfrac{1}{4} = 6$ vasos.',
-        ['Primero averigua cuántos cuartos de litro quedan.', 'Cada vaso gasta un cuarto de litro: cuenta cuántos cuartos hay.'], '9/4 − 3/4 = 3/2 y 3/2 ÷ 1/4 = 6']],
-    'Se sirven seis vasos de jugo.', 'Multiplicar repite, restar quita y dividir cuenta cuántas veces cabe.');
-
-  reto('fracciones-4', ['ari-fracciones-4', 'ari-fracciones-5'], 3, 'El primer sueldo', 'Parte del todo, parte de lo que queda y total',
-    'Camila reparte 80 mil pesos entre arriendo y mercado, y con lo que sobra ahorra para una bicicleta.', [
-      ['Arriendo y mercado', 'Cada parte sale del total; la segunda cerca va donde terminó la primera.', 'fr-reparto',
-        'De **80** mil, $\\tfrac{1}{4}$ es arriendo y $\\tfrac{3}{8}$ es mercado; el resto queda libre. Pon las dos cercas.', { total: 80, f1: [1, 4], f2: [3, 8], paso: 5, na: 'arriendo', nb: 'mercado', nc: 'libre', u: 'mil' },
-        'Arriendo 20 y mercado 30: las cercas van en 20 y en 50, y quedan 30 mil libres.',
-        ['Las dos fracciones se calculan sobre los 80 mil.', 'La primera cerca es la parte del arriendo; la segunda suma además la del mercado.'], '80 − 20 − 30 = 30'],
-      ['Lo que ahorra', 'Ahora el todo es lo que quedó libre.', 'fr-de-cantidad',
-        'De la plata libre, que son **30** mil, ahorra $\\tfrac{2}{5}$. Marca cuánto ahorra.', { total: 30, f: [2, 5], paso: 1, u: ' mil' },
-        '$30 \\div 5 = 6$ y $2 \\cdot 6 = 12$ mil.',
-        ['El nuevo todo es la plata que quedó libre, no el sueldo.', 'Parte esa plata en cinco partes iguales y toma dos.'], '2/5 de 30 = 12'],
-      ['El precio de la bicicleta', 'Del pedazo al total: halla un solo pedazo.', 'total-escondido',
-        'Esos 12 mil son $\\tfrac{2}{9}$ de la cuota inicial de la bicicleta. Reconstruye la cuota completa (en miles).', { frac: [2, 9], vale: 12 },
-        '$12 \\div 2 = 6$ y $9 \\cdot 6 = 54$ mil.',
-        ['Primero cuánto vale un solo noveno, repartiendo lo que ahorró.', 'Después cuenta cuántos novenos tiene la cuota completa.'], '9 · 6 = 54']],
-    'Ahorra 12 mil, que son dos novenos de una cuota de 54 mil.', 'Cambiar de todo en cada paso es lo que decide la cuenta.');
+  ariReto({ id: 'fracciones-4', level: 3, after: ['ari-fracciones-1', 'ari-fracciones-4', 'ari-fracciones-5'], usa: ['ari-operar-4'], title: 'El bosque de guayacanes', strategy: 'De la parte de una parte al total, y de vuelta',
+    problem: 'Una comunidad reforesta un terreno que queda a 1 800 m de altura. Ya sembró $\\tfrac{5}{6}$ del terreno, y $\\tfrac{3}{4}$ de lo sembrado son guayacanes: ocupan **30 hectáreas**. En lo demás de lo sembrado hay árboles de otras especies, y cada brigada puede cuidar $1\\,\\tfrac{1}{4}$ hectáreas de ellas. Se ofrecieron **7 brigadas**. ¿Cuánto mide el terreno completo? ¿Son suficientes las brigadas?',
+    steps: [
+      { t: 'Los guayacanes en el mapa', coach: 'Los tres cuartos no son del terreno. ¿De qué son? ¿Qué parte del mapa entero ocupan entonces los guayacanes?', game: 'parte-de-parte',
+        q: 'El mapa tiene **24** lotes iguales. Está sembrado $\\tfrac{5}{6}$ del terreno, y $\\tfrac{3}{4}$ de eso son guayacanes. Arrastra la esquina hasta marcar los lotes de **guayacán**.', p: { cols: 6, filas: 4, de: [5, 6], parte: [3, 4] },
+        explain: 'Lo sembrado son 5 de las 6 columnas: 20 lotes. Tres de las 4 filas dan $5 \\cdot 3 = 15$ lotes: $\\tfrac{3}{4} \\cdot \\tfrac{5}{6} = \\tfrac{15}{24} = \\tfrac{5}{8}$ del terreno.',
+        hints: ['Imagina primero solo la zona sembrada. ¿Qué pedazo de esa zona, y no del mapa, es de guayacán?', 'Usa las columnas para lo sembrado y las filas para los guayacanes: la zona es el cruce.'], note: '3/4 · 5/6 = 15/24' },
+      { t: 'El terreno completo', coach: 'Ya sabes qué fracción del terreno son los guayacanes y cuánto miden. ¿Cuánto mide entonces una sola de esas partes?', game: 'total-escondido',
+        q: 'Las **30** hectáreas de guayacán son $\\tfrac{5}{8}$ del terreno, porque $\\tfrac{15}{24} = \\tfrac{5}{8}$. Reconstruye el **terreno completo**.', p: { frac: [5, 8], vale: 30 },
+        explain: 'Cinco octavos son 30 ha, así que un octavo es $30 \\div 5 = 6$ ha. El terreno completo son $8 \\cdot 6 = 48$ ha.',
+        hints: ['Si 30 es solo una parte, ¿el terreno debe ser más grande o más pequeño que 30?', 'Las 30 hectáreas están repartidas en cinco partes iguales, y el terreno tiene ocho de esas.'], note: '8 · 6 = 48' },
+      { t: 'Las otras especies', coach: '¿Qué zonas del terreno no tienen otras especies? ¿Sobre qué cantidad se toma cada fracción?', game: 'fr-resto',
+        q: 'De **48** hectáreas, $\\tfrac{1}{6}$ está sin sembrar. De **lo sembrado**, $\\tfrac{3}{4}$ es guayacán. ¿Cuántas hectáreas tienen **otras especies**?', p: { total: 48, f1: [1, 6], f2: [3, 4], na: 'sin sembrar', nb: 'de guayacán', cosas: 'hectáreas' },
+        explain: 'Sin sembrar hay $48 \\div 6 = 8$ ha; sembradas, 40. El guayacán ocupa $\\tfrac{3}{4}$ de 40, que son las 30 ha del problema. Quedan 10 ha.',
+        hints: ['¿Las dos fracciones hablan de la misma cantidad, o la segunda se toma de algo más pequeño?', 'Quita primero lo que no está sembrado. De lo que quede, saca la parte de guayacán.'], note: '40 − 30 = 10' },
+      { t: '¿Bastan las brigadas?', coach: 'Ya sabes cuánto hay que cuidar. ¿Cuántas veces cabe ahí lo que cuida una brigada? ¿Qué le respondes a la comunidad?', game: 'fr-tiro-cabe',
+        q: 'Cada brigada cuida $1\\,\\tfrac{1}{4} = \\tfrac{5}{4}$ de hectárea. Sube por escalones hasta las **10** hectáreas y decide si bastan las que se ofrecieron. Puedes fallar **una** vez.', p: { tiros: [{ q: '¿Cuántas brigadas para $\\tfrac{5}{2}$ ha?', b: [5, 4], t: [5, 2], c: '\\tfrac{5}{2} \\div \\tfrac{5}{4} = 2' }, { q: '¿Cuántas brigadas para **5** ha?', b: [5, 4], t: [5, 1], c: '5 \\div \\tfrac{5}{4} = 4' }, { q: '¿Cuántas brigadas para **10** ha?', b: [5, 4], t: [10, 1], c: '10 \\div \\tfrac{5}{4} = 8' }] },
+        explain: 'Al doble de tierra, el doble de brigadas: 2, 4 y $10 \\div \\tfrac{5}{4} = 10 \\cdot \\tfrac{4}{5} = 8$. Se ofrecieron 7, que cuidan $\\tfrac{35}{4}$ ha: falta una brigada.',
+        hints: ['Cada brigada cuida un poco más de una hectárea. ¿Se necesitarán más o menos de diez?', 'Dos brigadas juntas cuidan dos hectáreas y media. Mira cuántas veces se duplica esa tierra hasta llegar al total.'], note: '10 ÷ 5/4 = 8' }],
+    answer: 'El terreno mide 48 hectáreas. Las brigadas no bastan: hay 10 hectáreas de otras especies y se necesitan 8. Falta una.', wrap: 'Cada fracción habla de su propio todo: del terreno, de lo sembrado o de lo que cuida una brigada. Reconocerlo es la mitad del problema.' });
 }

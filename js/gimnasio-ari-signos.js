@@ -1,88 +1,93 @@
-// Gimnasio de Aritmética · mundo «Números con Signo» (spec 2026-12-01-aritmetica-mundos): dos retos de Fuerza y dos de Élite.
-// Aquí van también el tercer y el cuarto reto de «La Recta Real», que tenía dos (js/gimnasio-mate.js).
+// Gimnasio de Aritmética · mundo «Números con Signo» (spec 2026-12-28-gimnasio-aritmetica): dos retos de Fuerza y dos de Élite.
+// El calentamiento va al final de js/courses/aritmetica-signos.js.
 {
-  const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-a-${id}`, after, level, title, strategy, problem, answer, wrap,
-    steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
+  ariReto({ id: 'sg-1', level: 2, after: ['ari-signos-1', 'ari-signos-2'], title: 'La cuerda de la cueva', strategy: 'Ubicar, medir y comparar',
+    problem: 'Un grupo explora una cueva y toma la boca como nivel 0. El mirador está 7 m por encima de la boca, la laguna está 3 m por debajo y el campamento, 5 m más abajo que la laguna. Desde el mirador sueltan una cuerda de 14 m, derecho hacia abajo, para bajar comida al campamento. ¿Alcanza a llegar? Si no, ¿cuántos metros faltan?',
+    steps: [
+      { t: 'Cada lugar en su nivel', coach: 'Empieza por un dibujo con el 0 en la boca. El campamento no se mide desde la boca sino desde la laguna: ubica primero la laguna y baja desde ahí.', game: 'sg-altura',
+        q: 'Pon el **mirador** (7 m por encima de la boca), la **laguna** (3 m por debajo) y el **campamento** (5 m más abajo que la laguna).',
+        p: { cero: 'boca', cosas: [{ n: 'mirador', el: 'El mirador', v: 7 }, { n: 'laguna', el: 'La laguna', v: -3 }, { n: 'campamento', el: 'El campamento', v: -8 }] },
+        explain: 'El mirador está en $7$ y la laguna en $-3$. Bajar 5 m más desde la laguna es $-3 - 5 = -8$: ahí está el campamento.',
+        hints: ['Los que están por debajo de la boca llevan signo menos. Para el campamento, parte de la laguna y no del 0.', 'Baja tres marcas para la laguna y, desde ese punto, otras cinco para el campamento.'], note: 'campamento: −3 − 5 = −8' },
+      { t: 'La altura que hay que bajar', coach: 'Ya tienes los dos extremos. Como uno está sobre la boca y el otro debajo, parte el camino en dos: hasta el 0 y desde el 0.', game: 'sg-pasos-entre',
+        q: '¿Cuántos metros hay en vertical entre el **mirador** y el **campamento**?', p: { a: 7, b: -8, na: 'mirador', nb: 'campamento', min: -9, max: 9 },
+        explain: 'Del mirador a la boca hay 7 m y de la boca al campamento, 8 m. En total $7 - (-8) = 15$ m.',
+        hints: ['Cuenta los metros del mirador a la boca y luego los de la boca al campamento.', 'Una distancia no lleva signo: junta los dos tramos, aunque uno esté bajo cero.'], note: '7 − (−8) = 15' },
+      { t: '¿Alcanza la cuerda?', coach: 'Ahora sigue la cuerda: réstale su largo a la altura del mirador para saber dónde queda la punta. Después compara esa punta con el campamento.', game: 'sg-opuesto-suma',
+        q: 'La cuerda de **14 m** sale del **7**. Arriba, halla dónde queda la punta, **P**. Abajo, réstale a P el nivel del campamento, **−8**, para saber cuánto **falta**.',
+        p: { filas: [{ izq: '7 − 14', base: '7', m: ['−14', '−7'] }, { izq: 'P − (−8)', base: 'P', m: ['8', '1'] }], fichas: ['−14', '−7', '8', '1', '14', '21', '−8', '−15'] },
+        explain: 'La punta queda en $7 - 14 = 7 + (-14) = -7$. Al campamento le faltan $-7 - (-8) = -7 + 8 = 1$ m: la cuerda no alcanza, porque se necesitaban 15 m.',
+        hints: ['Cambia cada resta por la suma del opuesto antes de calcular.', 'Al sumar un negativo se baja y al sumar un positivo se sube. Haz cada camino desde el número que ya está puesto.'], note: 'falta: −7 − (−8) = 1' }],
+    answer: 'No alcanza: la punta queda en −7 m y falta 1 m para llegar al campamento, que está en −8 m.', wrap: 'La distancia entre dos niveles es una resta. Aquí salió por dos caminos: se necesitaban 15 m y había 14, y a la punta le faltó 1 m.' });
 
-  reto('signos-1', ['ari-signos-1', 'ari-signos-2'], 2, 'La libreta del fiado', 'Primero el cambio total', 'Un cliente de la tienda amaneció debiendo 4 mil y anocheció debiendo solo 1 mil. Después quiere dejar plata a favor.', [
-    ['Dos anotaciones', 'Antes de mirar las cartas, averigua cuánto cambió el saldo en el día.', 'arma-viaje',
-      'El saldo pasó de **−4** mil a **−1** mil. ¿Cuáles **dos** anotaciones de la libreta lo explican?', { min: -10, max: 9, desde: -4, meta: -1, cartas: [
-        { t: '+ 7', d: 7 }, { t: '+ (-4)', d: -4 }, { t: '- (-5)', d: 5 }, { t: '- 6', d: -6 }, { t: '+ 1', d: 1 }, { t: '+ (-3)', d: -3 }] },
-      'El saldo subió 3: $-4 + 7 + (-4) = -1$.',
-      ['Halla cuánto hay que subir o bajar para ir de la mañana a la noche.', 'Busca una anotación que suba bastante y otra que baje, de modo que juntas den ese cambio.'], 'cambio = +7 + (−4) = 3'],
-    ['A favor', 'Cuenta desde la deuda hasta lo que quiere tener, pasando por el cero.', 'sg-salto-falta',
-      'El cliente está en **−1** mil y quiere terminar con **6** mil a favor. ¿Qué número hay que sumar a su saldo?', { de: -1, a: 6, na: 'está', nb: 'quiere', min: -9, max: 9 },
-      '$-1 + 7 = 6$: un paso para llegar al cero y seis más.',
-      ['Primero llega al cero y después sigue hasta lo que quiere tener.', 'Junta lo que falta para quedar en cero con lo que quiere a favor.'], 'se suma 6 − (−1) = 7']],
-    'El saldo subió 3 mil en el día y faltan 7 mil para la meta.', 'El cambio de un saldo es el final menos el inicial, con su signo.');
+  ariReto({ id: 'sg-2', level: 2, after: ['ari-signos-2', 'ari-signos-3'], title: 'El jurado revisa', strategy: 'Quitar algo negativo hace subir',
+    problem: 'En un concurso cada acierto vale 5 puntos, cada error vale −3 y cada pregunta en blanco vale −1. Un equipo tuvo 3 aciertos, 7 errores y 1 pregunta en blanco. Para pasar a la final necesita quedar en 5 puntos. El jurado descubre que algunas preguntas estaban mal escritas y puede anular errores: un error anulado deja de contar. ¿Cuántos errores tendría que anular?',
+    steps: [
+      { t: 'El puntaje de ahora', coach: 'Empieza por saber dónde está el equipo. Calcula por separado lo que aporta cada grupo de respuestas, con su signo, y júntalo al final.', game: 'sg-orden-pasos',
+        q: 'El equipo tuvo **3** aciertos de 5 puntos, **7** errores de −3 y **1** en blanco de −1. Pon lo que aporta cada grupo y el total.',
+        p: { va: ['3·5 + 7·(−3) + 1·(−1)', '15 + 7·(−3) + 1·(−1)', '15 − 21 + 1·(−1)', '15 − 21 − 1', '−7'], et: ['aciertos', 'errores', 'en blanco', 'total'], metas: ['15', '−21', '−1', '−7'], fichas: ['15', '−21', '−1', '−7', '21', '1', '37', '7'],
+          mira: ['Son grupos iguales: tres aciertos de cinco puntos.', 'Siete veces un número negativo: mira el tamaño y también el signo.', 'Una pregunta en blanco quita puntos, no los da.', 'Junta lo ganado con todo lo perdido: se perdió más de lo que se ganó.'], ok: 'Los productos van primero; la suma, al final.' },
+        explain: '$3 \\cdot 5 = 15$, $7 \\cdot (-3) = -21$ y $1 \\cdot (-1) = -1$. En total, $15 - 21 - 1 = -7$ puntos.',
+        hints: ['Multiplica cuántas respuestas hay de cada clase por lo que vale una, con su signo.', 'Un positivo por un negativo da negativo. Al final parte de los puntos ganados y baja lo que se perdió.'], note: 'total = 15 − 21 − 1 = −7' },
+      { t: 'Lo que falta subir', coach: 'Compara el puntaje de ahora con el que se necesita. Como hay que pasar por el cero, parte el camino en dos tramos.', game: 'sg-salto-falta',
+        q: 'El equipo va en **−7** y necesita **5**. ¿Qué número hay que **sumarle** a su puntaje?', p: { de: -7, a: 5, na: 'va en', nb: 'necesita', min: -9, max: 9 },
+        explain: 'De $-7$ al 0 hay 7 y del 0 al 5 hay 5: el puntaje debe subir $12$, porque $-7 + 12 = 5$.',
+        hints: ['Primero lleva al equipo hasta el cero y después hasta la meta.', 'La meta está a la derecha, así que el cambio es positivo. Junta los dos tramos que quedan a los lados del cero.'], note: '5 − (−7) = 12' },
+      { t: 'Los errores anulados', coach: 'Cada error puso puntos negativos. Anular uno es quitarlo, y eso se escribe como una vez negativa: busca cuántas veces negativas dan la subida.', game: 'sg-reparte',
+        q: 'Cada error vale **−3** y el puntaje debe cambiar **12**. Calcula **12 ÷ (−3)**: un cociente negativo dice cuántos errores se **quitan**.', p: { d: -3, n: 12, L: 30 },
+        explain: '$(-3) \\cdot (-4) = 12$: quitar 4 errores de $-3$ hace subir 12 puntos. De $-7$ se llega a $5$.',
+        hints: ['Mira cuánto sube el puntaje al quitar un solo error y repite hasta completar la subida.', 'Para que un salto negativo termine en el lado positivo, las veces deben ser negativas. Falta hallar cuántas.'], note: '12 ÷ (−3) = −4 → se anulan 4' }],
+    answer: 'El equipo va en −7 y necesita subir 12 puntos: el jurado tendría que anular 4 errores.', wrap: 'Quitar varias veces algo negativo hace subir: eso es lo que dice menos por menos da más.' });
 
-  reto('signos-2', ['ari-signos-1', 'ari-signos-2'], 2, 'Desde el muelle', 'Ubica antes de medir', 'Desde un muelle se ve una cometa 5 m sobre el agua, un buzo 4 m por debajo y un coral 3 m más abajo que el buzo.', [
-    ['Cada uno en su altura', 'El coral no trae su altura directa: sácala a partir del buzo.', 'sg-altura',
-      'Pon la **cometa** (5 m arriba), el **buzo** (4 m abajo) y el **coral** (3 m más abajo que el buzo).',
-      { cero: 'agua', cosas: [{ n: 'cometa', el: 'La cometa', v: 5 }, { n: 'buzo', el: 'El buzo', v: -4 }, { n: 'coral', el: 'El coral', v: -7 }] },
-      'La cometa en $5$, el buzo en $-4$ y el coral en $-4 - 3 = -7$.',
-      ['Ubica primero el buzo y desde él baja los metros que dice el coral.', 'Más abajo significa restar: parte de la altura del buzo, no del agua.'], 'coral: −4 − 3 = −7'],
-    ['De punta a punta', 'Parte el camino en lo que está sobre el agua y lo que está debajo.', 'sg-pasos-entre',
-      '¿Cuántos metros de altura separan la **cometa** del **coral**?', { a: 5, b: -7, na: 'cometa', nb: 'coral', min: -9, max: 9 },
-      'De la cometa al agua hay 5 y del agua al coral, 7: $5 - (-7) = 12$.',
-      ['Cuenta de la cometa al agua y luego del agua al coral.', 'Como están en lados distintos del cero, los dos tramos se juntan.'], 'distancia = 5 − (−7) = 12']],
-    'El coral está en −7 m y lo separan 12 m de la cometa.', 'Estar más abajo es restar; la distancia entre lados distintos junta los dos tramos.');
+  ariReto({ id: 'sg-3', level: 3, after: ['ari-signos-1', 'ari-signos-2'], usa: ['ari-operar-4'], title: 'Apagón en el laboratorio', strategy: 'Corregir el dato antes de decidir',
+    problem: 'Un laboratorio, que trabaja 12 horas al día, se queda sin luz. Sus neveras marcan: A −9 °C, B −2 °C, C 1 °C y D −6 °C, pero todos los termómetros marcan 3 °C más de lo real. Sin luz, cada nevera sube 1 °C cada 10 minutos y las muestras se dañan si pasan de −4 °C. La planta eléctrica arranca a los 60 minutos y, mientras tanto, alguien abre la nevera A, que sube 1 °C más. ¿Qué muestras se salvan?',
+    steps: [
+      { t: 'Lo que de verdad hay', coach: '¿Puedes creerle al termómetro? Si marca de más, ¿la nevera está más fría o más caliente de lo que dice?', game: 'recta-muda',
+        q: 'Los termómetros marcan **3 °C de más**: A −9, B −2, C 1 y D −6. Cuelga cada nevera en su temperatura **real**.', p: { min: -14, max: 4, rotulos: [-10, 0], fichas: [{ t: '\\text{A}', v: -12 }, { t: '\\text{B}', v: -5 }, { t: '\\text{C}', v: -2 }, { t: '\\text{D}', v: -9 }] },
+        explain: 'Lo real está 3 °C por debajo de lo que se lee: A en $-9 - 3 = -12$, B en $-2 - 3 = -5$, C en $1 - 3 = -2$ y D en $-6 - 3 = -9$.',
+        hints: ['Si el termómetro exagera hacia lo caliente, ¿hacia qué lado de la recta se corrige?', 'Todas las neveras se corren lo mismo y hacia el mismo lado. Cuidado con C: al corregirla cruza el cero.'], note: 'lo real: A −12, C −2, D −9, B −5' },
+      { t: 'El margen de cada una', coach: '¿Cuáles neveras todavía tienen las muestras sanas? ¿Cuánto camino le queda a cada una antes del límite?', game: 'op-por-capas',
+        q: 'La nevera C ya pasó del límite. ¿Cuántos grados puede subir cada una de las otras, desde su temperatura **real**, hasta llegar a **−4 °C**?',
+        p: { expr: 'grados hasta −4 °C', et: ['nevera A', 'nevera B', 'nevera D'], metas: ['8 °C', '1 °C', '5 °C'], fichas: ['8 °C', '1 °C', '5 °C', '16 °C', '9 °C', '2 °C'],
+          mira: ['A está de verdad en −12: cuenta los grados que hay de ahí a −4.', 'B está de verdad en −5: cuenta los grados que hay de ahí a −4.', 'D está de verdad en −9: cuenta los grados que hay de ahí a −4.'],
+          trampas: { '0:16 °C': 'Sumaste 12 y 4, pero los dos están del mismo lado del cero.', '0:5 °C': 'Ese margen sale de lo que marca el termómetro, no de lo real.', '1:9 °C': 'Sumaste 5 y 4, pero los dos están del mismo lado del cero.', '2:2 °C': 'Ese margen sale de lo que marca el termómetro, no de lo real.' }, ok: 'La más fría es la que más tiempo aguanta.' },
+        explain: '$-4 - (-12) = 8$, $-4 - (-5) = 1$ y $-4 - (-9) = 5$. Son distancias entre números del mismo lado del cero: no se juntan, se restan.',
+        hints: ['¿El camino de cada nevera al límite pasa por el cero, o se queda todo del mismo lado?', 'Dibuja la recta y cuenta marcas desde la temperatura real hasta el límite, sin ir hasta el cero.'], note: 'márgenes: A 8, B 1, D 5' },
+      { t: 'La nevera que abrieron', coach: 'La nevera A tiene el mayor margen, pero también le pasó algo más. ¿Qué cambios sufre en total mientras arranca la planta?', game: 'termometro-cambio',
+        q: 'En los 60 minutos la nevera **A** sube **6 °C** y, por abrirla, **1 °C** más. Sale de su temperatura real. ¿En cuánto está cuando arranca la planta?', p: { desde: -12, cambios: [6, 1], min: -14, max: 2 },
+        explain: 'En 60 minutos hay 6 grupos de 10: sube 6 °C, y 1 más por la puerta. $-12 + 6 + 1 = -5$ °C: no alcanza a pasar de $-4$.',
+        hints: ['¿Subir desde un número bajo cero lo acerca al cero o lo aleja?', 'Haz un cambio primero y el otro después, contando hacia la derecha desde la temperatura real.'], note: '−12 + 6 + 1 = −5' },
+      { t: 'El informe', coach: '¿Qué muestras estaban perdidas desde antes? ¿Y cuáles tienen un margen menor que lo que sube la temperatura en una hora?', game: 'op-mismo-valor',
+        q: 'Toca **todas** las frases del informe que son **ciertas**.',
+        p: { da: ['La planta arranca a los 60 minutos'], casos: [{ t: 'Las muestras de A se salvan', si: true }, { t: 'Las muestras de B se salvan', no: 'B solo podía subir 1 °C, y en 60 minutos sube más que eso.' }, { t: 'Las de C ya estaban dañadas antes del apagón', si: true },
+          { t: 'Las muestras de D se salvan', no: 'D podía subir 5 °C, y en 60 minutos sube 6: pasa del límite.' }, { t: 'Con la planta a los 40 minutos, D se salvaría', si: true }], falta: 'Falta otra frase cierta: compara el margen de cada nevera con lo que sube.', ok: 'Solo se salvan las muestras de A; las de D se pierden por 1 °C.' },
+        explain: 'A termina en $-5$ °C y se salva. B y D llegan a $1$ y $-3$ °C: se dañan. C estaba de verdad en $-2$ °C desde antes. En 40 minutos D habría subido solo 4 °C, hasta $-5$.',
+        hints: ['¿Cuánto sube cada nevera en ese tiempo, y a cuáles les alcanza el margen?', 'Revisa frase por frase con los márgenes del cuaderno. En la última cambia el tiempo: vuelve a contar los grupos de 10 minutos.'], note: 'se salva solo la nevera A' }],
+    answer: 'Solo se salvan las muestras de la nevera A, que termina en −5 °C. Las de C ya estaban dañadas y las de B y D pasan de −4 °C.', wrap: 'Un dato que marca de más se corrige antes de usarlo. Con las lecturas sin corregir, la nevera A también se habría dado por perdida.' });
 
-  reto('signos-3', ['ari-signos-2', 'ari-signos-3'], 3, 'El robot de la bodega', 'Antes y después', 'Un robot rueda hacia la izquierda 3 metros cada segundo, sin frenar, y en este momento cruza la puerta, que es el metro 0.', [
-    ['Rebobinar', 'Antes de llegar a la puerta venía del otro lado.', 'sg-pelicula',
-      '¿En qué metro estaba el robot **hace 5 segundos**?', { vel: -3, t: -5, min: -15, max: 15 },
-      'Velocidad $-3$ y tiempo $-5$: $(-3)(-5) = 15$, a la derecha de la puerta.',
-      ['Multiplica la velocidad con su signo por el tiempo, negativo porque ya pasó.', 'Dos signos menos dan una posición a la derecha de la puerta.'], 'posición = (−3)(−5) = 15'],
-    ['Cuánto falta', 'Ahora falta el tiempo: busca el factor que completa el producto.', 'sg-reparte',
-      'Si sigue igual, ¿cuántos segundos después de cruzar la puerta estará en el metro **−24**? Calcula **−24 ÷ (−3)**.', { d: -3, n: -24, L: 30 },
-      '$(-3) \\cdot 8 = -24$: llega 8 segundos después de cruzar la puerta.',
-      ['Pregunta qué número, multiplicado por la velocidad, da la posición.', 'Si la posición y la velocidad tienen el mismo signo, el tiempo es positivo: es futuro.'], 't = (−24) ÷ (−3) = 8']],
-    'Hace 5 segundos estaba en el metro 15 y llega al −24 a los 8 segundos.', 'Multiplicar dice dónde está; dividir, cuánto tiempo pasa. El signo del tiempo separa antes y después.');
-
-  reto('signos-4', ['ari-signos-2', 'ari-signos-3'], 3, 'El concurso', 'Cada parte por separado', 'En un concurso cada acierto suma 5 puntos, cada error resta 3 y cada pregunta en blanco resta 1.', [
-    ['El puntaje', 'Calcula lo que aporta cada tipo de respuesta y al final júntalo.', 'sg-orden-pasos',
-      'Una jugadora tiene **4** aciertos, **6** errores y **2** en blanco. Pon lo que aporta cada grupo y el total.', {
-        va: ['4·5 + 6·(−3) + 2·(−1)', '20 + 6·(−3) + 2·(−1)', '20 − 18 + 2·(−1)', '20 − 18 − 2', '0'], et: ['aciertos', 'errores', 'en blanco', 'total'],
-        metas: ['20', '−18', '−2', '0'], fichas: ['20', '−18', '−2', '0', '18', '2', '−20', '4'],
-        mira: ['Cada acierto suma cinco puntos y hay cuatro.', 'Cada error resta: es un número positivo de veces por uno negativo.', 'Cada pregunta en blanco quita un punto.', 'Junta lo que suma con todo lo que resta.'],
-        ok: 'Lo ganado y lo perdido se cancelan.' },
-      '$4 \\cdot 5 = 20$, $6 \\cdot (-3) = -18$ y $2 \\cdot (-1) = -2$: el total es $20 - 18 - 2 = 0$.',
-      ['Multiplica cada cantidad de respuestas por los puntos que vale, con su signo.', 'Los productos van primero; la suma de los tres grupos es lo último.'], 'total = 20 − 18 − 2 = 0'],
-    ['Solo errores', 'Cada error aporta lo mismo: pregunta cuántas veces se repitió.', 'sg-reparte',
-      'Un jugador solo tiene errores y quedó en **−27** puntos. ¿Cuántos fueron? Calcula **−27 ÷ (−3)**.', { d: -3, n: -27, L: 30 },
-      '$(-3) \\cdot 9 = -27$: fueron 9 errores.',
-      ['Pregunta qué número de veces, por lo que resta un error, da ese puntaje.', 'Divide el puntaje entre lo que vale cada error y revisa el signo.'], 'errores = (−27) ÷ (−3) = 9'],
-    ['Remontar', 'Primero halla los puntos que faltan; después piensa en aciertos.', 'sg-salto-falta',
-      'Otra jugadora va en **−3** puntos y quiere llegar a **7**. ¿Cuántos puntos tiene que sumar?', { de: -3, a: 7, na: 'va en', nb: 'quiere', min: -9, max: 9 },
-      '$7 - (-3) = 10$ puntos, que se consiguen con dos aciertos.',
-      ['Cuenta los puntos desde donde va hasta la meta, pasando por el cero.', 'Junta lo que le falta para quedar en cero con lo que quiere tener.'], 'puntos = 7 − (−3) = 10']],
-    'La primera queda en 0, el segundo falló 9 y la tercera necesita 10 puntos, o sea 2 aciertos.', 'Con signos, cada grupo se multiplica aparte y después se junta.');
-
-  // ----------------------------------------------------------------------------------------------- La Recta Real
-  reto('recta-3', ['alg-11b', 'alg-11c'], 2, 'Los cortes del carpintero', 'Una sola forma para comparar', 'Un carpintero marca cortes en una tabla de un metro: unos los anota en fracciones y otros en decimales.', [
-    ['Las marcas', 'Pasa todas las medidas a la misma forma antes de colgarlas.', 'cuelga-decimales',
-      'La recta va de **0** a **1** metro y cada marca vale **0.05**. Cuelga cada corte donde va.', { min: 0, max: 20, den: 20, rotulos: [0, 10, 20], pie: 'De una marca a la siguiente hay 0.05.', fichas: [
-        { t: '\\tfrac14', v: 5 }, { t: '0.7', v: 14 }, { t: '\\tfrac{9}{10}', v: 18 }, { t: '0.15', v: 3 }] },
-      '$\\tfrac14 = 0.25$ y $\\tfrac{9}{10} = 0.9$: en orden quedan 0.15, 0.25, 0.7 y 0.9.',
-      ['Convierte cada fracción en decimal dividiendo el de arriba entre el de abajo.', 'Cuenta cuántas marcas de cinco centésimas caben en cada medida.'], 'orden: 0.15, 0.25, 0.7 y 0.9'],
-    ['En medio', 'Entre dos fracciones siempre hay otra: usa pedazos más pequeños.', 'entre-fracciones',
-      'Falta un corte **entre** $\\tfrac35$ y $\\tfrac34$ de metro. Arma una fracción que quede en medio.', { lo: [3, 5], hi: [3, 4], max: 12 },
-      '$\\tfrac35 = 0.6$ y $\\tfrac34 = 0.75$; sirve $\\tfrac23 \\approx 0.67$.',
-      ['Escribe los dos límites como decimales para ver el espacio que dejan.', 'Prueba distintas cantidades de partes hasta que una fracción caiga dentro de ese espacio.'], 'sirve 2/3']],
-    'Los cortes quedan en 0.15, 0.25, 0.7 y 0.9 de metro, y en medio de los límites cabe, por ejemplo, 2/3.', 'Para comparar números, escríbelos de la misma forma.');
-
-  reto('recta-4', ['alg-12b', 'alg-12c', 'alg-12d'], 3, 'Distancias, signos y paréntesis', 'Una condición a la vez', 'Hay que ubicar un punto con dos distancias, repartir signos y ordenar una cuenta.', [
-    ['Dos distancias', 'Cada igualdad permite dos lugares: halla el que se repite.', 'dos-radares',
-      'Una lancha en la posición x cumple $|x + 3| = 6$ y $|x - 5| = 2$. Ponla en la recta.', { min: -9, max: 9, desde: 0, radares: [{ v: -3, d: 6 }, { v: 5, d: 2 }] },
-      'La primera permite $-9$ o $3$ y la segunda, $3$ o $7$: la común es $x = 3$.',
-      ['Lee cada igualdad como una distancia a un centro y busca sus dos lugares.', 'El punto buscado es el que aparece en las dos listas.'], 'posición: x = 3'],
-    ['El reparto de signos', 'Decide primero cuántos signos menos necesita el producto.', 'signos-condiciones',
-      'Cambia los signos de 1, 3, 4 y 6 para que el **producto** sea positivo y la **suma** negativa, con **al menos uno** positivo.', { factores: [1, 3, 4, 6] },
-      'Con $-4$ y $-6$ el producto es $72$ y la suma, $1 + 3 - 4 - 6 = -6$.',
-      ['El producto solo mira si la cantidad de signos menos es par o impar.', 'Para que la suma baje de cero, los negativos deben pesar más que los positivos.'], 'ejemplo: 1 + 3 − 4 − 6 = −6'],
-    ['La cuenta', 'Prueba qué operación tendría que ir primero para que el resultado crezca.', 'parentesis-justo',
-      'Pon el paréntesis para que la cuenta dé **17**.', { expr: '7 - 2 * 3 - 8', meta: 17 },
-      '$7 - 2 \\cdot (3 - 8) = 7 - 2 \\cdot (-5) = 17$.',
-      ['Para que salga algo mayor que el primer número, algún trozo tiene que volverse negativo.', 'Restar un producto negativo hace subir el resultado.'], 'valor: 7 − 2 · (−5) = 17']],
-    'La lancha está en 3, dos menos bien puestos cumplen y el paréntesis encierra la última resta.', 'Distancias, signos y orden: cada regla se aplica en su turno.');
+  ariReto({ id: 'sg-4', level: 3, after: ['ari-signos-2', 'ari-signos-3'], usa: ['ari-operar-2', 'ari-operar-3'], title: 'Rojas y negras', strategy: 'Una pista abre casos y la otra los cierra',
+    problem: 'En un juego, las cartas negras valen su número y las rojas, su opuesto. Recibes las cartas 2, 3, 4 y 6 sin ver su color, y dos pistas: suman −3 y, si las multiplicas todas, el resultado es positivo. En el mazo quedan 30 cartas y en la mesa hay dos a la vista: un 2 negro y un 5 rojo. Ganas si, después de devolver una carta tuya y tomar una de la mesa, tu suma queda en 5. ¿Qué haces?',
+    steps: [
+      { t: 'Puntos rojos y negros', coach: '¿Cuántos puntos hay entre todas tus cartas, sin mirar colores? ¿De qué color hay más, y cómo lo sabes?', game: 'sg-neutros',
+        q: 'Pon una ficha de **+1** por cada punto negro de tus cartas **2, 3, 4 y 6**, y una de **−1** por cada punto rojo. Juntas deben valer **−3**.', p: { r: -3, n: 15 },
+        explain: 'Las cartas tienen $2 + 3 + 4 + 6 = 15$ puntos. Con 6 negros y 9 rojos la suma es $6 + (-9) = -3$.',
+        hints: ['Si cada punto rojo cancela uno negro, ¿qué queda sin pareja al final?', 'Aparta primero los rojos que sobran. Los demás puntos se reparten por igual entre los dos colores.'], note: 'negros 6, rojos 9: 6 + (−9) = −3' },
+      { t: 'Las manos posibles', coach: '¿De cuántas maneras pueden tus cartas juntar esos puntos rojos? ¿Una sola pista alcanza para saber los colores?', game: 'op-familia-cuentas',
+        q: 'Toca **todas** las manos que cumplen la primera pista: con las cartas 2, 3, 4 y 6 suman **−3**.',
+        p: { da: ['¿Cuáles manos suman −3?'], casos: [{ t: '2 + 4 − 3 − 6', si: true }, { t: '3 + 6 − 2 − 4', no: 'En esa mano pesan más las negras: la suma es positiva.' }, { t: '6 − 2 − 3 − 4', si: true }, { t: '2 + 3 − 4 − 6', no: 'En esa mano hay 10 puntos rojos: baja más de lo que dice la pista.' }, { t: '3 + 4 − 2 − 6', no: 'En esa mano hay 8 puntos rojos: no baja lo suficiente.' }], falta: 'Falta otra mano: las rojas pueden ser dos cartas o tres.', ok: 'Dos manos distintas dan la misma suma.' },
+        explain: 'Los 9 puntos rojos salen de $3 + 6$ o de $2 + 3 + 4$. Las dos manos suman $-3$: falta la segunda pista.',
+        hints: ['¿Las rojas tienen que ser dos cartas, o podrían ser más?', 'Busca grupos de cartas que junten los puntos rojos del paso anterior. El resto queda negro.'], note: 'rojas: 3 y 6, o bien 2, 3 y 4' },
+      { t: 'La segunda pista', coach: '¿Hace falta el resultado exacto para saber el signo, o basta mirar cuántas rojas hay? ¿Cuál de las dos manos sobrevive?', game: 'op-que-sobra',
+        q: 'Multiplica las cartas de cada mano. Después pon cuántas **rojas** tiene la mano que cumple la segunda pista.',
+        p: { et: ['2 · 4 · (−3) · (−6)', '6 · (−2) · (−3) · (−4)', 'rojas en tu mano'], metas: ['144', '−144', '2'], fichas: ['144', '−144', '2', '3', '48', '−3'],
+          mira: ['Cuenta los signos menos de esta mano: ¿es una cantidad par o impar?', 'En esta mano hay más signos menos: vuelve a contarlos.', 'La pista pide un resultado positivo: mira qué mano lo da y cuenta sus rojas.'],
+          trampas: { '0:48': 'Faltó multiplicar por una de las cartas: son cuatro.', '0:−3': 'Esa es la suma de las cartas; aquí se multiplican.', '1:−3': 'Esa es la suma de las cartas; aquí se multiplican.', '2:3': 'Con esa cantidad de signos menos el resultado es negativo.' }, ok: 'Tus rojas son el 3 y el 6; tus negras, el 2 y el 4.' },
+        explain: 'Con dos rojas, $2 \\cdot 4 \\cdot (-3) \\cdot (-6) = 8 \\cdot 18 = 144$. Con tres rojas sale $-144$. Tu mano tiene rojas el 3 y el 6.',
+        hints: ['Los signos menos se cancelan por parejas: ¿en cuál de las manos queda uno sin pareja?', 'Las dos manos dan el mismo tamaño, porque tienen los mismos números. Solo cambia el signo.'], note: 'el producto es positivo → rojas: 2' },
+      { t: 'La jugada', coach: '¿Qué le pasa a tu suma cuando devuelves una carta roja? ¿Cuánto debe cambiar en total para que ganes?', game: 'arma-viaje',
+        q: 'Tu suma es **−3** y ganas con **5**. Devolver una carta es **restarla** y tomar una es **sumarla**. Elige una carta tuya para devolver y una de la mesa para tomar.',
+        p: { min: -10, max: 9, desde: -3, meta: 5, cartas: [{ t: '- 2', d: -2 }, { t: '+ (-5)', d: -5 }, { t: '- (-3)', d: 3 }, { t: '- 4', d: -4 }, { t: '+ 2', d: 2 }, { t: '- (-6)', d: 6 }] },
+        explain: 'La suma debe subir 8. Devolver el 6 rojo la sube 6, porque $-(-6) = 6$, y tomar el 2 negro la sube 2: $-3 - (-6) + 2 = 5$.',
+        hints: ['¿Conviene más devolver una carta que te suma o una que te resta?', 'Escribe cuánto cambia tu suma con cada jugada. Busca una devuelta y una tomada que juntas completen lo que falta.'], note: 'devolver el 6 rojo y tomar el 2 negro: −3 + 6 + 2 = 5' }],
+    answer: 'Tus rojas son el 3 y el 6. Devuelves el 6 rojo y tomas el 2 negro: la suma pasa de −3 a 5 y ganas.', wrap: 'Una pista puede dejar varios casos; otra pista distinta decide. Y quitar un negativo es sumar su opuesto.' });
 }

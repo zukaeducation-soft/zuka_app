@@ -78,7 +78,7 @@ test('un audio que no carga o tarda no atropella la lectura ni se queda esperand
 
 test('nada secreto en el script y los audios nuevos no van a GitHub', () => {
   const s = lee('tools/subir-voz.js');
-  assert.match(s, /bunny_storage_key\.txt/);
+  assert.match(s, /bunny_voz_key\.txt/);
   assert.ok(!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}/i.test(s + lee('js/explora-voces.js') + src), 'ninguna llave');
   const gi = lee('.gitignore');
   assert.ok(!/^!media\/voz\/\*\*\/\*\.m4a$/m.test(gi));

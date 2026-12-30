@@ -125,8 +125,8 @@
     },
     lee: (v, p) => `$\\text{${R(v.k)} ${p.u}}$`,
     aviso(v, p) {
-      const a = tras(p, v.k), dir = (a > p.b) === (p.modo === 'entra') ? 'menos' : 'más';
-      return `Con ${v.k} ${p.u} el promedio quedaría en ${dec(a, 1)}, no en ${p.b}: ${p.quien} tiene ${dir}.`;
+      const a = tras(p, v.k), dir = `${p.u === 'kg' ? 'pesa' : 'tiene'} ${(a > p.b) === (p.modo === 'entra') ? 'menos' : 'más'}`;
+      return `Con ${v.k} ${p.u} el promedio quedaría en ${dec(a, 1)}, no en ${p.b}: ${p.quien} ${dir}.`;
     },
     bien: (v, p) => (p.modo === 'entra' ? `Antes sumaban ${p.n * p.a}; ahora ${(p.n + 1) * p.b}. La diferencia, ${v.k}, la trajo quien subió.` : `Antes sumaban ${p.n * p.a}; ahora ${(p.n - 1) * p.b}. La diferencia, ${v.k}, se fue con quien bajó.`),
   });
@@ -220,7 +220,7 @@
       p.partes.forEach((n, i) => { for (const j of rango(n)) { pie += K.sec(72, 96, 40, g, g - 360 / T, DUE[i]); g -= 360 / T; void j; } });
       s += K.f(f, pie);
       p.nombres.forEach((nm, i) => {
-        s += persona(K, X(i), 96, 'fc') + K.t(X(i), 52, `${p.partes[i]} partes`, `s ${TXT[i]}`) + K.t(X(i), 114, nm, 's tm');
+        s += persona(K, X(i), 96, 'fc') + K.t(X(i), 52, `${p.partes[i]} ${p.partes[i] === 1 ? 'parte' : 'partes'}`, `s ${TXT[i]}`) + K.t(X(i), 114, nm, 's tm');
         s += K.f(f * 2 - 1, K.t(X(i), 134, `${p.partes[i] * k} mil`, `s ${TXT[i]}`));
       });
       return s + K.f(f * 2 - 1, K.t(170, 170, `${T} partes de ${k} mil = ${T * k} mil`, T * k === p.total ? 's to' : 's tf'));
@@ -242,7 +242,7 @@
     manijas: p => [{ k: 'a', min: 0, max: p.sobra, paso: 1, rot: v => `${R(v.a)}`, en: v => [XV(p, v.a), 98], de: x => (x - 22) * p.sobra / 296 },
       { k: 'b', min: 0, max: p.sobra, paso: 1, rot: v => `${R(v.b)}`, en: v => [XV(p, v.b), 156], de: x => (x - 22) * p.sobra / 296 }],
     ok: (v, p) => { const t = vuelto(p); return v.a === t[0] && v.b === t[0] + t[1]; }, sol: p => { const t = vuelto(p); return { a: t[0], b: t[0] + t[1] }; },
-    texto: p => { const t = vuelto(p); return `cada mil puesto devuelve $${dec(p.sobra / suma(p.aportes))}$: ${p.nombres.map((n, i) => `${n} ${t[i]} mil`).join(', ')}`; },
+    texto: p => { const t = vuelto(p), S = suma(p.aportes), q = p.sobra / S, m = (a, b) => (b ? m(b, a % b) : a), g = m(p.sobra, S); return `cada mil puesto devuelve $${Math.abs(q * 100 - R(q * 100)) < 1e-9 ? dec(q) : `\\tfrac{${p.sobra / g}}{${S / g}}`}$ de mil: ${p.nombres.map((n, i) => `${n} ${t[i]} mil`).join(', ')}`; },
     dib(v, K, p, f) {
       const a = R(v.a), b = R(v.b), r = [a, b - a, p.sobra - b], t = vuelto(p), X = i => 70 + i * 100;
       let s = '';
@@ -651,7 +651,7 @@
     bien: () => 'Esas respuestas, puestas en el problema, lo cumplen.', texto: p => p.casos.filter(c => c.bien).map(c => c.r).join('; '), pie: 'Toca todas las que cumplen.',
   }, (p, i) => p.casos[i].c);
 
-  // En movimiento: la respuesta de un problema de varios pasos.  params { tiros: [{ q, tipo: 'vueltas' | 'mas' | 'atras', … }] }  (miles)
+  // En movimiento: la respuesta de un problema de varios pasos.  params { tiros: [{ q, tipo: 'vueltas' | 'mas' | 'atras', et?, … }] }  (miles; et: rótulo del total en 'vueltas', «pagó» si falta)
   const metaP = t => (t.tipo === 'vueltas' ? t.pago - suma(t.items.map(([c, u]) => c * u)) : t.tipo === 'mas' ? (t.total - t.mas) / 2 : (t.fin + t.resta) * 2);
   const historia = (t, v) => (t.tipo === 'vueltas' ? `${suma(t.items.map(([c, u]) => c * u))} + ${v} = ${suma(t.items.map(([c, u]) => c * u)) + v}` : t.tipo === 'mas' ? `${v} + ${v + t.mas} = ${2 * v + t.mas}` : `${v} ÷ 2 − ${t.resta} = ${dec(v / 2 - t.resta, 1)}`);
   tiros('pb-tiro-pasos', {
@@ -659,7 +659,7 @@
     dib(t, v, K, p, f) {
       const U = 7.2, X = q => 22 + q * U;
       let s = '';
-      if (t.tipo === 'vueltas') { let x = 0; t.items.forEach(([c, u], i) => { s += K.r(X(x), 26, c * u * U, 26, DUE[i], 3) + K.t(X(x + c * u / 2), 44, `${c}·${u}`, 's'); x += c * u; }); s += K.r(X(x), 26, (t.pago - x) * U, 26, 'fn d', 3) + K.t(X(x + (t.pago - x) / 2), 44, '?', 's') + K.t(X(t.pago), 18, `pagó ${t.pago}`, 's tm', 'end'); }
+      if (t.tipo === 'vueltas') { let x = 0; t.items.forEach(([c, u], i) => { s += K.r(X(x), 26, c * u * U, 26, DUE[i], 3) + K.t(X(x + c * u / 2), 44, `${c}·${u}`, 's'); x += c * u; }); s += K.r(X(x), 26, (t.pago - x) * U, 26, 'fn d', 3) + K.t(X(x + (t.pago - x) / 2), 44, '?', 's') + K.t(X(t.pago), 18, `${t.et || 'pagó'} ${t.pago}`, 's tm', 'end'); }
       if (t.tipo === 'mas') s += K.r(X(0), 20, 60, 18, 'fa', 3) + K.t(X(0) + 30, 34, '?', 's') + K.r(X(0), 42, 60, 18, 'fa', 3) + K.r(X(0) + 60, 42, t.mas * U, 18, 'fg', 3) + K.t(X(0) + 60 + t.mas * U / 2, 56, `+${t.mas}`, 's') + K.t(318, 36, `juntos ${t.total}`, 's tm', 'end');
       if (t.tipo === 'atras') s += K.t(30, 44, '?', 'b') + K.ar(44, 38, 92, 38, 'lm') + K.t(68, 30, '÷ 2', 's tm') + K.ar(104, 38, 168, 38, 'lm') + K.t(136, 30, `− ${t.resta}`, 's tm') + K.t(200, 44, `quedan ${t.fin}`, 's', 'start');
       const k = (v || 0) * f;

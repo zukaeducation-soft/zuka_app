@@ -283,3 +283,35 @@
       'De 100 queda 50; para volver hay que ganar 50, que es el 100 % de 50.', 'Compara lo que falta con lo que quedó.')],
   ]);
 })();
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios amables por lección.
+ARI.calienta('alg-12', [
+  ARI.x('rz-receta-jugo', 'Un refresco lleva **1 vaso de jugo por cada 3 de agua**. En la jarra hay **4 vasos de jugo**. Echa el agua.', { a: 1, b: 3, ja: 4, max: 20 },
+    'Hay 4 veces la receta: $4 \\cdot 3 = 12$ vasos de agua. Así $1 : 3$ y $4 : 12$ saben igual.', 'Cada vaso de jugo pide su propio grupo de vasos de agua.'),
+  ARI.x('rz-precio-unidad', 'Una bolsa de **5 panes** cuesta **4 000 pesos**. Mueve la perilla hasta el precio de **un** pan.', { n: 5, P: 4000, paso: 100, max: 2000, cosa: 'pan' },
+    '$4\\,000 \\div 5 = 800$ pesos cada pan, porque $5 \\cdot 800 = 4\\,000$.', 'Reparte el precio de la bolsa en partes iguales, una para cada pan.')]);
+ARI.calienta('alg-12e', [
+  ARI.x('rz-balanza-prop', 'Completa la proporción $\\tfrac{1}{4} = \\tfrac{5}{x}$ y mira si la balanza queda quieta.', { a: 1, b: 4, c: 5, max: 30 },
+    'Arriba se multiplicó por 5, y abajo también: $4 \\cdot 5 = 20$. Los productos en cruz dan lo mismo: $1 \\cdot 20 = 4 \\cdot 5$.', 'Mira por cuánto se multiplicó el número de arriba y haz lo mismo abajo.'),
+  ARI.x('rz-llaves-tanque', 'Con **2 llaves** un tanque se llena en **10 minutos**. ¿Cuántas llaves hay que abrir para llenarlo en **5 minutos**?', { n0: 2, t0: 10, t: 5, max: 8 },
+    'La mitad del tiempo pide el doble de llaves: $2 \\cdot 10 = 20$ y $20 \\div 5 = 4$ llaves.', 'Hay que tardar la mitad. Piensa qué debe pasar entonces con las llaves.')]);
+ARI.calienta('alg-12f', [
+  ARI.x('rz-unidad-camino', '**3 helados** cuestan **6 mil pesos**. ¿Cuánto cuestan **5 helados**?', { n0: 3, P0: 6, n: 5, max: 20, cosa: 'helado' },
+    'Un helado cuesta $6 \\div 3 = 2$ mil, y cinco cuestan $5 \\cdot 2 = 10$ mil.', 'Halla primero lo que cuesta un solo helado.'),
+  ARI.x('rz-pintores', '**2 pintores** pintan una casa en **6 días**. Trabajando igual, ¿en cuántos días la pintan **3 pintores**?', { n0: 2, d0: 6, n: 3, max: 12 },
+    'La casa pide $2 \\cdot 6 = 12$ jornadas. Entre 3 pintores son $12 \\div 3 = 4$ días.', 'Con más pintores se tarda menos. Cuenta todo el trabajo y repártelo.')]);
+ARI.calienta('alg-13', [
+  ARI.x('rz-pinta-cien', 'De **10 dulces**, **3** son de menta. Pinta en la cuadrícula de 100 el **porcentaje** de dulces de menta.', { parte: 3, total: 10, cosa: 'dulce' },
+    'Cada dulce vale $100 \\div 10 = 10$ casillas: $3 \\cdot 10 = 30$, el $30\\,\\%$.', 'Reparte las 100 casillas entre los 10 dulces y pinta las de los de menta.'),
+  ARI.x('rz-bus-sillas', 'Una buseta tiene **20 sillas** y van **10 ocupadas**. Arrastra el porcentaje de sillas **ocupadas**.', { total: 20, ocup: 10 },
+    '10 es la mitad de 20, y la mitad de 100 es 50: va ocupado el $50\\,\\%$.', 'Mira qué parte de las sillas está ocupada y toma esa misma parte de 100.')]);
+ARI.calienta('alg-13c', [
+  ARI.x('rz-etiqueta-desc', 'Un libro de **20 mil** tiene **10 %** de descuento. Arrastra el precio que se paga.', { P: 20, d: 10, max: 30, cosa: 'libro' },
+    'El $10\\,\\%$ de 20 mil son 2 mil. Se pagan $20 - 2 = 18$ mil.', 'El 10 % es la décima parte del precio: hállala y quítala.'),
+  ARI.x('rz-cuanto-subio', 'Una entrada pasó de **10 mil** a **15 mil**. ¿Qué porcentaje subió?', { a: 10, b: 15, max: 100 },
+    'Subió 5 mil, que es la mitad de los 10 mil de antes: el $50\\,\\%$.', 'Compara lo que subió con lo que costaba antes: ¿qué parte es?')]);
+ARI.calienta('alg-13d', [
+  ARI.x('rz-repite', 'Hoy tienes **1 000 puntos** en un juego y cada día aumentan un **10 %**. ¿Cuántos tendrás dentro de **2 días**?', { P0: 1000, pc: 10, n: 2, min: 1000, max: 1400, paso: 10, que: 'puntos' },
+    'El primer día: $1\\,000 + 100 = 1\\,100$. El segundo se suma el $10\\,\\%$ de 1 100, que es 110: quedan $1\\,210$.', 'El segundo aumento se saca de los puntos que hay después del primer día.'),
+  ARI.x('rz-dos-descuentos', 'Una tienda rebaja **la mitad**, el 50 %, y en caja quita **la mitad de lo que queda**. ¿A qué descuento **único** equivale?', { a: 50, b: 50, max: 100 },
+    'De 100 quedan 50, y de 50 quedan 25. Se quitaron 75 de 100: un descuento del $75\\,\\%$.', 'Sigue un precio de 100: córtalo por la mitad dos veces y mira cuánto se quitó en total.')]);

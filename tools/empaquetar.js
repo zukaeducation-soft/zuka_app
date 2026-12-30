@@ -109,7 +109,7 @@ const MASCARA = `(() => {
     parciales: hay('GVA_PRUEBAS', l => anda(l, 'GVA_PRUEBAS')),
     cortes: hay('GVA_CORTES', l => anda(l, 'GVA_CORTES')),
     simulacros: hay('PI_SIMULACROS', l => l.map(s => ({ ...s, textos: {}, pruebas: cadaUna(s.pruebas, AD) }))),
-    retos: hay('GYM_RETOS', l => l.map(r => ({ id: r.id, after: r.after, level: r.level, title: r.title, strategy: r.strategy,
+    retos: hay('GYM_RETOS', l => l.map(r => ({ id: r.id, after: r.after, ...(r.todas && { todas: true }), level: r.level, title: r.title, strategy: r.strategy,
       steps: r.steps.map((s, i) => (s.ex ? { ex: anda(s.ex, r.id + '.' + i) } : {})) }))),
     fn,
   });

@@ -317,3 +317,47 @@
       'El centro es $\\tfrac{-9 + (-1)}{2} = -5$ y cada borde está a 4: $|x + 5| \\le 4$.', 'Promedia los bordes y cuenta hasta uno de ellos.')],
   ]);
 })();
+
+// Calentamiento del gimnasio (spec 2026-12-28-gimnasio-aritmetica): dos ejercicios amables por lección.
+ARI.calienta('alg-11', [
+  ARI.x('rr-hasta-donde', 'Mateo tiene **4 galletas** y va a regalar algunas. ¿Cuál es el **menor** número que puede regalar para que lo que le queda ya **no** sea un número natural?', { tiene: 4, quien: 'Mateo', cosa: 'galletas', max: 8 },
+    'Al regalar 4 le quedan $4 - 4 = 0$, y el 0 no está en $\\mathbb{N}$. Con 1, 2 o 3 todavía le queda un natural.', 'Los naturales empiezan en 1: mira cuándo ya no le queda ni una galleta.'),
+  ARI.x('rr-entre-enteros', '¿Cuántos **enteros** hay **entre** −2 y 3, sin contar el −2 ni el 3?', { a: -2, b: 3, max: 8 },
+    'Son $-1, 0, 1$ y $2$: cuatro enteros. El 0 también se cuenta y los extremos no.', 'Empieza en el que sigue después de −2 y camina de uno en uno. No te saltes el 0.'),
+]);
+ARI.calienta('alg-11b', [
+  ARI.x('rr-reparte-panelas', '**2 amigos** se reparten **3 arepas** por partes iguales. Lleva el punto hasta lo que le toca a cada uno.', { n: 3, d: 2, cosa: 'arepas', quien: 'amigos' },
+    'Cada arepa se parte en 2 y cada quien junta 3 mitades: $3 \\div 2 = \\tfrac{3}{2}$, una arepa y media.', 'Primero una entera para cada uno. La que sobra también se parte.'),
+  ARI.x('rr-lupa-mitad', 'Con la lupa, pon el punto justo en la **mitad** de $\\tfrac{1}{3}$ y $\\tfrac{2}{3}$.', { a: 1, b: 2, q: 3, c: 4 },
+    'La lupa parte el tramo en 4: el punto va a 2 rayitas de cada borde, en $\\tfrac{6}{12} = \\tfrac{1}{2}$.', 'Cuenta las rayitas del tramo y deja la misma cantidad a cada lado.'),
+]);
+ARI.calienta('alg-11c', [
+  ARI.x('rr-acota-raiz', 'Encierra $\\sqrt{5}$ entre **dos décimas seguidas**.', { n: 5, lo: 2 },
+    '$2.2^2 = 4.84$ se queda corto y $2.3^2 = 5.29$ se pasa: $\\sqrt{5}$ está entre 2.2 y 2.3.', 'Multiplica cada décima por sí misma hasta que el resultado pase de 5.'),
+  ARI.x('rr-tiro-raiz', 'El dardo cae en la recta. Estira hasta el **entero de abajo** de cada raíz. Puedes fallar **una** vez.', { tiros: [
+    { q: '¿Entre qué enteros cae $\\sqrt{10}$? Estira hasta el de **abajo**.', n: 10, c: '$3^2 = 9 < 10 < 16 = 4^2$' },
+    { q: 'Ahora $\\sqrt{30}$', n: 30, c: '$5^2 = 25 < 30 < 36 = 6^2$' },
+    { q: 'Ahora $\\sqrt{8}$', n: 8, c: '$2^2 = 4 < 8 < 9 = 3^2$' }] },
+    'Los cuadrados vecinos lo dicen: $9 < 10 < 16$, $25 < 30 < 36$ y $4 < 8 < 9$. Los enteros de abajo son 3, 5 y 2.', 'Recuerda los cuadrados 1, 4, 9, 16, 25, 36 y busca el último que no se pasa.'),
+]);
+ARI.calienta('alg-12b', [
+  ARI.x('rr-rectangulo-parte', 'Corta el rectángulo de 4 por 23 en dos pedazos para calcular $4 \\cdot 23$ de cabeza.', { a: 4, b: 23 },
+    'Con el corte en la decena: $4 \\cdot 20 + 4 \\cdot 3 = 80 + 12 = 92$. El 4 multiplica a los dos pedazos.', 'Busca un corte que deje un largo terminado en cero y otro bien pequeño.'),
+  ARI.x('rr-pareja-redonda', 'Para calcular $5 \\cdot 9 \\cdot 20$ de cabeza, toca los **dos** números que conviene multiplicar **primero**.', { nums: [5, 9, 20], op: '×', cuantos: 2 },
+    '$5 \\cdot 20 = 100$ y luego $100 \\cdot 9 = 900$. El orden de los factores no cambia el producto.', 'Prueba las parejas y mira cuál da un número terminado en dos ceros.'),
+]);
+ARI.calienta('alg-12c', [
+  ARI.x('rr-viajes', 'Hay **10 sacos** de arena para llevar en **5 viajes** iguales. ¿Cuántos sacos van en cada viaje?', { total: 10, viajes: 5, cosa: 'sacos' },
+    '$10 \\div 5 = 2$, porque $2 \\cdot 5 = 10$: dividir es la pregunta al revés de multiplicar.', 'Piensa qué carga, repetida en los 5 viajes, completa los 10 sacos.'),
+  ARI.x('rr-balanza-cancela', 'Las cajas C y D están en una balanza derecha, cada una con **3 pesas** iguales. Quita **lo mismo** de los dos platos hasta que solo queden las cajas.', { pesas: 3, izq: 'C', der: 'D', max: 6 },
+    'De $C + 3 = D + 3$ se quitan 3 a cada lado y queda $C = D$: la balanza sigue derecha.', 'Lo que quites de un plato también se quita del otro. Mira cuántas pesas acompañan a cada caja.'),
+]);
+ARI.calienta('alg-12d', [
+  ARI.x('rr-calibrador', 'Una tapa debe medir **10 cm** con un error de **0.2 cm** como máximo. Marca la medida **menor** y la **mayor** que se aceptan.', { c: 10, t: 0.2, lo: 8, hi: 12, cosa: 'tapa' },
+    '$|x - 10| \\le 0.2$: se acepta desde $10 - 0.2 = 9.8$ hasta $10 + 0.2 = 10.2$ cm.', 'El 10 queda en el centro: quita el error para un borde y súmalo para el otro.'),
+  ARI.x('rr-tiro-bascula', 'La bola rueda hasta el entero. Estira hasta el **mayor entero** que cumple cada condición. Puedes fallar **una** vez.', { tiros: [
+    { q: 'Mayor entero con $x + 1 < 5$', m: 3, lo: -10, c: '$x < 4$: el mayor entero es 3' },
+    { q: 'Mayor entero con $|x| \\le 6$', m: 6, lo: -6, c: '$-6 \\le x \\le 6$' },
+    { q: 'Mayor entero con $x + 5 \\le 3$', m: -2, lo: -10, c: '$x \\le -2$: el borde sí cuenta' }] },
+    'En $x + 1 < 5$ queda $x < 4$ y el 4 no se cuenta: es 3. En $|x| \\le 6$ y en $x \\le -2$ el borde sí se cuenta.', 'Despeja y mira si el borde se incluye: con < no entra y con ≤ sí.'),
+]);

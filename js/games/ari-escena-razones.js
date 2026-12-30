@@ -5,6 +5,7 @@
 {
   const R = Math.round;
   const r2 = x => Math.round(x * 100) / 100;
+  const milT = n => mil(n).replace(/ /g, '\\,');   // miles dentro de una fórmula
   const mil = n => { const [a, b] = String(r2(n)).split('.'); return a.replace(/\B(?=(\d{3})+$)/g, ' ') + (b ? `.${b}` : ''); };
   const rango = n => Array.from({ length: Math.max(0, n) }, (_, i) => i);
   const cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -86,7 +87,7 @@
   figura('rz-precio-unidad', {
     ini: () => ({ k: 0 }), manijas: p => [sl('k', 0, p.max, p.paso, `pesos por ${p.cosa}`)],
     ok: (v, p) => v.k * p.n === p.P, sol: p => ({ k: p.P / p.n }),
-    texto: p => `$${mil(p.P)} \\div ${p.n} = ${mil(p.P / p.n)}$ pesos cada ${p.cosa}`, alto: () => 196, ms: 1500, pie: 'Mueve el precio de una unidad.',
+    texto: p => `$${milT(p.P)} \\div ${p.n} = ${milT(p.P / p.n)}$ pesos cada ${p.cosa}`, alto: () => 196, ms: 1500, pie: 'Mueve el precio de una unidad.',
     dib(v, K, p, f) {
       const k = R(v.k), w = Math.min(40, 280 / p.n);
       let h = K.r(16, 24, 308, 70, 'fn d', 12) + etiqueta(K, 200, 4, 124, 30, `${mil(p.P)} pesos`, 'fg', 's');
@@ -94,7 +95,7 @@
       h += K.t(24, 18, `paquete de ${p.n}`, 's tm', 'start');
       return h + K.f(f * 2 - 1, K.t(170, 130, `${p.n} · ${mil(k)} = ${mil(p.n * k)} pesos`, k * p.n === p.P ? 's to' : 's tf'));
     },
-    lee: v => `$${mil(R(v.k))}\\text{ pesos}$`,
+    lee: v => `$${milT(R(v.k))}\\text{ pesos}$`,
     aviso: (v, p) => (v.k * p.n > p.P ? `A ese precio el paquete costaría ${mil(v.k * p.n)}: más de lo que cobran.` : `A ese precio el paquete costaría ${mil(v.k * p.n)}: menos de lo que cobran.`),
     bien: (v, p) => `${p.n} veces ${mil(v.k)} da los ${mil(p.P)} pesos del paquete.`,
   });
@@ -138,7 +139,7 @@
   figura('rz-plano-casa', {
     ini: () => ({ m: 0 }), manijas: p => [sl('m', 0, p.max, 0.5, 'metros reales')],
     ok: (v, p) => Math.abs(v.m * 100 - p.cm * p.esc) < 1e-6, sol: p => ({ m: p.cm * p.esc / 100 }),
-    texto: p => `$${p.cm} \\cdot ${p.esc} = ${p.cm * p.esc}$ cm $= ${mil(p.cm * p.esc / 100)}$ m`, alto: () => 214, ms: 1500, pie: 'Estira la cinta hasta el largo real.',
+    texto: p => `$${p.cm} \\cdot ${p.esc} = ${p.cm * p.esc}$ cm $= ${milT(p.cm * p.esc / 100)}$ m`, alto: () => 214, ms: 1500, pie: 'Estira la cinta hasta el largo real.',
     dib(v, K, p, f) {
       const u = 14, W = p.cm * u;
       let h = K.r(20, 14, W + 40, 92, 'fc', 3) + K.r(40, 34, W, 52, 'fn', 2) + K.l(40, 34, 40 + W, 34, 'la gr') + K.t(40 + W / 2, 28 - 2, `${p.cm} cm`, 's ta');
@@ -147,7 +148,7 @@
       h += K.r(20, 120, 300, 16, 'fc', 3) + K.r(20, 120, L, 16, 'fg', 3) + K.t(20, 154, '0 m', 's tm', 'start') + K.t(320, 154, `${p.max} m`, 's tm', 'end');
       return h + K.f(f, K.t(250, 74, `1 cm = ${p.esc} cm`, 's tm') + K.t(250, 94, `${p.cm} cm = ${mil(p.cm * p.esc / 100)} m`, Math.abs(v.m * 100 - p.cm * p.esc) < 1e-6 ? 's to' : 's tf'));
     },
-    lee: v => `$${mil(v.m)}\\text{ m}$`,
+    lee: v => `$${milT(v.m)}\\text{ m}$`,
     aviso: (v, p) => (Math.abs(v.m - p.cm / 100) < 1e-6 ? 'Esa es la medida del plano: en la realidad todo es mucho más grande.' : v.m * 100 < p.cm * p.esc ? `La cinta quedó corta: cada centímetro del plano son ${p.esc} cm de verdad.` : `La cinta quedó larga: cada centímetro del plano son ${p.esc} cm de verdad.`),
     bien: (v, p) => `${p.cm} cm del plano por ${p.esc} son ${p.cm * p.esc} cm: ${mil(v.m)} m.`,
   });
@@ -337,7 +338,7 @@
       let h = K.r(10, 104, 320, 18, 'fc', 3) + K.l(14, 113, 326, 113, 'lm d');
       for (let km = 0; km <= p.max; km += 100) h += K.l(X(km), 124, X(km), 132, 'lm') + K.t(X(km), 148, `${km}`, 's tm');
       h += K.r(x - 22, 80, 44, 16, 'fa', 5) + K.r(x - 12, 70, 24, 12, 'fa', 4) + K.c(x - 12, 100, 5, 'fk') + K.c(x + 12, 100, 5, 'fk');
-      h += K.r(14, 10, 140, 42, 'fc', 6) + K.t(84, 28, `${p.L0} L → ${p.km0} km`, 's tm') + K.t(84, 46, `tanque: ${p.L} L`, 's ta');
+      h += K.r(14, 10, 140, 42, 'fc', 6) + K.t(84, 28, `${p.L0} L → ${p.km0} km`, 's tm') + K.t(84, 46, `gasolina: ${p.L} L`, 's ta');
       const u = p.km0 / p.L0;
       for (const i of rango(p.L)) h += K.f(f * p.L - i, K.l(X(i * u), 64, X(i * u), 70, 'lo'));
       return h + K.f(f * 2 - 1, K.t(320, 34, `${p.L} · ${u} = ${p.L * u} km`, v.k === p.L * u ? 's to' : 's tf', 'end'));
@@ -351,7 +352,7 @@
   figura('rz-viaje-bus', {
     ini: () => ({ k: 0.5 }), manijas: p => [sl('k', 0.5, p.max, 0.5, 'horas de viaje')],
     ok: (v, p) => Math.abs(v.k * p.v - p.v0 * p.h0) < 1e-6, sol: p => ({ k: p.v0 * p.h0 / p.v }),
-    texto: p => `$${p.v0} \\cdot ${p.h0} = ${p.v0 * p.h0}$ km; $${p.v0 * p.h0} \\div ${p.v} = ${mil(p.v0 * p.h0 / p.v)}$ h`, alto: () => 196, ms: 1900, pie: 'Mueve las horas y mira el viaje.',
+    texto: p => `$${p.v0} \\cdot ${p.h0} = ${p.v0 * p.h0}$ km; $${p.v0 * p.h0} \\div ${p.v} = ${milT(p.v0 * p.h0 / p.v)}$ h`, alto: () => 196, ms: 1900, pie: 'Mueve las horas y mira el viaje.',
     dib(v, K, p, f) {
       const D = p.v0 * p.h0, rec = v.k * p.v, X = km => 30 + Math.min(km, D * 1.25) * 220 / D, x = X(rec * f);
       let h = K.l(30, 90, 310, 90, 'ls gr') + K.c(30, 90, 7, 'fk') + K.c(250, 90, 7, 'fk') + K.t(30, 118, p.A, 's', 'start') + K.t(250, 118, p.B, 's');
@@ -359,7 +360,7 @@
       h += K.t(20, 30, `antes: ${p.v0} km/h en ${p.h0} h`, 's tm', 'start') + K.t(20, 50, `ahora: ${p.v} km/h`, 's ta', 'start');
       return h + K.f(f * 2 - 1, K.t(320, 40, `${mil(v.k)} · ${p.v} = ${mil(rec)} km`, Math.abs(rec - D) < 1e-6 ? 's to' : 's tf', 'end'));
     },
-    lee: v => `$${mil(v.k)}\\text{ h}$`,
+    lee: v => `$${milT(v.k)}\\text{ h}$`,
     aviso: (v, p) => (v.k > p.h0 ? 'Yendo más rápido no se demora más: es una proporción inversa.' : v.k * p.v < p.v0 * p.h0 ? `En ${mil(v.k)} h recorre ${mil(v.k * p.v)} km: no llega.` : `En ${mil(v.k)} h recorre ${mil(v.k * p.v)} km: se pasa.`),
     bien: (v, p) => `A ${p.v} km/h, los ${p.v0 * p.h0} km se hacen en ${mil(v.k)} horas.`,
   });
@@ -372,13 +373,13 @@
     texto: p => `$${p.c0} \\div (${p.n0} \\cdot ${p.d0}) = ${p.c0 / (p.n0 * p.d0)}$ por jornada; $${p.n} \\cdot ${p.d} \\cdot ${p.c0 / (p.n0 * p.d0)} = ${camisas(p)}$`, alto: () => 250, ms: 1800, pie: 'Mueve cuántas camisas salen.',
     dib(v, K, p, f) {
       const c = 22, x0 = 170 - p.d * c / 2, por = p.c0 / (p.n0 * p.d0);
-      let h = K.t(170, 20, `${p.n0} costureras · ${p.d0} días → ${p.c0} camisas`, 's tm');
+      let h = K.t(170, 20, `${p.n0} personas que cosen · ${p.d0} días → ${p.c0} camisas`, 's tm');
       for (const i of rango(p.n)) for (const j of rango(p.d)) h += K.r(x0 + j * c, 34 + i * 20, c - 3, 17, 'fa', 3) + K.f(f, K.t(x0 + j * c + c / 2 - 1, 47 + i * 20, por, 's'));
       h += K.t(x0 - 8, 40 + p.n * 10, `${p.n}`, 'b', 'end') + K.t(170, 50 + p.n * 20, `${p.d} días`, 's tm');
       return h + K.t(320, 40 + p.n * 10, `${R(v.k)}`, 'b ta', 'end') + K.f(f * 2 - 1, K.t(170, 70 + p.n * 20 + 6, `${p.n * p.d} jornadas · ${por} = ${camisas(p)}`, v.k === camisas(p) ? 's to' : 's tf'));
     },
     lee: v => `$${R(v.k)}\\text{ camisas}$`,
-    aviso: (v, p) => (v.k === p.c0 * p.n / p.n0 ? 'Solo cambiaste las costureras: los días también cambiaron.' : v.k === p.c0 * p.d / p.d0 ? 'Solo cambiaste los días: también hay más costureras.' : v.k < camisas(p) ? 'Salen más: halla cuántas camisas hace una costurera en un día.' : 'Salen menos: halla cuántas camisas hace una costurera en un día.'),
+    aviso: (v, p) => (v.k === p.c0 * p.n / p.n0 ? 'Solo cambiaste las personas: los días también cambiaron.' : v.k === p.c0 * p.d / p.d0 ? 'Solo cambiaste los días: también hay más personas.' : v.k < camisas(p) ? 'Salen más: halla cuántas camisas hace una persona en un día.' : 'Salen menos: halla cuántas camisas hace una persona en un día.'),
     bien: (v, p) => `Cada jornada da ${p.c0 / (p.n0 * p.d0)} camisas y hay ${p.n * p.d} jornadas: ${v.k}.`,
   });
 
@@ -451,7 +452,7 @@
   figura('rz-ahorro-porc', {
     ini: () => ({ k: 0 }), manijas: p => [pista('k', 0, p.total, p.paso, 20, 320, 70, v => `${R(v.k)}`)],
     ok: (v, p) => v.k * 100 === p.total * p.pc, sol: p => ({ k: p.total * p.pc / 100 }),
-    texto: p => `$10\\,\\% = ${mil(p.total / 10)}$; $${p.pc}\\,\\% = ${mil(p.total * p.pc / 100)}$ mil`, alto: () => 150, ms: 1500, pie: 'Arrastra el corte por la barra.',
+    texto: p => `$10\\,\\% = ${milT(p.total / 10)}$; $${p.pc}\\,\\% = ${milT(p.total * p.pc / 100)}$ mil`, alto: () => 150, ms: 1500, pie: 'Arrastra el corte por la barra.',
     dib(v, K, p, f) {
       const X = k => 20 + k * 300 / p.total;
       let h = K.t(20, 20, `${p.que}: ${p.total} mil = 100 %`, 's tm', 'start') + cienPor(K, 20, 54, 300, 32, false) + K.r(20, 54, X(v.k) - 20, 32, 'fa', 3) + K.l(X(v.k), 46, X(v.k), 92, 'gr');
@@ -485,7 +486,7 @@
   figura('rz-hallar-total', {
     ini: p => ({ k: p.paso * 2 }), manijas: p => [pista('k', p.paso * 2, p.max, p.paso, 20 + p.paso * 2 * 290 / p.max, 310, 90, v => `${R(v.k)}`)],
     ok: (v, p) => v.k * p.pc === p.parte * 100, sol: p => ({ k: p.parte * 100 / p.pc }),
-    texto: p => `$1\\,\\% = ${mil(p.parte / p.pc)}$; $100\\,\\% = ${mil(p.parte * 100 / p.pc)}$ mil`, alto: () => 150, ms: 1600, pie: 'Estira la barra hasta el total.',
+    texto: p => `$1\\,\\% = ${milT(p.parte / p.pc)}$; $100\\,\\% = ${milT(p.parte * 100 / p.pc)}$ mil`, alto: () => 150, ms: 1600, pie: 'Estira la barra hasta el total.',
     dib(v, K, p, f) {
       const X = k => 20 + k * 290 / p.max, x = X(v.k);
       let h = K.t(20, 24, `${p.que}: ${p.parte} mil son el ${p.pc} %`, 's tm', 'start') + K.r(20, 62, x - 20, 28, 'fc', 4) + K.r(20, 62, X(p.parte) - 20, 28, 'fg', 4) + K.l(x, 54, x, 98, 'gr');
@@ -512,19 +513,19 @@
     fondo: (K, p, f) => p.pcs.map((n, i) => { const y = 14 + i * 56; return cien(K, 30, y, 4.2, n) + K.t(120, y + 26, `${n} %`, 'b', 'start') + K.f(f, K.t(196, y + 26, `${n}/100`, 's to')); }).join(''),
   });
 
-  // Llenar el tanque hasta un porcentaje.  params { cap, pc, paso }   v { k } (litros)
+  // Llenar el tanque hasta un porcentaje.  params { cap, pc, paso, et?, arriba? (rótulos) }   v { k } (litros)
   figura('rz-tanque-porc', {
     ini: () => ({ k: 0 }), manijas: p => [alza('k', 0, p.cap, p.paso, 170, 30, 170, v => `${R(v.k)}`)],
     ok: (v, p) => v.k * 100 === p.cap * p.pc, sol: p => ({ k: p.cap * p.pc / 100 }),
-    texto: p => `$${p.cap} \\cdot ${p.pc / 100} = ${mil(p.cap * p.pc / 100)}$ litros`, alto: () => 196, ms: 1500, pie: 'Sube el nivel del agua.',
+    texto: p => `$${p.cap} \\cdot ${p.pc / 100} = ${milT(p.cap * p.pc / 100)}$ litros`, alto: () => 196, ms: 1500, pie: 'Sube el nivel.',
     dib(v, K, p, f) {
       const Y = k => 170 - k * 140 / p.cap, y = Y(v.k);
-      let h = K.r(120, 30, 100, 140, 'fn', 8) + K.r(122, y, 96, 170 - y, 'fa sn', 4) + K.t(20, 192, `tanque de ${p.cap} L`, 's tm', 'start') + K.t(170, 20, `llenar al ${p.pc} %`, 's ta');
+      let h = K.r(120, 30, 100, 140, 'fn', 8) + K.r(122, y, 96, 170 - y, 'fa sn', 4) + K.t(20, 192, p.et || `tanque de ${p.cap} L`, 's tm', 'start') + K.t(170, 20, p.arriba || `llenar al ${p.pc} %`, 's ta');
       for (const q of [25, 50, 75, 100]) h += K.l(108, 170 - q * 1.4, 120, 170 - q * 1.4, 'lm') + K.t(104, 175 - q * 1.4, `${q} %`, 's tm', 'end');
-      return h + K.f(f, K.l(220, Y(p.cap * p.pc / 100), 250, Y(p.cap * p.pc / 100), 'lo gr') + K.t(256, Y(p.cap * p.pc / 100) + 5, `${p.pc} % = ${mil(p.cap * p.pc / 100)} L`, 's to', 'start') + K.t(250, 186, `tienes ${R(v.k)} L`, 's', 'start'));
+      return h + K.f(f, K.l(220, Y(p.cap * p.pc / 100), 250, Y(p.cap * p.pc / 100), 'lo gr') + K.t(256, Y(p.cap * p.pc / 100) + 5, `${p.pc} % = ${mil(p.cap * p.pc / 100)} L`, 's to', 'start') + K.t(250, 186, `marcaste ${R(v.k)} L`, 's', 'start'));
     },
     lee: v => `$${R(v.k)}\\text{ L}$`,
-    aviso: (v, p) => (v.k === p.pc ? `Pusiste ${p.pc} litros: el tanque no es de 100 litros, sino de ${p.cap}.` : v.k * 100 < p.cap * p.pc ? 'El agua quedó por debajo del porcentaje pedido.' : 'El agua quedó por encima del porcentaje pedido.'),
+    aviso: (v, p) => (v.k === p.pc ? `Pusiste ${p.pc} litros: el total no son 100 litros, sino ${p.cap}.` : v.k * 100 < p.cap * p.pc ? 'El nivel quedó por debajo del porcentaje pedido.' : 'El nivel quedó por encima del porcentaje pedido.'),
     bien: (v, p) => `El ${p.pc} % de ${p.cap} litros son ${v.k} litros.`,
   });
 
@@ -547,7 +548,7 @@
   figura('rz-etiqueta-desc', {
     ini: () => ({ k: 0 }), manijas: p => [pista('k', 0, p.max, 1, 20, 320, 104, v => `${R(v.k)}`)],
     ok: (v, p) => v.k * 100 === p.P * (100 - p.d), sol: p => ({ k: p.P * (100 - p.d) / 100 }),
-    texto: p => `$${p.P} \\cdot ${mil((100 - p.d) / 100)} = ${mil(p.P * (100 - p.d) / 100)}$ mil`, alto: () => 160, ms: 1600, pie: 'Arrastra el precio nuevo.',
+    texto: p => `$${p.P} \\cdot ${milT((100 - p.d) / 100)} = ${milT(p.P * (100 - p.d) / 100)}$ mil`, alto: () => 160, ms: 1600, pie: 'Arrastra el precio nuevo.',
     dib(v, K, p, f) {
       const X = k => 20 + k * 300 / p.max, D = p.P * p.d / 100;
       let h = etiqueta(K, 20, 8, 130, 36, `${p.P} mil`, 'fc') + K.l(48, 26, 140, 26, 'lf') + etiqueta(K, 170, 8, 100, 36, `− ${p.d} %`, 'ff') + K.t(330, 30, p.cosa, 's tm', 'end');
@@ -573,7 +574,7 @@
   figura('rz-iva', {
     ini: p => ({ k: p.min }), manijas: p => [sl('k', p.min, p.max, 0.2, 'total en miles')],
     ok: (v, p) => Math.abs(v.k - p.base * (100 + p.iva) / 100) < 1e-6, sol: p => ({ k: r2(p.base * (100 + p.iva) / 100) }),
-    texto: p => `$${p.base} \\cdot ${mil((100 + p.iva) / 100)} = ${mil(p.base * (100 + p.iva) / 100)}$ mil`, alto: () => 196, ms: 1500, pie: 'Mueve el total de la factura.',
+    texto: p => `$${p.base} \\cdot ${milT((100 + p.iva) / 100)} = ${milT(p.base * (100 + p.iva) / 100)}$ mil`, alto: () => 196, ms: 1500, pie: 'Mueve el total de la factura.',
     dib(v, K, p, f) {
       const iva = p.base * p.iva / 100;
       let h = K.r(70, 8, 200, 122, 'fc', 4) + K.t(170, 28, 'FACTURA', 's tm');
@@ -582,7 +583,7 @@
       h += K.t(84, 110, 'total', 'b', 'start') + K.t(256, 110, `${mil(v.k)} mil`, 'b ta', 'end');
       return h + K.f(f, K.t(170, 148, `${mil(p.base)} + ${mil(iva)} = ${mil(p.base + iva)}`, Math.abs(v.k - p.base - iva) < 1e-6 ? 's to' : 's tf'));
     },
-    lee: v => `$${mil(v.k)}\\text{ mil}$`,
+    lee: v => `$${milT(v.k)}\\text{ mil}$`,
     aviso: (v, p) => (Math.abs(v.k - p.base - p.iva / 10) < 1e-6 ? `Sumaste ${mil(p.iva / 10)} mil: el ${p.iva} % de ${p.base} mil es más.` : v.k < p.base * (1 + p.iva / 100) ? 'Al total le falta parte del IVA.' : 'El total quedó con más IVA del que corresponde.'),
     bien: (v, p) => `${p.base} mil por ${mil(1 + p.iva / 100)} son ${mil(v.k)} mil.`,
   });
@@ -603,7 +604,7 @@
   figura('rz-precio-original', {
     ini: p => ({ k: p.min }), manijas: p => [pista('k', p.min, p.max, p.paso, 20 + p.min * 300 / p.max, 320, 96, v => `${R(v.k)}`)],
     ok: (v, p) => v.k * (100 - p.d) === p.pagado * 100, sol: p => ({ k: p.pagado * 100 / (100 - p.d) }),
-    texto: p => `$${p.pagado} \\div ${mil((100 - p.d) / 100)} = ${mil(p.pagado * 100 / (100 - p.d))}$ mil`, alto: () => 156, ms: 1600, pie: 'Estira el precio de antes.',
+    texto: p => `$${p.pagado} \\div ${milT((100 - p.d) / 100)} = ${milT(p.pagado * 100 / (100 - p.d))}$ mil`, alto: () => 156, ms: 1600, pie: 'Estira el precio de antes.',
     dib(v, K, p, f) {
       const X = k => 20 + k * 300 / p.max, x = X(v.k), paga = v.k * (100 - p.d) / 100;
       let h = etiqueta(K, 20, 10, 150, 34, `pagaste ${p.pagado} mil`, 'fg', 's') + K.t(320, 32, `− ${p.d} %`, 'b tf', 'end');
@@ -626,7 +627,7 @@
   figura('rz-cuanto-subio', {
     ini: () => ({ k: 0 }), manijas: p => [sl('k', 0, p.max, 5, 'por ciento que subió')],
     ok: (v, p) => v.k * p.a === (p.b - p.a) * 100, sol: p => ({ k: (p.b - p.a) * 100 / p.a }),
-    texto: p => `$\\tfrac{${p.b - p.a}}{${p.a}} = ${mil((p.b - p.a) / p.a)} = ${(p.b - p.a) * 100 / p.a}\\,\\%$`, alto: () => 196, ms: 1600, pie: 'Mueve el porcentaje.',
+    texto: p => `$\\tfrac{${p.b - p.a}}{${p.a}} = ${milT((p.b - p.a) / p.a)} = ${(p.b - p.a) * 100 / p.a}\\,\\%$`, alto: () => 196, ms: 1600, pie: 'Mueve el porcentaje.',
     dib(v, K, p, f) {
       const u = 280 / p.b, k = R(v.k);
       let h = K.t(20, 22, `antes ${p.a} mil`, 's', 'start') + K.r(20, 30, p.a * u, 24, 'fg', 3) + K.t(20, 78, `ahora ${p.b} mil`, 's', 'start') + K.r(20, 86, p.b * u, 24, 'fa', 3);
@@ -658,7 +659,7 @@
   figura('rz-dos-escalones', {
     ini: p => ({ k: p.min }), manijas: p => [sl('k', p.min, p.max, 1, 'precio final en miles')],
     ok: (v, p) => v.k === dosPasos(p)[1], sol: p => ({ k: dosPasos(p)[1] }),
-    texto: p => { const [m, z] = dosPasos(p); return `$${p.P} \\cdot ${mil(1 + p.a / 100)} = ${m}$; $${m} \\cdot ${mil(1 + p.b / 100)} = ${z}$`; }, alto: () => 222, ms: 1800, pie: 'Mueve el precio final.',
+    texto: p => { const [m, z] = dosPasos(p); return `$${p.P} \\cdot ${milT(1 + p.a / 100)} = ${m}$; $${m} \\cdot ${milT(1 + p.b / 100)} = ${z}$`; }, alto: () => 222, ms: 1800, pie: 'Mueve el precio final.',
     dib(v, K, p, f) {
       const [m] = dosPasos(p), H = x => x * 120 / p.max;
       const barra = (x, val, cls, t) => K.r(x, 150 - H(val), 60, H(val), cls, 4) + K.t(x + 30, 144 - H(val), t, 's');
@@ -685,7 +686,7 @@
   figura('rz-repite', {
     ini: p => ({ k: p.min }), manijas: p => [sl('k', p.min, p.max, p.paso, `${p.que} al final`)],
     ok: (v, p) => Math.abs(v.k - repite(p)) < 1e-6, sol: p => ({ k: r2(repite(p)) }),
-    texto: p => `$${mil(p.P0)} \\cdot ${mil(1 + p.pc / 100)}^{${p.n}} = ${mil(repite(p))}$`, alto: () => 236, ms: 1900, pie: 'Mueve el valor final.',
+    texto: p => `$${milT(p.P0)} \\cdot ${milT(1 + p.pc / 100)}^{${p.n}} = ${milT(repite(p))}$`, alto: () => 236, ms: 1900, pie: 'Mueve el valor final.',
     dib(v, K, p, f) {
       const w = 260 / (p.n + 1), H = x => x * 130 / p.max;
       let h = K.l(14, 160, 326, 160, 'lm');
@@ -696,7 +697,7 @@
       }
       return h;
     },
-    lee: v => `$${mil(v.k)}$`,
+    lee: v => `$${milT(v.k)}$`,
     aviso: (v, p) => (Math.abs(v.k - p.P0 * (1 + p.n * p.pc / 100)) < 1e-6 ? `Sumaste el mismo aumento ${p.n} veces: cada ${p.pc} % se saca de lo que hay en ese momento.` : v.k < repite(p) ? 'Se queda corto: multiplica por el factor una vez por cada periodo.' : 'Se pasa: multiplica por el factor una vez por cada periodo.'),
     bien: (v, p) => `Por ${mil(1 + p.pc / 100)} ${p.n} veces: ${mil(v.k)}.`,
   });
@@ -706,7 +707,7 @@
   figura('rz-dos-descuentos', {
     ini: () => ({ k: 0 }), manijas: p => [sl('k', 0, p.max, 5, 'descuento total en %')],
     ok: (v, p) => v.k === unoSolo(p), sol: p => ({ k: unoSolo(p) }),
-    texto: p => `$${mil(1 - p.a / 100)} \\cdot ${mil(1 - p.b / 100)} = ${mil(1 - unoSolo(p) / 100)}$: descuento del $${unoSolo(p)}\\,\\%$`, alto: () => 200, ms: 1700, pie: 'Mueve el descuento total.',
+    texto: p => `$${milT(1 - p.a / 100)} \\cdot ${milT(1 - p.b / 100)} = ${milT(1 - unoSolo(p) / 100)}$: descuento del $${unoSolo(p)}\\,\\%$`, alto: () => 200, ms: 1700, pie: 'Mueve el descuento total.',
     dib(v, K, p, f) {
       const m = 100 - p.a, z = 100 * (1 - unoSolo(p) / 100), k = R(v.k);
       let h = etiqueta(K, 10, 14, 90, 32, '100', 'fg') + K.ar(104, 30, 124, 30, 'lm') + K.t(114, 62, `− ${p.a} %`, 's tf');
@@ -724,7 +725,7 @@
   figura('rz-vuelve', {
     ini: () => ({ k: 0 }), manijas: p => [sl('k', 0, p.max, p.paso, 'por ciento que sube')],
     ok: (v, p) => Math.abs(v.k - vuelve(p)) < 1e-6, sol: p => ({ k: vuelve(p) }),
-    texto: p => `$${100 - p.d} \\cdot (1 + x) = 100$: $x = \\tfrac{${p.d}}{${100 - p.d}} = ${mil(vuelve(p))}\\,\\%$`, alto: () => 196, ms: 1700, pie: 'Mueve cuánto sube.',
+    texto: p => `$${100 - p.d} \\cdot (1 + x) = 100$: $x = \\tfrac{${p.d}}{${100 - p.d}} = ${milT(vuelve(p))}\\,\\%$`, alto: () => 196, ms: 1700, pie: 'Mueve cuánto sube.',
     dib(v, K, p, f) {
       const u = 2.4, b = 100 - p.d, sube = b * v.k / 100;
       let h = K.t(20, 20, 'antes 100', 's tm', 'start') + K.r(20, 28, 100 * u, 24, 'fg', 3) + K.t(20, 76, `bajó ${p.d} %: queda ${b}`, 's', 'start') + K.r(20, 84, b * u, 24, 'fc', 3);
@@ -741,14 +742,14 @@
   figura('rz-depreciacion', {
     ini: p => ({ k: p.max }), manijas: p => [sl('k', p.min, p.max, p.paso, 'millones al final')],
     ok: (v, p) => Math.abs(v.k - vale(p)) < 1e-6, sol: p => ({ k: r2(vale(p)) }),
-    texto: p => `$${p.P} \\cdot ${mil(1 - p.pc / 100)}^{${p.n}} = ${mil(vale(p))}$ millones`, alto: () => 222, ms: 1800, pie: 'Mueve lo que vale al final.',
+    texto: p => `$${p.P} \\cdot ${milT(1 - p.pc / 100)}^{${p.n}} = ${milT(vale(p))}$ millones`, alto: () => 222, ms: 1800, pie: 'Mueve lo que vale al final.',
     dib(v, K, p, f) {
       let h = K.c(40, 54, 14, 'fn') + K.c(96, 54, 14, 'fn') + K.pl([[40, 54], [62, 30], [96, 54]], '') + K.l(62, 30, 82, 30, '') + K.t(68, 92, `${p.P} millones`, 's');
       for (let i = 1; i <= p.n; i++) h += K.f(f * p.n - (i - 1), K.t(150 + (i - 1) * 90, 50, `año ${i}`, 's tm') + K.t(150 + (i - 1) * 90, 72, `${mil(p.P * Math.pow(1 - p.pc / 100, i))}`, i === p.n ? 'b to' : 'b'));
       h += K.r(20, 112, 300, 18, 'fc', 3) + K.r(20, 112, v.k * 300 / p.P, 18, 'fa', 3) + K.t(320, 150, `${mil(v.k)} millones`, 's ta', 'end');
       return h;
     },
-    lee: v => `$${mil(v.k)}\\text{ millones}$`,
+    lee: v => `$${milT(v.k)}\\text{ millones}$`,
     aviso: (v, p) => (Math.abs(v.k - p.P * (1 - p.n * p.pc / 100)) < 1e-6 ? `Quitaste el ${p.pc} % del precio inicial cada año: cada año se quita del valor que quedó.` : v.k < vale(p) ? 'Quitaste de más.' : 'Quitaste de menos: aplica el factor una vez por año.'),
     bien: (v, p) => `Por ${mil(1 - p.pc / 100)} cada año: queda en ${mil(v.k)} millones.`,
   });

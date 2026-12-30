@@ -137,7 +137,7 @@ test('gimnasio: cada mundo de Aritmética tiene al menos dos retos de Fuerza y d
 // ---------------------------------------------------------------------------------------------- calidad de las escenas
 const usados = () => {
   const suyas = new Set(NUEVOS().flatMap(u => u.lessons.map(l => l.id)));
-  return [...NUEVOS().flatMap(u => [...u.lessons.flatMap(l => l.ex.map(e => [l.id, e])), ...u.exam.items.map(it => [`examen ${it.lesson}`, it.ex])]),
+  return [...NUEVOS().flatMap(u => [...u.lessons.flatMap(l => [...l.ex, ...(l.gym || [])].map(e => [l.id, e])), ...u.exam.items.map(it => [`examen ${it.lesson}`, it.ex])]),
     ...GYM.filter(r => /^gym-a-/.test(r.id) && (!SOLO || r.after.some(a => suyas.has(a)))).flatMap(r => r.steps.map(s => [r.id, s.ex]))]
     .map(([id, e]) => ({ id: `${id} ${e.game}`, e, G: GAMES[e.game], p: e.params })).filter(j => j.G?.xp);
 };

@@ -5,11 +5,12 @@
 //   await __ari.monta('ari-fracciones')       monta cada juego de verdad (lección, evaluación y gimnasio) y devuelve errores
 window.__ari = (() => {
   const curso = () => COURSES.find(c => c.id === 'aritmetica') || COURSE_ARITMETICA;   // en local puede no estar en la lista (borrador)
+  let solo = false;   // __ari.gym(true): solo calentamiento y retos del gimnasio
   const suyos = world => {
     const rehechos = typeof ARI_REHECHOS === 'undefined' ? [] : ARI_REHECHOS.map(r => r.world);
     const us = curso().units.filter(u => (/^ari-/.test(u.world) || rehechos.includes(u.world)) && (!world || u.world === world));
     const ids = new Set(us.flatMap(u => u.lessons.map(l => l.id)));
-    return [...us.flatMap(u => [...u.lessons.flatMap(l => l.ex.map(e => [l.id, e])), ...u.exam.items.map(it => [`examen ${it.lesson}`, it.ex])]),
+    return [...us.flatMap(u => [...(solo ? [] : u.lessons.flatMap(l => l.ex.map(e => [l.id, e]))), ...u.lessons.flatMap(l => (l.gym || []).map(e => [`${l.id} calienta`, e])), ...(solo ? [] : u.exam.items).map(it => [`examen ${it.lesson}`, it.ex])]),
       ...GYM_RETOS.filter(r => /^gym-a-/.test(r.id) && (!world || r.after.some(a => ids.has(a)))).flatMap(r => r.steps.map(s => [r.id, s.ex]))];
   };
   const svg = (alto, h) => `<svg class="xp-svg xd" viewBox="0 0 340 ${alto}" style="width:100%;display:block">${h}</svg>`;
@@ -98,5 +99,5 @@ window.__ari = (() => {
     host.remove();
     return { montados: lista.length, errores };
   }
-  return { galeria, revisa, monta, suyos };
+  return { galeria, revisa, monta, suyos, gym: x => { solo = x; } };
 })();
