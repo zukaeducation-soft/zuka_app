@@ -225,6 +225,15 @@ XPD.dibujo = (stage, p, s, api) => {
       return () => stop?.();
     },
     salta(l) { for (const m of l) vis = { ...vis, ...m.v }; draw(); },
+    // Deja la explicación en el punto u de su recorrido (0 al empezar, k al terminar el momento k).
+    pon(u) {
+      const k = Math.min(p.momentos.length - 1, Math.floor(u)), t = u - k, a = { ...s.v };
+      for (const m of p.momentos.slice(0, k)) Object.assign(a, m.v);
+      const b = { ...a, ...p.momentos[k].v };
+      vis = t > 0 ? { ...b } : a;
+      if (t > 0 && t < 1) for (const q in b) if (num(b[q]) && num(a[q])) vis[q] = a[q] + (b[q] - a[q]) * t;
+      draw();
+    },
   });
 };
 
@@ -300,7 +309,7 @@ XPD.fichas = (stage, p, s, api) => {
   const mete = (i, f) => { s = { q: s.q.map((l, j) => (j !== i ? l : cap(i) === 1 ? [f] : l.length < cap(i) ? [...l, f] : l)) }; };
   const fin = () => {
     XS.pop(); xpTick(); api.nota(''); api.set(s); draw();
-    if (!XP.fichas.ok(s, p) && XP.fichas.faltan(s, p) <= 0) { XS.nope(); api.nota(p.pista || 'Casi: algo no cumple. Mueve una ficha y vuelve a mirar.'); }
+    if (!p.revisa && !XP.fichas.ok(s, p) && XP.fichas.faltan(s, p) <= 0) { XS.nope(); api.nota(p.pista || 'Casi: algo no cumple. Mueve una ficha y vuelve a mirar.'); }
   };
   const libre = i => p.fijas?.[i] == null;
   const zonas = p.slots.every((x, i) => !libre(i) || (x.n || 1) > 1);

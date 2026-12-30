@@ -73,7 +73,7 @@ ARI_MUNDOS.push((() => {
       '$1$ m³ $= 1\\,000$ L, $1$ dm³ $= 1$ L, $1$ cm³ $= 1$ mL y $3$ m³ $= 3\\,000$ L.', 'Parte del cubo de un decímetro, que guarda un litro, y mira cuántos de esos caben en los otros.'),
     x('md-tanque-litros', 'El fondo del tanque mide 5 dm por 4 dm. Sube el agua hasta que haya **120 L**.', { a: 5, b: 4, litros: 120, max: 10 },
       'Cada decímetro de altura son $5 \\cdot 4 = 20$ L y $120 \\div 20 = 6$ dm.', 'Averigua cuántos litros pone una capa de un decímetro de alto y cuántas capas necesitas.'),
-    x('md-lanza-agua', 'Calcula cuánto cabe y suelta justo esa cantidad. Puedes fallar **una** vez.', { tiros: [
+    x('md-lanza-agua', 'Calcula cuánto cabe, pon esa cantidad y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: 'Una caja de **4 dm × 3 dm × 5 dm**. ¿Cuántos **litros**?', r: 60, paso: 1, max: 80, u: 'L', c: '4 \\cdot 3 \\cdot 5 = 60 \\text{ L}', e: { 12: 'Esa es el área del fondo: falta multiplicar por la altura.' } },
       { q: 'Una alberca guarda **0.35 m³**. ¿Cuántos **litros**?', r: 350, paso: 10, max: 500, u: 'L', c: '0.35 \\cdot 1\\,000 = 350 \\text{ L}' },
       { q: 'Un envase de **8 cm × 5 cm × 10 cm**. ¿Cuántos **mililitros**?', r: 400, paso: 10, max: 500, u: 'mL', c: '8 \\cdot 5 \\cdot 10 = 400 \\text{ mL}', e: { 40: 'Falta multiplicar por la tercera medida.' } }] },
@@ -107,7 +107,7 @@ ARI_MUNDOS.push((() => {
       { t: '200 km en 5 h', v: 40, no: '200 repartidos en 5 horas dan 40 km por hora.' }, { t: '1 km en 1 min', v: 60 }, { t: '12 m/s', v: 43.2, no: '12 m/s por 3.6 son 43.2 km/h.' }],
       falta: 'Falta al menos uno: calcula cuántos km haría cada uno en una hora.', ok: 'Para comparar rapideces hay que ponerlas en la misma unidad.' },
       'En km/h son 60, 40, 54, 40, 60 y 43.2: pasan de 50 los de 60, 54 y 60.', 'Pregúntate cuántos kilómetros haría cada uno en una hora completa.'),
-    x('md-lanza-carro', 'Calcula cada respuesta y suelta el carro. Puedes fallar **una** vez.', { tiros: [
+    x('md-lanza-carro', 'Calcula cada respuesta y toca **Probar** para que salga el carro. Puedes fallar **una** vez.', { tiros: [
       { q: 'Un tren hace **150 km** en **2 horas**. ¿A cuántos **km/h** va?', r: 75, paso: 5, max: 120, u: 'km/h', c: '150 \\div 2 = 75 \\text{ km/h}' },
       { q: 'Un carro va a **90 km/h**. ¿Cuántos **m/s** son?', r: 25, paso: 1, max: 40, u: 'm/s', c: '90 \\div 3.6 = 25 \\text{ m/s}' },
       { q: 'Una atleta corre **100 m** en **20 s**. ¿A cuántos **m/s** va?', r: 5, paso: 1, max: 12, u: 'm/s', c: '100 \\div 20 = 5 \\text{ m/s}' }] },

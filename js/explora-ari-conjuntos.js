@@ -170,7 +170,7 @@
           ['Ese número, cuántos elementos distintos hay, es el cardinal.', {}, '$n(A)$'],
         ], 'Nada se repite y el orden no importa. El **cardinal** $n(A)$ cuenta los distintos.'),
         simHaz('nr-cj-letras', 'Pasa por las letras de **PLANETA** hasta el final y mira cuáles entran al conjunto.',
-          { v: { w: 'PLANETA', k: 0 }, hasta: (c, v) => v.k === 7, sol: { k: 7 }, predice: { q: '¿Cuántos elementos tendrá?', ops: ['7', '6', '5'], bien: 1, porque: 'Son 7 letras, pero la A está dos veces: n = 6.' } }, 'Siete letras, seis elementos.')],
+          { v: { w: 'PLANETA', k: 0 }, hasta: (c, v) => v.k === 7, sol: { k: 7 }, predice: { q: '¿Cuántos elementos tiene?', ops: ['7', '6', '5'], bien: 1, porque: 'Son 7 letras, pero la A está dos veces: n = 6.' } }, 'Siete letras, seis elementos.')],
     ],
     aparece: simMira('nr-cj-v0a', 'Hacer conjuntos es decidir **qué entra**. Pasa todo el tiempo.', {}, [
       ['El ADN de una ballena y el tuyo se escriben con el mismo conjunto de cuatro letras.', {}, '$\\{A, C, G, T\\}$'],
@@ -179,7 +179,7 @@
       ['Y los ríos de Colombia: con una regla clara, cualquier mapa da la misma lista.', { s: 3 }],
     ], 'Clasificar seres vivos, átomos o archivos es armar conjuntos.'),
     error: simHaz('nr-cj-anio', 'Error común: contar **lo escrito** y no lo distinto. 2006 tiene 4 cifras, pero su conjunto es {2, 0, 6}. Busca un año que sí tenga **4 elementos**.',
-      { hasta: c => c.e.length === 4, sol: { y: 2013 }, predice: { q: '¿Cuál será?', ops: ['2010', '2012', '2013'], bien: 2, porque: 'En 2010 se repiten dos cifras y en 2012, el 2. En 2013 las cuatro son distintas.' } }, 'Primero tacha lo repetido; después cuenta.'),
+      { hasta: c => c.e.length === 4, sol: { y: 2013 }, predice: { q: '¿Cuál es?', ops: ['2010', '2012', '2013'], bien: 2, porque: 'En 2010 se repite el 0 y en 2012, el 2. En 2013 las cuatro son distintas.' } }, 'Primero tacha lo repetido; después cuenta.'),
     errorJuegos: [],
     problema: xpHaz('conjunto', 'Un **planeta enano** gira alrededor del Sol y es redondo, pero **no** limpió su órbita. Arma el conjunto E de los enanos.',
       { nombre: 'E', items: ['Plutón', 'Luna', 'Eris', 'Neptuno', 'Ceres', 'Halley'], meta: ['Plutón', 'Eris', 'Ceres'], cardinal: true, pista: 'La Luna no gira directamente alrededor del Sol, el Halley no es redondo y Neptuno limpió su órbita.' }, 'Plutón perdió un conjunto y ganó otro: ahora es elemento de E.'),
@@ -424,7 +424,7 @@
           ['Los números para contarlos no se acaban nunca: infinito.', { gota: 0, inf: 1 }, '$\\{1, 2, 3, \\ldots\\}$'],
         ], '**Vacío** ∅: nada. **Unitario**: uno. **Universal** U: todo de lo que se habla.'),
         xpLazo('alg-0a', simHaz('nr-cj-lupa', 'El **cardinal** cuenta elementos. Pasa la lupa y busca una sangre **O** que sea un conjunto **unitario**.',
-          { v: { i: 7 }, hasta: (c, v) => v.i === 1, sol: { i: 1 }, predice: { q: '¿Cuál será?', ops: ['O negativo', 'O positivo', 'No existe'], bien: 1, porque: 'La O no lleva A ni B, pero «positivo» quiere decir que lleva Rh: {Rh}.' } }, 'O−, sin marcas, es ∅. O+ es {Rh}: **un** elemento.')),
+          { v: { i: 7 }, hasta: (c, v) => v.i === 1, sol: { i: 1 }, predice: { q: '¿Cuál es?', ops: ['O negativo', 'O positivo', 'No existe'], bien: 1, porque: 'La O no lleva A ni B, pero «positivo» quiere decir que lleva Rh: {Rh}.' } }, 'O−, sin marcas, es ∅. O+ es {Rh}: **un** elemento.')),
         simHaz('nr-cj-nevera', 'En la nevera del hospital solo queda una **bolsa vacía**. Arrástrala hasta que la nevera sí sea el conjunto vacío.',
           { hasta: c => c.fuera, sol: { x: 4 }, predice: { q: 'Al empezar, ¿cuántos elementos tiene la nevera?', ops: ['0', '1', '2'], bien: 1, porque: 'Una bolsa vacía es una cosa: {∅} tiene un elemento. Al sacarla queda ∅.' } }, '$\\{\\varnothing\\}$ no es $\\varnothing$: tiene **un** elemento, una caja vacía.')],
       ['Caber adentro', ['cj-camisetas', 'cj-cabe-en'],
@@ -436,7 +436,7 @@
           ['Con su misma sangre tampoco sobra nada: todo conjunto cabe en sí mismo.', { d: '5', f: 0.99 }, '$P \\subseteq P$'],
         ], '$D \\subseteq P$: todo lo de D está en P. Siempre caben $\\varnothing$ y el mismo P.'),
         simHaz('nr-cj-bolsas', 'El paciente es **AB negativo**: $P = \\{A, B\\}$. Conéctale la bolsa que quepa y traiga **más marcas**.',
-          { hasta: (c, v) => v.i === 6, sol: { i: 6 }, predice: { q: '¿Cuál será?', ops: ['AB+', 'AB−', 'A+'], bien: 1, porque: 'A+ y AB+ traen Rh, que no está en P. La AB− es P mismo, y cabe.' } }, 'El subconjunto más grande de P es **P mismo**.')],
+          { hasta: (c, v) => v.i === 6, sol: { i: 6 }, predice: { q: '¿Cuál es?', ops: ['AB+', 'AB−', 'A+'], bien: 1, porque: 'A+ y AB+ traen Rh, que no está en P. La AB− es P mismo, y cabe.' } }, 'El subconjunto más grande de P es **P mismo**.')],
       ['Iguales, de ida y vuelta', ['cj-gemelo'],
         simMira('nr-cj-ida', 'Que D quepa en E no dice nada de la **vuelta**. Hay que mirar las dos flechas.', { d: '1', e: '5', i: 0, w: 0, ta: 0, n1: 'A negativo', n2: 'A positivo' }, [
           ['De A negativo a A positivo: la marca A está en los dos. Cabe.', { i: 1 }, '$D \\subseteq E$'],
@@ -466,7 +466,7 @@
           ['Son todos los subconjuntos de U. Juntos forman el conjunto de partes.', { n: 1 }],
         ], 'Con n elementos hay $2^n$ subconjuntos. Juntos: el **conjunto de partes**.'),
         simHaz('nr-cj-dobles', 'En 1946 se halló otra marca, la **K**, del sistema Kell. Baja hasta contar los tipos con **cuatro** marcas.',
-          { hasta: (c, v) => v.n === 4, sol: { n: 4 }, predice: { q: '¿Cuántos tipos habrá?', ops: ['9', '12', '16'], bien: 2, porque: 'Cada uno de los 8 se parte en dos, con K y sin K: 8 · 2 = 2⁴ = 16.' } }, 'Un elemento más no suma uno: **duplica**.')],
+          { hasta: (c, v) => v.n === 4, sol: { n: 4 }, predice: { q: '¿Cuántos tipos hay?', ops: ['9', '12', '16'], bien: 2, porque: 'Cada uno de los 8 se parte en dos, con K y sin K: 8 · 2 = 2⁴ = 16.' } }, 'Un elemento más no suma uno: **duplica**.')],
       ['Disjuntos', ['cj-traslapa'],
         simMira('nr-cj-circulos', 'Landsteiner separó a sus colegas en **grupos**. Míralos como círculos.', { a: 1, b: 0 }, [
           ['Sturli y Erdheim tienen la marca A.', {}, '$A = \\{\\text{Sturli}, \\text{Erdheim}\\}$'],
@@ -490,7 +490,7 @@
       xpLazo('alg-0a', xpHaz('conjunto', 'Urgencias: llega un paciente **B positivo**. Arma por extensión el conjunto S de las bolsas de la nevera que le **sirven**.',
         { nombre: 'S', items: ['A−', 'O−', 'AB+', 'B−', 'O+', 'A+'], meta: ['O−', 'B−', 'O+'], cardinal: true, pista: 'El paciente es {B, Rh}. Una bolsa con la marca A no cabe.' }, 'Sirven los subconjuntos de {B, Rh}: aquí, tres bolsas.')),
       simHaz('nr-cj-red', 'Los ocho tipos, unidos por sus marcas. Mueve al paciente hasta uno que pueda recibir de **exactamente cuatro**.',
-        { hasta: c => c.l.length === 4, sol: { p: 3 }, predice: { q: '¿Cuántas marcas tendrá?', ops: ['Una', 'Dos', 'Cuatro'], bien: 1, porque: 'Con 2 marcas hay 2² = 4 subconjuntos. Tres son propios; el cuarto es él mismo.' } }, 'Recibe de sus subconjuntos: con n marcas, de $2^n$ tipos.')],
+        { hasta: c => c.l.length === 4, sol: { p: 3 }, predice: { q: '¿Cuántas marcas tiene?', ops: ['Una', 'Dos', 'Cuatro'], bien: 1, porque: 'Con 2 marcas hay 2² = 4 subconjuntos. Tres son propios; el cuarto es él mismo.' } }, 'Recibe de sus subconjuntos: con n marcas, de $2^n$ tipos.')],
     final: simMira('nr-cj-viena', 'Ya puedes contestar qué pasaba en **Viena**.', { cama: 0, tub: 1, gru: 1 }, [
       ['La sangre pasa cuando toda marca del donante está en el paciente.', { reg: 1 }, '$D \\subseteq P$'],
       ['O negativo, sin marcas, le sirve a cualquiera. El conjunto vacío salva vidas.', { reg: 0, uni: 1 }, '$\\varnothing \\subseteq P$'],
@@ -686,7 +686,7 @@
           ['Si U fuera solo rojo, verde y azul, faltarían menos.', { u: '1' }, '$R\' = \\{\\text{verde}, \\text{azul}\\}$'],
         ], '$A\'$: lo de U que **no** está en A.'),
         simHaz('nr-cj-filtro', 'Cambia al filtro **verde** y pásalo por todas. Las oscuras son $V\'$.',
-          { v: { f: 2 }, hasta: (c, v) => v.k === 8, sol: { k: 8 }, predice: { q: '¿Cuál de estas quedará oscura?', ops: ['Blanco', 'Amarillo', 'Magenta'], bien: 2, porque: 'El magenta es roja con azul, sin verde. Blanco y amarillo sí llevan verde.' } }, '$V\' = \\{\\text{rojo}, \\text{azul}, \\text{negro}, \\text{magenta}\\}$: todo lo que no lleva verde.')],
+          { v: { f: 2 }, hasta: (c, v) => v.k === 8, sol: { k: 8 }, predice: { q: '¿Cuál de estas queda oscura?', ops: ['Blanco', 'Amarillo', 'Magenta'], bien: 2, porque: 'El magenta es roja con azul, sin verde. Blanco y amarillo sí llevan verde.' } }, '$V\' = \\{\\text{rojo}, \\text{azul}, \\text{negro}, \\text{magenta}\\}$: todo lo que no lleva verde.')],
       ['En uno, pero no en los dos', ['cj-elige-op'],
         simMira('nr-cj-pared', '¿Y si se piden los colores que llevan **exactamente una** de las dos luces, roja o verde?', { luz: 0.25, col: 1, op: '' }, [
           ['La unión trae de más: ahí están también el amarillo y el blanco.', { op: 'a i b', t: 'R ∪ V' }],
@@ -705,7 +705,7 @@
           ['Para ubicar algo, tres preguntas: ¿está en R?, ¿en V?, ¿en A?', { n: 0.99 }],
         ], 'Tres conjuntos dan **ocho** zonas: $2^3$.'),
         xpLazo('alg-0b', simHaz('nr-cj-tres', 'Lleva la polilla a la zona que está **en R y en A, pero no en V**.',
-          { hasta: c => c.m === 5, sol: { p: DE(128, 108) }, predice: { q: '¿De qué color se verá?', ops: ['Blanco', 'Magenta', 'Cian'], bien: 1, porque: 'Roja y azul, sin verde: magenta. En el centro habría también verde.' } }, 'Cada zona es un **subconjunto** de las tres luces: las que le llegan.'))],
+          { hasta: c => c.m === 5, sol: { p: DE(128, 108) }, predice: { q: '¿De qué color se ve?', ops: ['Blanco', 'Magenta', 'Cian'], bien: 1, porque: 'Roja y azul, sin verde: magenta. En el centro habría también verde.' } }, 'Cada zona es un **subconjunto** de las tres luces: las que le llegan.'))],
       ['Contar sin repetir', ['cj-encuesta'],
         simMira('nr-cj-baldosas', '¿Cuántas baldosas quedan **encendidas**? Sumar las dos luces no siempre sirve.', { a: 4, b: 3, r0: 1, s: 4, V: 0 }, [
           ['La luz roja alumbra 16 baldosas.', {}, '$n(R) = 16$'],
@@ -715,7 +715,7 @@
           ['Al revés también sirve: lo que la suma se pasa es el cruce.', { osc: 0 }, '$28 - 24 = 4$'],
         ], '$n(R \\cup V) = n(R) + n(V) - n(R \\cap V)$: lo común se resta **una** vez.'),
         simHaz('nr-cj-baldosas', 'Dos luces de **16** baldosas cada una. Corre la verde hasta que haya **24** encendidas.',
-          { v: { a: 4, b: 4, r0: 1, s: 6 }, mueve: ['s'], hasta: c => c.u === 24, sol: { s: 3 }, predice: { q: '¿Cuántas recibirán las dos luces?', ops: ['4', '8', '12'], bien: 1, porque: 'La suma da 32 y solo hay 24: sobran 8, que se contaron dos veces.' } }, '16 + 16 − 24 = 8: la suma se **pasa** justo por el cruce.')],
+          { v: { a: 4, b: 4, r0: 1, s: 6 }, mueve: ['s'], hasta: c => c.u === 24, sol: { s: 3 }, predice: { q: '¿Cuántas reciben las dos luces?', ops: ['4', '8', '12'], bien: 1, porque: 'La suma da 32 y solo hay 24: sobran 8, que se contaron dos veces.' } }, '16 + 16 − 24 = 8: la suma se **pasa** justo por el cruce.')],
     ],
     aparece: simMira('nr-cj-v0c', 'Cruzar, juntar y restar conjuntos: lo haces todos los días.', {}, [
       ['Mira tu pantalla con una lupa. No hay luz amarilla: hay roja y verde juntas.', {}, '$R \\cap V$'],

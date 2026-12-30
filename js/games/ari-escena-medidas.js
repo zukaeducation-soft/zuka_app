@@ -285,7 +285,7 @@
     h += K.l(110, 20, 110, 144, 'gr') + K.l(110, 144, 210, 144, 'gr') + K.l(210, 144, 210, 20, 'gr');
     h += K.l(104, 52, 216, 52, bien ? 'lo gr' : 'lg d gr') + K.t(222, 56, 'hasta aquí', 's tm', 'start');
     return h + (lee ? K.t(276, 112, lee, bien ? 'b to' : 'b tg') : '');
-  }, ['El agua se pasó de la raya: revisa la cuenta antes de soltar.', 'El agua no llegó a la raya: revisa cuántos caben.'], 'Estira hasta tu cantidad y suelta: sale el agua.');
+  }, ['El agua se pasó de la raya: revisa la cuenta antes de probar.', 'El agua no llegó a la raya: revisa cuántos caben.'], 'Estira hasta tu cantidad y suelta: sale el agua.');
 
   // ========================================================================================= lección 3 · tiempo y velocidad
   figura('md-bloques-hora', {

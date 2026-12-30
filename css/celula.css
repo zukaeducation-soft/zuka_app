@@ -1,0 +1,77 @@
+/* La célula viva (spec 2026-12-30-celula-viva): paso `celula` y escena `celula` (js/explora-celula.js). Colores por nombre de la gama. */
+.xp-stage.t-celula, .xp-stage.t-muestra:has(.cel) { width: 100%; max-width: none; justify-items: stretch; }
+.xp-watch:has(.cel) { pointer-events: auto; justify-items: stretch; }
+.cel { display: grid; gap: 10px; width: 100%; }
+.cel-ver { position: relative; width: 100%; height: clamp(230px, 37vh, 340px); overflow: hidden; border-radius: 20px; border: 1px solid var(--line);
+  background: radial-gradient(90% 70% at 50% 18%, color-mix(in srgb, var(--z-cian) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--z-profundo) 74%, var(--z-azul)), color-mix(in srgb, var(--z-profundo) 82%, black)); }
+:root[data-theme="light"] .cel-ver { background: radial-gradient(90% 70% at 50% 12%, white, transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--z-cian) 14%, white), color-mix(in srgb, var(--z-azul) 15%, white)); }
+.cel-mira .cel-ver { height: clamp(230px, 34.5vh, 420px); }
+.cel-con .cel-ver { height: clamp(186px, 26vh, 300px); }
+.cel-graf { gap: 6px; } .cel-graf .cel-lado, .cel-graf .xs-pre { gap: 6px; } .cel-graf .cel-ver { height: clamp(118px, 16vh, 240px); } .cel-graf .inm-graf { height: clamp(126px, 17.5vh, 200px); }
+.cel-3d { position: absolute; inset: 0; }
+.cel-3d[hidden], .cel-2d[hidden], .cel-pie[hidden], .cel-aviso[hidden], .cel-era[hidden] { display: none; }
+.cel .cel-2d { position: absolute; inset: 6px 0; width: 100%; height: calc(100% - 12px); max-width: none; cursor: default; touch-action: pan-y; background: none; border: 0; }
+.explora .cel .cel-ver svg.cel-2d.xp-svg.xd { background: none; border: 0; border-radius: 0; box-shadow: none; }
+.cel-graf .inm { display: block; width: 100%; max-width: none; } .cel-graf .inm-graf { width: 100%; }
+.cel .cel-mini { position: absolute; left: 8px; bottom: 8px; width: 76px; height: 76px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent); pointer-events: none; }
+.cel-vista { position: absolute; right: 8px; top: 8px; display: flex; padding: 2px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent); }
+.cel-vista button { min-width: 44px; height: 36px; position: relative; border: 0; border-radius: 9px; background: none; color: var(--mute); font: 600 13px/1 var(--font); cursor: pointer; }
+.cel-vista button::after { content: ''; position: absolute; inset: -5px 0; }
+.cel-vista button.on { background: var(--c-ink); color: var(--on-brand); }
+.cel-vista button:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+
+/* El dibujo en 2D. */
+.cel-2d .cel-p { cursor: pointer; outline: none; }
+.cel-mira .cel-p { cursor: default; }
+.xd .xf.cel-pared { fill: color-mix(in srgb, var(--z-lima) 26%, transparent); stroke: color-mix(in srgb, var(--z-lima) 62%, var(--ink)); stroke-width: 2.4; }
+.xd .xf.cel-mem { fill: color-mix(in srgb, var(--z-cian) 34%, var(--card)); stroke: var(--z-cian); stroke-width: 2.6; }
+.xd .xf.cel-gel { fill: color-mix(in srgb, var(--z-azul) 14%, var(--card)); stroke: none; }
+.xd .xf.cel-sombra { fill: var(--z-profundo); stroke: none; opacity: .5; pointer-events: none; }
+.xd .xf.cel-agua { fill: color-mix(in srgb, var(--z-cian) 44%, var(--card)); fill-opacity: .82; stroke: var(--z-cian); stroke-width: 1.6; }
+.xd .xf.cel-lis { fill: color-mix(in srgb, var(--bad) 42%, var(--card)); stroke: var(--bad); stroke-width: 1.4; }
+.xd .xf.cel-puerta { fill: color-mix(in srgb, var(--z-turquesa) 60%, var(--card)); stroke: var(--z-turquesa); }
+.xd .xf.fa.cel-lleno { fill: color-mix(in srgb, var(--z-azul) 46%, var(--card)); stroke: color-mix(in srgb, var(--z-azul) 66%, var(--ink)); }
+.xd .xf.ff.cel-lleno { fill: color-mix(in srgb, var(--fire) 36%, var(--card)); } .xd .xf.fo.cel-lleno { fill: color-mix(in srgb, var(--z-lima) 46%, var(--card)); } .xd .xf.fg.cel-lleno { fill: color-mix(in srgb, var(--gold) 44%, var(--card)); }
+.xd .xl.cel-hilo { stroke-width: 2.2; } .xd .xl.cel-re { stroke: var(--z-turquesa); stroke-width: 4.4; } .xd .xl.cel-gol { stroke-width: 5; }
+.cel-tacto { fill: transparent; }
+.cel-p.sel > :is(.xf, .xl), .cel-p.foco > :is(.xf, .xl) { filter: drop-shadow(0 0 5px var(--c-ink)); }
+.cel-p.sel > .xf:first-child { stroke-width: 3.6; }
+.cel-p:focus-visible > * { filter: drop-shadow(0 0 4px var(--c-ink)); }
+.xd .xf.cel-chf { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.cel-chapa { pointer-events: none; }
+
+/* La práctica: misión, mandos, pregunta, aviso y «Comprobar». Mientras falta, el único botón grande es ese. */
+.cel-lado { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.cel-mision { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-align: left; }
+.cel-mision span { font: 600 13px/1.3 var(--font); color: var(--c-ink); font-variant-numeric: tabular-nums; } .cel-mision b { font: 600 13px/1.3 var(--font); color: var(--mute); }
+.cel-mision p { grid-column: 1 / -1; grid-row: 2; margin: 0; font: 600 16px/1.35 var(--display); color: var(--ink); }
+.cel-mision.hecha span { color: var(--ok-ink); }
+.cel-mando { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 48px; font: 600 14px/1.2 var(--font); color: var(--ink); text-align: left; }
+.cel-mando b { color: var(--c-ink); font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.cel-mando input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; background: none; -webkit-appearance: none; appearance: none; touch-action: pan-y; cursor: pointer; }
+.cel-mando input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c-ink) var(--v, 0%), var(--line) var(--v, 0%)); }
+.cel-mando input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c-ink) var(--v, 0%), var(--line) var(--v, 0%)); }
+.cel-mando input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; border: 3px solid var(--card); background: var(--c-ink); box-shadow: 0 0 0 1px var(--c-ink); }
+.cel-mando input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--card); background: var(--c-ink); box-shadow: 0 0 0 1px var(--c-ink); }
+.cel-mando input:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; border-radius: 8px; }
+.cel-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; margin: 0; font: 500 13px/1.3 var(--font); color: var(--ink); }
+.cel-leyenda i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--mute); } .cel-leyenda i.az { background: white; } .cel-leyenda i.en { background: var(--fire); margin-left: 8px; }
+.xd .xf.cel-azucar { fill: white; stroke: var(--mute); stroke-width: 1; }
+.cel .xs-pre { max-width: none; } .cel .xs-op { flex: 1 1 auto; text-align: left; }
+.cel-aviso { margin: 0; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; color: var(--ink); text-align: left; }
+.cel-aviso.falla { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--card)); } .cel-aviso.falla b { color: var(--gold-ink); }
+.cel-aviso.bien { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: color-mix(in srgb, var(--ok) 9%, var(--card)); }
+.cel-pie { display: flex; gap: 8px; } .cel-ok { flex: 1; min-height: 48px; }
+.cel-era { min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 600 14px/1.2 var(--font); cursor: pointer; }
+.explora:has(.t-celula .cel:not(.hecho)) .xp-next { visibility: hidden; }
+.t-celula ~ .xp-read:empty, .t-celula ~ .xp-nota:empty { display: none; }
+.explora:has(.t-celula .cel:not(.hecho)) .xp-idea:not(.show) { display: none; }
+
+@media (min-width: 1000px) {
+  .explora .xp-stage.t-celula, .explora .xp-stage.t-muestra:has(.cel) { max-width: 1040px; }
+  .cel:not(.cel-mira) { grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); gap: 16px; align-items: start; }
+  .cel .cel-ver, .cel-con .cel-ver { height: calc(56 * var(--dvh)); max-height: 640px; } .cel-mira .cel-ver { height: calc(46 * var(--dvh)); }
+  .cel-graf .inm-graf { height: calc(23 * var(--dvh)); max-height: 220px; }
+  .cel .xs-ops { flex-direction: column; }
+}

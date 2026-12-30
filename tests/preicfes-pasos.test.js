@@ -31,6 +31,7 @@ for (const b of Object.keys(T)) {
   for (const [i, id] of lista.entries()) {
     test(`${id}: paso a paso, de lo básico a lo complejo`, () => {
       const L = EXPLORA[id];
+      if (L?.narra) return;   // contada como historia: tests/celula-viva.test.js
       assert.ok(L && L.amplia, `${id} sin ampliar`);
       assert.match(L.caps[0], /^Desde cero/, 'empieza desde cero');
       assert.ok(L.caps.some(c => /^Más difícil/.test(c)), 'sube a un caso más difícil');

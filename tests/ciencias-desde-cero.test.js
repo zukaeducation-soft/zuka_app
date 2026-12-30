@@ -22,7 +22,7 @@ const mueve = p => p.tipo === 'simula' || p.tipo === 'vive' || (p.tipo === 'dibu
 
 test('todas las lecciones de Ciencias tienen versión detallada y viene con la app', () => {
   assert.ok(lecciones.length >= 44);
-  for (const l of lecciones) assert.ok(EXPLORA[l.id]?.detalle, `${l.id}: sin «Desde cero»`);
+  for (const l of lecciones) assert.ok(EXPLORA[l.id]?.detalle || EXPLORA[l.id]?.narra, `${l.id}: sin «Desde cero»`);
   for (const m of new Set(lecciones.map(l => mundoDe(l.id)))) assert.ok(enHtml.includes(`js/explora-det-icf-cn-${m}.js`), `${m}: su archivo no está en index.html`);
 });
 

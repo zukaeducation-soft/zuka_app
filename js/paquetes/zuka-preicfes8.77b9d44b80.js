@@ -1,306 +1,5 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
-//#archivo js/tres-icf-sc-bases.js
-// Maqueta 3D del mundo «Bases de Sociales» (Sociales y Ciudadanas del Preicfes; spec 2026-12-09-clase-3d-narrada).
-// Tres montajes sobre la mesa: una línea del tiempo con fichas y bloques de siglos (lección 1), el mapa de un pueblo con
-// rosa de los vientos, río y montañas (lección 2) y pedestales para normas y un Estado que se arma por piezas (lección 3).
-// Lo que cambia en cada acto (fichas, marcadores, mandos) se crea en `pon` y se quita solo al terminar el acto.
-(() => {
-  const ROM = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
-  const romano = n => { let s = ''; for (const [v, l] of ROM) while (n >= v) { s += l; n -= v; } return s; };
-  const siglo = y => Math.floor((y - 1) / 100) + 1;
-
-  // Una persona pequeña: cuerpo y cabeza.
-  const persona = (T, en, c, dentro) => {
-    const g = T.grupo({ en, dentro });
-    T.cilindro({ r: 0.16, r2: 0.2, h: 0.5, c, en: [0, 0.25, 0], dentro: g });
-    T.esfera({ r: 0.15, c: 'a1', en: [0, 0.64, 0], dentro: g });
-    return g;
-  };
-
-  TRES.escenas['icf-sc-bases'] = {
-    titulo: 'Tiempo, mapa y Estado en 3D: arrastra para girar, toca las piezas y mueve los mandos',
-    camara: { en: [0, 7.5, 9], mira: [0, 0.4, 0] },
-    orbita: { thMax: 1.2, phMin: 0.35, phMax: 1.35, min: 7, max: 22 },
-    monta(T) {
-      T.piso({ y: 0 });
-      const c = { anio: 0, vio: {}, toques: 0, oriente: false, cm: 0, px: 0, pz: 0, bien: 0, puestas: 0, cambios: 0 };
-      T.caja({ t: [10.4, 0.3, 5.6], c: 'n', en: [0, -0.15, 0], redondo: 0.06, rugoso: 0.9 });
-
-      // --- mapa de un pueblo: tablero, río, montañas, plaza y rosa de los vientos ---
-      const mapa = c.mapa = T.grupo();
-      T.caja({ t: [9.6, 0.1, 5], c: 'c3', en: [0, 0.05, 0], dentro: mapa, redondo: 0.1 });
-      T.tubo([[-4.6, 0.12, -1.6], [-2, 0.12, -0.6], [0.5, 0.12, -1.8], [3, 0.12, -0.8], [4.6, 0.12, -1.4]], { r: 0.12, c: 'b', dentro: mapa });
-      [[-3.2, 1.5], [-2.4, 1.9], [3.4, 1.6]].forEach(([x, z]) => T.cono({ r: 0.5, h: 0.9, c: 'c', en: [x, 0.55, z], dentro: mapa }));
-      c.plaza = T.caja({ t: [0.8, 0.2, 0.8], c: 'a1', en: [0, 0.2, 0.4], dentro: mapa });
-      T.etiqueta('plaza', { obj: c.plaza, off: [0, 0.5, 0] });
-      // rosa de los vientos en la esquina: la N apunta al fondo de la mesa (arriba del mapa)
-      const rosa = T.grupo({ en: [3.9, 0.2, 1.7], dentro: mapa });
-      T.cono({ r: 0.14, h: 0.7, c: 'blanco', en: [0, 0, -0.35], rot: [-Math.PI / 2, 0, 0], dentro: rosa });
-      T.cono({ r: 0.14, h: 0.7, c: 'gris', en: [0, 0, 0.35], rot: [Math.PI / 2, 0, 0], dentro: rosa });
-      T.cono({ r: 0.1, h: 0.5, c: 'gris', en: [0.25, 0, 0], rot: [0, 0, -Math.PI / 2], dentro: rosa });
-      T.cono({ r: 0.1, h: 0.5, c: 'gris', en: [-0.25, 0, 0], rot: [0, 0, Math.PI / 2], dentro: rosa });
-      T.etiqueta('N', { obj: rosa, off: [0, 0.2, -0.95], cls: 'eje' });
-
-      // --- normas y Estado: tres pedestales ---
-      const normas = c.normas = T.grupo();
-      c.pedestal = ['moral · la conciencia', 'social · el grupo', 'jurídica · el Estado'].map((t, k) => {
-        const p = T.caja({ t: [2.4, 0.5, 1.6], c: ['a', 'c', 'n1'][k], en: [-3.2 + k * 3.2, 0.25, -0.6], dentro: normas, redondo: 0.2 });
-        T.etiqueta(t, { obj: p, off: [0, -0.05, 1.2] });
-        return p;
-      });
-
-      c.muestra = cual => { T.ver(mapa, cual === 'mapa'); T.ver(normas, cual === 'normas'); };
-
-      // Línea del tiempo de `a` a `b`, con una rayita cada `cada` años; devuelve año → x.
-      c.linea = (a, b, cada, rotulos) => {
-        const X = y => -4.5 + 9 * (y - a) / (b - a);
-        T.caja({ t: [9.4, 0.14, 0.34], c: 'n1', en: [0, 0.35, 0.8], redondo: 0.4 });
-        T.cono({ r: 0.2, h: 0.4, c: 'n1', en: [4.85, 0.35, 0.8], rot: [0, 0, -Math.PI / 2] });
-        for (let y = Math.ceil(a / cada) * cada; y <= b; y += cada) T.caja({ t: [0.05, 0.32, 0.5], c: 'gris', en: [X(y), 0.42, 0.8], sombra: false });
-        (rotulos || []).forEach(y => T.etiqueta(String(y), { en: [X(y), 0.1, 1.45], cls: 'num' }));
-        return X;
-      };
-      // Una ficha de la línea del tiempo, con su rótulo.
-      c.ficha = (x, txt, col) => { const f = T.caja({ t: [0.9, 0.7, 0.18], c: col, en: [x, 0.95, 0.8], redondo: 0.25 }); f.userData.e = T.etiqueta(txt, { obj: f, off: [0, 0.8, 0] }); return f; };
-      c.muestra('nada');
-      return c;
-    },
-    actos: {
-      'icf-sc-bases-1': {
-        2: {
-          invita: 'La tienda del pueblo abrió en 1912. Arrastra la ficha del colegio hasta 1968 y mira a qué lado de la tienda queda.',
-          pon(T, c) {
-            c.muestra('nada'); c.anio = 1990;
-            const X = c.linea(1900, 2000, 10, [1900, 1950, 2000]);
-            c.ficha(X(1912), 'tienda · 1912', 'c');
-            const col = c.ficha(X(1990), 'colegio · 1990', 'a');
-            const lee = T.etiqueta('', { en: [0, 2.6, 0.8], cls: 'grande' });
-            c.pintaL = () => { col.userData.e.texto(`colegio · ${c.anio}`); lee.texto(c.anio > 1912 ? 'el colegio queda a la derecha: más reciente' : c.anio < 1912 ? 'el colegio queda a la izquierda: más antiguo' : 'mismo año'); };
-            T.camara([0, 5.5, 8], [0, 0.6, 0.8], 700);
-            T.arrastra(col, { eje: 'x', de: 1900, a: 2000, paso: 2, valor: 1990, nombre: 'Año del colegio', texto: v => String(v), mapa: X, al: v => { c.anio = v; c.pintaL(); } });
-            c.pintaL();
-          },
-          meta: { cumple: c => c.anio === 1968, bien: 'El año mayor queda a la derecha: 1968 es más reciente que 1912. La tienda, con el número menor, es la más antigua.', resuelve(c) { c.anio = 1968; c.pintaL?.(); } },
-        },
-        12: {
-          invita: 'Cada bloque de color guarda cien años. Arrastra el marcador hasta el año 1492, mira qué bloque se enciende y compara su número con las dos primeras cifras del año.',
-          pon(T, c) {
-            c.muestra('nada'); c.anio = 1650;
-            const X = c.linea(1401, 1900, 100, []);
-            const bloques = [15, 16, 17, 18, 19].map((s, k) => {
-              const a = (s - 1) * 100 + 1, b = s * 100;
-              const blq = T.caja({ t: [X(b) - X(a) - 0.06, 0.16, 0.9], c: k % 2 ? 'b' : 'a', en: [(X(a) + X(b)) / 2, 0.12, -0.4], redondo: 0.3 });
-              T.etiqueta(`siglo ${romano(s)}`, { obj: blq, off: [0, 0.3, -0.7], cls: 'num' });
-              return { s, blq };
-            });
-            const marca = T.cono({ r: 0.22, h: 0.5, c: 'blanco', en: [X(1650), 0.95, 0.8], rot: [Math.PI, 0, 0] });
-            const lee = T.etiqueta('', { en: [0, 2.6, 0.4], cls: 'grande' });
-            c.pintaL = () => {
-              bloques.forEach(({ s, blq }) => { T.brillo(blq, s === siglo(c.anio), 'blanco'); T.anima(blq, { en: [blq.position.x, s === siglo(c.anio) ? 0.32 : 0.12, -0.4] }, 250); });
-              lee.texto(`año ${c.anio} · primeras cifras ${Math.floor(c.anio / 100)} · siglo ${romano(siglo(c.anio))}`);
-            };
-            T.camara([0, 6.5, 7.5], [0, 0.4, 0.2], 700);
-            T.arrastra(marca, { eje: 'x', de: 1401, a: 1900, paso: 1, valor: 1650, nombre: 'Año', texto: v => String(v), mapa: X, al: v => { c.anio = v; c.pintaL(); } });
-            c.pintaL();
-          },
-          meta: { cumple: c => c.anio === 1492, bien: '1492 cae en el bloque de 1401 a 1500: el siglo XV. Sus dos primeras cifras son 14, y 14 más uno da 15.', resuelve(c) { c.anio = 1492; c.pintaL?.(); } },
-        },
-        16: {
-          invita: 'La radio llegó al pueblo en 1940. Arrastra el extremo de la llave hasta 1975, cuando llegó la televisión, y lee cuántos años mide el tramo.',
-          pon(T, c) {
-            c.muestra('nada'); c.anio = 1950;
-            const X = c.linea(1930, 1990, 5, [1930, 1940, 1960, 1975, 1990]);
-            c.ficha(X(1940), 'radio · 1940', 'c');
-            const fin = T.esfera({ r: 0.22, c: 'blanco', en: [X(1950), 1.6, 0.8] });
-            const lee = T.etiqueta('', { en: [0, 2.8, 0.8], cls: 'grande' });
-            let llave = null;
-            c.pintaL = () => {
-              if (llave) T.quita(llave);
-              llave = T.linea([[X(1940), 1.4, 0.8], [X(1940), 1.6, 0.8], [X(c.anio), 1.6, 0.8], [X(c.anio), 1.4, 0.8]], { r: 0.05, c: 'd' });
-              lee.texto(`$${c.anio} - 1940 = ${c.anio - 1940}$ años`);
-            };
-            T.camara([0, 5.5, 8], [0, 0.8, 0.8], 700);
-            T.arrastra(fin, { eje: 'x', de: 1941, a: 1990, paso: 1, valor: 1950, nombre: 'Fin del tramo', texto: v => String(v), mapa: X, al: v => { c.anio = v; c.pintaL(); } });
-            c.pintaL();
-          },
-          meta: { cumple: c => c.anio === 1975, bien: 'Se resta el año más reciente menos el más antiguo: 1975 menos 1940, pasaron 35 años.', resuelve(c) { c.anio = 1975; c.pintaL?.(); } },
-        },
-        26: {
-          invita: 'Mueve el marcador año por año alrededor de 1700. Fíjate en qué siglo cae 1700 y en cuál cae 1701. ¿El truco de sumar uno acierta en los dos?',
-          pon(T, c) {
-            c.muestra('nada'); c.anio = 1695; c.vio = {};
-            const X = c.linea(1690, 1710, 1, [1690, 1700, 1710]);
-            const a = T.caja({ t: [X(1700) - X(1690) + 0.2, 0.16, 0.9], c: 'a', en: [(X(1690) + X(1700)) / 2 - 0.1, 0.12, -0.4], redondo: 0.3 });
-            const b = T.caja({ t: [X(1710) - X(1701) + 0.2, 0.16, 0.9], c: 'b', en: [(X(1701) + X(1710)) / 2 + 0.1, 0.12, -0.4], redondo: 0.3 });
-            T.etiqueta('siglo XVII · 1601 a 1700', { obj: a, off: [0, 0.3, -0.7], cls: 'num' });
-            T.etiqueta('siglo XVIII · 1701 a 1800', { obj: b, off: [0, 0.3, -0.7], cls: 'num' });
-            const marca = T.cono({ r: 0.22, h: 0.5, c: 'blanco', en: [X(1695), 0.95, 0.8], rot: [Math.PI, 0, 0] });
-            const lee = T.etiqueta('', { en: [0, 2.6, 0.4], cls: 'grande' });
-            c.pintaL = () => {
-              c.vio[c.anio] = true;
-              T.brillo(a, siglo(c.anio) === 17, 'blanco'); T.brillo(b, siglo(c.anio) === 18, 'blanco');
-              const truco = Math.floor(c.anio / 100) + 1;
-              lee.texto(`${c.anio}: siglo ${romano(siglo(c.anio))}${truco !== siglo(c.anio) ? ` · el truco diría ${romano(truco)}: falla` : ''}`);
-            };
-            T.camara([0, 6, 7.5], [0, 0.4, 0.2], 700);
-            T.arrastra(marca, { eje: 'x', de: 1690, a: 1710, paso: 1, valor: 1695, nombre: 'Año', texto: v => String(v), mapa: X, al: v => { c.anio = v; c.pintaL(); } });
-            c.pintaL();
-          },
-          meta: { cumple: c => !!(c.vio[1700] && c.vio[1701]), bien: '1700 todavía es del siglo XVII: es su último año. El siglo XVIII empieza en 1701; por eso con los años en 00 no se suma uno.', resuelve(c) { c.vio[1700] = c.vio[1701] = true; c.anio = 1701; c.pintaL?.(); } },
-        },
-      },
-      'icf-sc-bases-2': {
-        6: {
-          invita: 'En este mapa la N de la rosa apunta al fondo de la mesa: ese es el norte. Toca la bandera que crees que marca el oriente.',
-          pon(T, c) {
-            c.muestra('mapa'); c.oriente = false;
-            T.camara([0, 9, 4.5], [0, 0, 0], 700);
-            [['norte', [0, -2.3]], ['sur', [0, 2.3]], ['oriente', [4.4, 0]], ['occidente', [-4.4, 0]]].forEach(([n, [x, z]]) => {
-              const b = T.grupo({ en: [x, 0.1, z] });
-              T.cilindro({ r: 0.04, h: 1.2, c: 'gris', en: [0, 0.6, 0], dentro: b });
-              const tela = T.caja({ t: [0.55, 0.36, 0.04], c: 'a1', en: [0.3, 1.0, 0], dentro: b });
-              const e = T.etiqueta('?', { obj: tela, off: [0, 0.45, 0] });
-              T.toca(b, () => {
-                e.texto(n); T.anima(b, { esc: 1.2 }, 300, { resorte: true });
-                if (n === 'oriente') { c.oriente = true; T.color(tela, 'ok'); T.dice('Ese es el oriente: a la derecha cuando el norte está arriba.'); }
-                else T.dice(`Esa marca el ${n}. Busca otra vez: mira dónde está la N.`);
-              });
-            });
-          },
-          meta: { cumple: c => c.oriente, bien: 'Con el norte arriba, el sur queda abajo, el oriente a la derecha y el occidente a la izquierda.', resuelve(c) { c.oriente = true; } },
-        },
-        12: {
-          invita: 'En este mapa cada centímetro vale 40 kilómetros reales. Arrastra el extremo de la regla desde el pueblo A hasta el pueblo B y lee la distancia.',
-          pon(T, c) {
-            c.muestra('mapa'); c.cm = 1;
-            const CM = 0.9, X = v => -3.4 + v * CM;
-            const A = T.cilindro({ r: 0.25, h: 0.5, c: 'a', en: [X(0), 0.35, 1.2] }), B = T.cilindro({ r: 0.25, h: 0.5, c: 'a', en: [X(5), 0.35, 1.2] });
-            T.etiqueta('A', { obj: A, off: [0, 0.6, 0] }); T.etiqueta('B', { obj: B, off: [0, 0.6, 0] });
-            for (let k = 0; k <= 8; k++) T.caja({ t: [0.04, 0.06, 0.3], c: 'blanco', en: [X(k), 0.16, 1.75], sombra: false });
-            const punta = T.esfera({ r: 0.2, c: 'blanco', en: [X(1), 0.25, 1.75] });
-            const lee = T.etiqueta('', { en: [0, 2.4, 1.2], cls: 'grande' });
-            let regla = null;
-            c.pintaL = () => {
-              if (regla) T.quita(regla);
-              regla = T.caja({ t: [Math.max(0.05, c.cm * CM), 0.08, 0.36], c: 'd', en: [X(0) + c.cm * CM / 2, 0.14, 1.75], sombra: false });
-              lee.texto(`$${c.cm}$ cm $\\cdot$ $40 = ${c.cm * 40}$ km`);
-            };
-            T.camara([0, 7, 6.5], [0, 0, 0.8], 700);
-            T.arrastra(punta, { eje: 'x', de: 0, a: 8, paso: 1, valor: 1, nombre: 'Centímetros en el mapa', texto: v => `${v} cm`, mapa: X, al: v => { c.cm = v; c.pintaL(); } });
-            c.pintaL();
-          },
-          meta: { cumple: c => c.cm === 5, bien: 'Cinco centímetros son cinco tramos de 40: $5 \\cdot 40 = 200$ kilómetros. Con la escala se multiplica, no se suma.', resuelve(c) { c.cm = 5; c.pintaL?.(); } },
-        },
-        28: {
-          invita: 'Mira desde la plaza. Mueve la chincheta con los dos mandos hasta un lugar que quede al suroriente de la plaza y lee cómo se llama cada dirección.',
-          pon(T, c) {
-            c.muestra('mapa'); c.px = -2; c.pz = -1;
-            const P = [0, 0.4];   // la plaza, en x y z
-            const pin = T.grupo({ en: [c.px, 0.1, c.pz] });
-            T.cilindro({ r: 0.03, h: 0.8, c: 'gris', en: [0, 0.4, 0], dentro: pin });
-            T.esfera({ r: 0.2, c: 'd', en: [0, 0.85, 0], dentro: pin });
-            const hx = T.esfera({ r: 0.18, c: 'blanco', en: [c.px, 0.2, 2.75] }), hz = T.esfera({ r: 0.18, c: 'blanco', en: [4.95, 0.2, c.pz] });
-            const lee = T.etiqueta('', { obj: pin, off: [0, 1.4, 0], cls: 'grande' });
-            c.dir = () => {
-              const dx = c.px - P[0], dz = c.pz - P[1];
-              const ns = dz < -0.4 ? 'nor' : dz > 0.4 ? 'sur' : '', eo = dx > 0.4 ? 'oriente' : dx < -0.4 ? 'occidente' : '';
-              return ns && eo ? ns + eo : ns ? (ns === 'nor' ? 'norte' : 'sur') : eo || 'en la plaza';
-            };
-            c.pintaL = () => { pin.position.set(c.px, 0.1, c.pz); lee.texto(c.dir()); };
-            T.camara([0, 9, 5], [0, 0, 0.2], 700);
-            T.arrastra(hx, { eje: 'x', de: -4, a: 4, paso: 1, valor: c.px, nombre: 'Izquierda o derecha', texto: v => (v > 0 ? `${v} a la derecha` : v < 0 ? `${-v} a la izquierda` : 'centro'), al: v => { c.px = v; c.pintaL(); } });
-            T.arrastra(hz, { eje: 'z', de: -2, a: 2, paso: 1, valor: c.pz, nombre: 'Arriba o abajo', texto: v => (v > 0 ? `${v} abajo` : v < 0 ? `${-v} arriba` : 'centro'), al: v => { c.pz = v; c.pintaL(); } });
-            c.pintaL();
-          },
-          meta: { cumple: c => c.dir() === 'suroriente', bien: 'Abajo es sur y a la derecha es oriente: abajo y a la derecha de la plaza queda el suroriente. Primero fijas desde dónde miras.', resuelve(c) { c.px = 3; c.pz = 2; c.pintaL?.(); } },
-        },
-      },
-      'icf-sc-bases-3': {
-        8: {
-          invita: 'Tres normas y tres pedestales. Toca cada ficha para pasarla de pedestal hasta que cada una quede con quien la hace cumplir si alguien la rompe.',
-          pon(T, c) {
-            c.muestra('normas');
-            const fichas = [['Devolver una billetera perdida', 0, 2], ['Saludar al llegar', 1, 0], ['Respetar el semáforo en rojo', 2, 1]];
-            c.lugar = fichas.map(f => f[2]);
-            c.bien = 0;
-            const cuenta = () => { c.bien = fichas.filter((f, k) => c.lugar[k] === f[1]).length; };
-            fichas.forEach(([t], k) => {
-              const f = T.caja({ t: [2.1, 0.22, 0.9], c: 'blanco', en: [-3.2 + c.lugar[k] * 3.2, 0.62 + k * 0.001, -0.6], redondo: 0.3 });
-              T.etiqueta(t, { obj: f, off: [0, 0.55, 0] });
-              T.toca(f, () => {
-                c.lugar[k] = (c.lugar[k] + 1) % 3; cuenta();
-                T.anima(f, { en: [-3.2 + c.lugar[k] * 3.2, 0.62, -0.6] }, 450, { resorte: true });
-                T.dice(['Si la rompes, ¿quién te reclama? Aquí: tu propia conciencia.', 'Si la rompes, ¿quién te reclama? Aquí: la mala mirada del grupo.', 'Si la rompes, ¿quién te reclama? Aquí: el Estado, con una multa.'][c.lugar[k]]);
-                if (c.bien === 3) T.dice('Las tres quedaron en su lugar.');
-              });
-            });
-            cuenta();
-            T.camara([0, 6, 7.5], [0, 0.5, -0.4], 700);
-          },
-          meta: { cumple: c => c.bien === 3, bien: 'Si rompes la primera, te reclama tu conciencia (moral); la segunda, el grupo con una mala mirada (social); la tercera, el Estado con una multa (jurídica).', resuelve(c) { c.lugar = [0, 1, 2]; c.bien = 3; } },
-        },
-        20: {
-          invita: 'Toca las tres piezas sueltas para armar un Estado sobre la mesa. Mira qué aporta cada una y si alguna podría faltar.',
-          pon(T, c) {
-            c.muestra('nada'); c.puestas = 0;
-            const tierra = T.grupo({ en: [-3.4, 0, 1.2] });
-            T.caja({ t: [2.4, 0.3, 1.6], c: 'c', en: [0, 0.15, 0], dentro: tierra, redondo: 0.2 });
-            T.cono({ r: 0.4, h: 0.6, c: 'c3', en: [-0.5, 0.6, -0.2], dentro: tierra });
-            T.tubo([[0.1, 0.33, -0.8], [0.6, 0.33, 0], [0.3, 0.33, 0.8]], { r: 0.08, c: 'b', dentro: tierra });
-            const gente = T.grupo({ en: [0, 0, 1.6] });
-            [[-0.5, 0], [0, -0.3], [0.5, 0.1], [0.1, 0.35]].forEach(([x, z], k) => persona(T, [x, 0, z], k % 2 ? 'a' : 'b', gente));
-            const poder = T.grupo({ en: [3.4, 0, 1.2] });
-            T.caja({ t: [1.6, 0.2, 1], c: 'n1', en: [0, 0.1, 0], dentro: poder });
-            [-0.5, 0, 0.5].forEach(x => T.cilindro({ r: 0.1, h: 0.8, c: 'blanco', en: [x, 0.6, 0], dentro: poder }));
-            T.cono({ r: 0.95, h: 0.45, c: 'n1', en: [0, 1.22, 0], dentro: poder });
-            const lee = T.etiqueta('faltan piezas', { en: [0, 3.2, -0.6], cls: 'grande' });
-            const sitio = { territorio: [0, 0, -0.6], 'población': [-0.4, 0.3, -0.4], 'poder político': [0.6, 0.3, -0.9] };
-            [[tierra, 'territorio'], [gente, 'población'], [poder, 'poder político']].forEach(([g, n]) => {
-              const e = T.etiqueta(n, { obj: g, off: [0, 1.7, 0] });
-              let puesta = false;
-              T.toca(g, () => {
-                if (puesta) return; puesta = true; c.puestas++;
-                T.anima(g, { en: sitio[n] }, 650, { resorte: true }); e.texto(n);
-                lee.texto(c.puestas === 3 ? 'territorio + población + poder político = Estado' : `van ${c.puestas} de 3: todavía no es un Estado`);
-              });
-            });
-            T.camara([0, 6.5, 8], [0, 0.6, 0], 700);
-          },
-          meta: { cumple: c => c.puestas === 3, bien: 'Un Estado necesita las tres: territorio (tierra, ríos y mares), población (la gente) y un poder político organizado según la Constitución.', resuelve(c) { c.puestas = 3; } },
-        },
-        24: {
-          invita: 'Este Estado ya está armado. Toca la urna dos veces para hacer elecciones y fíjate qué cambia en la maqueta y qué se queda igual.',
-          pon(T, c) {
-            c.muestra('nada'); c.cambios = 0;
-            T.caja({ t: [3, 0.3, 2], c: 'c', en: [0, 0.15, -0.6], redondo: 0.2 });
-            [[-1, -1], [-0.5, 0], [0.9, -0.1], [1.1, -1.2]].forEach(([x, z], k) => persona(T, [x, 0.3, z], k % 2 ? 'a' : 'b'));
-            const casa = T.grupo({ en: [0, 0.3, -1.1] });
-            [-0.4, 0, 0.4].forEach(x => T.cilindro({ r: 0.08, h: 0.7, c: 'blanco', en: [x, 0.35, 0], dentro: casa }));
-            T.cono({ r: 0.75, h: 0.4, c: 'n1', en: [0, 0.9, 0], dentro: casa });
-            const gob = T.grupo({ en: [0, 1.45, -1.1] });
-            persona(T, [-0.25, 0, 0], 'd', gob); persona(T, [0.25, 0, 0], 'd', gob);
-            const eG = T.etiqueta('gobierno 1', { obj: gob, off: [0, 1.2, 0] });
-            T.etiqueta('Estado: territorio, gente y poder', { en: [0, 0.2, 0.9], cls: 'num' });
-            const urna = T.caja({ t: [0.8, 0.8, 0.8], c: 'a1', en: [3.2, 0.4, 0.6], redondo: 0.2 });
-            T.caja({ t: [0.4, 0.05, 0.08], c: 'n', en: [0, 0.41, 0], dentro: urna, sombra: false });
-            T.etiqueta('urna', { obj: urna, off: [0, 0.8, 0] });
-            const tonos = ['d', 'b', 'c'];
-            T.toca(urna, () => {
-              c.cambios++;
-              T.anima(gob, { en: [0, 2.6, -1.1], opac: 0 }, 350).then?.(() => { T.color(gob, tonos[c.cambios % 3]); return T.anima(gob, { en: [0, 1.45, -1.1], opac: 1 }, 500, { resorte: true }); });
-              eG.texto(`gobierno ${c.cambios + 1}`);
-              T.dice('Cambió el gobierno. El territorio, la gente y las instituciones siguen ahí.');
-            });
-            T.camara([1, 5.5, 7], [0.5, 0.8, -0.4], 700);
-          },
-          meta: { cumple: c => c.cambios >= 2, bien: 'Con cada elección cambian quienes gobiernan, pero el Estado permanece. Y la Constitución dice hasta dónde llega el poder de cada gobierno.', resuelve(c) { c.cambios = 2; } },
-        },
-      },
-    },
-  };
-})();
-;
 //#archivo js/tres-icf-sc-ciudadania.js
 // Maqueta 3D del mundo «Ciudadanía» (Sociales y Ciudadanas del Preicfes; spec 2026-12-09-clase-3d-narrada).
 // Lección 1: bandejas de derecho, deber y favor, una balanza de derechos y deberes y dos casas para ver el límite de una
@@ -3422,6 +3121,609 @@ const INM = { mundos: {} };
   };
 })();
 ;
+//#archivo js/explora-celula-3d.js
+// La célula en 3D (spec 2026-12-30-celula-viva). Una sola célula hecha de piezas que cambia según un estado `v` de números:
+// se abre (`abre`), pasa de animal a vegetal (`forma`), pone o quita partes, se vuelve bacteria (`bac`) o muestra el viaje de una
+// proteína (`min`). CELULA3(host, o) → { pon(v), destruye(), T }, con o = { esc, v, foco, toca(parte), titulo }.
+// Usa el escenario TRES (js/tres.js) y las piezas INM (js/explora-inmersa.js). Las reglas y el dibujo en 2D están en
+// js/explora-celula.js; aquí solo se dibuja: nada de lo que decide si algo está bien vive en este archivo.
+const CELULA3 = (host, o) => {
+  const T = TRES.monta(host, { titulo: o.titulo || 'Célula en 3D: arrastra para girarla y toca sus partes', fijo: true, fov: 32,
+    camara: { en: [0, 2.4, 12.4], mira: [0, 0, 0] }, orbita: { thMax: Math.PI, phMin: 0.3, phMax: 2.1, min: 2.2, max: 24 } });
+  const T3 = T.THREE, K = INM.piezas(T), az = INM.azar, S = Math.sin, C = Math.cos, PI = Math.PI;
+  T.renderer.localClippingEnabled = true;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const FUEGO = css('--fire') || 'orange';
+  let v = { ...o.v }, vivo = true, asp = 1.2;
+  const c = {};   // valores dibujados: se acercan solos a los de `v`
+  const va = (k, x, dt, q = 4.5) => (c[k] = c[k] == null ? x : c[k] + (x - c[k]) * (1 - Math.exp(-dt * q)));
+  const zonas = new Map();   // pieza que se toca → parte
+  const luz = [];            // [material, brillo de base, parte]: la parte enfocada late
+  const etqs = {};
+  const parte = (obj, k, toca = true) => {
+    obj.traverse(x => { if (x.material?.emissive) luz.push([x.material, x.material.emissiveIntensity, k]); });
+    if (toca && o.toca) { obj.userData.alza = () => {}; obj.userData.nombre = CEL.PARTES[k]?.[0]; zonas.set(obj, k); T.toca(obj, () => o.toca(k)); }
+    return obj;
+  };
+  const rotulo = (k, txt, obj, off, cls) => { const e = T.etiqueta(txt, { obj, off, cls, c: { mit: FUEGO, nuc: 'a', gol: 'oro', adn: 'oro', clo: 'd', par: 'd', re: 'c' }[k] || 'b' }); e.ver(false); (etqs[k] ||= []).push(e); return e; };
+
+  // ------------------------------------------------------------------------------------------------ corte
+  // Dos planos que abren una cuña hacia el frente: lo que queda entre los dos no se dibuja (y no se puede tocar).
+  const planos = [new T3.Plane(), new T3.Plane()], planosN = [new T3.Plane(), new T3.Plane()];
+  const corta = (ps, ang, centro) => {
+    const a = ang / 2; ps[0].normal.set(-C(a), 0, -S(a)); ps[1].normal.set(C(a), 0, -S(a));
+    ps.forEach(p => { p.constant = centro ? -p.normal.dot(centro) : 0; });
+  };
+  const conCorte = (m, ps) => {
+    m.material.clippingPlanes = ps; m.material.clipIntersection = true;
+    const r0 = m.raycast.bind(m);
+    m.raycast = (ray, hits) => { const n = hits.length; r0(ray, hits); for (let i = hits.length - 1; i >= n; i--) if (ps.every(p => p.distanceToPoint(hits[i].point) < 0)) hits.splice(i, 1); };
+    return m;
+  };
+
+  // Una bolsa que va de huevo (animal) a caja redondeada (vegetal). `k`: tamaño frente a la membrana.
+  const NX = 64, NY = 40;
+  const forma = (x, y, z, f) => {
+    const w = 1 + 0.03 * Math.hypot(x, z) * S(3 * Math.atan2(x, z) + 1) + 0.02 * S(5 * y + 2), q = (Math.abs(x) ** 7 + Math.abs(y) ** 7 + Math.abs(z) ** 7) ** (-1 / 7);
+    return [x * (3.1 * w * (1 - f) + 3.3 * q * f), y * (2.55 * w * (1 - f) + 2.5 * q * f), z * (2.75 * w * (1 - f) + 2.5 * q * f)];
+  };
+  const bolsa = (k, op) => {
+    const g = new T3.SphereGeometry(1, NX, NY), P = g.attributes.position, u = P.array.slice(), m = T.pon(new T3.Mesh(g, T.mat(op.c, { propia: 0.22, ...op })), op);
+    m.userData.sinEncuadre = true; m.castShadow = false; m.receiveShadow = false;
+    m.userData.da = (f, s = 1) => {
+      for (let i = 0; i < P.count; i++) { const [x, y, z] = forma(u[i * 3], u[i * 3 + 1], u[i * 3 + 2], f); P.setXYZ(i, x * k * s, y * k * s, z * k * s); }
+      P.needsUpdate = true; g.computeVertexNormals();
+      const N = g.attributes.normal;   // la costura de la esfera: los dos bordes comparten su normal
+      for (let j = 0; j <= NY; j++) { const a = j * (NX + 1), b = a + NX; for (const q of [0, 1, 2]) { const w = (N.array[a * 3 + q] + N.array[b * 3 + q]) / 2; N.array[a * 3 + q] = N.array[b * 3 + q] = w; } }
+      g.computeBoundingSphere();
+    };
+    return m;
+  };
+  // El canto del corte: una cinta entre la cara de afuera y la de adentro, en cada plano.
+  const canto = (k1, k2, col) => {
+    const g = new T3.BufferGeometry(), n = 72, pos = new Float32Array((n + 1) * 2 * 2 * 3), ix = [];
+    for (let l = 0; l < 2; l++) for (let i = 0; i < n; i++) { const a = l * (n + 1) * 2 + i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    g.setAttribute('position', new T3.BufferAttribute(pos, 3)); g.setIndex(ix);
+    const m = T.pon(new T3.Mesh(g, T.mat(col, { doble: true, propia: 0.45 })), {}); m.castShadow = m.receiveShadow = false; m.userData.sinEncuadre = true;
+    m.userData.da = (f, ang, s = 1) => {
+      let q = 0;
+      for (const l of [-1, 1]) for (let i = 0; i <= n; i++) {
+        const fi = i / n * PI, x = S(fi) * S(l * ang / 2), z = S(fi) * C(ang / 2), y = C(fi), p = forma(x, y, z, f);
+        for (const k of [k1, k2]) { pos[q++] = p[0] * k * s; pos[q++] = p[1] * k * s; pos[q++] = p[2] * k * s; }
+      }
+      g.attributes.position.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); m.visible = ang > 0.03;
+    };
+    return m;
+  };
+  // Cápsula abierta por un lado (mitocondria, bacteria): perfil torneado con una ranura.
+  const capsula = (r, L, ini, giro, op) => {
+    const pts = []; for (let i = 0; i <= 14; i++) { const a = i / 14 * PI / 2; pts.push(new T3.Vector2(r * S(a), -L - r * C(a))); } for (let i = 0; i <= 14; i++) { const a = i / 14 * PI / 2; pts.push(new T3.Vector2(r * C(a), L + r * S(a))); }
+    return T.pon(new T3.Mesh(new T3.LatheGeometry(pts, 40, ini, giro), T.mat(op.c, { doble: true, ...op })), op);
+  };
+
+  // ------------------------------------------------------------------------------------------------ piezas
+  // Cada parte: una o varias copias con su sitio en la célula animal (a) y en la vegetal (p): [x, y, z, tamaño].
+  const piezas = {};
+  const copia = (k, a, p, arma, rot) => {
+    const g = T.grupo(), dentro = T.grupo({ dentro: g, rot: rot || [0, 0, 0] }); arma(dentro);
+    parte(g, k); (piezas[k] ||= []).push({ g, a, p: p || a, i: (piezas[k] || []).length }); return g;
+  };
+  const cel = {}, bandeja = i => [-2.8 + i * 1.4, -3.3, 1.6];
+  if (o.esc !== 'membrana') {
+    cel.pared = conCorte(bolsa(1.075, { c: 'd', opac: 0.42, rugoso: 0.7 }), planos); cel.paredC = canto(1.115, 1.05, 'd');
+    cel.fuera = conCorte(bolsa(1, { c: 'b', opac: 0.42, rugoso: 0.25 }), planos); cel.canto = canto(1.005, 0.955, 'b1');
+    cel.dentro = conCorte(bolsa(0.955, { c: 'b', rugoso: 0.8 }), planos); cel.dentro.material.side = T3.BackSide; cel.dentro.material.opacity = 0.5; cel.dentro.material.transparent = true;
+    cel.gel = conCorte(bolsa(0.94, { c: 'a', opac: 0.32, rugoso: 0.9 }), planos); cel.gel.material.side = T3.BackSide;
+    [cel.pared, cel.fuera, cel.dentro, cel.gel].forEach((m, i) => { m.material.depthWrite = i === 2; m.renderOrder = [6, 5, 0, 1][i]; });
+    parte(cel.pared, 'par'); parte(cel.fuera, 'mem'); parte(cel.canto, 'mem'); parte(cel.gel, 'cit');
+    const punto = en => T.grupo({ en });
+    cel.eMem = rotulo('mem', 'membrana', punto([-2.55, 1.5, 1]), [0, 0, 0]); cel.eCit = rotulo('cit', 'citoplasma', punto([1.9, -1.55, 1]), [0, 0, 0]); rotulo('par', 'pared', punto([-3, 2.55, 1]), [0, 0, 0]);
+    if (o.v.tall) {   // la pared por poner: un trozo en la bandeja
+      cel.trozo = T.grupo({ en: bandeja(0) }); for (const [x, y, q, h] of [[0, 0.36, 0.86, 0.17], [0, -0.36, 0.86, 0.17], [-0.36, 0, 0.17, 0.86], [0.36, 0, 0.17, 0.86]]) T.caja({ t: [q, h, 0.4], c: 'd', en: [x, y, 0], dentro: cel.trozo });
+      parte(cel.trozo, 'par');
+      CEL.BANDEJA.forEach((k, i) => { const e = rotulo(k, CEL.PARTES[k][0], T.grupo({ en: bandeja(i) }), [0, i % 2 ? 0.85 : -0.8, 0], 'num'); e.tray = true; });
+    }
+
+    // núcleo: envoltura con poros, abierta, con el ADN y el nucléolo adentro
+    copia('nuc', [-1.05, 0.35, -0.2, 1], [-1.95, 0.95, -0.1, 0.8], d => {
+      const f = conCorte(T.esfera({ r: 0.95, c: 'a', dentro: d, rugoso: 0.45 }), planosN), i = conCorte(T.esfera({ r: 0.87, c: 'a3', dentro: d }), planosN); i.material.side = T3.BackSide;
+      const poros = K.nube(46, { r: 0.05, c: 'a1', dentro: d, sombra: false }); conCorte(poros.g, planosN);
+      for (let k = 0; k < 46; k++) { const y = 1 - 2 * (k + 0.5) / 46, r = Math.sqrt(1 - y * y), t = k * 2.39996; poros.pon(k, 0.955 * r * C(t), 0.955 * y, 0.955 * r * S(t)); } poros.lista();
+      cel.aroN = [-1, 1].map(l => { const m = T.pon(new T3.Mesh(new T3.RingGeometry(0.86, 0.955, 48, 1, -PI / 2, PI), T.mat('a1', { doble: true, propia: 0.4 })), { dentro: d }); m.userData.l = l; m.castShadow = false; return m; });
+      const hilo = s => { const p = []; for (let k = 0; k < 34; k++) { const y = 1 - 2 * az(k, s), r = Math.sqrt(Math.max(0, 1 - y * y)), t = 2 * PI * az(k, s + 3), q = 0.34 + 0.32 * az(k, s + 6); p.push([q * r * C(t), q * y, q * r * S(t)]); } return p; };
+      cel.adn = T.grupo({ dentro: d }); T.tubo(hilo(1), { r: 0.026, c: 'oro', seg: 260, tension: 0.5, dentro: cel.adn, sombra: false }); T.tubo(hilo(2), { r: 0.026, c: 'd', seg: 260, tension: 0.5, dentro: cel.adn, sombra: false });
+      T.esfera({ r: 0.24, c: 'a1', en: [0.12, -0.1, 0.1], dentro: d });
+    });
+    rotulo('nuc', 'núcleo', piezas.nuc[0].g, [-0.35, 1.2, 0]); rotulo('adn', 'ADN', piezas.nuc[0].g, [0, -0.62, 0.7]);
+
+    // retículo: láminas curvas que abrazan el núcleo, con ribosomas pegados
+    copia('re', [-1.05, 0.35, -0.2, 1], [-1.95, 0.95, -0.1, 0.72], d => {
+      const pts = [];
+      [1.13, 1.32, 1.51].forEach((r, l) => {
+        const a0 = PI * 0.62, da = PI * (0.66 - l * 0.06), t0 = PI * (0.24 + l * 0.03), dt = PI * (0.52 - l * 0.06), g = new T3.SphereGeometry(1, 44, 26, a0, da, t0, dt), P = g.attributes.position;
+        for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), q = r + 0.035 * S(9 * y + l * 2) + 0.03 * S(7 * Math.atan2(z, x)); P.setXYZ(i, x * q, y * q, z * q); if ((i * 7 + l) % 9 === 0) pts.push([x * (q + 0.045), y * (q + 0.045), z * (q + 0.045)]); }
+        g.computeVertexNormals(); T.pon(new T3.Mesh(g, T.mat(l % 2 ? 'c1' : 'c', { doble: true, rugoso: 0.5 })), { dentro: d });
+      });
+      const N = K.nube(pts.length, { r: 0.04, c: 'tinta', dentro: d, sombra: false }); pts.forEach((p, k) => N.pon(k, ...p)); N.lista();
+    });
+    rotulo('re', 'retículo', piezas.re[0].g, [1.35, 1, 0.5]);
+
+    // Golgi: sacos curvos apilados y vesículas que se desprenden
+    copia('gol', [1.25, 0.35, 0.35, 0.82], [-0.75, 1.72, 0.55, 0.5], d => {
+      for (let l = 0; l < 5; l++) {
+        const R = 0.62 + l * 0.19, a = 1.05 - l * 0.09, p = []; for (let k = 0; k <= 16; k++) { const t = -a + 2 * a * k / 16; p.push([R * C(t) - 0.6, R * S(t), 0]); }
+        const m = T.tubo(p, { r: 0.075, c: l % 2 ? 'oro' : 'c1', dentro: d, seg: 40 }); m.material.color.setStyle(T.tinta('oro')); if (l % 2) m.material.color.lerp(new T3.Color('white'), 0.35); m.scale.z = 5.5;
+        [p[0], p[16]].forEach(q => { const b = T.esfera({ r: 0.1, c: 'oro', en: q, esc: [1, 1, 4], dentro: d }); b.material.color.copy(m.material.color); });
+      }
+      [[1, 0.75, 0.3], [1.15, 0.3, -0.25], [1.1, -0.35, 0.35], [0.85, -0.85, 0], [0.55, 1.1, 0]].forEach((q, k) => T.esfera({ r: 0.09 + 0.03 * az(k, 4), c: 'oro', en: q, dentro: d }));
+    }, [0, -0.35, 0.12]);
+    rotulo('gol', 'aparato de Golgi', piezas.gol[0].g, [0.35, 1.15, 0]);
+
+    // mitocondrias: doble membrana, abierta, con crestas
+    [[-1.35, -1.5, 0.75, 1], [1.75, -1.05, 0.85, 1.12], [0.75, 1.75, -0.5, 0.9]].forEach((a, i) => copia('mit', a, [[-2.3, -1.6, 0.7, 0.8], [2.35, -1.75, 0.8, 0.8], [1.15, 1.8, 0.2, 0.72]][i], d => {
+      const g = T.grupo({ dentro: d, rot: [0, 0, PI / 2] });
+      capsula(0.42, 0.5, PI * 0.42, PI * 1.45, { c: FUEGO, dentro: g, rugoso: 0.4 }); capsula(0.355, 0.5, PI * 0.42, PI * 1.45, { c: FUEGO, dentro: g, rugoso: 0.6, propia: 0.38 });
+      for (let k = 0; k < 7; k++) { const e = T.cilindro({ r: 0.31, h: 0.055, c: FUEGO, dentro: g, en: [k % 2 ? 0.05 : -0.05, -0.6 + k * 0.2, -0.02], propia: 0.5 }); e.scale.z = 0.86; e.material.color.lerp(new T3.Color('white'), 0.35); }
+    }, [0.25, [0.5, -0.35, 0.2][i], [0.3, -0.25, 0.12][i]]));
+    rotulo('mit', 'mitocondria', piezas.mit[1].g, [0.1, -0.72, 0]);
+
+    copia('lis', [0.3, -1.65, 1, 1], null, d => { T.esfera({ r: 0.34, c: 'bad', opac: 0.5, dentro: d }); for (let k = 0; k < 9; k++) T.esfera({ r: 0.05 + 0.03 * az(k, 1), c: 'bad', en: [0, 1, 2].map(q => (az(k, q + 2) - 0.5) * 0.36), dentro: d }); });
+    copia('lis', [2.3, 0.65, -0.6, 0.75], null, d => { T.esfera({ r: 0.34, c: 'bad', opac: 0.5, dentro: d }); for (let k = 0; k < 6; k++) T.esfera({ r: 0.06, c: 'bad', en: [0, 1, 2].map(q => (az(k, q + 9) - 0.5) * 0.36), dentro: d }); });
+    rotulo('lis', 'lisosoma', piezas.lis[0].g, [0, -0.58, 0]);
+
+    // ribosomas sueltos, en grupos (un toque cerca alcanza)
+    [[[0.35, -0.75, 1.55, 1], [-0.75, -0.35, 1.45, 0.9]], [[-2.2, -0.75, 1, 1], [1.95, 1.95, 0.9, 0.8]], [[0.5, 1.45, 1.15, 1], [0.75, -1.95, 0.6, 0.9]]].forEach(([a, p], i) => copia('rib', a, p, d => {
+      const N = K.nube(9, { r: 0.075, c: 'tinta', dentro: d, sombra: false }); for (let k = 0; k < 9; k++) N.pon(k, -0.36 + k * 0.09, 0.14 * S(k * 1.1 + i), 0.1 * C(k * 1.7)); N.lista();
+      const z = T.esfera({ r: 0.48, c: 'b', dentro: d }); z.material.visible = false; z.castShadow = false;
+    }));
+    rotulo('rib', 'ribosomas', piezas.rib[0].g, [0, 0.42, 0]);
+
+    // lo propio de la planta
+    copia('vac', [0.75, -0.2, -0.45, 1], [0.8, -0.1, -0.35, 1], d => {
+      const g = new T3.SphereGeometry(1, 48, 32), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), q = (Math.abs(x) ** 3.4 + Math.abs(y) ** 3.4 + Math.abs(z) ** 3.4) ** (-1 / 3.4); P.setXYZ(i, x * q * 1.6, y * q * 1.5, z * q * 1.35); } g.computeVertexNormals();
+      T.pon(new T3.Mesh(g, T.mat('b1', { opac: 0.5, rugoso: 0.08, propia: 0.3 })), { dentro: d });
+    });
+    piezas.vac[0].g.traverse(x => { if (x.isMesh) { x.renderOrder = 3; x.material.depthWrite = false; } });
+    rotulo('vac', 'vacuola', piezas.vac[0].g, [0.2, 0, 1.4]);
+    [[2.75, 1.2, 0.6, 1], [2.8, -0.15, 1, 1], [-0.9, -1.95, 0.9, 1], [-2.65, -0.35, 0.9, 0.9]].forEach((p, i) => copia('clo', p, null, d => {
+      const m = T.pon(new T3.Mesh(new T3.SphereGeometry(0.46, 40, 24, PI * 0.95, PI * 1.35), T.mat('d', { doble: true, rugoso: 0.45 })), { dentro: d, esc: [1.45, 0.72, 0.85] }); m.castShadow = true;
+      for (let k = 0; k < 5; k++) for (let j = 0; j < 4; j++) T.cilindro({ r: 0.095, h: 0.035, c: 'd3', dentro: d, en: [-0.44 + k * 0.22, -0.12 + j * 0.058 + 0.03 * (k % 2), 0.05 + 0.06 * (k % 2)], propia: 0.35, sombra: false });
+    }, [0.25, [-0.35, -0.5, 0.15, 0.4][i], [0.2, 1.2, 0, 1.25][i]]));
+    rotulo('clo', 'cloroplasto', piezas.clo[1].g, [0, -0.85, 0]);
+
+    cel.motas = K.nube(70, { r: 0.022, c: 'b1', sombra: false, brillo: true });
+    corta(planos, 0.02); corta(planosN, 0.02);
+  }
+
+  // ------------------------------------------------------------------------------------------------ bacteria
+  let B = null;
+  if (o.v.bac != null) {
+    B = { g: T.grupo() };
+    const d = T.grupo({ dentro: B.g, rot: [0, 0, PI / 2] });
+    const w = capsula(1.32, 1.35, PI * 0.38, PI * 1.5, { c: 'd', opac: 0.42, dentro: d }), m = capsula(1.2, 1.35, PI * 0.38, PI * 1.5, { c: 'b', opac: 0.75, dentro: d }), i = capsula(1.14, 1.35, PI * 0.38, PI * 1.5, { c: 'a', dentro: d, rugoso: 0.85 });
+    [w, m, i].forEach((x, k) => { x.renderOrder = 3 - k; }); parte(w, 'par'); parte(m, 'mem'); parte(i, 'cit');
+    const p = []; for (let k = 0; k < 46; k++) { const t = k / 46 * 2 * PI; p.push([1.05 * C(t) + 0.32 * C(7 * t), 0.42 * S(t) + 0.28 * S(9 * t), 0.35 + 0.3 * S(5 * t)]); }
+    B.adn = T.tubo(p, { r: 0.045, c: 'oro', cerrado: true, seg: 420, tension: 0.5, dentro: B.g }); parte(B.adn, 'adn');
+    const N = K.nube(60, { r: 0.065, c: 'tinta', dentro: B.g, sombra: false }); for (let k = 0; k < 60; k++) { const a = az(k, 1) * 2 * PI, r = 0.35 + 0.65 * az(k, 2); N.pon(k, (az(k, 3) - 0.5) * 3.9, r * C(a), r * S(a) * 0.9); } N.lista(); parte(N.g, 'rib');
+    B.fla = T.grupo({ dentro: B.g, en: [2.6, 0, 0] }); const h = []; for (let k = 0; k <= 60; k++) { const q = Math.min(1, k / 10); h.push([k * 0.065, 0.3 * q * C(k * 0.36), 0.3 * q * S(k * 0.36)]); } T.tubo(h, { r: 0.05, c: 'b1', dentro: B.fla, seg: 200 }); parte(B.fla, 'fla');
+    for (let k = 0; k < 26; k++) { const a = az(k, 5) * PI * 1.5 + PI * 0.75, x = (az(k, 6) - 0.5) * 3; K.varilla([x, 1.3 * S(a), 1.3 * C(a)], [x + 0.05, 1.65 * S(a), 1.65 * C(a)], 0.014, { c: 'd', dentro: B.g, sombra: false }); }
+    const pt = en => T.grupo({ dentro: B.g, en });
+    [['mem', 'membrana', [-1.1, 1.1, 0.75]], ['par', 'pared', [1, 1.45, 0.4]], ['adn', 'ADN suelto', [0, -0.15, 1.3]], ['rib', 'ribosomas', [-1.75, -0.7, 1]], ['fla', 'flagelo', [4.4, 0.6, 0]], ['bact', 'bacteria', [0, 0, 0]]].forEach(([k, n, en]) => { const e = rotulo(k, n, pt(en), k === 'bact' ? [0, 0.55, 0] : [0, 0, 0]); e.bac = true; });
+  }
+
+  // ------------------------------------------------------------------------------------------------ el viaje de la proteína
+  let viaje = null;
+  if (o.v.min != null) {
+    const n = 44, sitio = (k, e) => {   // e: 0 retículo, 1 Golgi, 2 gránulos junto a la membrana
+      const a = az(k, 1), b = az(k, 2), d = az(k, 3);
+      if (e < 1) { const t = -0.75 + 1.35 * a, y = -0.75 + 1.5 * b, r = Math.sqrt(Math.max(0.1, 1.5 - y * y)) + 0.12; return [-1.05 + r * C(t), 0.35 + y, -0.2 - r * S(t)]; }
+      if (e < 2) { const t = -0.8 + 1.6 * a; return [0.78 + (0.6 + 0.6 * b) * 0.82 * C(t), 0.35 + 0.95 * S(t), 0.75 + 0.35 * (d - 0.5)]; }
+      const q = k % 5, y = -0.75 + q * 0.42; return [2.42 - 0.12 * Math.abs(q - 2) + 0.2 * (a - 0.5), y + 0.2 * (b - 0.5), 0.75 + 0.24 * (d - 0.5)];
+    };
+    viaje = { n, N: K.nube(n, { r: 0.075, c: 'oro', brillo: true, sombra: false }), p: Array.from({ length: n }, (_, k) => new T3.Vector3(...sitio(k, 0))), sitio,
+      gra: Array.from({ length: 5 }, (_, q) => { const m = T.esfera({ r: 0.25, c: 'oro', opac: 0.3, en: [2.42 - 0.12 * Math.abs(q - 2), -0.75 + q * 0.42, 0.75] }); return m; }) };
+    const e = T.etiqueta('gránulos: listas para salir', { obj: viaje.gra[4], off: [0, 0.55, 0], c: 'oro' }); viaje.e = e;
+  }
+
+  // ------------------------------------------------------------------------------------------------ la membrana de cerca
+  let mb = null;
+  if (o.esc === 'membrana') {
+    mb = {}; const nx = 27, nz = 7, N = K.nube(nx * nz * 2, { r: 0.15, c: 'b', sombra: false }), colas = new T3.InstancedMesh(new T3.CylinderGeometry(0.028, 0.028, 0.44, 6), T.mat('oro', { rugoso: 0.6 }), nx * nz * 4), m4 = new T3.Matrix4();
+    T.pon(colas, { sombra: false }); mb.pinta = t => {
+      let i = 0, j = 0;
+      for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) {
+        const x = (a - (nx - 1) / 2) * 0.31, z = (b - 3) * 0.31 - 0.2, hueco = Math.hypot(x - CEL.PUERTA, z + 0.2) < 0.62, y = 0.05 * S(x * 1.3 + t * 0.9) + 0.03 * S(z * 2 + t);
+        for (const s of [1, -1]) { N.pon(i++, x, y + s * 0.55, z, hueco ? 0 : 1); for (const q of [-0.06, 0.06]) { m4.makeTranslation(x + q, hueco ? -99 : y + s * 0.26, z); colas.setMatrixAt(j++, m4); } }
+      }
+      N.lista(); colas.instanceMatrix.needsUpdate = true;
+    };
+    const puerta = T.pon(new T3.Mesh(new T3.LatheGeometry([[0.3, 0.78], [0.52, 0.86], [0.62, 0.5], [0.55, 0], [0.62, -0.5], [0.52, -0.86], [0.3, -0.78], [0.26, 0], [0.3, 0.78]].map(q => new T3.Vector2(...q)), 40, PI * 0.32, PI * 1.45), T.mat('c', { doble: true, rugoso: 0.4 })), { en: [CEL.PUERTA, 0, -0.2] });
+    mb.puerta = T.etiqueta('proteína de la membrana', { obj: puerta, off: [0.1, -1.3, 0], c: 'c' }); T.etiqueta('afuera', { en: [-3.7, 0.98, 0], cls: 'num' }); T.etiqueta('adentro', { en: [-3.7, -0.98, 0], cls: 'num' });
+    mb.m = {};
+    const mol = (k, n, arma, off) => { const g = T.grupo(); arma(g); mb.m[k] = g; T.etiqueta(n, { obj: g, off: [0, off, 0] }); if (o.toca) { g.userData.alza = () => {}; T.toca(g, () => o.toca(k)); } };
+    mol('oxi', 'oxígeno', g => [-0.13, 0.13].forEach(x => T.esfera({ r: 0.19, c: 'bad', en: [x, 0, 0], dentro: g })), 0.45);
+    mol('glu', 'glucosa', g => { for (let k = 0; k < 6; k++) T.esfera({ r: 0.115, c: k ? 'oro' : 'bad', en: [0.19 * C(k * PI / 3), 0.19 * S(k * PI / 3), 0], dentro: g }); }, 0.52);
+    mol('pro', 'proteína grande', g => { for (let k = 0; k < 16; k++) T.esfera({ r: 0.24 + 0.08 * az(k, 2), c: k % 3 ? 'a' : 'a1', en: [0, 1, 2].map(q => (az(k, q + 5) - 0.5) * 0.85), dentro: g }); }, 0.85);
+    for (const k of ['oxi', 'glu', 'pro']) c[k] = o.v[k] || 0;
+  }
+
+  // ------------------------------------------------------------------------------------------------ energía y burbujas
+  const chispas = o.v.luz != null ? { e: K.nube(24, { r: 0.05, c: FUEGO, brillo: true, sombra: false }), a: K.nube(30, { r: 0.055, c: 'blanco', brillo: true, sombra: false }) } : null;
+
+  // ------------------------------------------------------------------------------------------------ cámara
+  const LEJOS = { membrana: [[0.4, 1.7, 11.2], [0, 0.15, 0]], bac: [[0.3, 2.6, 13.4], [0.75, 0, 0]], viaje: [[0.8, 1.9, 8.8], [0.55, 0.15, 0]] };
+  // Dónde está una parte, en el mundo.
+  const lugar = k => {
+    if (v.bac > 0.5) { const q = { adn: [0, 0, 0.6], fla: [3.8, 0, 0], rib: [-1.5, -0.4, 0.8], mem: [-0.6, 0.6, 0.8] }[k]; return q ? [q, k === 'fla' ? 6.5 : 5.5] : null; }
+    const q = piezas[{ adn: 'nuc' }[k] || k], i = { mit: 1, clo: 1 }[k] || 0; if (!q?.[i]) return null;
+    const f = v.forma || 0, r = q[i].a.map((x, j) => x + (q[i].p[j] - x) * f), des = { re: [0.95, 0, 0.6], adn: [0, 0, 0.3] }[k] || [0, 0, 0];
+    return [[0, 1, 2].map(j => r[j] + des[j] * r[3]), { nuc: 5.4, adn: 3.6, re: 5, gol: 4.8, vac: 8, rib: 3.6 }[k] || 3.8];
+  };
+  function camara(ms) {
+    const l = v.foco && lugar(v.foco), kf = Math.max(1, 1.04 / asp); let en, a;
+    if (l) { a = l[0]; const d = l[1] * Math.max(1, 1.05 / asp); en = [a[0] + d * 0.16, a[1] + d * 0.26, a[2] + d * 0.95]; }
+    else { const [e, m] = LEJOS[o.esc === 'membrana' ? 'membrana' : v.bac > 0.5 && !(v.comp > 0.5) ? 'bac' : v.min != null ? 'viaje' : ''] || [[0.4, 2.7, v.tall ? 15 : v.par > 0.5 ? 13.6 : 12], [0, v.tall ? -0.85 : 0, 0]]; a = m; en = e.map((x, i) => m[i] + (x - m[i]) * kf); }
+    T.camara(en, a, ms);
+  }
+  const mide = (w, h) => { if (w > 9 && h > 9) asp = w / h; camara(0); };   // sin tamaño todavía, se queda el de siempre
+  T.alMedir = mide; T.tapado = w => [{ x: w - 57, y: 28, w: 98, h: 40 }];   // el selector 3D | 2D
+
+  mide(host.clientWidth, host.clientHeight);
+
+  // ------------------------------------------------------------------------------------------------ cada cuadro
+  const rec = { f: -1, a: -1, s: -1 }, p0 = new T3.Vector3(), nucEn = new T3.Vector3(), VER = { mem: 1, cit: 1 };
+  let antes = null;
+  T.cada(t => {
+    if (!vivo) return;
+    const dt = antes == null ? 0.016 : Math.min(0.05, t - antes); antes = t;
+    if (cel.fuera) {
+      const f = va('forma', v.forma || 0, dt, 3), ab = va('abre', v.abre ?? 1, dt, 2.6) * PI * 0.93, agua = va('agua', v.agua ?? 100, dt, 3) / 100, bac = va('bac', v.bac || 0, dt, 4), comp = va('comp', v.comp || 0, dt, 2.4);
+      const enc = 1 - 0.13 * (1 - agua) * f, hay = bac < 0.5 || comp > 0.02, tam = bac > 0.5 ? Math.max(0.001, comp) : 1;
+      T.mundo.updateMatrixWorld();
+      if (Math.abs(f - rec.f) > 1e-3 || Math.abs(ab - rec.a) > 1e-3 || Math.abs(enc - rec.s) > 1e-3 || rec.t !== tam) {
+        Object.assign(rec, { f, a: ab, s: enc, t: tam }); corta(planos, ab);
+        cel.fuera.userData.da(f, enc * tam); cel.dentro.userData.da(f, enc * tam); cel.gel.userData.da(f, enc * tam); cel.canto.userData.da(f, ab, enc * tam);
+        cel.pared.userData.da(f, (1 + 0.02 * (agua - 0.7) * f) * tam); cel.paredC.userData.da(f, ab, tam);
+      }
+      const par = va('par', v.par || 0, dt, 3); if (cel.trozo) cel.trozo.visible = par < 0.4;
+      cel.pared.material.opacity = 0.42 * par; [cel.pared, cel.paredC].forEach(m => { m.visible = hay && par > 0.03 && (m === cel.pared || ab > 0.03); m.scale.setScalar(v.tall && par < 0.98 ? par : 1); });
+      [cel.fuera, cel.dentro, cel.gel].forEach(m => { m.visible = hay; }); cel.canto.visible = hay && ab > 0.03;
+      let tr = 0;
+      for (const k in piezas) {
+        const q = va(k, v[k] ?? VER[k] ?? 0, dt, v.tall ? 3.6 : 5), enBandeja = v.tall && CEL.BANDEJA.includes(k);
+        for (const z of piezas[k]) {
+          let s = q, a = z.a.map((x, j) => x + (z.p[j] - x) * f);
+          if (enBandeja && z.i === 0) { const b = bandeja(CEL.BANDEJA.indexOf(k)); a = [0, 1, 2].map(j => b[j] + (a[j] - b[j]) * q).concat(0.62 + (a[3] - 0.62) * q); s = 1; }
+          const lat = k === v.sel || k === v.foco ? 1 + 0.03 * S(t * 4) : 1, e = Math.max(0.0001, s * a[3] * lat * tam * (k === 'vac' ? 0.6 + 0.4 * agua : 1));
+          z.g.visible = hay && s > 0.02; z.g.scale.setScalar(e);
+          z.g.position.set(a[0] * tam + 0.03 * S(t * 0.7 + z.i * 2 + tr), a[1] * tam + 0.04 * S(t * 0.9 + z.i + tr * 1.7), a[2] * tam); tr += 0.8;
+        }
+      }
+      nucEn.copy(piezas.nuc[0].g.position); corta(planosN, Math.min(ab, PI * 0.9), nucEn);
+      cel.aroN.forEach(m => { m.visible = ab > 0.03; m.rotation.y = m.userData.l * Math.min(ab, PI * 0.9) / 2 - PI / 2; });
+      const M = cel.motas; for (let k = 0; k < M.n; k++) { const x = (az(k, 1) - 0.5) * 4.6, y = (az(k, 2) - 0.5) * 3.4, z = (az(k, 3) - 0.3) * 1.9; M.pon(k, x + 0.12 * S(t * 0.6 + k), y + 0.12 * S(t * 0.5 + k * 2), z, hay && bac < 0.5 ? 1 : 0); } M.lista();
+      if (B) {
+        const s = bac * (1 - comp) + 0.115 * bac * comp; B.g.visible = bac > 0.02; B.g.scale.setScalar(Math.max(0.001, s)); B.g.position.set(3.75 * comp, -1.9 * comp + 0.06 * S(t), 1.8 * comp); B.fla.rotation.x = t * 5;
+      }
+      if (viaje) {
+        const [ret, gol] = CEL.reparto(va('min', v.min, dt, 6)), P = viaje.p;
+        for (let k = 0; k < viaje.n; k++) { const u = (k + 0.5) / viaje.n * 100, e = u < ret ? 0 : u < ret + gol ? 1 : 2, q = viaje.sitio(k, e); P[k].lerp(p0.set(...q), 1 - Math.exp(-dt * (2 + 1.5 * az(k, 8)))); viaje.N.pon(k, P[k].x + 0.02 * S(t * 3 + k), P[k].y + 0.02 * S(t * 2.6 + k * 2), P[k].z); }
+        viaje.N.lista(); const g = 100 - ret - gol; viaje.gra.forEach((m, q) => { m.scale.setScalar(0.35 + 0.65 * Math.min(1, g / 45)); }); viaje.e.ver(g > 25);
+      }
+      if (chispas) {
+        const L = va('luz', v.luz, dt, 4) / 100, m = piezas.mit, h = piezas.clo;
+        for (let k = 0; k < 24; k++) { const q = m[k % m.length].g.position, u = (t * 0.45 + az(k, 1)) % 1, a = az(k, 2) * 2 * PI; chispas.e.pon(k, q.x + u * 0.8 * C(a), q.y + 0.25 + u * 0.7 * S(a), q.z + 0.45 + 0.3 * u, 1 - u); } chispas.e.lista();
+        for (let k = 0; k < 30; k++) { const q = h[k % h.length].g.position, u = (t * 0.35 + az(k, 3)) % 1, a = az(k, 4) * 2 * PI; chispas.a.pon(k, q.x + u * 0.9 * C(a), q.y + 0.2 + u * 0.8, q.z + 0.4, k / 30 < L ? 1 - u : 0); } chispas.a.lista();
+        h.forEach(z => z.g.traverse(x => { if (x.material?.emissive && x.isMesh) x.material.emissiveIntensity = 0.05 + 0.4 * L; }));
+        T.scene.environmentIntensity = 0.12 + 0.43 * L;
+      }
+    }
+    if (mb) {
+      mb.pinta(t);
+      const pasa = c.glu > 0.7; if (pasa !== mb.pasa) { mb.pasa = pasa; mb.puerta.texto(pasa ? 'proteína: una puerta' : 'proteína de la membrana'); }
+      for (const k in mb.m) { const meta = v[k] || 0; c[k] = meta > c[k] ? Math.min(meta, c[k] + dt / 2.6) : meta; const [x, y] = CEL.ruta(k, c[k]); mb.m[k].position.set(x, y + 0.05 * S(t * 1.4 + x), 0.25); mb.m[k].rotation.set(0.2 * S(t), t * 0.5, 0); }
+    }
+    const on = v.sel || v.foco; for (const [m, b, k] of luz) if (!(chispas && k === 'clo')) m.emissiveIntensity = b + (on === k || (on === 'adn' && k === 'nuc' && !B) ? 0.3 + 0.18 * S(t * 4) : 0);
+  });
+
+  function rotulos() {
+    const l = new Set(String(v.l || '').split(' ').concat(v.sel || [])), hayB = v.bac > 0.5;
+    for (const k in etqs) for (const e of etqs[k]) e.ver(v.tall ? (e.tray ? !(v[k] > 0.5) : v[k] > 0.5 || l.has(k)) : hayB && !(v.comp > 0.5) ? !!e.bac && l.has(k) : l.has(k) && (k === 'bact') === !!e.bac);
+  }
+  const api3 = {
+    T, get v() { return v; },
+    pon(n) {
+      const f = `${v.foco}|${v.bac > 0.5}|${v.comp > 0.5}|${v.par > 0.5}`; v = { ...v, ...n }; T.despierta?.(); rotulos();
+      if (mb) for (const k in mb.m) if (n[k] === 0) c[k] = 0;   // «tócala otra vez»: vuelve a empezar
+      if (f !== `${v.foco}|${v.bac > 0.5}|${v.comp > 0.5}|${v.par > 0.5}`) camara(1300);
+    },
+    // Dónde quedó cada parte en la pantalla, para el robot.
+    donde(k) { const q = (piezas[k] || [])[{ mit: 1, clo: 1 }[k] || 0]?.g || mb?.m[k]; if (!q) return null; q.getWorldPosition(p0); p0.project(T.camera); return [(p0.x + 1) / 2, (1 - p0.y) / 2]; },
+    destruye() { vivo = false; T.destruye(); },
+  };
+  rotulos();
+  return api3;
+};
+;
+//#archivo js/explora-celula.js
+// La célula viva (spec 2026-12-30-celula-viva): una célula que se explica en 3D (`muestra` con escena `celula`) y que el estudiante
+// toca, mueve y arma (paso `celula`). Cada escena tiene dos vistas con el mismo estado `v`: 3D (js/explora-celula-3d.js) y 2D (el
+// dibujo de aquí). Sin WebGL o con «reducir movimiento» queda la de 2D, que también se toca: la lección se completa igual.
+//
+//   celMira(texto, { esc, v }, [[frase, cambios de v]…], idea)          explicación que corre sola; se puede girar mientras tanto
+//   celHaz(texto, { esc, v, …, sol }, idea)                             práctica: se mueve, se responde y solo «Comprobar» califica
+//     misiones: [{ pide, es: 'nuc' | [..], bien, ayuda, no: { mem: '…' } }]   tocar la parte que cumple cada encargo
+//     mandos: [{ k, n, min, max, paso, u }]        deslizadores que mueven un valor de la escena
+//     arma: true                                   tocar una pieza la pone o la quita (CEL.BANDEJA)
+//     falta(v) → frase | ''                        qué le falta a la escena (dice qué revisar, nunca la respuesta)
+//     q: { q, ops: [3], bien, no: [por qué no] }   la pregunta que se contesta mirando la escena
+//     graf(v) → gráfica de INM.graf                la misma escena en números (2D)
+// v: abre (0–1 el corte), forma (0 animal, 1 vegetal), cada parte 0/1 (nuc re gol mit lis rib par vac clo), bac (bacteria),
+//    comp (bacteria junto a la célula), agua, luz (0–100), min (reloj del viaje), foco (parte enfocada), l (partes con nombre).
+const CEL = (() => {
+  const PARTES = {
+    mem: ['membrana', 'La membrana decide qué entra y qué sale de la célula.'], cit: ['citoplasma', 'El citoplasma es el gel que llena la célula.'],
+    nuc: ['núcleo', 'El núcleo guarda casi todo el ADN.'], re: ['retículo', 'El retículo recibe las proteínas que van a salir de la célula.'],
+    gol: ['aparato de Golgi', 'El aparato de Golgi termina y empaca las proteínas.'], mit: ['mitocondria', 'La mitocondria entrega energía útil.'],
+    lis: ['lisosoma', 'El lisosoma deshace lo viejo para reciclarlo.'], rib: ['ribosomas', 'Los ribosomas arman las proteínas.'],
+    par: ['pared', 'La pared le da firmeza a la célula, por fuera de la membrana.'], vac: ['vacuola', 'La vacuola guarda agua y empuja la pared.'],
+    clo: ['cloroplasto', 'El cloroplasto hace azúcar con la luz.'], adn: ['ADN', 'El ADN lleva las instrucciones.'], fla: ['flagelo', 'El flagelo gira y la hace nadar.'],
+  };
+  const BANDEJA = ['par', 'nuc', 'mit', 'rib', 'clo'];   // las piezas del taller, en el orden en que se ofrecen
+  const TODO = { nuc: 1, re: 1, gol: 1, mit: 1, lis: 1, rib: 1 };
+  const PLANTA = { ...TODO, lis: 0, forma: 1, par: 1, vac: 1, clo: 1 };
+
+  // --- la membrana de cerca: por dónde va cada molécula, de t = 0 a 1 (x de −4 a 4; y: afuera arriba, adentro abajo) ---
+  const PUERTA = 1.35;
+  const TRAMO = {
+    oxi: [[0, -2.5, 1.9], [0.4, -2.5, 0.8], [0.7, -2.4, -0.8], [1, -2.3, -1.9]],
+    glu: [[0, -0.4, 1.9], [0.22, -0.4, 0.95], [0.34, -0.3, 1.45], [0.5, 0.7, 0.98], [0.6, 0.9, 1.5], [0.72, PUERTA, 1.1], [0.88, PUERTA, -1], [1, PUERTA - 0.2, -1.9]],
+    pro: [[0, 3.2, 2.05], [0.3, 3.1, 1.3], [0.42, 3, 1.6], [0.6, 2.3, 1.32], [0.72, 2.5, 1.7], [1, 3.2, 2.05]],
+  };
+  const ruta = (k, t) => { const p = TRAMO[k]; for (let i = 1; i < p.length; i++) if (t <= p[i][0]) { const u = (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]), s = u * u * (3 - 2 * u); return [p[i - 1][1] + (p[i][1] - p[i - 1][1]) * s, p[i - 1][2] + (p[i][2] - p[i - 1][2]) * s]; } return p.at(-1).slice(1); };
+
+  // --- el viaje de la proteína: qué parte de lo marcado (en %) está en el retículo y en el Golgi en el minuto t; el resto, en
+  // gránulos listos para salir. Modelo redondeado con los tiempos del experimento de Jamieson y Palade (1967). ---
+  const RET = [[0, 100], [3, 90], [10, 45], [20, 35], [40, 24], [60, 16], [120, 10]], GOL = [[0, 0], [3, 8], [10, 50], [20, 55], [40, 45], [60, 34], [120, 10]];
+  const linea = (p, t) => { for (let i = 1; i < p.length; i++) if (t <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p.at(-1)[1]; };
+  const reparto = t => { const r = linea(RET, t), g = linea(GOL, t); return [r, g, 100 - r - g]; };
+
+  // ---------------------------------------------------------------------------------------------------- dibujo en 2D
+  const n = x => Math.round(x * 10) / 10, el = (x, y, a, b, cls) => `<ellipse class="xf ${cls}" cx="${n(x)}" cy="${n(y)}" rx="${n(Math.max(0, a))}" ry="${n(Math.max(0, b))}"/>`, via = (d, cls) => `<path class="${cls}" d="${d}"/>`;
+  const az = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const ALTO = 236;
+  // [x, y, tamaño] en la célula animal y en la vegetal; la primera copia lleva el nombre.
+  const SITIO = {
+    re: [[[112, 104, 1], [92, 84, 0.78]]], nuc: [[[112, 104, 1], [92, 84, 0.78]]], vac: [[[205, 118, 1], [206, 122, 1]]],
+    gol: [[[222, 88, 1], [148, 56, 0.62]]], mit: [[[214, 156, 1], [266, 182, 0.85]], [[92, 172, 1], [76, 184, 0.8]], [[176, 44, 0.8], [206, 44, 0.75]]],
+    lis: [[[152, 184, 1], [152, 184, 1]], [[262, 118, 0.8], [262, 118, 0.8]]], rib: [[[166, 150, 1], [98, 146, 1]], [[62, 134, 0.9], [150, 186, 0.8]], [[226, 48, 0.8], [186, 188, 0.8]]],
+    clo: [[[290, 86, 1], [290, 86, 1]], [[288, 138, 1], [288, 138, 1]], [[258, 46, 0.9], [258, 46, 0.9]], [[124, 188, 0.9], [124, 188, 0.9]]],
+  };
+  const DIB = {
+    nuc: K => K.c(0, 0, 32, 'fa cel-lleno') + via('M-18 6 C-14 -16 -4 -16 0 -2 C4 12 12 10 16 -6 M-12 18 C-4 6 6 24 16 12', 'xl lg cel-hilo') + K.c(-4, -14, 6.5, 'fa'),
+    re: K => [40, 48, 56].map((r, i) => K.arc(0, 0, r, -58 + i * 7, 52 - i * 7, 'cel-re')).join('') + Array.from({ length: 15 }, (_, i) => { const q = K.at(0, 0, [43.5, 51.5, 59.5][i % 3], -48 + i * 6.6); return K.c(q[0], q[1], 1.9, 'fk'); }).join(''),
+    gol: K => [14, 21, 28, 35].map((r, i) => K.arc(-14, 0, r, -62 + i * 5, 62 - i * 5, 'lg cel-gol')).join('') + [[30, -14], [33, 6], [26, 24]].map(q => K.c(q[0], q[1], 3.6, 'fg')).join(''),
+    mit: K => el(0, 0, 25, 13.5, 'ff cel-lleno') + K.pl([[-18, 0], [-13, -8], [-8, 8], [-3, -8], [2, 8], [7, -8], [12, 8], [17, -2]], 'lf'),
+    lis: K => K.c(0, 0, 11, 'cel-lis') + [[-4, -3], [3, -4], [0, 4], [5, 3]].map(q => K.c(q[0], q[1], 1.7, 'fk')).join('') + `<circle class="cel-tacto" r="24"/>`,
+    rib: K => Array.from({ length: 7 }, (_, i) => K.c(-15 + i * 5, 3 * Math.sin(i * 1.3), 2.4, 'fk')).join('') + `<circle class="cel-tacto" r="19"/>`,
+    clo: K => el(0, 0, 21, 12.5, 'fo cel-lleno') + [-12, -4, 4, 12].map((x, i) => [-4, 0, 4].map(y => K.l(x - 2.6, y + (i % 2), x + 2.6, y + (i % 2), 'lo')).join('')).join(''),
+    vac: () => el(0, 0, 66, 54, 'cel-agua'),
+    par: K => K.r(-20, -15, 40, 30, 'fo', 6) + K.r(-14, -9, 28, 18, 'fop', 4),
+  };
+  const grupo = (k, x, y, s, cuerpo, v, extra = '') => `<g data-parte="${k}" class="cel-p${v.sel === k ? ' sel' : ''}${v.foco === k ? ' foco' : ''}" transform="translate(${n(x)} ${n(y)}) scale(${n(s * 100) / 100})"${extra}>${cuerpo}</g>`;
+  const chapa = (K, x, y, t) => { const w = t.length * 7 + 14, X = Math.max(w / 2 + 3, Math.min(337 - w / 2, x)); return `<g class="cel-chapa">${K.r(X - w / 2, y - 10, w, 20, 'cel-chf', 7)}${K.t(X, y + 4.5, t, 's')}</g>`; };
+  const borde = (f, m = 0) => {   // del óvalo a la caja: un superelipse
+    let d = ''; const e = 2 / (2 + 6 * f), a = 132 + m, b = 96 + m; for (let i = 0; i <= 72; i++) { const t = i / 72 * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t); d += `${i ? 'L' : 'M'}${n(170 + a * Math.sign(c) * Math.abs(c) ** e)} ${n(114 + b * Math.sign(s) * Math.abs(s) ** e)}`; } return d + 'Z';
+  };
+  function celula(v, K) {
+    const f = v.forma || 0, l = new Set(String(v.l || '').split(' ').concat(v.sel || [])), chapas = [], agua = (v.agua ?? 100) / 100, enc = -9 * (1 - agua) * f, tall = !!v.tall, par = v.par || 0;
+    const pon = (k, x, y, t = PARTES[k][0]) => { if (l.has(k)) chapas.push([x, y, t]); };
+    let h = '';
+    if (par > 0.02 && !tall) h += K.f(par, `<g data-parte="par" class="cel-p${v.sel === 'par' ? ' sel' : ''}">${via(borde(f, 9 + 2 * (agua - 0.7) * f), 'xf cel-pared')}</g>`);
+    if (tall && par > 0.02) h += K.f(par, via(borde(f, 9), 'xf cel-pared'));
+    h += `<g data-parte="mem" class="cel-p${v.sel === 'mem' ? ' sel' : ''}">${via(borde(f, enc), 'xf cel-mem')}</g><g data-parte="cit" class="cel-p${v.sel === 'cit' ? ' sel' : ''}">${via(borde(f, enc - 5), 'xf cel-gel')}</g>`;
+    if (v.luz != null && v.luz < 60) h += via(borde(f, enc), 'xf cel-sombra');
+    for (const k of ['vac', 're', 'nuc', 'gol', 'mit', 'lis', 'rib', 'clo']) {
+      const q = v[k] || 0, pieza = tall && BANDEJA.includes(k);
+      if (q < 0.02 && !pieza) continue;
+      SITIO[k].forEach(([a, p], i) => {
+        let [x, y, s] = a.map((z, j) => z + (p[j] - z) * f), o = q;
+        if (pieza && i === 0) { const bx = 34 + BANDEJA.indexOf(k) * 68; x = bx + (x - bx) * q; y = 252 + (y - 252) * q; s = 0.8 + (s - 0.8) * q; o = 1; }
+        if (o < 0.02) return;
+        const e = s * (k === 'vac' ? 0.55 + 0.45 * agua : 1);
+        h += K.f(o, grupo(k, x, y, e, DIB[k](K), v, tall ? ` tabindex="0" role="button" aria-label="${PARTES[k][0]}"` : ''));
+        if (i === 0) pon(k, x, k === 'vac' ? y : y + ({ nuc: -43, re: 58, gol: -47, clo: 25 }[k] || (k === 'mit' && f < 0.5 ? 25 : -23)) * (k === 're' || k === 'nuc' ? s : Math.max(0.8, s)), PARTES[k][0]);
+        if (i === 0 && tall && q < 0.5) chapas.push([x, BANDEJA.indexOf(k) % 2 ? 303 : 282, PARTES[k][0]]);
+        if (k === 'clo' && v.luz > 5) h += K.f(v.luz / 100, K.c(x + 14, y - 19, 3, 'cel-azucar') + K.c(x + 3, y - 24, 2.4, 'cel-azucar'));
+        if (k === 'mit' && v.luz != null) h += K.c(x + 12, y - 19, 3, 'fF') + K.c(x + 1, y - 23, 2.2, 'fF');
+      });
+    }
+    if (tall) { const x = 34; if (par < 0.98) h += K.f(1 - par, grupo('par', x, 252, 0.9, DIB.par(K), v, ' tabindex="0" role="button" aria-label="pared"')); else h += grupo('par', 170, 21, 1, `<rect class="cel-tacto" x="-60" y="-14" width="120" height="16"/>`, v, ' tabindex="0" role="button" aria-label="quitar la pared"'); if (par < 0.5) chapas.push([x, 282, 'pared']); }
+    pon('mem', 62, 32); pon('par', 286, 14); pon('cit', 236, 196); if (l.has('adn') && v.nuc) chapas.push([112 - 20 * f, 104 - 20 * f, 'ADN']);
+    if (v.min != null) {
+      const [r, g] = reparto(v.min);
+      for (let i = 0; i < 44; i++) {
+        const u = (i + 0.5) / 44 * 100, a = az(i, 1), b = az(i, 2); let p;
+        if (u < r) p = K.at(112, 104, 40 + 17 * b, -46 + 88 * a); else if (u < r + g) p = K.at(208, 88, 13 + 23 * b, -52 + 104 * a); else p = [278 + 9 * (a - 0.5), 76 + (i % 5) * 17 + 8 * (b - 0.5)];
+        h += K.c(p[0], p[1], 2.7, 'fG');
+      }
+      for (let q = 0; q < 5; q++) h += K.f((100 - r - g) / 40, K.c(278, 76 + q * 17, 8, 'fg'));
+      if (100 - r - g > 25) chapas.push([284, 168, 'gránulos']);
+    }
+    return h + chapas.map(q => chapa(K, ...q)).join('');
+  }
+  function bacteria(v, K) {
+    const l = new Set(String(v.l || '').split(' ').concat(v.sel || [])), G = (k, s) => `<g data-parte="${k}" class="cel-p${v.foco === k ? ' foco' : ''}">${s}</g>`;
+    let h = Array.from({ length: 18 }, (_, i) => { const x = 74 + (i % 9) * 18, s = i < 9 ? 1 : -1; return K.l(x, 114 - s * 58, x + 4, 114 - s * 70, 'lo'); }).join('') + G('fla', via('M252 114 q10 -26 20 0 t20 0 t20 0 t18 -4', 'xl la gr'))
+      + G('par', K.r(38, 56, 216, 116, 'cel-pared', 58)) + G('mem', K.r(46, 64, 200, 100, 'cel-mem', 50)) + G('cit', K.r(51, 69, 190, 90, 'cel-gel', 45))
+      + G('rib', Array.from({ length: 34 }, (_, i) => K.c(68 + 156 * az(i, 1), 84 + 60 * az(i, 2), 2.3, 'fk')).join('')) + G('adn', via('M112 104 C122 74 146 132 158 98 C170 72 196 92 178 112 C164 130 190 142 160 138 C140 134 138 116 124 132 C108 146 100 122 112 104 Z', 'xl lg gr'));
+    for (const [k, x, y, t] of [['par', 210, 46, 'pared'], ['mem', 92, 46, 'membrana'], ['adn', 148, 160, 'ADN suelto'], ['rib', 76, 188, 'ribosomas'], ['fla', 292, 78, 'flagelo']]) if (l.has(k)) h += chapa(K, x, y, t);
+    return h;
+  }
+  function membrana(v, K) {
+    const X = x => 170 + x * 41, Y = y => 118 - y * 44; let h = K.t(26, 64, 'afuera', 's tm') + K.t(32, 222, 'adentro', 's tm');
+    for (let i = 0; i < 24; i++) { const x = 8 + i * 14.1; if (Math.abs(x - X(PUERTA)) < 28) continue; for (const s of [1, -1]) h += K.l(x - 2.4, 118 - s * 19, x - 2.4, 118 - s * 3, 'lg') + K.l(x + 2.4, 118 - s * 19, x + 2.4, 118 - s * 3, 'lg') + K.c(x, 118 - s * 25, 6.4, 'fa cel-lleno'); }
+    for (const s of [-1, 1]) h += via(`M${X(PUERTA) + s * 10} 80 q${s * 16} -4 ${s * 16} 12 q-${0} 26 ${s * -3} 26 q${s * 3} 0 ${s * 3} 26 q0 16 ${s * -16} 12 q${s * 3} -38 0 -76 Z`, 'xf cel-puerta');
+    h += K.t(X(PUERTA), 186, v.glu > 0.7 ? 'una proteína: la puerta' : 'proteína de la membrana', 's tm');
+    const M = { oxi: ['oxígeno', K.c(-7, 0, 8, 'cel-lis') + K.c(7, 0, 8, 'cel-lis'), 24], glu: ['glucosa', K.p([0, 1, 2, 3, 4, 5].map(k => [11 * Math.cos(k * Math.PI / 3), 11 * Math.sin(k * Math.PI / 3)]), 'fg cel-lleno'), 26], pro: ['proteína', via('M-24 2 C-28 -18 -6 -26 4 -20 C20 -26 30 -6 22 6 C24 22 2 24 -6 18 C-18 22 -24 12 -24 2 Z', 'xf fa cel-lleno'), 38] };
+    for (const k in M) { const [x0, y] = ruta(k, v[k] || 0), t = Math.min(1, (v[k] || 0) * 2), x = x0 - { pro: 2.25, glu: 0.65 * (1 - t), oxi: 0.55 }[k], q = M[k]; h += `<g data-parte="${k}" class="cel-p" transform="translate(${n(X(x))} ${n(Y(y))})" tabindex="0" role="button" aria-label="Empujar ${q[0]}">${q[1]}<circle class="cel-tacto" r="24"/></g>` + (k === 'pro' ? K.t(X(x), Y(y) + (Y(y) > 40 ? -30 : 40), q[0], 's') : Y(y) > 185 ? K.t(X(x) + 46, Y(y) + 5, q[0], 's') : K.t(X(x), Y(y) + (Y(y) < 118 ? -q[2] + 6 : q[2] + 6), q[0], 's')); }
+    return h;
+  }
+  function dib(v, K, esc) {
+    if (esc === 'membrana') return membrana(v, K);
+    if (!(v.bac > 0)) return celula(v, K);
+    const c = v.comp || 0;
+    return K.f(1 - v.bac, celula(v, K)) + (c > 0.02 ? K.f(c, `<g transform="translate(-6 -10) scale(.94)">${celula({ ...v, l: '' }, K)}</g>`) : '')
+      + `<g transform="translate(${n(284 * c)} ${n(196 * c)}) scale(${n((1 - 0.89 * c) * 100) / 100})" opacity="${n(v.bac)}">${bacteria({ ...v, l: c > 0.5 ? '' : v.l }, K)}</g>` + (c > 0.6 ? chapa(K, 296, 186, 'bacteria') + chapa(K, 60, 24, 'célula animal') : '');
+  }
+  const alto = (v, esc) => (v.tall ? 316 : ALTO);
+
+  // ---------------------------------------------------------------------------------------------------- reglas del paso
+  // Lo que pasa al tocar una parte (o una molécula): el estado nuevo. Pura.
+  function toca(s, p, k) {
+    if (p.esc === 'membrana') return { ...s, tocado: true, v: { ...s.v, [k]: 1 }, ult: k };
+    if (p.arma) return BANDEJA.includes(k) ? { ...s, tocado: true, v: { ...s.v, [k]: s.v[k] > 0.5 ? 0 : 1 } } : s;
+    if (p.misiones && !s.ok) return { ...s, tocado: true, v: { ...s.v, sel: k } };
+    return { ...s, v: { ...s.v, sel: k } };
+  }
+  const elegida = v => (v.sel ? PARTES[v.sel][0] : '');
+  // «Comprobar»: { ok } si todo está; si no, qué decir. `avanza`: la misión se cumplió y sigue otra.
+  function mira(s, p) {
+    if (p.misiones) {
+      const M = p.misiones[s.m], k = s.v.sel;
+      if (!k) return { dice: 'Toca primero una parte de la célula.' };
+      if ([].concat(M.es).includes(k)) return { ok: s.m === p.misiones.length - 1, avanza: true, dice: M.bien };
+      return { dice: (M.no && M.no[k]) || `${PARTES[k][1]} ${M.ayuda}` };
+    }
+    const falta = p.falta ? p.falta(s.v) : '';
+    if (falta) return { dice: falta };
+    if (p.q && s.pred == null) return { dice: 'La escena ya está. Ahora elige tu respuesta.' };
+    if (p.q && s.pred !== p.q.bien) return { dice: p.q.no[s.pred] };
+    return { ok: true, dice: '' };
+  }
+  return { PARTES, BANDEJA, TODO, PLANTA, PUERTA, ruta, reparto, RET, GOL, dib, alto, toca, mira, elegida, vista: null };
+})();
+
+const celMira = (texto, en, momentos, idea) => ({ tipo: 'muestra', escena: 'celula', texto, idea, en: { alto: CEL.alto(en.v, en.esc), ...en, dib: (v, K) => CEL.dib(v, K, en.esc) }, momentos: momentos.map(([dice, v = {}, ms]) => ({ dice, v, ...(ms ? { ms } : {}) })) });
+const celHaz = (texto, o, idea) => ({ tipo: 'celula', texto, idea, alto: CEL.alto(o.v, o.esc), ...o });
+
+XP.celula = {
+  ini: p => ({ v: { ...p.v }, pred: null, m: 0, ok: false, fallos: 0, tocado: false }),
+  ok: s => !!s.ok,
+  sol: p => ({ v: { ...p.v, ...p.sol }, pred: p.q ? p.q.bien : null, m: 0, ok: true, fallos: 0, tocado: true }),
+  lee: (s, p) => (p.lee ? p.lee(s.v) : ''),
+  dice: (s, p) => (s.ok && p.misiones ? 'Sigue tocando partes: cada una te dice su oficio.' : p.dice ? p.dice(s.v, s) : ''),
+};
+
+XPD.celula = (stage, p, s, api) => {
+  const mira = !!p.momentos, con3d = () => typeof TRES !== 'undefined' && typeof INM !== 'undefined' && TRES.puede();
+  const quieto = typeof xpStill === 'function' && xpStill();
+  if (mira) stage.removeAttribute('inert');   // la célula se gira aunque la explicación corra sola
+  let vis = { ...s.v }, meta = { ...s.v }, tres = null, muerto = false, corre = null, vista = con3d() && CEL.vista !== '2d' ? '3d' : '2d';
+  const W = 340, H = p.alto || 236, pre = p.q;
+  stage.innerHTML = `<div class="cel${mira ? ' cel-mira' : ''}${p.graf || pre ? ' cel-con' : ''}${p.graf ? ' cel-graf' : ''}">
+    <div class="cel-ver"><div class="cel-3d" hidden></div><svg class="cel-2d xp-svg xd" viewBox="0 0 ${W} ${H}" role="group" aria-label="Dibujo de la célula" hidden></svg>
+      ${p.mini ? '<svg class="cel-mini xp-svg xd" viewBox="0 0 96 96" aria-hidden="true"></svg>' : ''}
+      ${con3d() ? '<div class="cel-vista" role="group" aria-label="Cómo ver la escena"><button type="button" data-vista="3d">3D</button><button type="button" data-vista="2d">2D</button></div>' : ''}</div>
+    ${mira ? '' : `<div class="cel-lado">
+      ${p.misiones ? '<div class="cel-mision" role="status"><span></span><p></p><b></b></div>' : ''}
+      ${p.graf ? '<div class="inm"><svg class="inm-graf" viewBox="0 0 340 168" role="img"></svg></div>' : ''}
+      ${p.leyenda ? `<p class="cel-leyenda">${p.leyenda.map(([c, t]) => `<i class="${c}"></i>${t}`).join(' ')}</p>` : ''}
+      ${(p.mandos || []).map(m => `<label class="cel-mando"><span>${m.n}</span><b></b><input type="range" data-k="${m.k}" min="${m.min}" max="${m.max}" step="${m.paso}" aria-label="${m.n}"></label>`).join('')}
+      ${pre ? `<div class="xs-pre"><p>${tex(pre.q)}</p><div class="xs-ops">${pre.ops.map((o, k) => `<button type="button" class="xs-op" data-k="${k}" aria-pressed="false">${tex(o)}</button>`).join('')}</div></div>` : ''}
+      <p class="cel-aviso" role="status" hidden></p>
+      <div class="cel-pie"><button type="button" class="btn cel-ok" disabled>Comprobar</button><button type="button" class="cel-era" hidden>Ver cómo era</button></div></div>`}</div>`;
+  const $c = q => stage.querySelector(q), svg = $c('.cel-2d'), caja = $c('.cel-3d'), aviso = $c('.cel-aviso'), okB = $c('.cel-ok'), era = $c('.cel-era'), num = x => typeof x === 'number';
+
+  // --- las dos vistas ---
+  function pinta2() {
+    if (vista === '2d') { const h = p.dib ? p.dib(vis, XPK) : CEL.dib(vis, XPK, p.esc), f = document.activeElement?.closest?.('.cel-2d [data-parte]')?.dataset.parte; svg.innerHTML = h; if (p.misiones) teclas2(); if (f) svg.querySelector(`[data-parte="${f}"][tabindex]`)?.focus({ preventScroll: true }); }
+    if (p.mini) $c('.cel-mini').innerHTML = p.mini(vis, XPK);
+  }
+  // Con teclado: la primera copia de cada parte recibe el foco (la membrana y el citoplasma también).
+  function teclas2() {
+    const ya = new Set();
+    svg.querySelectorAll('[data-parte]').forEach(g => { const k = g.dataset.parte; if (ya.has(k)) return; ya.add(k); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', CEL.PARTES[k][0]); });
+  }
+  // Lleva la escena a `v`: la de 3D se acerca sola; el dibujo se interpola.
+  function lleva(v, ms, done) {
+    corre?.(); const a = { ...vis }, b = { ...vis, ...v }; meta = { ...meta, ...v }; tres?.pon(v);
+    corre = xpTween(0, 1, ms, t => { vis = { ...b }; if (t < 1) for (const k in b) if (num(b[k]) && num(a[k])) vis[k] = a[k] + (b[k] - a[k]) * t; pinta2(); }, () => { corre = null; done?.(); });
+  }
+  function ve(cual) {
+    vista = cual; svg.toggleAttribute('hidden', cual !== '2d'); caja.hidden = cual !== '3d';
+    stage.querySelectorAll('[data-vista]').forEach(b => { const on = b.dataset.vista === cual; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    if (cual === '2d') { tres?.destruye(); tres = null; caja.textContent = ''; return pinta2(); }
+    if (typeof THREE === 'undefined') caja.innerHTML = '<p class="mq-carga">Preparando la célula…</p>';
+    TRES.listo(9000).then(ok => {
+      if (muerto || vista !== '3d' || tres) return;
+      if (!ok) return falla3();
+      try { caja.textContent = ''; tres = CELULA3(caja, { esc: p.esc, v: { ...vis, ...meta }, toca: mira ? null : toca, titulo: p.titulo }); } catch (e) { console.warn('celula', e); falla3(); }
+    });
+    pinta2();
+  }
+  function falla3() { tres?.destruye?.(); tres = null; $c('.cel-vista')?.remove(); ve('2d'); }
+
+  // --- la práctica ---
+  function panel() {
+    if (mira) return;
+    (p.mandos || []).forEach(m => { const i = $c(`[data-k="${m.k}"]`), x = s.v[m.k]; i.value = x; i.style.setProperty('--v', (x - m.min) / (m.max - m.min) * 100 + '%'); i.parentNode.querySelector('b').textContent = m.di ? m.di(x) : `${x}${m.u ? ' ' + m.u : ''}`; });
+    if (p.graf) $c('.inm-graf').innerHTML = p.graf(s.v);
+    stage.querySelectorAll('.xs-op').forEach((b, k) => { b.classList.toggle('on', s.pred === k); b.setAttribute('aria-pressed', String(s.pred === k)); b.disabled = s.ok; b.classList.toggle('bien', s.ok && k === pre.bien); });
+    if (p.misiones) {
+      const M = p.misiones[s.m], q = $c('.cel-mision'); q.classList.toggle('hecha', s.ok);
+      q.querySelector('span').textContent = s.ok ? 'Misiones cumplidas' : `Misión ${s.m + 1} de ${p.misiones.length}`;
+      q.querySelector('p').innerHTML = tex(s.ok ? (s.v.sel ? CEL.PARTES[s.v.sel][1] : 'Toca cualquier parte para recordar su oficio.') : M.pide);
+      q.querySelector('b').textContent = s.v.sel ? `Tocaste: ${CEL.elegida(s.v)}` : '';
+    }
+    okB.disabled = !s.tocado; $c('.cel-pie').hidden = s.ok; $c('.cel').classList.toggle('hecho', s.ok); era.hidden = s.ok || s.fallos < 2;
+    if (s.ok && p.mandos) stage.querySelectorAll('.cel-mando input').forEach(i => { i.disabled = false; });
+  }
+  const di = (t, cls = '') => { aviso.hidden = !t; aviso.className = `cel-aviso ${cls}`; aviso.innerHTML = t ? tex(t) : ''; };
+  const guarda = vivo => { api.set(s, vivo); panel(); };
+  function toca(k) {
+    if (mira) return;
+    const antes = s; s = CEL.toca(s, p, k); if (s === antes) return;
+    XS.pop(); xpTick(); di('');
+    if (p.esc === 'membrana') { if (antes.v[k] >= 1) { vis = { ...vis, [k]: 0 }; tres?.pon({ [k]: 0 }); } lleva(s.v, 2500); } else lleva(s.v, p.arma ? 650 : 120);
+    guarda(true);
+  }
+  function comprueba() {
+    const r = CEL.mira(s, p);
+    if (r.avanza && !r.ok) { XS.merge(); xpChispas(stage); s = { ...s, m: s.m + 1, tocado: false, fallos: 0, v: { ...s.v, sel: '' } }; lleva(s.v, 120); guarda(true); return di(r.dice, 'bien'); }
+    if (r.ok) { s = { ...s, ok: true }; di(r.dice, 'bien'); return guarda(false); }
+    XS.nope(); s = { ...s, fallos: s.fallos + 1 }; guarda(true); di(`<b>Todavía no.</b> ${r.dice}`, 'falla');
+    aviso.scrollIntoView?.({ block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
+  }
+  function resuelve() {
+    if (p.misiones) { s = { ...s, v: { ...s.v, sel: [].concat(p.misiones[s.m].es)[0] } }; lleva(s.v, 120); return comprueba(); }
+    s = { ...s, v: { ...s.v, ...p.sol }, pred: pre ? pre.bien : null, tocado: true }; lleva(s.v, 900); comprueba();
+  }
+  stage.onclick = e => {
+    const b = e.target.closest('button'), g = e.target.closest('.cel-2d [data-parte]');
+    if (b?.dataset.vista) { if (b.dataset.vista !== vista) { CEL.vista = b.dataset.vista; xpTick(); ve(CEL.vista); } return; }
+    if (mira) return;
+    if (b === okB) return comprueba();
+    if (b === era) return resuelve();
+    if (b?.classList.contains('xs-op') && !s.ok) { s = { ...s, pred: +b.dataset.k, tocado: true }; xpTick(); XS.pop(); di(''); return guarda(true); }
+    if (g) toca(g.dataset.parte);
+  };
+  svg.onkeydown = e => { const g = e.target.closest('[data-parte]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toca(g.dataset.parte); } };
+  stage.oninput = e => {
+    const k = e.target.dataset.k; if (!k || e.target.type !== 'range') return;
+    s = { ...s, tocado: true, v: { ...s.v, [k]: +e.target.value } }; vis = { ...vis, [k]: s.v[k] }; meta = { ...meta, [k]: s.v[k] }; tres?.pon({ [k]: s.v[k] }); xpTick(); XS.tick((s.v[k] - e.target.min) / (e.target.max - e.target.min) * 18 - 6); di(''); pinta2(); guarda(true);
+  };
+  ve(vista); panel();
+  stage._celula = { get tres() { return tres; }, get s() { return s; }, toca, comprueba, resuelve };   // para el robot
+
+  return Object.assign(() => { muerto = true; corre?.(); tres?.destruye(); tres = null; }, {
+    anima(m, done) { XS.pop(); lleva(m.v, m.ms || 1500, done); return () => corre?.(); },
+    salta(l) { for (const m of l) vis = { ...vis, ...m.v }; meta = { ...vis }; s = { ...s, v: { ...vis } }; tres?.pon(vis); pinta2(); },
+    // En el deslizador de una explicación (`recorre`): la escena en el punto u.
+    pon(u) { let v = { ...p.v }; p.momentos.slice(0, Math.max(1, Math.ceil(u))).forEach(m => { v = { ...v, ...m.v }; }); if (vis.foco && !('foco' in v)) v.foco = ''; vis = { ...vis, ...v }; meta = { ...vis }; tres?.pon(vis); pinta2(); },
+  });
+};
+;
 //#archivo js/explora-inmersa-cn.js
 // Laboratorios inmersivos de Ciencias del Preicfes (spec 2026-12-27-icfes-inmersivo; motor en js/explora-inmersa.js).
 (() => {
@@ -4215,7 +4517,6 @@ const INM = { mundos: {} };
 
   // ------------------------------------------------------------------------------------------------------- las lecciones
   const pre = (q, ops, bien, porque) => ({ q, ops, bien, porque });
-  inmSuma('icf-cn-organelos-1', { 'Paso a paso: qué tan pequeño es': [inmHaz('microscopio', 'Acércate paso a paso hasta que el **virus**, de 0.1 µm, ocupe al menos la **cuarta parte** del campo.', { hasta: r => 0.1 / r.w >= 0.25, sol: { z: 9 }, predice: pre('Cuando el virus se ve grande, ¿qué pasa con la célula de cebolla?', ['Se ve entera, muy grande', 'Ya no cabe en el campo', 'Se ve del mismo tamaño'], 1, 'La célula mide 50 µm: unas 500 veces más que el virus. El campo ya es mucho más pequeño que ella.') }, 'Célula, bacteria y virus no son «igual de chiquitos»: entre la célula de cebolla y el virus hay unas 500 veces.')] });
   inmSuma('icf-cn-organelos-2', { 'Más esfuerzo, más respiración': [inmHaz('mitocondria', 'En reposo se gastan 0.2 L de oxígeno por minuto. Sube la **rapidez** hasta que el gasto sea **10 veces** mayor.', { hasta: r => Math.abs(r.veces - 10) < 0.01, sol: { s: 9 }, predice: pre('Al correr entra más oxígeno a las mitocondrias. ¿Qué pasa con el CO₂ que sale?', ['También aumenta', 'Queda igual', 'Disminuye'], 0, 'La misma reacción que gasta el oxígeno produce el CO₂: si una va más rápido, la otra también.') }, 'De caminar a correr la línea se empina: el músculo pide ATP y la mitocondria responde.')] });
   inmSuma('icf-cn-organelos-3', { 'Paso a paso: contar burbujas': [inmHaz('burbujas', 'Consigue **36 burbujas por minuto o más**. Prueba primero solo con la luz.', { hasta: r => r.b >= 36, sol: { L: 60, c: 2 }, predice: pre('Ya hay mucha luz y sigues subiéndola. ¿Qué pasa con las burbujas?', ['Siguen aumentando igual', 'Llegan a un tope', 'Se acaban'], 1, 'Cuando sobra luz, falta otra cosa: el CO₂. La planta no puede ir más rápido.') }, 'La parte inclinada la manda la luz; la parte plana, el CO₂. Para subir hay que dar lo que falta.')] });
   inmSuma('icf-cn-organelos-4', { 'El calor y la acidez': [inmHaz('enzima', 'Busca la temperatura y el **pH** en que esta enzima de la saliva trabaja al **90 % o más**.', { hasta: r => r.e >= 90, sol: { T: 37, p: 7 }, predice: pre('Si calentar de 10 a 37 °C la acelera, ¿qué pasa a 80 °C?', ['Va todavía más rápido', 'Se deforma y deja de trabajar', 'Queda igual que a 37 °C'], 1, 'El calor también sacude a la enzima: pierde su forma y el almidón ya no encaja.') }, 'Cerca de 37 °C y pH 7, como en la boca. En el ácido del estómago esta enzima deja de cortar.')] });
@@ -4720,3 +5021,217 @@ const INM = { mundos: {} };
   inmSuma('icf-ma-dispersion-1', { 'Desviación estándar': [inmHaz('clavos', 'En cada clavo la bola se va a un lado o al otro. Cambia las **filas** hasta que la desviación sea **1**.', { hasta: r => r.s === 1, sol: { n: 4 }, predice: { q: 'Hay 1 fila de clavos. Si se ponen 4, ¿cuánto crece la desviación?', ops: ['Es 4 veces mayor', 'Es el doble', 'Queda igual'], bien: 1, porque: 'La varianza sí se hace 4 veces mayor. La desviación es su raíz cuadrada: el doble.' } }, 'La varianza pasó de 0.25 a 1; la desviación, de 0.5 a 1. La raíz hace que crezca más despacio.')] });
   inmSuma('icf-sc-geografia-1', { 'Regiones y altura': [inmHaz('relieve', 'Viaja hacia el oriente por la latitud de Bogotá. Pasa la cordillera Central y detente en el **valle del Magdalena**.', { hasta: r => r.l === 'el valle del Magdalena', sol: { km: 290 }, predice: { q: 'El valle del Magdalena queda entre dos cordilleras altas. ¿Cómo es su clima?', ops: ['Frío, por estar entre montañas', 'Caliente, por estar bajo', 'Con nieve en diciembre'], bien: 1, porque: 'Cuenta la altura del lugar, no la de sus vecinos: el fondo del valle está a menos de 300 m.' } }, 'En pocos kilómetros se pasa de páramo a tierra caliente: en Colombia el clima cambia con la altura.')] });
 })();
+;
+//#archivo js/explora-icf-cn-organelos-viva.js
+// Ciencias del Preicfes · «Las partes de la célula» contada como una historia y con la célula en la mano (spec 2026-12-30-celula-viva).
+// Mismo molde de Aritmética (xpNarra, js/explora-molde.js): Hooke y sus celdas vacías (Londres, 1665) dejan una pregunta, cada idea
+// se ve en la célula en 3D o en 2D (js/explora-celula.js), se usa y se practica, y la historia se cierra con el microscopio
+// electrónico. Los ejercicios son los de siempre (js/courses/preicfes-cn-organelos.js); ningún ejemplo repite los suyos.
+{
+  const H = HIS, M = SIM.modelos, E = 'icf-cn-organelos-1';
+  const historia = o => ({ mandos: {}, calc: () => ({}), lee: () => '', dice: () => '', ...o });
+  const lista = (n, f) => Array.from({ length: Math.max(0, n) }, (_, i) => f(i)).join('');
+
+  // ------------------------------------------------------------------------------------------- la historia: Hooke y el corcho
+  const cobre = (x, y) => H.g(x, y, 1, H.r(-20, -5, 40, 5, 'barro2', 2) + H.r(10, -58, 4, 54, 'oro', 2) + H.r(-14, -26, 28, 4, 'oro', 1) + H.r(-7, -66, 14, 34, 'oro', 3) + H.r(-7, -66, 5, 34, 'velo', 3) + H.r(-5, -74, 10, 9, 'negro', 2) + H.r(-4, -33, 8, 6, 'negro', 1) + H.r(-8, -29, 16, 3, 'barro', 1), 0, 'cobre');
+  // Lo que se ve por la lente: celdas de corcho, como un panal. o: cuánto se ven.
+  const corcho = (x, y, q, o) => {
+    const P = H.celdas(x, y, 9.6, 6).filter(c => Math.hypot(c[0] - x, c[1] - y) < q - 6);
+    return H.c(x, y, q + 5, 'oro') + H.c(x, y, q, 'barro2') + H.f(o, P.map(c => H.hexa(c[0], c[1], 7.6, 'negro')).join(''), 'celdas');
+  };
+  M['cel-hooke'] = historia({
+    alto: 190, v: { lente: 0, voz: 0, muerta: 0, q: 0 },
+    dib: v => H.noche(190, { luna: [300, 28] }) + H.suelo(160, 190) + H.mesa(96, 162, 1.05) + cobre(112, 130) + H.r(64, 126, 20, 5, 'barro', 2)
+      + H.persona(40, 168, 1.2, { pelo: 'largo', tela: 3, mano: [28, -36] })
+      + H.f(v.lente, H.p('M112 60 L196 34 M112 66 L190 134', 'li pun') + corcho(240, 92, 56, 1) + H.f(v.voz, H.r(192, 150, 96, 24, 'hueco', 8) + H.t(240, 167, '«cells»: celdas', 's ho'), 'voz') + H.f(v.muerta, H.t(240, 24, 'solo quedan las paredes', 's hm'), 'muerta') + H.f(v.q, H.c(240, 92, 24, 'cielo') + H.t(240, 101, '¿?', 'B ho'), 'duda'), 'lente'),
+  });
+
+  // --------------------------------------------------------------------------------------- dónde aparece: insulina, riego, vuelo, pan
+  const bicho = (x, y, o, k) => H.g(x, y, 1, H.r(-22, -10, 44, 20, 'verde', 10) + H.p('M-10 0 Q-6 -8 0 0 T10 0 Q6 7 0 2 T-10 0', 'lio') + H.f(o, H.c(28, -8, 3.4, 'oro') + H.c(33, 2, 3.4, 'oro') + H.c(27, 10, 3.4, 'oro'), 'sale'), 0, k);
+  const lechuga = (x, y, f, k) => H.g(x, y, 1, [-1, 1, -0.5, 0.5, 0].map((a, i) => { const dx = a * (30 + 16 * (1 - f)), h = 22 + 30 * f - Math.abs(a) * 10; return H.p(`M0 0 Q${dx - 16} ${-h * 0.5} ${dx} ${-h} Q${dx + 16} ${-h * 0.5} 0 0 Z`, i % 2 ? 'hoja' : 'hoja2'); }).join(''), 0, k);
+  M['cel-vueltas'] = hisVueltas([
+    () => H.suelo(150, 180) + H.p('M112 30 H168 V66 L196 142 Q198 150 188 150 H92 Q82 150 84 142 L112 66 Z', 'vidrio') + H.p('M101 96 H179 L194 140 Q196 148 188 148 H92 Q84 148 86 140 Z', 'agua2') + bicho(124, 116, 1, 'bac1') + bicho(152, 134, 1, 'bac2') + H.l(206, 118, 238, 118, 'lib') + H.r(246, 88, 40, 56, 'papel', 6) + H.r(252, 78, 28, 12, 'azul', 3) + H.r(246, 108, 40, 18, 'oro') + H.t(266, 166, 'insulina', 's ho'),
+    () => H.suelo(134, 180) + lechuga(92, 140, 0, 'floja') + H.t(92, 166, 'sin agua', 's hm') + H.l(150, 116, 186, 116, 'lib') + H.p('M166 72 Q176 88 166 94 Q156 88 166 72 Z', 'agua') + lechuga(248, 140, 1, 'firme') + H.t(248, 166, 'media hora en agua', 's hl'),
+    () => H.suelo(156, 180, 'hoja2') + H.g(166, 88, 1.5, H.p('M-4 -4 Q-34 -44 -58 -38 Q-44 -8 -8 6 Z', 'verde') + H.p('M4 -6 Q-2 -48 22 -60 Q30 -26 14 2 Z', 'velo') + H.p('M-20 14 Q-6 -16 18 -14 Q34 -14 32 -2 Q22 14 -2 18 L-34 32 L-26 18 Z', 'hoja') + H.p('M14 2 Q26 6 32 -2 Q26 14 10 14 Z', 'rojo') + H.p('M32 -5 L66 -9 L32 -1 Z', 'negro') + H.c(23, -6, 2, 'negro'), 0, 'colibri') + H.l(286, 156, 280, 92, 'lil') + [0, 72, 144, 216, 288].map(a => `<g transform="translate(280 78) rotate(${a})">${H.e(0, -11, 5, 11, 'rojo')}</g>`).join('') + H.c(280, 78, 5, 'oro'),
+    () => H.suelo(146, 180, 'barro2') + H.p('M50 146 Q44 92 106 88 Q168 92 162 146 Z', 'barro') + H.p('M50 146 Q44 92 106 88 Q90 100 84 146 Z', 'velo') + H.p('M82 104 L92 122 M106 98 L112 118 M130 104 L132 122', 'lib') + H.c(250, 84, 48, 'hueco') + [[238, 76, 15], [264, 92, 17], [240, 106, 10], [268, 64, 9]].map(([x, y, q]) => H.c(x, y, q, 'luna') + H.c(x - q * 0.2, y, q * 0.36, 'barro')).join('') + H.l(158, 110, 200, 92, 'li pun') + H.t(250, 154, 'levaduras', 's ho'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------- el final: el microscopio electrónico
+  M['cel-final'] = historia({
+    alto: 190, v: { ve: 0, tres: 0, lis: 0, nobel: 0, viva: 0 },
+    dib: (v, K) => H.noche(190) + H.suelo(160, 190)
+      + H.f(1 - v.tres, H.g(74, 160, 1, H.r(-30, -26, 60, 26, 'gris2', 3) + H.r(-15, -118, 30, 94, 'gris', 6) + H.r(-15, -118, 9, 94, 'velo', 6) + H.r(-20, -96, 40, 8, 'piedra', 2) + H.r(-20, -68, 40, 8, 'piedra', 2) + H.r(-8, -132, 16, 16, 'piedra', 3) + H.c(0, -14, 8, 'verde'), 0, 'electronico'), 'maquina')
+      + H.f(v.tres, H.persona(38, 164, 1, { tela: 1, mano: [14, -32] }) + H.persona(80, 166, 1, { tela: 2, piel: 1, mano: [14, -32] }).replace('data-xk="persona"', 'data-xk="palade"') + H.persona(122, 164, 1, { tela: 3, mano: [14, -32] }).replace('data-xk="persona"', 'data-xk="duve"'), 'cientificos')
+      + H.f(v.nobel, H.c(80, 52, 19, 'oro') + H.c(80, 52, 14, 'luna') + H.t(80, 57, '1974', 's tinta'), 'medalla')
+      + H.r(166, 14, 162, 140, 'hueco', 12) + H.f(1 - v.ve, corcho(247, 84, 52, 1), 'viejo')
+      + H.f(v.ve, `<g data-xk="viva" transform="translate(${170 + (1 - v.viva)} 26) scale(.455)">${CEL.dib({ ...CEL.TODO, l: '', foco: v.lis ? 'lis' : '', lis: Math.max(v.lis, v.viva) }, K)}</g>`, 'nueva'),
+  });
+
+  // ---------------------------------------------------------------------------------- cuánto mide: barras a escala y una fila que cabe
+  const u = 1.02;   // la célula de hoja (50 µm) ocupa 163 del ancho y deja sitio para su medida
+  M['cel-escala'] = historia({
+    alto: 196, v: { k: 0, n: 0 },
+    dib(v, K) {
+      const B = [['célula de hoja', 50, '50 µm', 'fo'], ['glóbulo rojo', 7, '7 µm', 'ff'], ['bacteria', 2, '2 µm', 'fg'], ['virus', 0.1, '0.1 µm', 'fc']];
+      let s = K.f(1 - v.n, K.l(110, 12, 110, 178, 'lm') + K.t(116, 190, 'ancho de cada una', 's tm', 'start') + B.map(([n, mide, m, c], i) => K.f(v.k - i, K.t(100, 34 + i * 44, n, 's', 'end') + K.r(110, 20 + i * 44, Math.max(1, mide * 3.2 * u), 20, c, Math.min(8, mide * 1.6)) + K.t(118 + mide * 3.2 * u, 34 + i * 44, m, 's tm', 'start'))).join(''));
+      const N = Math.round(v.n * 10 - 10);
+      if (v.n > 0.01) s += K.f(v.n, K.r(38, 58, 264, 56, 'fa', 26) + K.t(170, 40, 'célula: 30 µm de ancho', 's ta') + lista(N, i => K.r(40 + i * 43.4, 74, 40, 24, 'fg', 11)) + K.t(170, 146, 'cada bacteria: 5 µm', 's tg'));
+      return s;
+    },
+  });
+
+  // --------------------------------------------------------------------------------------------- el gameto: la mitad de los cromosomas
+  const X = x => 40 + x / 50 * 260, cromo = (K, x, y, cls) => K.r(x - 1.6, y - 5, 3.2, 10, cls, 1.5);
+  const gameto = (v, K) => K.c(90, 70, 58, 'fc') + K.c(90, 70, 36, 'fa') + K.t(90, 146, 'núcleo: 46', 's ta') + lista(46, i => cromo(K, 90 + (i % 8 - 3.5) * 7, 70 + (Math.floor(i / 8) - 2.5) * 11, 'fz')) + K.ar(156, 70, 190, 70, 'lm')
+    + K.c(256, 70, 50, 'fc') + K.t(256, 146, 'gameto', 's tg') + lista(Math.min(v.n, 50), i => cromo(K, 256 + (i % 8 - 3.5) * 7, 70 + (Math.floor(i / 8) - 3) * 10, 'fg'))
+    + K.l(40, 168, 300, 168, 'lm') + lista(6, i => K.l(X(i * 10), 163, X(i * 10), 173, 'lm') + K.t(X(i * 10), 193, i * 10, 's tm')) + K.t(300, 208, 'cromosomas en el gameto', 's tm', 'end');
+
+  // Una mata en su matera: se dobla cuando a sus células les falta agua.
+  const mata = (v, K) => {
+    const a = (v.agua - 20) / 80, x = 48 + 30 * (1 - a), y = 20 + 34 * (1 - a), hoja = (q, l) => { const px = 48 + (x - 48) * q * q, py = 66 - (66 - y) * q; return `<path class="xf fo" d="M${px} ${py} q${l * 10} ${-9 + 14 * (1 - a)} ${l * 22} ${-2 + 14 * (1 - a)} q${l * -10} 8 ${l * -22} ${2 - 14 * (1 - a)} Z"/>`; };
+    return K.r(33, 66, 30, 22, 'ff', 4) + `<path class="xl lo gr" d="M48 66 Q48 ${40 + 6 * (1 - a)} ${x} ${y}"/>` + hoja(0.45, -1) + hoja(0.7, 1) + hoja(1, -1) + hoja(1, 1);
+  };
+  const quien = [[CEL.RET, 'c', 'retículo'], [CEL.GOL, 'a', 'Golgi']];
+  const grafProteina = v => {
+    const g = { x: { n: 'Minutos', de: 0, a: 120, paso: 20 }, y: { n: 'Proteínas marcadas (%)', de: 0, a: 100, paso: 25 }, marcas: [{ x: v.min }],
+      curvas: [...quien.map(([p, c, n]) => ({ p, c, n, en: { c: [27, 78], a: [62, 40] }[c], lado: 'start' })), { p: INM.curva(t => CEL.reparto(t)[2], 0, 120, 60), c: 'd', n: 'gránulos', en: [118, 84] }] }, m = INM.mapa(g);
+    const [r, o, s] = CEL.reparto(v.min);
+    return INM.graf(g) + [[r, 'c'], [o, 'a'], [s, 'd']].map(([y, c]) => `<circle class="inm-pt z-${c}" cx="${m.X(v.min).toFixed(1)}" cy="${m.Y(y).toFixed(1)}" r="4.5"/>`).join('');
+  };
+
+  const { TODO, PLANTA } = CEL;
+  xpNarra(E, {
+    historia: simMira('cel-hooke', 'Esta es la historia de una palabra que nació de un **corcho**.', {}, [
+      ['Londres, 1665. Robert Hooke corta una lámina muy delgada de corcho y la mira con su microscopio.', {}],
+      ['Está llena de huecos pequeñísimos, uno junto a otro, como un panal de abejas.', { lente: 1 }],
+      ['Los llama «cells», celdas. De ahí viene la palabra célula.', { voz: 1 }],
+      ['Pero el corcho es tejido muerto: lo que Hooke ve son las paredes de celdas vacías.', { muerta: 1 }],
+      ['¿Y qué hay adentro cuando una célula está viva? Hoy vas a abrir una.', { q: 1 }],
+    ], 'En el corcho solo quedaban las **paredes**. Falta ver lo que las llena cuando están vivas.'),
+    recuerda: xpLazo('icf-cn-celula-1', celHaz('Ya conoces la **membrana**: envuelve la célula y escoge qué pasa. Toca cada molécula para empujarla y mira **por dónde** entra.', {
+      esc: 'membrana', titulo: 'La membrana de cerca: toca cada molécula para empujarla', v: { oxi: 0, glu: 0, pro: 0 }, sol: { oxi: 1, glu: 1, pro: 1 },
+      falta: v => (v.oxi && v.glu && v.pro ? '' : 'Hay una molécula que no has empujado. Pruébalas todas antes de responder.'),
+      q: { q: '¿Cómo entra la glucosa?', ops: ['Por cualquier parte', 'Por una proteína que le abre paso', 'No puede entrar'], bien: 1, no: ['Tócala otra vez: ¿qué le pasa cuando choca con la capa de grasas?', null, 'Tócala otra vez y síguela hasta el final: ¿de qué lado queda?'] },
+    }, 'El oxígeno cruza solo, la glucosa usa una **puerta** de proteína y la proteína grande se queda afuera.')),
+    ideas: [
+      ['Por dentro', [],
+        celMira('Vamos a **abrir** una célula de tu cuerpo. Mientras se explica, puedes girarla.', { v: { ...TODO, abre: 0, l: '' } }, [
+          ['Por fuera la envuelve la membrana: muy delgada y flexible, por todos lados.', { l: 'mem' }],
+          ['La abrimos. Adentro no hay un hueco como en el corcho: está llena.', { abre: 1, l: '' }, 2600],
+          ['La llena el citoplasma: casi todo agua, con proteínas, sales y azúcares.', { l: 'cit' }],
+          ['La esfera grande es el núcleo. Tiene su propia envoltura, con poros.', { foco: 'nuc', l: 'nuc' }],
+          ['Adentro guarda casi todo el ADN: las instrucciones de la célula.', { foco: 'adn', l: 'adn' }],
+          ['Las otras piezas son los organelos, cada una con su oficio. Vienen enseguida.', { foco: '', l: '' }],
+        ], 'La **membrana** envuelve, el **citoplasma** llena y el **núcleo** guarda casi todo el ADN.'),
+        celHaz('Ahora búscalas tú. Gira la célula, **toca** la parte que cumple cada misión y comprueba.', {
+          v: { ...TODO, l: '' }, misiones: [
+            { pide: 'Llega una sal del exterior. Toca la parte que decide si pasa.', es: 'mem', bien: 'Eso es: la membrana controla lo que entra y lo que sale.', ayuda: 'Aquí hace falta algo que separe el adentro del afuera.', no: { nuc: 'El núcleo tiene envoltura, pero solo cuida el ADN. La sal todavía no ha llegado hasta ahí.' } },
+            { pide: 'Hay que copiar la receta de una proteína. Toca donde está guardada.', es: 'nuc', bien: 'Sí: la receta está en el ADN, dentro del núcleo.', ayuda: 'La receta es ADN: ¿en qué parte lo viste guardado?', no: { rib: 'Los ribosomas leen una copia de la receta, pero no guardan la original.' } },
+            { pide: 'Toca lo que llena la célula y rodea a todas las demás piezas.', es: 'cit', bien: 'Ese es el citoplasma: ahí ocurren muchísimas reacciones.', ayuda: 'No es una pieza con forma propia: está en todas partes.', no: { mem: 'La membrana es el borde. Lo que buscas está hacia adentro.' } },
+          ] }, 'Borde, relleno y archivo: con esas **tres partes** ya se reconoce una célula animal.')],
+      ['Los organelos', ['organelos-rotulos-cruzados', 'organelos-ruta-proteina'],
+        celMira('Sigue a una **proteína** desde que nace hasta que sale: en el camino están los organelos.', { v: { ...TODO, l: '' } }, [
+          ['Los ribosomas, esos puntitos, leen la copia de la receta y arman la proteína.', { foco: 'rib', l: 'rib' }],
+          ['Si va a salir de la célula, entra al retículo endoplasmático: membranas junto al núcleo.', { foco: 're', l: 're' }],
+          ['De ahí viaja al aparato de Golgi, que la termina y la empaca en bolsitas: los gránulos.', { foco: 'gol', l: 'gol' }],
+          ['Todo eso gasta energía útil. La mitocondria, la cápsula con pliegues, la saca del alimento con oxígeno.', { foco: 'mit', l: 'mit' }],
+          ['Lo dañado llega al lisosoma, que lo deshace para volver a usar sus piezas.', { foco: 'lis', l: 'lis' }],
+          ['Todos trabajan a la vez, cada uno en lo suyo.', { foco: '', l: 'rib gol mit' }],
+        ], 'Ribosomas arman, Golgi empaca, mitocondrias dan **energía útil** y lisosomas reciclan.'),
+        celHaz('Llegan cuatro células con una **avería**. Toca la parte que está fallando en cada una.', {
+          v: { ...TODO, l: '' }, misiones: [
+            { pide: 'Le sobran glucosa y oxígeno, pero casi no tiene energía útil.', es: 'mit', bien: 'La mitocondria no está sacando la energía de la glucosa.', ayuda: 'Eso no es lo que se detuvo: aquí el alimento llega, pero no se aprovecha.', no: { nuc: 'El núcleo guarda instrucciones; no saca energía del alimento.' } },
+            { pide: 'Hay proteínas armadas que salieron del retículo, pero nadie las empaca.', es: 'gol', bien: 'Sin el aparato de Golgi se quedan sin empacar y no llegan a donde iban.', ayuda: 'Las proteínas ya existen: falta el paso que sigue.', no: { re: 'El retículo ya cumplió: las proteínas salieron de ahí. ¿A dónde iban después?', rib: 'Los ribosomas ya cumplieron: las proteínas están armadas.' } },
+            { pide: 'Está llena de piezas viejas y dañadas que nadie deshace.', es: 'lis', bien: 'El lisosoma es el que recicla.', ayuda: 'Aquí no falta fabricar nada: sobra lo viejo.', no: { mem: 'La membrana deja salir desechos pequeños, pero no deshace piezas enteras.' } },
+            { pide: 'La copia de la receta llegó bien, pero no aparece ninguna proteína.', es: 'rib', bien: 'Los ribosomas son los que leen la copia y arman.', ayuda: 'Hay receta y no hay producto: ¿quién la lee?', no: { nuc: 'El núcleo cumplió: la copia ya salió de ahí.', re: 'El retículo recibe las proteínas ya empezadas. Aquí ni siquiera se arman.' } },
+          ] }, 'Del **síntoma** se llega a la parte que dejó de hacer su oficio.'),
+        xpLazo('icf-cn-celula-3', simHaz('celula-gen', 'El ADN del **núcleo** dice **A C C**. Arma la copia de **ARN** que saldrá a buscar un **ribosoma**.',
+          { v: { adn: 0, d: 3, r1: 2, r2: 2, r3: 2 }, hasta: c => c.listo, sol: { r1: 0, r2: 3, r3: 3 } },
+          'A pasa a U y C pasa a G: ACC da UGG. El núcleo guarda el mensaje; el ribosoma arma la proteína.'))],
+      ['La célula vegetal', ['organelos-arma-vegetal', 'organelos-apagon'],
+        celMira('Hooke miraba un pedazo de **árbol**. Convirtamos esta célula animal en una de **hoja**.', { v: { ...TODO, l: '' } }, [
+          ['Membrana, citoplasma, núcleo y mitocondrias: eso también lo tiene la planta.', { l: 'nuc mit' }],
+          ['Por fuera de la membrana se añade la pared, firme. Es lo que quedaba en el corcho.', { forma: 1, par: 1, lis: 0, l: 'par' }, 2600],
+          ['Adentro crece una vacuola enorme, llena de agua, que empuja contra la pared.', { vac: 1, l: 'vac' }],
+          ['Y como es de hoja, tiene cloroplastos: hacen azúcar con luz, agua y CO₂.', { clo: 1, foco: 'clo', l: 'clo' }],
+          ['No reemplazan a nadie: las mitocondrias siguen ahí, trabajando.', { foco: 'mit', l: 'mit' }],
+          ['Una célula de raíz, bajo tierra, no lleva cloroplastos: ahí no llega la luz.', { foco: '', clo: 0, l: 'par vac' }],
+        ], 'La vegetal suma **pared**, **vacuola** grande y, donde hay luz, **cloroplastos**.'),
+        celHaz('Una mata sin riego se dobla. Cambia el **agua de la vacuola** y compara la célula con la mata.', {
+          v: { ...PLANTA, agua: 100, l: 'vac par' }, mandos: [{ k: 'agua', n: 'Agua en la vacuola', min: 20, max: 100, paso: 10, u: '%' }], mini: mata, sol: { agua: 20 },
+          falta: v => (v.agua > 40 ? 'Todavía le queda bastante agua. Baja más el mando y fíjate en lo que cambia.' : ''),
+          q: { q: 'La mata está doblada. ¿Qué dejó de pasar en sus células?', ops: ['La vacuola ya no empuja la pared', 'La pared se deshizo', 'El núcleo desapareció'], bien: 0, no: [null, 'Mueve el mando y mira el borde de afuera: ¿se deshace o sigue ahí?', 'Búscalo en la célula: ¿de verdad ya no está?'] },
+        }, 'La vacuola llena **empuja la pared** y la mata se sostiene. Sin agua, se dobla.')],
+      ['La bacteria', [],
+        celMira('Falta la célula más sencilla: una **bacteria**. Busca qué le falta.', { v: { ...TODO, bac: 0, comp: 0, l: '' } }, [
+          ['También tiene membrana, citoplasma y ribosomas. Y casi siempre, una pared.', { bac: 1, l: 'mem rib par' }, 2000],
+          ['Pero no hay núcleo: su ADN va suelto en el citoplasma.', { l: 'adn', foco: 'adn' }],
+          ['A la célula sin núcleo se le dice procariota. A la que sí lo tiene, eucariota.', { foco: '', l: 'adn mem' }],
+          ['Tampoco tiene mitocondrias: saca la energía en su propia membrana.', { foco: 'mem', l: 'mem' }],
+          ['Algunas nadan girando un flagelo, como una hélice.', { foco: 'fla', l: 'fla' }],
+          ['Y es diminuta. Al lado de una célula animal se ve así.', { foco: '', comp: 1, l: 'bact' }, 2400],
+        ], '**Procariota**: sin núcleo, como la bacteria. **Eucariota**: animales, plantas y hongos.'),
+        celHaz('La **penicilina** mata bacterias sin dañar tus células. Averigua por qué: toca la parte de cada misión.', {
+          v: { ...TODO, bac: 1, comp: 0, l: '' }, titulo: 'Una bacteria en 3D: gírala y toca sus partes', misiones: [
+            { pide: 'Antes, un repaso: toca las instrucciones de esta célula.', es: 'adn', bien: 'Ahí está el ADN, sin núcleo que lo guarde.', ayuda: 'Las instrucciones son un hilo largo y enredado.', no: { rib: 'Los ribosomas leen las instrucciones y arman proteínas; no son las instrucciones.' } },
+            { pide: 'La penicilina daña algo que envuelve a la bacteria y que tus células no tienen.', es: 'par', bien: 'La pared: sin ella la bacteria revienta. Tus células no tienen pared.', ayuda: 'Busca algo que la envuelva y que no hayas visto en la célula animal.', no: { mem: 'Envuelve, sí, pero tus células también tienen membrana: les haría daño.', fla: 'El flagelo sirve para nadar; no envuelve a la bacteria.', adn: 'Tus células también tienen ADN.', rib: 'Tus células también tienen ribosomas, y estos no envuelven nada.' } },
+          ] }, 'Conocer qué tiene **una** célula y no la otra permite atacar a la bacteria sin tocarte.')],
+      ['Qué tan pequeñas son', ['organelos-escala-micras'],
+        simMira('cel-escala', 'Las células se miden en **micrómetros** (µm): en un milímetro caben 1 000.', { k: 0, n: 0 }, [
+          ['Una célula de hoja mide unos 50 micrómetros de ancho.', { k: 1 }, '$50$'],
+          ['Un glóbulo rojo mide unos 7 y una bacteria típica, unos 2.', { k: 3 }, '$50 > 7 > 2$'],
+          ['Un virus mide cerca de 0.1 y ni siquiera es una célula: no tiene ribosomas.', { k: 4 }, '$0.1$'],
+          ['¿Cuántas bacterias caben en fila? Si la célula mide 30 y cada bacteria 5, tres llenan la mitad.', { n: 1.3 }, '$3 \\times 5 = 15$'],
+          ['Con seis se llena justo: se divide el ancho grande entre el pequeño.', { n: 1.6 }, '$30 \\div 5 = 6$'],
+        ], 'Lo que **cabe** varias veces es más pequeño: se divide. Lo que lo contiene, se multiplica.')],
+    ],
+    aparece: simMira('cel-vueltas', 'Con estas piezas se entienden cosas que ves **todos los días**.', {}, [
+      ['Insulina: desde 1978 la fabrican bacterias. Se les puso la receta humana y sus ribosomas la arman.', {}],
+      ['Una lechuga floja revive en agua fría: sus vacuolas se vuelven a llenar.', { s: 1 }],
+      ['Un colibrí aletea decenas de veces por segundo: las mitocondrias llenan un tercio de ese músculo.', { s: 2 }],
+      ['El pan crece por las levaduras, hongos de una sola célula. Enseguida armas una.', { s: 3 }],
+    ], 'Un detalle que no se ve a simple vista explica algo que **sí** se ve.'),
+    error: celHaz('Hay un error común sobre las plantas **de noche**. Apaga la luz y mira quién sigue activo.', {
+      v: { ...PLANTA, luz: 100, l: 'clo mit' }, leyenda: [['az', 'azúcar'], ['en', 'energía útil']], mandos: [{ k: 'luz', n: 'Luz sobre la hoja', min: 0, max: 100, paso: 20, u: '%' }], sol: { luz: 0 },
+      falta: v => (v.luz > 0 ? 'Todavía hay luz. Llévala hasta cero para ver la noche.' : ''),
+      q: { q: 'De noche, ¿de dónde saca energía útil?', ops: ['De sus cloroplastos', 'De sus mitocondrias', 'De ninguna parte: descansa'], bien: 1, no: ['Míralos con la luz en cero: ¿todavía sale algo de ellos?', null, 'Mira toda la célula a oscuras: ¿de verdad está todo quieto?'] },
+    }, 'El cloroplasto **no reemplaza** a la mitocondria: él hace azúcar con luz; ella le saca energía de día y de noche.'),
+    errorJuegos: ['completa-solucion'],
+    problema: [
+      celHaz('Arma una **levadura**, el hongo del pan. Es **eucariota**, tiene pared y no hace su azúcar. Toca las piezas para ponerlas o quitarlas.', {
+        arma: true, titulo: 'Taller: toca las piezas de abajo para armar la célula', v: { tall: 1, par: 0, nuc: 0, mit: 0, rib: 0, clo: 0, re: 0, gol: 0, lis: 0, vac: 0, l: '' }, sol: { par: 1, nuc: 1, mit: 1, rib: 1, clo: 0 },
+        falta: v => (v.clo ? 'La pieza verde hace azúcar con luz. Lee otra vez: ¿la levadura hace su azúcar?' : !v.nuc ? 'Dijimos que es eucariota. ¿Qué tiene siempre una célula eucariota?' : !v.par ? 'Está envuelta solo por la membrana. Vuelve a leer cómo es una levadura por fuera.' : !(v.mit && v.rib) ? 'Le falta un oficio. Revisa: ¿quién saca la energía y quién arma las proteínas?' : ''),
+      }, 'Pared como la planta, mitocondrias como tú y **ningún** cloroplasto. También tiene retículo y Golgi.'),
+      celHaz('Mueve el **reloj** hasta ver **la mitad o más** de las proteínas en el Golgi.', {
+        v: { ...TODO, min: 0, l: 're gol' }, mandos: [{ k: 'min', n: 'Reloj', min: 0, max: 120, paso: 5, u: 'min' }], sol: { min: 20 }, graf: grafProteina,
+        falta: v => (CEL.reparto(v.min)[1] >= 50 ? '' : v.min < 15 ? 'Es muy pronto: la mayoría no ha salido del retículo.' : 'Se te pasó el momento: muchas ya van en los gránulos.'),
+        q: { q: '¿En qué orden pasan las proteínas?', ops: ['Golgi, retículo, gránulos', 'Retículo, Golgi, gránulos', 'Gránulos, Golgi, retículo'], bien: 1, no: ['Lleva el reloj a cero: ¿en qué parte están todas?', null, 'Lleva el reloj a cero y avanza despacio: ¿qué curva empieza arriba?'] },
+      }, 'Retículo, Golgi, gránulos y afuera. Las curvas redondean un experimento de 1967 con un páncreas.'),
+      { ...xpHaz('dibujo', 'El **núcleo** de una célula de tu piel guarda **46 cromosomas**. Un **gameto** (óvulo o espermatozoide) lleva la mitad: ajústalo. Lo usarás en la herencia.', {
+        dib: gameto, v: { n: 46 }, metas: { n: 23 }, alto: 216, manijas: [{ k: 'n', min: 0, max: 50, paso: 1, cara: 'h', en: v => [X(v.n), 168], de: x => (x - 40) / 260 * 50 }],
+        lee: v => `$${v.n} + ${v.n} = ${2 * v.n}$ al juntarse dos gametos`,
+        dice: v => (v.n === 46 ? 'Con 46, al unirse dos gametos el hijo tendría 92: demasiados.' : 'Dos gametos se juntan para formar al hijo, que debe volver a tener 46.'),
+      }, 'La mitad: $46 \\div 2 = 23$. Al unirse dos gametos, cada núcleo del hijo vuelve a tener 46.'), prepara: 'icf-cn-herencia-2' },
+    ],
+    final: simMira('cel-final', 'Volvamos a las celdas **vacías** de Hooke. ¿Cómo se llegó a ver lo de adentro?', {}, [
+      ['Las lentes mostraron el núcleo y poco más. Casi 300 años después, el microscopio electrónico dio el detalle.', {}],
+      ['Albert Claude y George Palade vieron el interior: membranas, gránulos y mitocondrias.', { ve: 1, tres: 1 }],
+      ['Christian de Duve descubrió los lisosomas al revés: primero midió lo que hacían.', { lis: 1 }],
+      ['En 1974 los tres recibieron el Nobel de Medicina.', { nobel: 1 }],
+      ['Las celdas de Hooke estaban vacías. Las tuyas trabajan mientras lees esto.', { viva: 1 }],
+    ], 'Una célula viva no es una caja con cosas: cada parte **hace algo** y depende de las demás.'),
+    cierre: 'Membrana y citoplasma en toda célula; núcleo solo en las eucariotas; cada organelo, su oficio.',
+  });
+  {
+    const L = EXPLORA[E];
+    L.practica['Un problema real'] = ['caza-error'];
+    L.pasos.at(-1).texto = 'Esto fue lo que construiste. Te falta encontrar el error de otra persona, como en el examen.';
+  }
+  // Los pasos de la célula traen su propio «Comprobar» junto a la escena; los otros dos usan el de abajo.
+  EXPLORA[E].pasos.forEach(p => { if (p.tipo === 'celula') delete p.revisa; });
+  xpAvisa(E, [
+    ['Mira letra por letra: ¿con quién hace pareja cada base del ADN? Recuerda que en el ARN no hay T.', []],
+    ['Al juntarse dos gametos, el hijo debe quedar con los mismos cromosomas que tú. Mira cuánto da ahora la suma.', []],
+  ]);
+  inmSuma(E, { 'Qué tan pequeñas son': [inmHaz('microscopio', 'Acércate paso a paso hasta que el **virus**, de 0.1 µm, ocupe al menos la **cuarta parte** del campo.', { hasta: r => 0.1 / r.w >= 0.25, sol: { z: 9 }, predice: { q: 'Cuando el virus se ve grande, ¿qué pasa con la célula de cebolla?', ops: ['Se ve entera, muy grande', 'Ya no cabe en el campo', 'Se ve del mismo tamaño'], bien: 1, porque: 'La célula mide 50 µm: unas 500 veces más que el virus. El campo ya es mucho más pequeño que ella.' } }, 'Célula, bacteria y virus no son «igual de chiquitos»: entre la célula de cebolla y el virus hay unas 500 veces.')] });
+}

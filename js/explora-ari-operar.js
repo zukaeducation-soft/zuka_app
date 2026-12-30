@@ -165,7 +165,7 @@
       ['¿Y si la altura dijera cuánto vale cada nudo?', { q: 1 }],
     ], 'Un nudo no vale siempre lo mismo: depende de su **lugar**.'),
     recuerda: xpLazo('alg-0a', simHaz('nr-op-tipos', 'Locke empezó por armar el **conjunto** de las clases de nudo. Recorre la cuerda **hasta el final**.',
-      { hasta: (c, v) => v.k === 8, sol: { k: 8 }, predice: { q: 'Son 8 nudos. ¿Cuántos elementos tendrá el conjunto?', ops: ['8', '3', '5'], bien: 1, porque: 'Simple, largo y de ocho: lo repetido no vuelve a entrar.' } }, 'Solo tres clases de nudo bastan para escribir cualquier cantidad.')),
+      { hasta: (c, v) => v.k === 8, sol: { k: 8 }, predice: { q: 'Son 8 nudos. ¿Cuántos elementos tiene el conjunto?', ops: ['8', '3', '5'], bien: 1, porque: 'Simple, largo y de ocho: lo repetido no vuelve a entrar.' } }, 'Solo tres clases de nudo bastan para escribir cualquier cantidad.')),
     ideas: [
       ['Paquetes de diez', ['op-bloques-arma'],
         simMira('nr-op-maiz', 'Antes de leer un quipu hay que saber cómo se **cuenta**: de diez en diez.', { n: 0 }, [
@@ -175,7 +175,7 @@
           ['Diez paquetes de diez hacen una centena: cien. Diez centenas hacen mil, y así sigue.', { n: 30 }, '$100 = 10 \\cdot 10$'],
         ], 'Diez de un puesto se cambian por **uno** del puesto siguiente.'),
         simHaz('nr-op-maiz', 'Cuenta tú. Arrastra sobre las mazorcas hasta tener **un paquete y siete sueltas**.',
-          { hasta: (c, v) => v.n === 17, sol: { n: 17 }, predice: { q: '¿Cuántos nudos habrá en los dieces?', ops: ['17', '7', '1'], bien: 2, porque: 'Un paquete es un solo nudo en los dieces. Las siete sueltas van en los unos.' } }, '17: el 1 cuenta paquetes y el 7, lo que quedó suelto.'),
+          { hasta: (c, v) => v.n === 17, sol: { n: 17 }, predice: { q: '¿Cuántos nudos hay en los dieces?', ops: ['17', '7', '1'], bien: 2, porque: 'Un paquete es un solo nudo en los dieces. Las siete sueltas van en los unos.' } }, '17: el 1 cuenta paquetes y el 7, lo que quedó suelto.'),
         simHaz('nr-op-cambio', 'En una bodega hay 2 placas de cien, **13 barras** de diez y 4 cubitos. Encierra barras para **cambiarlas** por una placa.',
           { hasta: (c, v) => v.z === 10, sol: { z: 10 }, predice: { q: '¿Qué número es?', ops: ['2 134', '334', '234'], bien: 1, porque: '13 barras son 130: una placa más y 3 barras. En un puesto caben 9.' } }, 'En cada puesto quedan **9 o menos**. Lo que pasa de nueve se cambia.')],
       ['El puesto manda', ['op-toca-valor'],
@@ -186,7 +186,7 @@
           ['Si un puesto queda vacío, la cuerda queda lisa. Nosotros escribimos un cero.', { u: 5, h: 2 }, '$305$'],
         ], 'Una cifra vale según su **puesto**: 3, 30 o 300. El 0 guarda el puesto vacío.'),
         simHaz('nr-op-nudos', 'Ata los nudos del número **240**: arrastra las perillas de cada puesto.',
-          { v: { c: 0, d: 0, u: 2 }, hasta: c => c.n === 240, sol: { c: 2, d: 4, u: 0 }, predice: { q: '¿Cuántos nudos habrá en los unos?', ops: ['Ninguno', 'Uno', 'Diez'], bien: 0, porque: 'El 0 dice que no hay unos sueltos: esa parte de la cuerda queda lisa.' } }, 'En 240 el 2 vale 200 y el 4 vale 40.')],
+          { v: { c: 0, d: 0, u: 2 }, hasta: c => c.n === 240, sol: { c: 2, d: 4, u: 0 }, predice: { q: '¿Cuántos nudos hay en los unos?', ops: ['Ninguno', 'Uno', 'Diez'], bien: 0, porque: 'El 0 dice que no hay unos sueltos: esa parte de la cuerda queda lisa.' } }, 'En 240 el 2 vale 200 y el 4 vale 40.')],
       ['Leer números grandes', ['op-escribe-numero'],
         simMira('nr-op-fichas', 'Un número largo se lee en **grupos de tres**, contados desde la derecha.', { s: '52070', sep: 0 }, [
           ['Así, pegado, cuesta leerlo.', {}],
@@ -229,7 +229,7 @@
     error: xpLazo('alg-0c', simHaz('nr-op-doble', 'Error común: redondear **dos veces**. Busca un número que a la decena quede en 350 y a la centena baje a **300**.',
       { hasta: c => c.d === 350 && c.c === 300, sol: { n: 347 }, predice: { q: '¿Cuánto es 348 a la centena?', ops: ['300', '400', '350'], bien: 0, porque: '348 no llega a 350. Pasar antes por la decena lo empuja a 400, y está mal.' } }, 'Redondea **de un solo golpe**, desde el número original.')),
     problema: simHaz('nr-op-montana', 'Machu Picchu, ciudad inca, está a **2 430** metros. Pon la línea del letrero en su altura redondeada a la **centena**.',
-      { hasta: (c, v) => v.a === 2400, sol: { a: 2400 }, predice: { q: '¿Qué dirá el letrero?', ops: ['2 500', '2 000', '2 400'], bien: 2, porque: 'Queda a 30 de 2 400 y a 70 de 2 500. A 2 000 sería redondear a los miles.' } }, 'La marca más cercana manda: $2\\,430 \\approx 2\\,400$.'),
+      { hasta: (c, v) => v.a === 2400, sol: { a: 2400 }, predice: { q: '¿Qué dice el letrero?', ops: ['2 500', '2 000', '2 400'], bien: 2, porque: 'Queda a 30 de 2 400 y a 70 de 2 500. A 2 000 sería redondear a los miles.' } }, 'La marca más cercana manda: $2\\,430 \\approx 2\\,400$.'),
     final: simMira('nr-op-quipu', 'Ya puedes leer un **quipu** como lo leyó Locke.', { i: 0, m: 1, k: 1 }, [
       ['Arriba, los cientos; en el medio, los dieces; abajo, los unos.', { h: 0.5 }, '$112, \\ 121, \\ 102, \\ 110$'],
       ['En la tercera cuerda no hay nudos en el medio. Es un cero hecho de silencio.', { h: 0.3 }, '$102$'],
@@ -372,7 +372,7 @@
           ['Dos más y quedan una decena y dos sueltos. Al total se le llama suma.', { a: 5 }, '$7 + 5 = 12$'],
         ], 'Diez sueltos se vuelven **uno** en la rueda de al lado. Eso es llevar.'),
         simHaz('nr-op-ruedas', 'La máquina marca 36. Gira las **unidades** para sumarle **7**.',
-          { v: { n: 36 }, mueve: ['a'], hasta: (c, v) => v.a === 7, sol: { a: 7 }, predice: { q: '¿Qué marcarán las decenas al final?', ops: ['3', '7', '4'], bien: 2, porque: '6 + 7 = 13: quedan 3 unidades y una decena más. En total, 43.' } }, '$36 + 7 = 43$: la rueda **se acordó** sola de llevar.')],
+          { v: { n: 36 }, mueve: ['a'], hasta: (c, v) => v.a === 7, sol: { a: 7 }, predice: { q: '¿Qué marcan las decenas al final?', ops: ['3', '7', '4'], bien: 2, porque: '6 + 7 = 13: quedan 3 unidades y una decena más. En total, 43.' } }, '$36 + 7 = 43$: la rueda **se acordó** sola de llevar.')],
       ['Sumar en columnas', ['op-columna-suma'],
         simMira('nr-op-colsuma', 'En el papel no hay ruedas: el que se acuerda **eres tú**. Suma 286 y 157.', {}, [
           ['Cada puesto debajo de su puesto. Se empieza por las unidades.', {}],
@@ -549,7 +549,7 @@
       ['¿Cómo se cuentan tantos nidos sin contarlos uno por uno?', { x: 0.3 }],
     ], 'Para contar mucho hay que contar por **grupos**.'),
     recuerda: xpLazo('ari-operar-2', simHaz('nr-op-nidos', 'En la foto, cada fila tiene **5** nidos. Baja la perilla y **suma** filas hasta tener **20**.',
-      { v: { r: 1 }, mueve: ['f'], hasta: c => c.t === 20, sol: { f: 4 }, predice: { q: '¿Cuántas filas harán falta?', ops: ['15', '5', '4'], bien: 2, porque: '5 + 5 + 5 + 5 = 20: el mismo 5, sumado cuatro veces.' } }, 'Sumar siempre lo mismo pide un **atajo**.')),
+      { v: { r: 1 }, mueve: ['f'], hasta: c => c.t === 20, sol: { f: 4 }, predice: { q: '¿Cuántas filas hacen falta?', ops: ['15', '5', '4'], bien: 2, porque: '5 + 5 + 5 + 5 = 20: el mismo 5, sumado cuatro veces.' } }, 'Sumar siempre lo mismo pide un **atajo**.')),
     ideas: [
       ['Filas por columnas', ['op-rectangulo', 'op-misma-cantidad'],
         simMira('nr-op-nidos', 'El atajo se llama **multiplicar**: contar grupos iguales.', { f: 1, c: 6 }, [
@@ -729,7 +729,7 @@
           ['El residuo siempre es menor que el número de mesas. Si no, faltó una ronda.', { r: 3 }, '$23 = 5 \\cdot 3 + 8$'],
         ], 'El **cociente** es lo que toca; el **residuo**, lo que sobra, siempre menor que el divisor.'),
         simHaz('nr-op-panes', 'Ahora son **26 panes** y **6 mesas**. Reparte hasta que no alcance para otra ronda.',
-          { v: { n: 26, k: 6 }, hasta: (c, v) => v.r === 4, sol: { r: 4 }, predice: { q: '¿Cuántos panes van a sobrar?', ops: ['8', '6', '2'], bien: 2, porque: '6 × 4 = 24 y sobran 2. Con 6 u 8 todavía alcanza para otra ronda.' } }, '$26 \\div 6 = 4$ y sobran $2$.')],
+          { v: { n: 26, k: 6 }, hasta: (c, v) => v.r === 4, sol: { r: 4 }, predice: { q: '¿Cuántos panes sobran?', ops: ['8', '6', '2'], bien: 2, porque: '6 × 4 = 24 y sobran 2. Con 6 u 8 todavía alcanza para otra ronda.' } }, '$26 \\div 6 = 4$ y sobran $2$.')],
       ['Hacer grupos', ['op-llena-cajas', 'op-residuos-valen'],
         simMira('nr-op-semanas', 'Dividir también es **agrupar**: ¿cuántas semanas caben en octubre?', {}, [
           ['Octubre tiene 31 días.', {}, '$31$'],
@@ -757,7 +757,7 @@
           ['Un año son 52 semanas y un día.', {}, '$365 = 7 \\cdot 52 + 1$'],
         ], 'Divide, multiplica, resta y **baja** la cifra que sigue.'),
         simHaz('nr-op-larga2', 'Haz **854 entre 7** bajando la perilla, paso por paso, hasta el final.',
-          { hasta: (c, v) => v.s === 6, sol: { s: 6 }, predice: { q: '¿Cuántas cifras tendrá el cociente?', ops: ['Una', 'Dos', 'Tres'], bien: 2, porque: 'En las 8 centenas ya cabe el 7. Sale una cifra por cada puesto.' } }, '$854 \\div 7 = 122$, exacto. Prueba: $7 \\cdot 122 = 854$.')],
+          { hasta: (c, v) => v.s === 6, sol: { s: 6 }, predice: { q: '¿Cuántas cifras tiene el cociente?', ops: ['Una', 'Dos', 'Tres'], bien: 2, porque: 'En las 8 centenas ya cabe el 7. Sale una cifra por cada puesto.' } }, '$854 \\div 7 = 122$, exacto. Prueba: $7 \\cdot 122 = 854$.')],
       ['¿Y lo que sobra?', ['op-que-sobra'],
         simMira('nr-op-barcas', '**38 personas** deben cruzar un río en barcas de 8. ¿Cuántas barcas pides?', {}, [
           ['Una barca lleva a ocho.', { b: 1 }],
@@ -777,7 +777,7 @@
     error: simHaz('nr-op-larga3', 'Error común: en 618 entre 6 se saltan un paso y les da **13**. Hazla **completa**, hasta el final.',
       { hasta: (c, v) => v.s === 6, sol: { s: 6 }, predice: { q: '¿Cuánto es 618 ÷ 6?', ops: ['13', '130', '103'], bien: 2, porque: 'En 1 decena el 6 cabe 0 veces, y ese 0 se escribe. 6 × 13 es solo 78.' } }, 'Cada cifra que bajas pone **una cifra** en el cociente, aunque sea 0.'),
     problema: xpLazo('ari-operar-2', simHaz('nr-op-rueda', 'Hoy es jueves. ¿Qué día será en **100 días**? Quita las semanas completas y gira **lo que sobra**.',
-      { hasta: (c, v) => v.n === 2, sol: { n: 2 }, predice: { q: '¿Qué día será?', ops: ['Jueves', 'Sábado', 'Domingo'], bien: 1, porque: '100 − 98 = 2. Las 14 semanas te dejan en jueves; dos días más, sábado.' } }, 'Aquí la respuesta es el **residuo**: 14 semanas no cambian el día.')),
+      { hasta: (c, v) => v.n === 2, sol: { n: 2 }, predice: { q: '¿Qué día es?', ops: ['Jueves', 'Sábado', 'Domingo'], bien: 1, porque: '100 − 98 = 2. Las 14 semanas te dejan en jueves; dos días más, sábado.' } }, 'Aquí la respuesta es el **residuo**: 14 semanas no cambian el día.')),
     final: simMira('nr-op-calendario', '¿Por qué después del jueves 4 vino el **viernes** 15?', { h: 1, p: 1, d: 1 }, [
       ['Porque borraron fechas, no días vividos. Después de un jueves siempre sigue un viernes.', { d: 0 }],
       ['También arreglaron los bisiestos: desde entonces hay 97 cada 400 años.', { s: 1 }, '$400 \\cdot 365 + 97 = 146\\,097$'],

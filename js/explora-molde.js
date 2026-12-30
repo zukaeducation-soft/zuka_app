@@ -40,6 +40,14 @@ function xpNarra(id, o) {
       { ...o.error, cap: ult - 1 },
       ...[].concat(o.problema).map(p => ({ ...p, cap: ult })), { ...o.final, cap: ult, relato: true },
       { cap: ult, tipo: 'cierre', clave: id, real: '', texto: 'Esto fue lo que construiste. Te queda un último juego, en movimiento.', idea: o.cierre },
-    ],
+    ].map(p => (p.tipo === 'cierre' ? p : p.tipo === 'muestra' ? { ...p, recorre: true } : { ...p, revisa: true })),
   };
+}
+// Aritmética: primero se mueve la escena, después se responde y solo «Comprobar» califica (spec 2026-12-30-aritmetica-mover-y-comprobar).
+// Lo que se dice al fallar, una fila por paso que se responde: xpAvisa(id, [[ayuda, [por qué no la opción 0, 1, 2; null la buena]]…]).
+function xpAvisa(id, filas) {
+  const ps = EXPLORA[id]?.pasos.filter(p => p.revisa);
+  if (!ps) return;   // una prueba que carga solo parte de las explicaciones
+  if (ps.length !== filas.length) throw new Error(`xpAvisa: ${id} tiene ${ps.length} pasos que se responden y llegaron ${filas.length}`);
+  ps.forEach((p, k) => { [p.ayuda, p.no] = filas[k]; });
 }

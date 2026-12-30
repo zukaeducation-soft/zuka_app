@@ -15,31 +15,6 @@
       asa: (k, paso) => ({ k, min, max, paso, cara: 'h', en: v => [X(v[k]), y], de: x => min + (x - x0) / (x1 - x0) * (max - min) }),
     };
   };
-  // Un cromosoma: dos brazos unidos por el centro.
-  const cromo = (K, x, y, cls) => K.r(x - 1.6, y - 5, 3.2, 10, cls, 1.5);
-
-  // ───────────────────────────────────────────────────────────── organelos-1: las partes de la célula
-  // El gameto: lleva la mitad de los cromosomas del núcleo. v.n los que se ponen en él.
-  const G1 = eje(0, 50, 10, 168);
-  const gameto = (v, K) => {
-    let s = K.c(90, 70, 58, 'fc') + K.c(90, 70, 36, 'fa') + K.t(90, 146, 'núcleo: 46', 's ta');
-    for (let i = 0; i < 46; i++) s += cromo(K, 90 + (i % 8 - 3.5) * 7, 70 + (Math.floor(i / 8) - 2.5) * 11, 'fz');
-    s += K.ar(156, 70, 190, 70, 'lm') + K.c(256, 70, 50, 'fc') + K.t(256, 146, 'gameto', 's tg');
-    for (let i = 0; i < Math.min(v.n, 50); i++) s += cromo(K, 256 + (i % 8 - 3.5) * 7, 70 + (Math.floor(i / 8) - 3) * 10, 'fg');
-    return s + G1.dib(K, 'cromosomas en el gameto');
-  };
-
-  xpCambia('icf-cn-organelos-1', {
-    '^': { ...simHaz('celula-gen', 'Ya sabes copiar ADN en ARN. En el **núcleo**, el ADN dice **A C C**. Arma con los mandos el **ARN** que saldrá a buscar un **ribosoma**.',
-      { v: { adn: 0, d: 3, r1: 2, r2: 2, r3: 2 }, hasta: c => c.listo, sol: { r1: 0, r2: 3, r3: 3 } },
-      'A pasa a U y C pasa a G: ACC da UGG, el codón del triptófano. El núcleo guarda el mensaje; el ribosoma arma la proteína.'), conecta: 'icf-cn-celula-3' },
-    '$': { ...xpHaz('dibujo', 'El **núcleo** de una célula de tu piel guarda **46 cromosomas**. Un **gameto** lleva solo la mitad: arrástralos hasta el número justo. Lo usarás al estudiar la reproducción.', {
-      dib: gameto, v: { n: 46 }, metas: { n: 23 }, alto: 216, manijas: [G1.asa('n', 1)],
-      lee: v => `$${v.n} + ${v.n} = ${2 * v.n}$ al juntarse dos gametos`,
-      dice: v => (v.n === 46 ? 'Con 46, al unirse dos gametos el hijo tendría 92: demasiados.' : 'Dos gametos se juntan para formar al hijo, que debe volver a tener 46.'),
-    }, 'Un gameto lleva la mitad: $46 \\div 2 = 23$. Al unirse dos gametos, el hijo vuelve a tener 46 cromosomas en cada núcleo.'), prepara: 'icf-cn-herencia-2' },
-  });
-
   // ───────────────────────────────────────────────────────────── organelos-2: respiración celular
   // La regla del seis al revés: 18 CO₂ y las glucosas que se arman con ellos. v.g glucosas.
   const G2 = eje(0, 6, 1, 170);

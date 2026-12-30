@@ -8,7 +8,7 @@ const { loadScripts, get, ROOT } = require('./load');
 
 const leer = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const html = leer('index.html');
-const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces|explora-det-|explora-cn-|explora-inmersa-cn\d/.test(f));   // las ampliaciones (y el hilo de Ciencias, que va sobre ellas) se revisan en lecciones-detalladas y cn-hilo
+const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces|organelos-viva|explora-det-|explora-cn-|explora-inmersa-cn\d/.test(f));   // las ampliaciones (y el hilo de Ciencias, que va sobre ellas) se revisan en lecciones-detalladas y cn-hilo
 const ctx = loadScripts(['js/courses/preicfes-temario.js', ...exp]);
 const EXPLORA = get(ctx, 'EXPLORA'), T = get(ctx, 'PI_TEMARIO'), XPK = get(ctx, 'XPK'), VIVA = get(ctx, 'VIVA'), VV = get(ctx, 'VV'), XLAB = get(ctx, 'XLAB');
 const MUNDOS = ['matematicas', 'ciencias'].flatMap(b => T[b]).map(w => w[0]).filter(w => EXPLORA[`${w}-1`]);
@@ -81,6 +81,7 @@ for (const w of VIVOS) {
     for (const id of ids) {
       const L = EXPLORA[id];
       L.pasos.filter(p => p.tipo === 'muestra' && !/examen/i.test(L.caps[p.cap])).forEach(p => {
+        if (p.escena === 'celula') return;   // la célula en 3D y 2D: tests/celula-viva.test.js
         assert.equal(p.escena, 'dibujo', `${id}: solo texto en «${p.texto}»`);
         const antes = D(p)({ ...p.en.v }, XPK), cuadros = estados(p).map(v => D(p)(v, XPK));
         for (const c of cuadros) {

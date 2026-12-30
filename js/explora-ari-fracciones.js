@@ -233,7 +233,7 @@
           ['Y nadie obliga a parar: el que sigue es ocho séptimos.', { k: 8 }, `$${T(8, 7)}$`],
         ], 'Cada fracción es un **punto**: abajo, el tamaño del salto; arriba, cuántos saltos.'),
         xpLazo('ari-signos-1', simHaz('nr-fr-codos', 'Es la misma recta de los números con signo, con marcas entre enteros. Lleva **la medida** a $\\tfrac{16}{7}$ de codo.',
-          { v: { k: 0 }, hasta: (c, v) => v.k === 16, sol: { k: 16 }, predice: { q: '¿Dónde va a caer?', ops: ['Antes del 1', 'Entre 1 y 2', 'Entre 2 y 3'], bien: 2, porque: 'Dos codos gastan 14 palmos, y sobran 2: queda poco después del 2.' } }, 'Si arriba hay más que abajo, el punto pasa del **1**.'))],
+          { v: { k: 0 }, hasta: (c, v) => v.k === 16, sol: { k: 16 }, predice: { q: '¿Dónde cae?', ops: ['Antes del 1', 'Entre 1 y 2', 'Entre 2 y 3'], bien: 2, porque: 'Dos codos gastan 14 palmos, y sobran 2: queda poco después del 2.' } }, 'Si arriba hay más que abajo, el punto pasa del **1**.'))],
       ['Más de un entero', ['fr-mixto'],
         simMira('nr-fr-unidades', 'Cuando un pan no alcanza, se empieza **otro**.', { d: 3, n: 0 }, [
           ['Dos tercios: menos que un pan. Es una fracción propia.', { n: 2 }, `$${T(2, 3)} < 1$`],
@@ -392,7 +392,7 @@
       ['Más de la mitad se queja: ¿por qué pagar lo mismo por menos carne?', { e: 1 }],
     ], '¿De verdad traía **menos** carne? Hay que aprender a comparar fracciones.'),
     recuerda: xpLazo('ari-fracciones-1', simHaz('nr-fr-libra', 'De una libra salen 4 porciones de $\\tfrac{1}{4}$. Arrastra **el primer corte** hasta que salgan porciones de $\\tfrac{1}{3}$.',
-      { v: { d: 4 }, hasta: (c, v) => v.d === 3, sol: { d: 3 }, predice: { q: 'La porción de 1/3, junto a la de 1/4, será…', ops: ['más pequeña', 'igual', 'más grande'], bien: 2, porque: 'La misma libra entre menos porciones da pedazos más grandes, aunque 3 sea menos que 4.' } }, 'El número de abajo dice en cuántos se reparte: si **baja**, el pedazo **crece**.')),
+      { v: { d: 4 }, hasta: (c, v) => v.d === 3, sol: { d: 3 }, predice: { q: 'La porción de 1/3, junto a la de 1/4, es…', ops: ['más pequeña', 'igual', 'más grande'], bien: 2, porque: 'La misma libra entre menos porciones da pedazos más grandes, aunque 3 sea menos que 4.' } }, 'El número de abajo dice en cuántos se reparte: si **baja**, el pedazo **crece**.')),
     ideas: [
       ['La misma cantidad', ['fraccion-gemela'],
         simMira('nr-fr-onzas', 'La misma carne puede tener **varios nombres**.', { a: 1, b: 2, e: 2, n: 1, ta: 'media libra', tb: 'la misma barra' }, [
@@ -411,7 +411,7 @@
           ['La carne es la misma. Eso se llama amplificar.', {}, `$${T(4, 9)} = ${T(12, 27)}$`],
         ], '**Amplificar**: los dos por el mismo número.'),
         xpLazo('ari-operar-3', simHaz('nr-fr-corta', 'Hay $\\tfrac{3}{7}$ de un bloque. Sube **el cuchillo** hasta que el bloque tenga **35** pedazos en total.',
-          { v: { a: 3, b: 7, f: 1 }, hasta: c => c.d === 35, sol: { f: 5 }, predice: { q: '¿Cuántos pedazos claros habrá?', ops: ['31', '3', '15'], bien: 2, porque: 'De 7 a 35 se multiplica por 5, y arriba también: 3 · 5 = 15. Sumar 28 a los dos no funciona.' } }, 'Filas por columnas: el mismo 5 multiplica arriba y abajo.'))],
+          { v: { a: 3, b: 7, f: 1 }, hasta: c => c.d === 35, sol: { f: 5 }, predice: { q: '¿Cuántos pedazos claros hay?', ops: ['31', '3', '15'], bien: 2, porque: 'De 7 a 35 se multiplica por 5, y arriba también: 3 · 5 = 15. Sumar 28 a los dos no funciona.' } }, 'Filas por columnas: el mismo 5 multiplica arriba y abajo.'))],
       ['Juntar pedazos', ['fr-simplifica', 'fr-escalera', 'fr-gemelas'],
         simMira('nr-fr-bloques', 'Ahora al revés: muchos pedacitos se juntan en **bloques** grandes.', { n: 30, d: 48, b: 1 }, [
           ['Treinta pedazos de 48. Son muchos para imaginarlos.', {}, `$${T(30, 48)}$`],

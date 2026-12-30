@@ -284,6 +284,13 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   (44) tienen laboratorio** (pedido del mismo día: «aplica esta estructura inmersiva para todas las clases, comienza con las de
   ciencias»; 35 nuevos en `js/explora-inmersa-cn2.js` a `-cn5.js`; `-cn2.js` va primero porque trae `INM.util`); la prueba lo exige
   a toda lección de Ciencias. Siguen Matemáticas y Sociales del Preicfes y luego los demás cursos.
+- **La célula viva: una célula en 3D que se abre, se toca y se arma** (pedido del 2026-12-30, spec `2026-12-30-celula-viva`, pruebas
+  `tests/celula-viva.test.js`, robot `tests/robot-celula.js`: `await __cel.abre(paso, momento)` y `await __cel.todos()`): la lección
+  `icf-cn-organelos-1` se cuenta con el molde de Aritmética (`xpNarra`) en `js/explora-icf-cn-organelos-viva.js`. Paso y escena **`celula`**
+  (`js/explora-celula.js`: `CEL` reglas puras y dibujo 2D, `celMira` explica, `celHaz` se manipula; `js/explora-celula-3d.js`: `CELULA3`):
+  la misma escena en 3D o en 2D con un botón, y nada se califica hasta «Comprobar». Tipos de `celHaz`: `misiones` (tocar la parte),
+  `mandos` con pregunta `q` y `falta`, `arma` (taller de piezas) y `esc: 'membrana'`. Sirve para otras lecciones de células cambiando `v`. Sus pasos traen su propio
+  «Comprobar» (sin `revisa`).
 - **Molde único de lección** (pedido del 2026-12-26: «no hay una consistencia en la app», clases «muy interactivas»; spec
   `2026-12-26-molde-unico`, pruebas `tests/molde.test.js`, robot `tests/robot-molde.js`: `__molde.revisa()`, `__molde.galeria(id)` y
   `await __moldeJuega(id)`, que recorre la lección arrastrando y fallando una vez a propósito). Toda lección nueva o rehecha sigue el
@@ -305,6 +312,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `js/explora-ari-<mundo>.js`. **Fotos de una lección entera**: `node tools/foto-leccion.js <id> [--claro] [--ancho 375] [--alto 760]
   [--pasos 0-5] [--sale carpeta]` abre un Chrome propio, deja hojas con cada momento y lista lo que se pisa, se sale o no cabe. El estado
   inicial de un paso con `predice` no puede mostrar la respuesta. Faltan los demás cursos; se pasan por mundos.
+- **Aritmética: mover primero, responder después y siempre «Comprobar»** (pedido del 2026-12-30: «no quiero que al mover y dar con la
+  respuesta califique automáticamente»; spec `2026-12-30-aritmetica-mover-y-comprobar`, pruebas `tests/ari-comprobar.test.js` con
+  `ARI=<mundo>`, robot `tests/robot-comprobar.js`: `await __comp.todo()`). `xpNarra` marca los pasos con `revisa` (la escena viva arriba,
+  la pregunta debajo, nada se cumple hasta «Comprobar»; al fallar, «Todavía no» con `ayuda` o `no[k]`, y desde el segundo fallo «Ver cómo
+  era») y las explicaciones con `recorre` (un deslizador adelanta y devuelve la animación). Los avisos van en
+  `js/explora-ari-avisos-<mundo>.js` con `xpAvisa`; lección nueva = sus avisos (`node tools/ari-avisos.js <mundo>` lista los pasos). Las
+  preguntas van en presente, no en futuro. Los juegos de lanzar salen con «Probar», no al soltar (`GAMES[n].aparte`, lo pone `ariGuia`).
+  Los demás cursos siguen con predicción y meta automática hasta que el usuario lo pida.
 - **Gimnasio de Aritmética por niveles** (pedido del 2026-12-28: «que sean adecuados según el nivel»; spec y guía
   `2026-12-28-gimnasio-aritmetica`, pruebas `tests/gimnasio-aritmetica.test.js` con `ARI=<mundo>`): Calentamiento = dos ejercicios
   nuevos y fáciles por lección (`ARI.calienta(id, [ex, ex])` al final de `js/courses/aritmetica-<mundo>.js`, campo `lesson.gym`);

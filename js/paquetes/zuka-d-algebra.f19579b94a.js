@@ -4288,7 +4288,7 @@ ARI_MUNDOS.push((() => {
       '$1$ m³ $= 1\\,000$ L, $1$ dm³ $= 1$ L, $1$ cm³ $= 1$ mL y $3$ m³ $= 3\\,000$ L.', 'Parte del cubo de un decímetro, que guarda un litro, y mira cuántos de esos caben en los otros.'),
     x('md-tanque-litros', 'El fondo del tanque mide 5 dm por 4 dm. Sube el agua hasta que haya **120 L**.', { a: 5, b: 4, litros: 120, max: 10 },
       'Cada decímetro de altura son $5 \\cdot 4 = 20$ L y $120 \\div 20 = 6$ dm.', 'Averigua cuántos litros pone una capa de un decímetro de alto y cuántas capas necesitas.'),
-    x('md-lanza-agua', 'Calcula cuánto cabe y suelta justo esa cantidad. Puedes fallar **una** vez.', { tiros: [
+    x('md-lanza-agua', 'Calcula cuánto cabe, pon esa cantidad y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: 'Una caja de **4 dm × 3 dm × 5 dm**. ¿Cuántos **litros**?', r: 60, paso: 1, max: 80, u: 'L', c: '4 \\cdot 3 \\cdot 5 = 60 \\text{ L}', e: { 12: 'Esa es el área del fondo: falta multiplicar por la altura.' } },
       { q: 'Una alberca guarda **0.35 m³**. ¿Cuántos **litros**?', r: 350, paso: 10, max: 500, u: 'L', c: '0.35 \\cdot 1\\,000 = 350 \\text{ L}' },
       { q: 'Un envase de **8 cm × 5 cm × 10 cm**. ¿Cuántos **mililitros**?', r: 400, paso: 10, max: 500, u: 'mL', c: '8 \\cdot 5 \\cdot 10 = 400 \\text{ mL}', e: { 40: 'Falta multiplicar por la tercera medida.' } }] },
@@ -4322,7 +4322,7 @@ ARI_MUNDOS.push((() => {
       { t: '200 km en 5 h', v: 40, no: '200 repartidos en 5 horas dan 40 km por hora.' }, { t: '1 km en 1 min', v: 60 }, { t: '12 m/s', v: 43.2, no: '12 m/s por 3.6 son 43.2 km/h.' }],
       falta: 'Falta al menos uno: calcula cuántos km haría cada uno en una hora.', ok: 'Para comparar rapideces hay que ponerlas en la misma unidad.' },
       'En km/h son 60, 40, 54, 40, 60 y 43.2: pasan de 50 los de 60, 54 y 60.', 'Pregúntate cuántos kilómetros haría cada uno en una hora completa.'),
-    x('md-lanza-carro', 'Calcula cada respuesta y suelta el carro. Puedes fallar **una** vez.', { tiros: [
+    x('md-lanza-carro', 'Calcula cada respuesta y toca **Probar** para que salga el carro. Puedes fallar **una** vez.', { tiros: [
       { q: 'Un tren hace **150 km** en **2 horas**. ¿A cuántos **km/h** va?', r: 75, paso: 5, max: 120, u: 'km/h', c: '150 \\div 2 = 75 \\text{ km/h}' },
       { q: 'Un carro va a **90 km/h**. ¿Cuántos **m/s** son?', r: 25, paso: 1, max: 40, u: 'm/s', c: '90 \\div 3.6 = 25 \\text{ m/s}' },
       { q: 'Una atleta corre **100 m** en **20 s**. ¿A cuántos **m/s** va?', r: 5, paso: 1, max: 12, u: 'm/s', c: '100 \\div 20 = 5 \\text{ m/s}' }] },
@@ -4419,7 +4419,7 @@ ARI.calienta('ari-medidas-3', [
     x('cj-sin-repetir', 'El letrero de la tienda dice **COCADA**. L es el conjunto de sus letras. Mueve la perilla hasta $n(L)$, su número de elementos.', { w: 'COCADA', nombre: 'L', max: 8 },
       'COCADA tiene 6 letras, pero la c y la a se repiten: $L = \\{c, o, a, d\\}$ y $n(L) = 4$.',
       'Recorre el letrero y anota cada letra la primera vez que aparece; si ya la anotaste, no cuenta otra vez.'),
-    x('cj-tiro-cardinal', 'Estira hasta el **cardinal** de cada conjunto y suelta: las bolitas caen en la membrana. Puedes fallar **una** vez.', { tiros: [
+    x('cj-tiro-cardinal', 'Estira hasta el **cardinal** de cada conjunto y toca **Probar**: las bolitas caen en la membrana. Puedes fallar **una** vez.', { tiros: [
       { q: 'Las letras de la palabra ARRACACHA', ver: 'ARRACACHA', nombre: 'A', els: ['a', 'r', 'c', 'h'], tot: 9 },
       { q: 'Las vocales de la palabra MURCIÉLAGO', ver: 'MURCIÉLAGO', nombre: 'V', els: ['u', 'i', 'e', 'a', 'o'], tot: 10 },
       { q: '$P = \\{x : x \\text{ es par},\\ 3 < x < 15\\}$', ver: 'pares entre 3 y 15', nombre: 'P', els: ['4', '6', '8', '10', '12', '14'], tot: -1 }] },
@@ -4473,7 +4473,7 @@ ARI.calienta('ari-medidas-3', [
       A: ['4', '8', '12', '16'], B: ['1', '3', '5', '7', '9'], na: 'Vale', nb: 'Tomás', k0: 2, por: 'Ningún día está en las dos listas: los de Vale son pares y los de Tomás, impares.' },
       'Ningún día está en las dos listas: $A \\cap B = \\varnothing$. Cuando no comparten nada, los conjuntos son disjuntos y sus círculos no se tocan.',
       'Toma cada día de Vale y búscalo en la lista de Tomás. Fíjate si son pares o impares.'),
-    x('cj-tiro-partes', 'Estira hasta el número de **subconjuntos** y suelta. Puedes fallar **una** vez.', { tiros: [
+    x('cj-tiro-partes', 'Estira hasta el número de **subconjuntos** y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: 'Subconjuntos de $\\{a, b, c\\}$', ver: '{a, b, c}', n: 3 },
       { q: 'Combinaciones de 4 salsas, cada una va o no va', ver: '4 salsas', n: 4 },
       { q: 'Subconjuntos del conjunto de las vocales', ver: '{a, e, i, o, u}', n: 5 }] },
@@ -4524,7 +4524,7 @@ ARI.calienta('ari-medidas-3', [
       trampas: { '0:28': 'Esos son todos los de pan: incluye a los que también compran leche.', '3:22': 'Esos son los que no compran pan; algunos sí compran leche.' }, ok: 'Cada cliente quedó contado una vez.' },
       'Centro: 9. Solo pan: $28 - 9 = 19$. Solo leche: $19 - 9 = 10$. Ninguno: $50 - (19 + 9 + 10) = 12$.',
       'Llena primero el cruce; después réstalo a cada total. Lo que falte para 50 no compró ninguna de las dos cosas.'),
-    x('cj-tiro-union', 'Estira hasta el número que pide cada encuesta y suelta. Puedes fallar **una** vez.', { tiros: [
+    x('cj-tiro-union', 'Estira hasta el número que pide cada encuesta y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: '15 tienen perro, 12 gato y 5 las dos mascotas. ¿Cuántos tienen alguna?', na: 'perro', nb: 'gato', a: 15, b: 12, i: 5, pide: 'union' },
       { q: '18 leen cómics, 14 novelas y 7 las dos cosas. ¿Cuántos leen algo?', na: 'cómics', nb: 'novelas', a: 18, b: 14, i: 7, pide: 'union' },
       { q: '19 van a natación y 17 a ajedrez; en total son 30. ¿Cuántos van a las dos?', na: 'natación', nb: 'ajedrez', a: 19, b: 17, u: 30, pide: 'cruce' }] },
@@ -5397,7 +5397,7 @@ ARI.calienta('alg-13d', [
     x('pt-junta-cuadrados', 'Hay un cuadrado de **36** baldosas y otro de **64**. Con todas juntas se arma un solo cuadrado. Mueve su **lado**.', { a: 6, b: 8, max: 15 },
       '$36 + 64 = 100$ baldosas y $10^2 = 100$: el lado es 10. No es $6 + 8 = 14$, porque $\\sqrt{36 + 64}$ no es $\\sqrt{36} + \\sqrt{64}$.',
       'Primero junta las baldosas y después busca el lado del cuadrado que forman. No sumes los lados de los dos cuadrados.'),
-    x('pt-tiro-raiz', 'Estira hasta el **lado** justo y suelta: la escena arma el tapete o el cubo. Puedes fallar **una** vez.', { tiros: [
+    x('pt-tiro-raiz', 'Estira hasta el **lado** justo y toca **Probar**: la escena arma el tapete o el cubo. Puedes fallar **una** vez.', { tiros: [
       { q: 'Un tapete cuadrado tiene **121** cuadritos. ¿Cuántos van por lado?', n: 121, i: 2, c: '\\sqrt{121} = 11' },
       { q: 'Un cubo se armó con **216** cubitos. ¿Cuántos van por arista?', n: 216, i: 3, c: '\\sqrt[3]{216} = 6' },
       { q: 'Un piso cuadrado usa **324** baldosas. ¿Cuántas van por lado?', n: 324, i: 2, c: '\\sqrt{324} = 18' }] },
@@ -5536,7 +5536,7 @@ ARI_MUNDOS.push((() => {
     x('pb-trampa-promedios', 'En **once A** hay **10** estudiantes con promedio **4.0** y en **once B**, **30** con promedio **3.0**. Corre el apoyo de la balanza hasta el **promedio de los 40** juntos.', { g: [[10, 400, 'once A'], [30, 300, 'once B']] },
       'Se juntan todas las notas: $10 \\cdot 4.0 + 30 \\cdot 3.0 = 40 + 90 = 130$, y se reparten entre 40: $130 \\div 40 = 3.25$. No es 3.5: el grupo grande pesa más.',
       'El grupo con más estudiantes jala el promedio hacia su lado: no te quedes en la mitad entre 3.0 y 4.0.'),
-    x('pb-tiro-promedio', 'Los vasos se van a conectar por abajo y el jugo quedará al mismo nivel. Estira hasta ese **nivel** antes de soltar. Puedes fallar **una** vez.', { tiros: [
+    x('pb-tiro-promedio', 'Los vasos se van a conectar por abajo y el jugo quedará al mismo nivel. Estira hasta ese **nivel** y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: 'Tres vasos con $4$, $10$ y $7$', h: [4, 10, 7] },
       { q: 'Cuatro vasos con $2$, $9$, $5$ y $8$', h: [2, 9, 5, 8] },
       { q: 'Cinco vasos con $12$, $3$, $6$, $11$ y $8$', h: [12, 3, 6, 11, 8] }] },

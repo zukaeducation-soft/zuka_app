@@ -474,7 +474,7 @@
           ['Con diez capas se llena: son mil cubos.', { h: 1 }, '$1\\ \\text{m}^3 = 1\\,000\\ \\text{dm}^3$'],
         ], 'Volumen: **largo · ancho · alto**. Cada escalón es por **1\u00a0000**.'),
         simHaz('nr-md-cubos', 'Llena la caja **hasta la cuarta capa**: arrastra el nivel hacia arriba.',
-          { v: { h: 1 }, hasta: (c, v) => v.h === 4, sol: { h: 4 }, predice: { q: 'Mide 5 × 3 y va a tener 4 capas. ¿Cuántos cubos?', ops: ['60', '12', '20'], bien: 0, porque: 'Cada capa lleva 5 · 3 = 15, y cuatro capas son 60. No se suman los lados.' } }, 'Primero una **capa**; después, cuántas capas.')],
+          { v: { h: 1 }, hasta: (c, v) => v.h === 4, sol: { h: 4 }, predice: { q: 'Mide 5 × 3 y tiene 4 capas. ¿Cuántos cubos?', ops: ['60', '12', '20'], bien: 0, porque: 'Cada capa lleva 5 · 3 = 15, y cuatro capas son 60. No se suman los lados.' } }, 'Primero una **capa**; después, cuántas capas.')],
       ['El litro es un cubo', ['md-envases-litro', 'md-litros-cubos'],
         simMira('nr-md-litros', 'El agua se mide en litros **y** en cubos. Es la misma cuenta.', {}, [
           ['Ya lo viste: un cubo de un decímetro de lado contiene un litro.', {}, '$1\\ \\text{dm}^3 = 1\\ \\text{L}$'],

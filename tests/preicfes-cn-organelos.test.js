@@ -49,9 +49,10 @@ test('cada lección: cinco juegos y la zona de examen; uno más y el de movimien
 test('la ruta: recuerda la lección anterior, empieza desde cero y los ejercicios van entre los conceptos', () => {
   // La lección que se recuerda la decide el paso del hilo (js/explora-cn-organelos.js): una anterior en la ruta de Ciencias.
   const RUTA = T.ciencias.flatMap(([w, , ls]) => ls.map((_, i) => `${w}-${i + 1}`));
-  IDS.forEach(id => assert.ok(RUTA.indexOf(EXPLORA[id].amplia.conecta) >= 0 && RUTA.indexOf(EXPLORA[id].amplia.conecta) < RUTA.indexOf(id), id));
   for (const id of IDS) {
-    const L = EXPLORA[id];
+    const L = EXPLORA[id], de = (L.narra ? L.pasos.find(p => p.conecta) : L.amplia).conecta;
+    assert.ok(RUTA.indexOf(de) >= 0 && RUTA.indexOf(de) < RUTA.indexOf(id), id);
+    if (L.narra) continue;   // la célula viva se cuenta como historia: tests/celula-viva.test.js
     assert.ok(L.detalle && L.caps.length >= 14, `${id}: ${L.caps.length} capítulos`);
     assert.match(L.caps[0], /^Desde cero/);
     assert.ok(Object.keys(L.practica).length >= 7, id);
