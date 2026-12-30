@@ -16,14 +16,7 @@ function dkSemana(active, now) {
   const lead = (now.getDay() + 6) % 7;
   return [...'LMXJVSD'].map((l, i) => { const k = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - lead + i)); return { l, k, lit: active.has(k), today: i === lead }; });
 }
-// Avance por tramos de un curso: por componente si los tiene; si no, los mundos. `hecha(l)`: lección hecha. Pura.
-function dkTramos(c, hecha) {
-  const cuenta = us => { const ls = us.flatMap(u => u.lessons); return { d: ls.filter(hecha).length, n: ls.length }; };
-  if (c.blocks) return c.blocks.map(b => ({ b, name: b.name, ...cuenta(c.units.filter(u => u.block === b.id)) }));
-  return [{ name: 'Mundos completos', d: c.units.filter(u => u.lessons.every(hecha)).length, n: c.units.length }];
-}
 
-// Dentro de un curso: los mundos de un componente, en su tarjeta, y de qué consta cada lección, en su fila.
 // Los mundos de un componente en su tarjeta (pantalla «Elige un componente»): su lámina en un aro con el avance; se tocan.
 function compMundosHTML(c, b) {
   return `<div class="comp-mundos" role="group" aria-label="Mundos de ${esc(b.name)}">${c.units.map((u, ui) => {
@@ -32,12 +25,6 @@ function compMundosHTML(c, b) {
     return `<button type="button" class="comp-mundo${all ? ' todo' : ''}${closed ? ' cerrado' : ''}" data-cm="${ui}" style="--c:${mundoColor(c, ui)};--p:${(wDone / n).toFixed(3)}"
       aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${n} lecciones${all ? ', completo' : closed ? ', cerrado' : ''}"><span class="cm-aro" aria-hidden="true"><span class="cm-art world-art">${w.art || ''}</span></span><span class="cm-t" aria-hidden="true"><b>${esc(w.name)}</b><small>${all ? 'Completo' : `${wDone} de ${n}`}</small></span></button>`;
   }).join('')}</div>`;
-}
-function dkLeccionHTML(l) {
-  // Las explicaciones se cargan con el curso (js/carga.js): antes de eso, la lista de paquetes dice cuáles lecciones tienen.
-  const lista = typeof window !== 'undefined' && window.zukaPaquetes && window.ZUKA_PAQUETES;
-  const xp = (typeof EXPLORA !== 'undefined' && EXPLORA[l.id]) || (lista && lista.explora.includes(l.id));
-  return `<span class="dk cv-meta">${xp ? 'Explicación interactiva' : `Video de ${esMin(clipSecs(l))}`} · ${l.ex.length} ejercicios</span>`;
 }
 function dkBind(root) {
   root.querySelectorAll('[data-dk]').forEach(b => b.onclick = () => (b.dataset.dk === 'streak' ? openStreakSheet() : (go(b.dataset.dk), view.scrollTop = 0)));

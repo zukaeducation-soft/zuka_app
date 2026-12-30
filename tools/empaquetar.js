@@ -183,6 +183,7 @@ function plan() {
     for (const id of corre(`COURSES[${i}].units.flatMap(u => u.lessons.map(l => l.id))`)) leccion[id] = c;
   });
   const explora = corre("typeof EXPLORA === 'undefined' ? [] : Object.keys(EXPLORA)").filter(id => leccion[id]);
+  const pasos = corre(`${JSON.stringify(explora)}.map(id => EXPLORA[id].pasos.length)`);   // cuántos pasos tiene cada una: la duración que se muestra antes de bajar el curso
   for (const f of dif) for (const a of aporta[f] || []) { const m = a.match(/^(?:EXPLORA|TUTOR|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\.(.+)$/); if (m && leccion[m[1]]) de[f].add(leccion[m[1]]); }
   // xpSuma('<lección>', …) añade pasos a una lección que quizá ya tenía entrada en XP_SUMA (no aparece como clave nueva):
   // ese archivo también es del curso de la lección. Sin esto quedaba sin curso y arrastraba al común lo que nombra.
@@ -301,7 +302,7 @@ function plan() {
     tras: lista.slice(0, lista.findIndex(es)).filter(f => paraArr.includes(f)).length,   // cuántos del arranque van antes
     txt: `// Esqueleto (${nombre}): lo saca tools/empaquetar.js de los datos ya armados; el contenido llega con su curso.\n${textos[nombre]}\n`,
   }));
-  return (memo = { arranque: paraArr, esqueletos, datos: datosDe, cursoDatos, declDatos, extras, grupos, explora, cursos, paraArranque });
+  return (memo = { arranque: paraArr, esqueletos, datos: datosDe, cursoDatos, declDatos, extras, grupos, explora, pasos, cursos, paraArranque });
 }
 
 // Cada archivo va tras un «;» y un rótulo con su ruta: así un archivo sin punto y coma final no se pega al siguiente.
@@ -368,7 +369,7 @@ ${fuentes().filter(esExtra).map(f => `//#convertido ${f}
     const nombres = trozos.map((t, i) => pon(i ? `${clave}${i + 1}` : clave, t));
     return nombres.length === 1 ? nombres[0] : nombres;
   };
-  const lista = { arranque: partes.map((x, i) => guarda(`a${i + 1}`, CABEZA + x.join(''))), comun: trocea('comun', p.grupos.comun), cursos: {}, datos: {}, explora: p.explora };
+  const lista = { arranque: partes.map((x, i) => guarda(`a${i + 1}`, CABEZA + x.join(''))), comun: trocea('comun', p.grupos.comun), cursos: {}, datos: {}, explora: p.explora, pasos: p.pasos };
   for (const c of p.cursos) if (p.grupos[c]) lista.cursos[c] = trocea(c, p.grupos[c]);
   const deGrupo = {};
   for (const g of Object.keys(p.datos)) deGrupo[g] = guarda(`d-${g}`, juntaDatos(g, p.datos[g], p));

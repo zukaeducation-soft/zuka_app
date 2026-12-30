@@ -24,6 +24,17 @@ const prCursos = () => { const ids = new Set([...myCourses(), ...cursosConAcceso
 const prCurso = (cs = prCursos()) => cs.find(x => x.id === S.course) || cs[0] || null;   // el que pinta la pantalla
 const prPruebas = c => (c.id === 'preicfes' ? PI_SIMULACROS.length : c.id === 'geo' ? GVA_PRUEBAS.length : (c.pruebas || []).length);
 
+// Lo que toca practicar hoy en un curso y cómo se dice. Lo usan esta pantalla y Aprender (js/inicio.js).
+const prMundo = (c, i) => (WORLDS[c.units[i]?.world] || {}).name || c.units[i]?.title || '';
+function prPlan(c) {
+  const ui = courseLevelUi(c, null, { done: S.done, last: S.lastLesson }), cur = currentLesson(c);
+  const hoy = prHoy(gymRecommend(c, ui, S.done, S.unlockAll, S.gym || {}), !!cur), rUi = hoy.item ? gymUi(c, hoy.item) : ui, W = i => prMundo(c, i);
+  const tit = hoy.tipo === 'reto' ? (hoy.item.warm ? 'Entrenamiento de hoy' : hoy.item.title) : hoy.tipo === 'leccion' ? 'Empieza con una lección' : 'Vas al día';
+  const dice = hoy.tipo === 'reto' ? (hoy.item.warm ? `${hoy.item.steps.length} ejercicios ${c.units[rUi]?.lessons.some(isDone) ? 'de lo que ya viste en' : 'para entrar en calor en'} ${esc(W(rUi))}.` : `Un reto de ${esc(W(rUi))} en ${hoy.item.steps.length} pasos, con tu entrenador.`)
+    : hoy.tipo === 'leccion' ? `Aquí se practica lo que ya aprendiste. Haz «${esc(cur.title)}» y vuelve.` : 'Repasa con el gimnasio o mide lo que sabes con una evaluación.';
+  return { ui, cur, hoy, rUi, tit, dice };
+}
+
 function renderPracticar() {
   const cs = prCursos(), c = prCurso(cs);
   if (!c) {
@@ -37,14 +48,10 @@ function renderPracticar() {
   }
   if (prSub === 'simulacros' && prPruebas(c)) return prSimulacros(c);
   prSub = null;
-  const mine = S.gym || {}, ui = courseLevelUi(c, null, { done: S.done, last: S.lastLesson }), u = c.units[ui], cur = currentLesson(c);
-  const hoy = prHoy(gymRecommend(c, ui, S.done, S.unlockAll, mine), !!cur), W = i => (WORLDS[c.units[i]?.world] || {}).name || c.units[i]?.title || '';
-  const retos = gymRetos(c).flatMap(g => g.retos), rUi = hoy.item ? gymUi(c, hoy.item) : ui;
-  const filas = prFilas({ retos: retos.length, hechos: retos.filter(r => mine[r.id]).length, examen: u?.exam ? { nombre: W(ui), best: S.exams[u.exam.id]?.best ?? null } : null,
+  const mine = S.gym || {}, { ui, cur, hoy, rUi, tit, dice } = prPlan(c), u = c.units[ui];
+  const retos = gymRetos(c).flatMap(g => g.retos);
+  const filas = prFilas({ retos: retos.length, hechos: retos.filter(r => mine[r.id]).length, examen: u?.exam ? { nombre: prMundo(c, ui), best: S.exams[u.exam.id]?.best ?? null } : null,
     diag: c.id === 'preicfes', diagN: c.id === 'preicfes' ? diagHechas().length : 0, sims: prPruebas(c), simsDe: c.id === 'preicfes' ? 'simulacro' : 'prueba' });
-  const tit = hoy.tipo === 'reto' ? (hoy.item.warm ? 'Entrenamiento de hoy' : hoy.item.title) : hoy.tipo === 'leccion' ? 'Empieza con una lección' : 'Vas al día';
-  const dice = hoy.tipo === 'reto' ? (hoy.item.warm ? `${hoy.item.steps.length} ejercicios ${c.units[rUi]?.lessons.some(isDone) ? 'de lo que ya viste en' : 'para entrar en calor en'} ${esc(W(rUi))}.` : `Un reto de ${esc(W(rUi))} en ${hoy.item.steps.length} pasos, con tu entrenador.`)
-    : hoy.tipo === 'leccion' ? `Aquí se practica lo que ya aprendiste. Haz «${esc(cur.title)}» y vuelve.` : 'Repasa con el gimnasio o mide lo que sabes con una evaluación.';
   view.innerHTML = `<div class="pr">
     <header class="pr-cab"><h1>Practicar</h1>${cs.length > 1 ? `<div class="pr-cursos" role="group" aria-label="Curso">${cs.map(x => `<button type="button" data-pr-c="${x.id}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</div>` : `<p>${esc(c.name)}</p>`}</header>
     <section class="pr-hoy"><span class="pr-lam wnode-art" aria-hidden="true">${(WORLDS[c.units[rUi]?.world] || {}).art || ''}</span>

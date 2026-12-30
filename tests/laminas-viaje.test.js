@@ -35,14 +35,13 @@ test('el polvo es propio de cada lámina y siempre el mismo (no cambia al recarg
   for (const k of ks.slice(0, 30)) for (const m of polvo(k).matchAll(/cx="([\d.]+)"/g)) assert.ok(+m[1] < 40 || +m[1] > 120, `${k}: punto en x=${m[1]}`);
 });
 
-test('los colores del degradado salen de la identidad, uno por tema, y el diagrama se dibuja al aparecer o al pasar el cursor', () => {
+test('los colores del degradado salen de la identidad, uno por tema, y el diagrama se dibuja al aparecer', () => {
   const b = sel => (marca.match(new RegExp(sel.replace(/[.[\]=":*()]/g, '\\$&') + '\\s*\\{([^}]*)\\}')) || [])[1] || '';
   const d = b('.world-art, .wnode-art'), l = b(':root[data-theme="light"] .world-art, :root[data-theme="light"] .wnode-art');
   for (const blk of [d, l]) for (const v of ['--plate-g0', '--plate-ac', '--plate-g2', '--plate-g3']) assert.match(blk, new RegExp(`${v}: #[0-9a-f]{6}`), v);
   assert.match(d, /--plate-g3: #78e600/); assert.match(d, /--plate-ac: #00c9ef/);
   assert.match(marca, /@keyframes lam-traza \{ from \{ stroke-dasharray: 1; stroke-dashoffset: 1; \}/);
   assert.match(marca, /:is\(\.world-art, \.vj-planeta\) path\[pathLength\] \{[^}]*animation: lam-traza/);
-  assert.match(marca, /\.wnode-wrap:hover \.wnode-art path\[pathLength\] \{[^}]*animation: lam-traza/);
   assert.match(marca, /@media \(prefers-reduced-motion: reduce\) \{[^@]*path\[pathLength\] \{ animation: none/);
 });
 

@@ -1940,13 +1940,6 @@ const WORLDS = (() => {
   };
 })();
 
-// Trazo del sendero que une niveles o mundos: xs son los desplazamientos horizontales de cada botón
-// (centro = 0), step la altura de cada fila y cy el centro vertical del botón dentro de su fila.
-function worldTrail(xs, step, cy = 34) {
-  if (xs.length < 2) return '';
-  const y = i => cy + i * step, h = step / 2;
-  return `M${xs[0]} ${y(0)}` + xs.slice(1).map((x, i) => ` C${xs[i]} ${y(i) + h} ${x} ${y(i + 1) - h} ${x} ${y(i + 1)}`).join('');
-}
 
 // Resumen en PDF de cada mundo (spec 2026-11-13-resumenes-pdf): fuente LaTeX en docs/resumenes/tex/<mundo>.tex,
 // compilado con `sh docs/resumenes/build.sh` en media/resumenes/<mundo>.pdf. Por ahora: Álgebra y Trigonometría.

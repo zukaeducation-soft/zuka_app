@@ -38,9 +38,10 @@ test('los pasos que señalan algo dicen qué; los centrados llevan mascota o ilu
     else assert.ok(s.art, `${s.id} es centrado y necesita arte`);
   }
   const t = id => STEPS.find(s => s.id === id).target.join();
-  assert.match(t('curso'), /\.course-head/);
-  assert.match(t('mundos'), /\.wnode/);
-  assert.match(t('niveles'), /\.node/);
+  assert.match(t('curso'), /\.cu-cab/);
+  assert.match(t('mundos'), /\.cu-m/);
+  assert.match(t('niveles'), /\.cu-l/);
+  assert.match(STEPS.at(-1).target[0], /\.cu-ir$/, 'el último hueco va sobre el botón: tocarlo abre la lección');
   assert.match(t('gimnasio'), /data-tab="practicar"/);
   assert.match(t('perfil'), /data-tab="profile"/);
 });

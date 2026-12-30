@@ -7,12 +7,12 @@
 const TOUR_STEPS = [
   { id: 'hola', view: 'map', art: 'mascot', title: 'Te damos la bienvenida',
     text: 'En un minuto verás cómo se usa Zuka: elegir tu curso, ver los videos y resolver los ejercicios.' },
-  { id: 'curso', view: 'map', target: ['.course-head'], title: 'Tu curso',
-    text: 'Esta es la portada de tu curso. Para cambiar de curso o inscribirte en otro, ve a Aprender: tu avance se guarda aparte en cada uno.' },
-  { id: 'mundos', view: 'map', target: ['.wnode.current', '.wnode'], title: 'El camino de mundos',
-    text: 'Cada curso es un camino y cada mundo, un tema. Toca un mundo para entrar y ver sus niveles.' },
-  { id: 'niveles', view: 'world', target: ['.path .node.current', '.path .node'], title: 'Cada nivel es una lección',
-    text: 'Toca un nivel y luego «Empezar». Cada lección trae un video corto y después ejercicios para practicar lo que viste.' },
+  { id: 'curso', view: 'map', target: ['.cu-cab'], title: 'Tu curso',
+    text: 'Aquí ves tu curso y cuánto llevas. Para cambiar de curso o inscribirte en otro, ve a Aprender: tu avance se guarda aparte en cada uno.' },
+  { id: 'mundos', view: 'map', target: ['.cu-m.aqui', '.cu-m'], title: 'Los mundos del curso',
+    text: 'Cada mundo es un tema. Este es el temario completo: toca un mundo para ver sus lecciones.' },
+  { id: 'niveles', view: 'world', target: ['.cu-l.current', '.cu-l'], title: 'Las lecciones de un mundo',
+    text: 'Toca una y luego «Empezar». Primero entiendes la idea y después practicas con ejercicios.' },
   { id: 'video', view: 'world', art: 'video', title: 'Primero, el video',
     text: 'Toca la pantalla para pausar y arrastra la barra de abajo para repetir una parte. Para pasar a los ejercicios, desliza hacia arriba.' },
   { id: 'ejercicios', view: 'world', art: 'ex', title: 'Después, los ejercicios',
@@ -26,8 +26,8 @@ const TOUR_STEPS = [
     text: '¿Te trabaste? Separa una asesoría virtual: eliges la materia, los temas que quieres reforzar, el día y la hora.' },
   { id: 'perfil', view: 'world', target: ['#tabbar [data-tab="profile"]'], title: 'Tú',
     text: 'Aquí ves tu racha y tu experiencia y pones tu nombre. En el piñón de arriba están los ajustes: meta diaria, tema claro u oscuro y repetir este recorrido.' },
-  { id: 'fin', view: 'world', target: ['.path .node.current', '.path .node'], art: 'mascot', title: '¡Todo listo!',
-    text: 'Toca este nivel para empezar la lección y avanza a tu ritmo. ¡Mucho éxito!' },
+  { id: 'fin', view: 'world', target: ['.cu-l.current .cu-ir', '.cu-l .cu-ir'], art: 'mascot', title: '¡Todo listo!',
+    text: 'Toca esta lección para empezar y avanza a tu ritmo. ¡Mucho éxito!' },
 ];
 
 // Solo para quien abre la app por primera vez: sin recorrido hecho y sin ningún progreso.
@@ -189,7 +189,7 @@ function startTour() {
     inert.forEach(el => { el.inert = false; });
     layer.classList.remove('open');
     setTimeout(() => layer.remove(), 250);
-    (document.querySelector('.path .node.current') || (before?.isConnected ? before : null))?.focus?.({ preventScroll: true });
+    (document.querySelector('.cu-l.current .cu-ir') || (before?.isConnected ? before : null))?.focus?.({ preventScroll: true });
   }
 
   // Los toques se quedan en la capa (la app de atrás no se mueve); tocar el hueco avanza.

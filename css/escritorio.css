@@ -4,7 +4,6 @@
    panel amplio; el video vertical en el centro con paneles a los lados; hojas y entrada como ventanas centradas. */
 
 .tb-logo-d, .tab-admin, .yo-ini, .yo-txt, .ls-sides, .xp-riel, .dk { display: none; }
-.cv-side, .cv-main { display: contents; }
 
 @media (min-width: 1000px) {
   /* el menú va a la izquierda (spec 2026-11-24-menu-lateral): nada se acomoda encima de él */
@@ -70,7 +69,7 @@
   .set-head { column-span: all; }
   .set-group { break-inside: avoid; margin-bottom: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
   .set-ico { background: var(--bg); }
-  .home-head h1, .tu-head h1 { font-size: 34px; }
+  .tu-head h1 { font-size: 34px; }
   .gym { padding: 32px var(--gut) 80px; gap: 22px; }
   .gym-top { grid-template-columns: 1fr auto; align-items: end; } .gym-top .world-back { grid-column: 1 / -1; } .gym-tit h1 { font-size: 34px; } .gh-art { width: 72px; height: 72px; } .gh-stats { gap: 30px; padding-bottom: 8px; } .gh-stats b { font-size: 28px; }
   .gym-hero { grid-template: "esc txt" 1fr "esc niv" auto / minmax(0, 1.05fr) minmax(0, 1fr); }
@@ -94,25 +93,13 @@
 
   /* ---- dentro de un curso (spec 2026-11-24-escritorio-curso): a la izquierda la portada y por dónde se va; a la
      derecha los componentes, los mundos o las lecciones, en rejilla ---- */
-  .learn { padding: 32px var(--gut) 120px; }
-  .learn.cv, .learn.cv-world { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 0 40px; align-items: start; }
-  .cv-side { display: grid; gap: 16px; position: sticky; top: 24px; min-width: 0; justify-items: start; }
-  .cv-main { display: block; min-width: 0; }
-  .cv-side .ch-back, .cv-side .world-back { margin: 0; }
-  .cv-side .course-head { justify-items: start; text-align: left; padding: 4px 0 8px; width: 100%; }
-  .cv-side .course-head .cart.xl { width: 92px; height: 92px; margin: 0 0 4px -6px; }
-  .cv-side .course-head h1 { font-size: 32px; }
-  .cv-side .ch-stats { justify-content: flex-start; }
-  .cv-side .ch-prog { width: 100%; }
-  .cv-side .home-continue { width: 100%; margin: 0; }
-  .cv-side .hk-top > .cart { display: none; }   /* la figura del curso ya está arriba */
-  @media (max-height: 624px) { .cv-side { position: static; gap: 10px; } .cv-side .course-head .cart.xl { width: 64px; height: 64px; } }
-  .cv-main .comp-title, .cv-title { display: block; margin: 0 0 18px; font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.2; }
+
+     /* la figura del curso ya está arriba */
 
   /* componentes: una lista de filas; la abierta muestra sus mundos en rejilla */
   .comp-list { gap: 12px; }
   .comp-open { grid-template-columns: 84px minmax(0, 1fr) 32px; gap: 18px; padding: 12px 18px 12px 14px; }
-  .comp-esc { height: 84px; } .comp-esc > .cart { width: 66px; height: 66px; bottom: 15px; } .comp-plato { width: 74px; height: 26px; }
+  .comp-esc { height: 84px; } .comp-esc > .cart { width: 66px; height: 66px; bottom: 15px; }
   .comp-body b { font-size: 21px; }
   .comp-desc { font-size: max(14.5px, var(--lm)); } .comp-next { font-size: 15px; } .comp-next small { font-size: max(13.5px, var(--lm)); }
   .comp-prog { max-width: 420px; }
@@ -126,49 +113,17 @@
   @container (max-width: 399px) { .comp-mundos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 4px; padding: 12px 8px; } .comp-mundo { flex-direction: column; gap: 6px; padding: 6px 2px; text-align: center; } .cm-t b { font-size: max(12.5px, var(--lm)); } }
 
   /* mundos: tarjetas con su lámina completa; toda la tarjeta se toca */
-  .world-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; margin: 0; padding: 0; }
-  .world-map > .trail, .path > .trail { display: none; }
-  .wnode-wrap { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) auto; align-items: start; height: auto; transform: none; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: var(--card); transition: border-color .2s; }
-  .wnode-wrap { border-color: color-mix(in srgb, var(--c) 28%, var(--line)); }
-  .wnode-wrap:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
-  .wnode-wrap:has(.wnode.current) { border-color: var(--c); }
-  .wnode-wrap:has(.wnode:focus-visible), .node-wrap:has(.node:focus-visible) { outline: 2px solid var(--c); outline-offset: 2px; }
-  .wnode, .wnode.current { position: static; grid-column: 1 / -1; grid-row: 1; width: 100%; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; outline: none; }
-  .wnode:active { transform: none; }
-  .wnode::before { content: ''; position: absolute; inset: 0; z-index: 1; }
-  .wnode.current::after { display: none; }
+
   .wnode-art { height: auto; aspect-ratio: 2 / 1; border: 0; border-radius: 0; }
-  .wnode-badge { right: 12px; top: 12px; bottom: auto; border-color: var(--card); }
-  .wnode-wrap .start-bubble { position: static; grid-column: 2; grid-row: 2; margin: 14px 14px 0 0; transform: none; animation: none; }
-  .wnode-wrap .start-bubble::after, .node-wrap .start-bubble::after { display: none; }
-  .wnode-label { grid-column: 1; grid-row: 2; margin: 0; padding: 14px 16px 12px; max-width: none; text-align: left; background: none; font-size: 17px; font-weight: 600; }
-  .wnode-label small { margin-bottom: 4px; font-size: max(11.5px, var(--lm)); }
-  .wnode-wrap > .mini-bar { grid-column: 1 / -1; grid-row: 3; display: block; margin: 0 16px 16px; }
 
   /* un mundo: su lámina y su resumen a la izquierda; las lecciones en filas */
-  .learn.cv-world { grid-template-rows: auto auto auto auto 1fr; }
-  .cv-world > .world { display: contents; }
-  .cv-world > .world-back { grid-column: 1 / -1; justify-self: start; margin-bottom: 20px; }
-  .cv-world .world-card { grid-column: 1; grid-row: 2; border-radius: 24px; }
-  .cv-world .world-body { padding: 18px 20px 20px; }
-  .cv-world .world-body h2 { font-size: 26px; }
-  .cv-world .world-body p { font-size: max(14.5px, var(--lm)); margin-top: 6px; }
-  .cv-world > .world-summary, .cv-world > .world-next { grid-column: 1; margin-top: 14px; }
-  .cv-world .path { grid-column: 2; grid-row: 2 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; padding: 0; }
-  .node-wrap { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 18px; height: auto; min-height: 112px; padding: 18px 20px 22px; transform: none; border-radius: 20px; border: 1px solid var(--line); background: var(--card); transition: border-color .2s; }
-  .node-wrap { border-color: color-mix(in srgb, var(--c) 24%, var(--line)); }
-  .node-wrap:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
-  .node-wrap:has(.node.current) { border-color: var(--c); }
+
   .node, .node.current, .node.boss, .node.exam { position: relative; grid-column: 1; grid-row: 1; width: 80px; height: 60px; outline: none; }
-  .node-wrap > .node::before { content: none; }
+
   .node:active { transform: none; }
   .node.current::after { display: none; }
-  .node-wrap { cursor: pointer; }
-  .node-label { grid-column: 2; grid-row: 1; margin: 0; padding: 0; max-width: none; text-align: left; background: none; font-size: 17px; font-weight: 600; color: var(--ink); }
-  .node-label small { margin-bottom: 3px; font-size: max(11.5px, var(--lm)); }
-  .cv-meta { display: block; margin-top: 4px; font-size: max(13.5px, var(--lm)); font-weight: 500; color: var(--mute); }
-  .node-wrap .start-bubble { position: static; grid-column: 3; grid-row: 1; transform: none; animation: none; }
-  .node-wrap:last-child:nth-of-type(odd) { grid-column: 1 / -1; }   /* la última sola llena su fila */
+
+     /* la última sola llena su fila */
 
   /* ---- Clips: el video vertical en el centro ---- */
   body[data-tab=clips] #view { background: #000; }
@@ -297,9 +252,6 @@
   #tabbar .tab-admin:not([hidden]) { padding-block: 8px; }
   #tabbar, body[data-tab=clips] #tabbar { padding-bottom: 8px; }
   body #tabbar button[data-tab="profile"] { padding-block: 5px; } #tabbar .yo-ini { width: 30px; height: 30px; font-size: max(12.5px, var(--lm)); }
-}
-@media (min-width: 1000px) and (max-width: 1199px) {
-  .learn.cv, .learn.cv-world { grid-template-columns: 300px minmax(0, 1fr); gap: 0 28px; }
 }
 
 /* Pantallas bajas de computador: el video y los paneles se acomodan sin taparse. */

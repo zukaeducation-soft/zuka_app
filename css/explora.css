@@ -1029,7 +1029,6 @@
 .xp-meta .xp-cap { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
 
 /* ---- laboratorios virtuales (spec 2026-11-30-laboratorios-virtuales-design) ---- */
-.world-lab { width: 100%; text-align: left; }
 .lab-mesa, .lab-cuaderno, .lab-lamina, .lab-concluye { width: 100%; max-width: 440px; }
 .lab-svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .lab-svg text { font-family: var(--display); text-anchor: middle; pointer-events: none; fill: var(--ink); font-size: 15px; }   /* cerca de 12 px reales en un celular angosto */

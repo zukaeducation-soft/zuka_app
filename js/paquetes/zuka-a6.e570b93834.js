@@ -19,14 +19,7 @@ function dkSemana(active, now) {
   const lead = (now.getDay() + 6) % 7;
   return [...'LMXJVSD'].map((l, i) => { const k = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - lead + i)); return { l, k, lit: active.has(k), today: i === lead }; });
 }
-// Avance por tramos de un curso: por componente si los tiene; si no, los mundos. `hecha(l)`: lección hecha. Pura.
-function dkTramos(c, hecha) {
-  const cuenta = us => { const ls = us.flatMap(u => u.lessons); return { d: ls.filter(hecha).length, n: ls.length }; };
-  if (c.blocks) return c.blocks.map(b => ({ b, name: b.name, ...cuenta(c.units.filter(u => u.block === b.id)) }));
-  return [{ name: 'Mundos completos', d: c.units.filter(u => u.lessons.every(hecha)).length, n: c.units.length }];
-}
 
-// Dentro de un curso: los mundos de un componente, en su tarjeta, y de qué consta cada lección, en su fila.
 // Los mundos de un componente en su tarjeta (pantalla «Elige un componente»): su lámina en un aro con el avance; se tocan.
 function compMundosHTML(c, b) {
   return `<div class="comp-mundos" role="group" aria-label="Mundos de ${esc(b.name)}">${c.units.map((u, ui) => {
@@ -35,12 +28,6 @@ function compMundosHTML(c, b) {
     return `<button type="button" class="comp-mundo${all ? ' todo' : ''}${closed ? ' cerrado' : ''}" data-cm="${ui}" style="--c:${mundoColor(c, ui)};--p:${(wDone / n).toFixed(3)}"
       aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${n} lecciones${all ? ', completo' : closed ? ', cerrado' : ''}"><span class="cm-aro" aria-hidden="true"><span class="cm-art world-art">${w.art || ''}</span></span><span class="cm-t" aria-hidden="true"><b>${esc(w.name)}</b><small>${all ? 'Completo' : `${wDone} de ${n}`}</small></span></button>`;
   }).join('')}</div>`;
-}
-function dkLeccionHTML(l) {
-  // Las explicaciones se cargan con el curso (js/carga.js): antes de eso, la lista de paquetes dice cuáles lecciones tienen.
-  const lista = typeof window !== 'undefined' && window.zukaPaquetes && window.ZUKA_PAQUETES;
-  const xp = (typeof EXPLORA !== 'undefined' && EXPLORA[l.id]) || (lista && lista.explora.includes(l.id));
-  return `<span class="dk cv-meta">${xp ? 'Explicación interactiva' : `Video de ${esMin(clipSecs(l))}`} · ${l.ex.length} ejercicios</span>`;
 }
 function dkBind(root) {
   root.querySelectorAll('[data-dk]').forEach(b => b.onclick = () => (b.dataset.dk === 'streak' ? openStreakSheet() : (go(b.dataset.dk), view.scrollTop = 0)));
@@ -1701,11 +1688,13 @@ function openStreakSheet() {
 // Hoja de inicio de una lección (rediseño del 2026-11-30): la lámina del mundo con el plato del nivel encima, en el color del
 // mundo; qué se va a hacer (entender, practicar, cuánto tarda) y el botón. Sin el color del curso.
 function lessonPlan(l) {
+  // Antes de bajar el curso, los pasos de su explicación vienen en la lista de paquetes: así la duración no cambia. Se lee de
+  // ahí y no de CARGA porque el Inicio se pinta antes de que corra js/carga.js.
   const xp = typeof EXPLORA !== 'undefined' && EXPLORA[l.id];
-  const pasos = xp ? xp.pasos.length : 0, secs = clipSecs(l);
-  const entiende = xp ? `Explicación interactiva de ${pasos} ${pasos === 1 ? 'paso' : 'pasos'}`
+  const P = typeof ZUKA_PAQUETES !== 'undefined' && ZUKA_PAQUETES, pasos = xp ? xp.pasos.length : (P && P.pasos[P.explora.indexOf(l.id)]) || 0, secs = clipSecs(l);
+  const entiende = pasos ? `Explicación interactiva de ${pasos} ${pasos === 1 ? 'paso' : 'pasos'}`
     : secs >= 90 ? `Video de ${Math.round(secs / 60)} min` : `Video corto de ${secs} s`;
-  const mins = Math.max(3, Math.round(((xp ? pasos * 18 : secs) + l.ex.length * 50) / 60));
+  const mins = Math.max(3, Math.round(((pasos ? pasos * 18 : secs) + l.ex.length * 50) / 60));
   return { entiende, mins };
 }
 function openLessonSheet(c, l) {
@@ -1748,12 +1737,9 @@ function openBossSheet(c, u) {
   </div>`, sh => sh.querySelector('[data-go]')?.addEventListener('click', () => { closeSheet(false); startLesson(c, b); }));
 }
 
-// ---- pestaña Aprender ----
-const OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
-const PATH_STEP = 196;   // alto de cada fila de nivel (igual a .node-wrap en styles.css)
-const W_OFFSETS = [0, 62, 0, -62];   // zigzag del camino de mundos
-const WORLD_STEP = 236;  // alto de cada fila de mundo (igual a .wnode-wrap; el botón mide 128 px)
-let openWorld = null;    // { course, i }: mundo abierto en la pestaña Aprender (null = mapa de mundos)
+// ---- pestaña Aprender: la pantalla de un curso (spec 2026-12-30-interfaz-nueva, etapa 2) ----
+// { course, i }: el mundo elegido en el temario. null = el que toca (computador) o solo el temario (celular).
+let openWorld = null;
 // Cursos con componentes (c.blocks, Preuniversitario UdeA): al entrar se elige primero el componente y luego se ven solo
 // sus mundos. openBlock = { course, id } es el componente abierto; null = la pantalla para elegirlo.
 let openBlock = null;
@@ -1777,8 +1763,6 @@ function currentLesson(c, block) {
   }
   return ls.find(l => !isDone(l));
 }
-// Pantalla de entrada de un curso con componentes: la portada del curso y una tarjeta por componente, con sus mundos,
-// sus lecciones, el avance y la lección que sigue. Tocar una tarjeta abre los mundos de ese componente.
 // Mundos de un curso que aún no están escritos (c.soon): salen debajo del mapa de su componente con sus lecciones, sin abrirse.
 const soonOf = (c, block) => (c.soon || []).filter(u => !block || u.block === block.id);
 function soonHTML(c, block) {
@@ -1793,19 +1777,19 @@ function renderComponents(c) {
   const ls = lessonsOf(c), doneN = ls.filter(isDone).length;
   const lastL = ls.find(l => l.id === S.lastLesson), last = lastL && blockOf(c, lastL), cur = currentLesson(c);
   if (compAbre?.course !== c.id) compAbre = { course: c.id, id: last || (cur && blockOf(c, cur)) || c.blocks[0].id };
-  view.innerHTML = `<div class="learn cv" style="--c:${c.color}">
-    <div class="cv-side">${courseHeadHTML(c)}
-    ${cur ? continueCardHTML(c, cur, ls.filter(l => blockOf(c, l) === blockOf(c, cur))) : ''}${accesoAvisoHTML(c)}</div>
-    <div class="cv-main">${diagIcfHTML(c)}<h2 class="comp-title">Elige un componente</h2>
+  view.innerHTML = `<div class="cu cu-comps">${cuVolverHTML('Aprender')}
+    ${courseHeadHTML(c)}${accesoAvisoHTML(c)}
+    ${cur ? continueCardHTML(c, cur, 'componente') : ''}${diagIcfHTML(c)}
+    <h2 class="cu-h2">Elige un componente</h2>
     <div class="comp-list">${c.blocks.map((b, k) => {
       const bl = ls.filter(l => blockOf(c, l) === b.id), d = bl.filter(isDone).length, nw = c.units.filter(u => u.block === b.id).length;
       const nxt = currentLesson(c, b.id), here = b.id === last, abre = b.id === compAbre.id, pronto = soonOf(c, b).length;
       return `<article class="comp-card${here ? ' here' : ''}${abre ? ' abre' : ''}" style="--c:${blockTinta(c, b)}">
         <button class="comp-open" data-comp="${b.id}" type="button" aria-expanded="${abre}" aria-controls="comp-p-${b.id}"
           aria-label="Componente ${k + 1}: ${esc(b.name)}. ${nw} ${nw === 1 ? 'mundo' : 'mundos'}, ${d} de ${bl.length} lecciones${here ? ', aquí ibas' : ''}">
-          <span class="comp-esc" aria-hidden="true"><span class="comp-plato"><i class="pl-lado"></i><span class="pl-cara"></span></span>${blockArt(c, b) || `<span class="comp-n">${k + 1}</span>`}</span>
+          <span class="comp-esc" aria-hidden="true">${blockArt(c, b) || `<span class="comp-n">${k + 1}</span>`}</span>
           <span class="comp-body"><b>${esc(b.name)}</b><span class="comp-desc">${esc(b.desc)}</span>
-            <span class="comp-prog"><span class="mini-bar"><i style="width:${(d / bl.length) * 100}%"></i></span><small>${d}/${bl.length}</small></span></span>
+            <span class="comp-prog"><span class="mini-bar"><i style="width:${(d / bl.length) * 100}%"></i></span><small>${d} de ${bl.length}</small></span></span>
           <span class="comp-flecha" aria-hidden="true">${ICON.down}</span></button>
         <div class="comp-panel" id="comp-p-${b.id}"><div class="comp-in">
           <div class="comp-go"><span class="comp-next"><small>${nw} ${nw === 1 ? 'mundo' : 'mundos'} · ${bl.length} lecciones${pronto ? ` · ${pronto} en preparación` : ''}${here ? ' · aquí ibas' : ''}</small>${nxt ? `${d ? 'Sigue' : 'Empieza'}: ${esc(nxt.title)}` : pronto ? 'Al día con lo publicado' : 'Componente completado'}</span>
@@ -1813,8 +1797,8 @@ function renderComponents(c) {
           ${compMundosHTML(c, b)}
           ${libroBloqueHTML(b, true)}</div></div></article>`;
     }).join('')}</div>
-    ${doneN === ls.length && !soonOf(c).length ? `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>` : ''}
-    ${simIcfHTML(c)}</div>
+    ${doneN === ls.length && !soonOf(c).length ? cuHechoHTML('¡Curso completado!', 'Repasa cualquier lección o prueba otro curso.') : ''}
+    ${simIcfHTML(c)}
   </div>`;
   view.querySelectorAll('[data-comp]').forEach(b => b.onclick = () => {   // se despliega aquí mismo; tocar la abierta la cierra
     compAbre = { course: c.id, id: compAbre.id === b.dataset.comp ? '' : b.dataset.comp };
@@ -1830,66 +1814,67 @@ function renderComponents(c) {
     const i = +b.dataset.cm;
     openBlock = { course: c.id, id: c.units[i].block }; openWorld = { course: c.id, i }; renderLearn(); $('[data-back]', view)?.focus({ preventScroll: true });
   });
+  $('[data-back]', view).onclick = () => go(menuActivo('learn', panelGestor()));
   $('[data-continue]', view)?.addEventListener('click', () => startLesson(c, cur));
-  bindCourseHead(); bindAccesoAviso(); bindLibros(view); simIcfBind(view); diagIcfBind(view);
+  bindAccesoAviso(); bindLibros(view); simIcfBind(view); diagIcfBind(view);
   view.scrollTop = 0;
 }
+const cuVolverHTML = (de, mundo = '') => `<button class="cu-volver" type="button" data-back>${ICON.back}<span${mundo ? ' class="cu-de"' : ''}>${esc(de)}</span>${mundo ? `<span class="cu-de-mundo">${esc(mundo)}</span>` : ''}</button>`;
+const cuHechoHTML = (t, p) => `<div class="course-done">${ICON.star}<div><b>${t}</b><p>${p}</p></div></div>`;
+// La ficha de estado de un mundo o de una lección: hecho, donde vas, cerrado o por hacer.
+const cuPt = k => `<span class="cu-pt ${k}" aria-hidden="true">${k === 'done' ? ICON.check : k === 'locked' ? ICON.lock : ''}</span>`;
+const CU_DICE = { done: 'Hecha', locked: 'Cerrada' };   // el estado también se dice con palabras (lector de pantalla)
+
+// Temario a un lado y mundo elegido al otro. En el celular se ve una parte a la vez (css/aprender.css).
 function renderLearn() {
   const c = courseById(S.course);
   enroll(c.id);   // el curso que se ve queda inscrito (recorrido, canje, ?tab=learn…)
-  if (openWorld?.course === c.id && c.units[openWorld.i]) return renderWorld(c, openWorld.i);
-  openWorld = null;
+  if (openWorld?.course !== c.id || !c.units[openWorld.i]) openWorld = null;
+  if (openWorld && c.blocks) openBlock = { course: c.id, id: c.units[openWorld.i].block };
   if (c.blocks && openBlock?.course !== c.id) return renderComponents(c);
-  // Con componentes, todo lo de esta vista (avance, «Sigue aquí», mapa) es solo del componente abierto.
-  const block = c.blocks ? c.blocks.find(b => b.id === openBlock.id) || c.blocks[0] : null, bn = block ? c.blocks.indexOf(block) + 1 : 0;
-  const ls = block ? lessonsOf(c).filter(l => blockOf(c, l) === block.id) : lessonsOf(c), doneN = ls.filter(isDone).length;
+  // Con componentes, todo lo de esta vista (avance, «Continuar», temario) es solo del componente abierto.
+  const block = c.blocks ? c.blocks.find(b => b.id === openBlock.id) || c.blocks[0] : null;
   const idx = c.units.map((u, i) => (!block || u.block === block.id ? i : -1)).filter(i => i >= 0);
   const cur = block ? currentLesson(c, block.id) : currentLesson(c);
-  view.innerHTML = `<div class="learn cv" style="--c:${c.color}">
-    <div class="cv-side">${block ? `<button class="world-back" data-back>${ICON.back}<span>Componentes</span></button>` : ''}
+  const ui = openWorld ? openWorld.i : idx.find(i => cur && c.units[i].lessons.includes(cur)) ?? idx[0];
+  view.innerHTML = `<div class="cu${openWorld ? ' en-mundo' : ''}">${cuVolverHTML(block ? 'Componentes' : 'Aprender', block ? block.name : c.name)}
     ${courseHeadHTML(c, block)}
-    ${cur ? continueCardHTML(c, cur, ls) : ''}${accesoAvisoHTML(c)}</div>
-    <div class="cv-main">
-    ${typeof libroBloqueHTML === 'function' ? libroBloqueHTML(block) : ''}
-    <h2 class="dk cv-title">${block ? 'Mundos del componente' : 'Mundos del curso'}</h2>
-    <div class="world-map" role="list">
-      <svg class="trail" width="1" height="1" overflow="visible" aria-hidden="true"><path d="${worldTrail(idx.map((_, k) => W_OFFSETS[k % W_OFFSETS.length]), WORLD_STEP, 64)}"/></svg>
-      ${idx.map((ui, k) => {
-        const u = c.units[ui], { w, wDone, all, closed } = worldInfo(c, u), here = !!cur && u.lessons.includes(cur);
-        return `<div class="wnode-wrap${closed ? ' closed' : ''}${all ? ' complete' : ''}" role="listitem" style="--x:${W_OFFSETS[k % W_OFFSETS.length]}px;--c:${mundoColor(c, ui)}">
-          ${here ? '<span class="start-bubble" aria-hidden="true">Aquí vas</span>' : ''}
-          <button class="wnode${here ? ' current' : ''}" data-world="${ui}" style="--p:${wDone / u.lessons.length}"
-            aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${u.lessons.length} niveles${here ? ', aquí vas' : ''}">
-            <span class="wnode-art">${w.art}</span>
-            ${all ? `<span class="wnode-badge">${ICON.star}</span>` : closed ? `<span class="wnode-badge">${ICON.lock}</span>` : ''}
-          </button>
-          <span class="wnode-label" aria-hidden="true"><small>Mundo ${worldNo(c, ui)} · ${wDone}/${u.lessons.length}</small>${esc(w.name)}</span>
-          <span class="dk mini-bar" aria-hidden="true"><i style="width:${(wDone / u.lessons.length) * 100}%"></i></span></div>`;
-      }).join('')}
+    ${accesoAvisoHTML(c)}${typeof libroBloqueHTML === 'function' ? libroBloqueHTML(block) : ''}
+    ${cur ? continueCardHTML(c, cur) : block ? cuHechoHTML(soonOf(c, block).length ? 'Vas al día: terminaste los mundos publicados' : '¡Componente completado!', 'Repasa cualquier lección o vuelve a los componentes.')
+      : cuHechoHTML('¡Curso completado!', 'Repasa cualquier lección o prueba otro curso.')}
+    <div class="cu-cols">
+      <nav class="cu-tem" aria-label="Mundos"><ol>${idx.map(i => {
+        const u = c.units[i], { w, wDone, all, closed } = worldInfo(c, u), here = !!cur && u.lessons.includes(cur), n = u.lessons.length;
+        return `<li><button type="button" class="cu-m${i === ui ? ' on' : ''}${here ? ' aqui' : ''}" data-world="${i}"${i === ui ? ' aria-current="true"' : ''} aria-label="Mundo ${worldNo(c, i)}: ${esc(w.name)}, ${wDone} de ${n} lecciones${closed ? ', cerrado' : here ? ', aquí vas' : ''}">
+          ${cuPt(all ? 'done' : closed ? 'locked' : here ? 'current' : 'open')}<span class="cu-mt">${esc(w.name)}</span><span class="cu-mc">${wDone ? `${wDone} de ${n}` : n}</span></button></li>`;
+      }).join('')}</ol></nav>
+      <section class="cu-mundo" aria-labelledby="cu-mundo-t">${mundoHTML(c, ui)}</section>
     </div>
-    ${soonHTML(c, block)}${typeof gvaPruebasHTML === 'function' ? gvaPruebasHTML(c) : ''}${typeof cursoPruebasHTML === 'function' ? cursoPruebasHTML(c) : ''}
-    ${cur ? '' : block ? `<div class="course-done">${ICON.star}<div><b>${soonOf(c, block).length ? 'Vas al día: terminaste los mundos publicados' : '¡Componente completado!'}</b><p>Repasa cualquier lección o vuelve a los componentes.</p></div></div>`
-      : `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>`}
-    ${installEvt && !S.hideInstall ? `<section class="install-banner">
-      <img src="icons/zuka-color-192.png" alt="" width="44" height="44">
-      <div><b>Instala Zuka</b><p>Ábrela como app, incluso sin conexión.</p></div>
-      <button class="btn brand sm" data-install>Instalar</button>
-      <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
-    </section>` : ''}</div>
+    <div class="cu-mas">${soonHTML(c, block)}${typeof gvaPruebasHTML === 'function' ? gvaPruebasHTML(c) : ''}${typeof cursoPruebasHTML === 'function' ? cursoPruebasHTML(c) : ''}</div>
   </div>`;
-  view.querySelectorAll('.wnode').forEach(b => b.onclick = () => {
-    openWorld = { course: c.id, i: +b.dataset.world }; renderLearn(); $('[data-back]', view).focus({ preventScroll: true });
+  const abreMundo = (i, y) => { openWorld = { course: c.id, i }; renderLearn(); view.scrollTop = y; };
+  view.querySelectorAll('[data-world]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.world, pc = esEscritorio();
+    abreMundo(i, pc ? view.scrollTop : 0);
+    $(pc ? `[data-world="${i}"]` : '[data-back]', view).focus({ preventScroll: true });
   });
-  $('[data-continue]', view)?.addEventListener('click', () => startLesson(c, cur));
-  $('[data-back]', view)?.addEventListener('click', () => {
-    openBlock = null; renderLearn();
-    const card = view.querySelector(`[data-block="${block.id}"]`);
-    card?.scrollIntoView({ block: 'center' }); card?.focus({ preventScroll: true });
-  });
-  $('[data-install]', view)?.addEventListener('click', promptInstall);
-  $('[data-hide-install]', view)?.addEventListener('click', () => { S.hideInstall = true; save(); renderLearn(); });
-  bindCourseHead(); bindAccesoAviso(); bindLibros(view); if (typeof gvaPruebasBind === 'function') gvaPruebasBind(view, c); if (typeof cursoPruebasBind === 'function') cursoPruebasBind(view, c);
-  view.scrollTop = 0;   // arriba queda «Sigue aquí»; el mapa de mundos está debajo
+  $('[data-next]', view)?.addEventListener('click', e => { abreMundo(+e.currentTarget.dataset.next, 0); $('[data-back]', view).focus({ preventScroll: true }); });
+  view.querySelectorAll('[data-continue]').forEach(b => b.onclick = () => startLesson(c, cur));
+  $('[data-back]', view).onclick = () => {
+    if (openWorld && !esEscritorio()) {   // celular: del mundo al temario, en la fila donde estaba
+      openWorld = null; renderLearn();
+      const fila = view.querySelector(`[data-world="${ui}"]`);
+      fila?.scrollIntoView({ block: 'center' }); fila?.focus({ preventScroll: true });
+      return;
+    }
+    if (!block) return go(menuActivo('learn', panelGestor()));
+    openWorld = null; openBlock = null; compAbre = { course: c.id, id: block.id }; renderLearn();
+    const fila = view.querySelector(`[data-comp="${block.id}"]`);
+    fila?.scrollIntoView({ block: 'center' }); fila?.focus({ preventScroll: true });
+  };
+  mundoBind(c, ui);
+  bindAccesoAviso(); bindLibros(view); if (typeof gvaPruebasBind === 'function') gvaPruebasBind(view, c); if (typeof cursoPruebasBind === 'function') cursoPruebasBind(view, c);
+  view.scrollTop = 0;
 }
 
 // Color de cada mundo (pedido del 2026-11-30): el del curso sirve para reconocer el curso; cada mundo lleva el suyo, que tiñe
@@ -1900,7 +1885,6 @@ const mundoColor = (c, ui) => MUNDO_TINTAS[(Math.max(1, worldNo(c, ui)) - 1) % M
 // Plato en 3D de un nivel: canto (debajo) y cara con el ícono.
 const plato = x => `<i class="pl-lado" aria-hidden="true"></i><span class="pl-cara">${x}</span>`;
 
-// Vista de un mundo: su tarjeta y el camino de sus niveles (lecciones).
 // Los PDF de resumen no van a GitHub y pueden no estar publicados todavía (QA de lanzamiento 2026-12-01): si el servidor
 // responde que no está, el enlace se cambia por un aviso en vez de llevar a una página de error. Sin conexión no se juzga.
 async function resumenRevisa(a) {
@@ -1909,81 +1893,51 @@ async function resumenRevisa(a) {
   if (r.ok || !a.isConnected) return;
   a.removeAttribute('href'); a.removeAttribute('download'); a.setAttribute('aria-disabled', 'true'); a.classList.add('locked');
   const small = a.querySelector('small');
-  if (small) small.textContent = 'PDF con la teoría, gráficas y un taller de 10 ejercicios · en preparación';
+  if (small) small.textContent = 'PDF en preparación';
 }
-function renderWorld(c, ui) {
+// Las lecciones de un mundo y, aparte, lo que lo cierra: evaluación, entrenamiento, laboratorios y resumen.
+function mundoHTML(c, ui) {
   const u = c.units[ui], cur = currentLesson(c, u.block);   // la que toca en el componente de este mundo
-  const { w, wDone, all, closed } = worldInfo(c, u);
-  // El jefe final y la evaluación del mundo (si tiene) son nodos más al final del camino; no cuentan como lecciones.
-  const xs = [...u.lessons, ...(u.boss ? [u.boss] : []), ...(u.exam ? [u.exam] : [])].map((_, i) => OFFSETS[i % OFFSETS.length]);
-  view.innerHTML = `<div class="learn cv-world" style="--c:${mundoColor(c, ui)}">
-    <button class="world-back" data-back>${ICON.back}<span>Mundos</span></button>
-    <section class="world${closed ? ' closed' : ''}${all ? ' complete' : ''}">
-      <header class="world-card">
-        <div class="world-art">${w.art}
-          <span class="world-tag">Mundo ${worldNo(c, ui)}</span>
-          <span class="world-prog" aria-label="${wDone} de ${u.lessons.length} completadas">${all ? ICON.star : closed ? ICON.lock : ''}${wDone}/${u.lessons.length}</span></div>
-        <div class="world-body"><h2>${esc(w.name)}</h2><p>${esc(u.title)}</p>
-          <p class="world-stats"><span>${ICON.clips} ${u.lessons.length} lecciones</span><span>${ICON.target} ${u.lessons.reduce((t, l) => t + l.ex.length, 0)} ejercicios</span></p></div>
-      </header>
-      <div class="path">
-        <svg class="trail" width="1" height="1" overflow="visible" aria-hidden="true"><path d="${worldTrail(xs, PATH_STEP)}"/></svg>
-        ${u.lessons.map((l, li) => {
-        // 'open': desbloqueada pero no es la siguiente (en modo revisión, todas las demás).
-        const st = planMotivo(l.id) ? 'locked plan' : isDone(l) ? 'done' : l === cur ? 'current' : isUnlocked(c, l) ? 'open' : 'locked';
-        const icon = st === 'done' ? ICON.check : st.startsWith('locked') ? ICON.lock : `<b class="node-n">${li + 1}</b>`;
-        return `<div class="node-wrap" style="--x:${xs[li]}px">
-          ${st === 'current' ? '<span class="start-bubble">Empieza</span>' : ''}
-          <button class="node ${st}" data-id="${l.id}" aria-label="Nivel ${worldNo(c, ui)}-${li + 1}: ${esc(l.title)}">${plato(icon)}</button>
-          <span class="node-label"><small>Nivel ${worldNo(c, ui)}-${li + 1}</small>${esc(l.title)}${dkLeccionHTML(l)}</span></div>`;
-      }).join('')}
-        ${u.boss ? (() => {
-          const st = planMotivo(u.boss.id) ? 'locked' : isDone(u.boss) ? 'done' : bossUnlocked(u) ? 'open' : 'locked';
-          return `<div class="node-wrap" style="--x:${xs[u.lessons.length]}px">
-          ${st === 'open' && u.lessons.every(isDone) ? '<span class="start-bubble">JEFE FINAL</span>' : ''}
-          <button class="node boss ${st}" data-boss aria-label="Jefe final del mundo ${worldNo(c, ui)}: ${esc(u.boss.title)}">${plato(st === 'locked' ? ICON.lock : ICON.crown)}</button>
-          <span class="node-label"><small>Jefe final</small>${esc(u.boss.title)}</span></div>`;
-        })() : ''}
-        ${u.exam ? (() => {
-          const best = S.exams[u.exam.id]?.best, st = planMotivo(u.exam.id) ? 'locked' : best != null ? 'done' : examUnlocked(u) ? 'open' : 'locked';
-          return `<div class="node-wrap" style="--x:${xs[xs.length - 1]}px">
-          ${st === 'open' && u.lessons.every(isDone) ? '<span class="start-bubble">Evalúate</span>' : ''}
-          <button class="node exam ${st}" data-exam aria-label="Evaluación del mundo ${worldNo(c, ui)}${best != null ? `, mejor resultado ${best}%` : ''}">${plato(st === 'locked' ? ICON.lock : ICON.trophy)}</button>
-          <span class="node-label"><small>Evaluación · ${u.exam.minutes} min</small>${best != null ? `Mejor resultado: ${best}%` : 'Pon a prueba el mundo'}</span></div>`;
-        })() : ''}</div></section>
-    ${(u.labs || []).map(l => { const pago = !!planMotivo(l.llave), lejos = !isUnlocked(c, u.lessons.find(x => x.id === l.llave) || u.lessons[0]); return `<button class="world-summary world-lab${pago || lejos ? ' locked' : ''}" data-lab="${l.id}" type="button">
-      <span class="ws-icon">${pago || lejos ? ICON.lock : ICON.flask}</span><span class="ws-text"><b>Laboratorio: ${esc(l.title)}</b><small>${esc(l.resumen)}${pago ? ' · con el curso completo' : lejos ? ' · se abre al llegar a su nivel' : isDone(l) ? ' · ya lo hiciste' : ''}</small></span>${ICON.right}</button>`; }).join('')}
-    ${summaryOf(u) && planMotivo(`resumen-${u.world}`) ? `<button class="world-summary locked" data-summary-lock type="button">
-      <span class="ws-icon">${ICON.lock}</span><span class="ws-text"><b>Resumen del mundo</b><small>PDF con la teoría, gráficas y un taller de 10 ejercicios · con el curso completo</small></span></button>`
-    : summaryOf(u) ? `<a class="world-summary" href="${summaryOf(u)}" download="Zuka - ${esc(w.name)} (resumen).pdf" target="_blank" rel="noopener">
-      <span class="ws-icon">${ICON.doc}</span><span class="ws-text"><b>Resumen del mundo</b><small>PDF con la teoría, gráficas y un taller de 10 ejercicios · se descarga con conexión</small></span>${ICON.download}</a>` : ''}
-    ${ui + 1 < c.units.length && c.units[ui + 1].block === u.block ? `<button class="world-next" data-next>Siguiente: Mundo ${worldNo(c, ui + 1)} · ${esc((WORLDS[c.units[ui + 1].world] || c.units[ui + 1]).name || c.units[ui + 1].title)} ${ICON.right}</button>` : ''}
-  </div>`;
-  view.querySelectorAll('.node[data-id]').forEach(b => b.onclick = () => openLessonSheet(c, findLesson(b.dataset.id).l));
-  $('[data-exam]', view)?.addEventListener('click', () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)));
-  $('[data-summary-lock]', view)?.addEventListener('click', () => openBloqueo(`resumen-${u.world}`));
-  const resumenA = $('a.world-summary', view); if (resumenA) resumenRevisa(resumenA);
-  $('[data-boss]', view)?.addEventListener('click', () => openBossSheet(c, u));
-  view.querySelectorAll('[data-lab]').forEach(b => { b.onclick = () => {
+  const { w, wDone, all, closed } = worldInfo(c, u), n = u.lessons.length, retos = closed ? 0 : (gymRetos(c).find(g => g.ui === ui)?.retos || []).length;
+  // Una fila: ficha de estado (o icono), nombre, un dato y la flecha.
+  const fila = (cls, attrs, ico, t, dato, marca = '', tag = 'button') => `<li class="cu-l ${cls}"><${tag} ${tag === 'button' ? 'type="button" ' : ''}class="cu-ir${/^world-/.test(cls) ? ` ${cls}` : ''}" ${attrs}>${ico}<b>${t}</b>${marca}<small>${dato}</small>${ICON.right}</${tag}>`;
+  const i = k => `<span class="cu-ico" aria-hidden="true">${k}</span>`, best = u.exam && S.exams[u.exam.id]?.best;
+  const conLlave = (t, k) => `${t}${k ? '<span class="hm-sr"> (Cerrada)</span>' : ''}`, bossK = u.boss && (planMotivo(u.boss.id) || !bossUnlocked(u)), exK = u.exam && (planMotivo(u.exam.id) || (best == null && !examUnlocked(u)));
+  const mas = [
+    u.boss && fila('', 'data-boss', i(bossK ? ICON.lock : ICON.crown), conLlave(`Jefe final: ${esc(u.boss.title)}`, bossK), isDone(u.boss) ? 'Superado' : ''),
+    u.exam && fila('', 'data-exam', i(exK ? ICON.lock : ICON.trophy), conLlave('Evaluación del mundo', exK), best != null ? `Tu mejor resultado: ${best} %` : `${u.exam.minutes} min`),
+    retos && fila('', 'data-gym', i(ICON.gym || ICON.bolt), 'Entrenar este mundo', `${retos} ${retos === 1 ? 'reto' : 'retos'}`),
+    ...(u.labs || []).map(l => { const pago = !!planMotivo(l.llave), lejos = !isUnlocked(c, u.lessons.find(x => x.id === l.llave) || u.lessons[0]);
+      return fila('world-lab', `data-lab="${l.id}"`, i(pago || lejos ? ICON.lock : ICON.flask), `Laboratorio: ${esc(l.title)}`, pago ? 'Con el curso completo' : lejos ? 'Se abre al llegar a su nivel' : isDone(l) ? 'Ya lo hiciste' : esc(l.resumen)); }),
+    summaryOf(u) && (planMotivo(`resumen-${u.world}`) ? fila('world-summary', 'data-summary-lock', i(ICON.lock), 'Resumen del mundo', 'PDF, con el curso completo')
+      : fila('world-summary', `href="${summaryOf(u)}" download="Zuka - ${esc(w.name)} (resumen).pdf" target="_blank" rel="noopener"`, i(ICON.doc), 'Resumen del mundo', 'PDF con teoría y 10 ejercicios', '', 'a')),
+  ].filter(Boolean);
+  // El que sigue, sin saltar al otro componente. Con el mundo hecho, el de la lección que toca (también en computador).
+  const toca = cur ? c.units.findIndex(x => x.lessons.includes(cur)) : -1;
+  const sig = all && toca >= 0 ? toca : ui + 1 < c.units.length && c.units[ui + 1].block === u.block ? ui + 1 : -1;
+  return `<header class="cu-mcab"><h2 id="cu-mundo-t">${esc(w.name)}</h2><p>${u.title && u.title.toLowerCase() !== w.name.toLowerCase() ? `${esc(u.title)}. ` : ''}${wDone} de ${n} ${n === 1 ? 'lección' : 'lecciones'}</p><span class="mini-bar" aria-hidden="true"><i style="width:${(wDone / n) * 100}%"></i></span></header>
+    <ol class="cu-ls">${u.lessons.map(l => {
+      // 'open': desbloqueada pero no es la siguiente (en modo revisión, todas las demás).
+      const st = planMotivo(l.id) ? 'locked' : isDone(l) ? 'done' : l === cur ? 'current' : isUnlocked(c, l) ? 'open' : 'locked';
+      return `${fila(st, `data-id="${l.id}"`, cuPt(st), `${esc(l.title)}${CU_DICE[st] ? `<span class="hm-sr"> (${CU_DICE[st]})</span>` : ''}`, `${lessonPlan(l).mins} min`, st === 'current' ? '<span class="cu-aqui">Aquí vas</span>' : '')}${st === 'current' ? `<button class="btn" type="button" data-continue>${wDone || isDone(lessonsOf(c)[0]) ? 'Continuar' : 'Empezar'}</button>` : ''}</li>`;
+    }).join('')}</ol>
+    ${mas.length ? `<ul class="cu-ls">${mas.map(x => `${x}</li>`).join('')}</ul>` : ''}
+    ${sig >= 0 ? `<button class="cu-sig${all ? ' ya' : ''}" type="button" data-next="${sig}"><small>${all ? 'Siguiente mundo' : 'Después sigue'}</small><b>${esc((WORLDS[c.units[sig].world] || {}).name || c.units[sig].title)}</b>${ICON.right}</button>` : ''}`;
+}
+function mundoBind(c, ui) {
+  const u = c.units[ui], en = $('.cu-mundo', view);
+  en.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openLessonSheet(c, findLesson(b.dataset.id).l));
+  $('[data-exam]', en)?.addEventListener('click', () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)));
+  $('[data-gym]', en)?.addEventListener('click', () => { gymFocus = { course: c.id, ui }; go('gym'); view.scrollTop = 0; });
+  $('[data-summary-lock]', en)?.addEventListener('click', () => openBloqueo(`resumen-${u.world}`));
+  const resumenA = $('a.world-summary', en); if (resumenA) resumenRevisa(resumenA);
+  $('[data-boss]', en)?.addEventListener('click', () => openBossSheet(c, u));
+  en.querySelectorAll('[data-lab]').forEach(b => { b.onclick = () => {
     const l = u.labs.find(x => x.id === b.dataset.lab);
     // Como las lecciones: primero el candado del plan (lo dice startLesson) y luego el camino.
     if (!planMotivo(l.llave) && !isUnlocked(c, u.lessons.find(x => x.id === l.llave) || u.lessons[0])) return toast('Se abre cuando llegues a su nivel.');
     startLesson(c, l);
   }; });
-  // Toda la tarjeta (o la etiqueta, en el celular) abre el nivel, como su plato.
-  view.querySelectorAll('.path .node-wrap').forEach(w => w.addEventListener('click', e => { if (!e.target.closest('.node')) w.querySelector('.node')?.click(); }));
-  $('[data-back]', view).onclick = () => {
-    openWorld = null; renderLearn();
-    const wb = view.querySelector(`.wnode[data-world="${ui}"]`);
-    wb?.scrollIntoView({ block: 'center' }); wb?.focus({ preventScroll: true });
-  };
-  $('[data-next]', view)?.addEventListener('click', () => {
-    openWorld = { course: c.id, i: ui + 1 }; renderLearn(); $('[data-back]', view).focus({ preventScroll: true });
-  });
-  view.scrollTop = 0;   // el mundo empieza arriba, o centrado en su nivel actual
-  // Solo se baja hasta el nivel actual si queda fuera de la pantalla: así la tarjeta del mundo no se corta arriba.
-  const curNode = view.querySelector('.node.current');
-  if (curNode && curNode.getBoundingClientRect().bottom > view.getBoundingClientRect().bottom - 48) curNode.scrollIntoView({ block: 'center' });
 }
 
 // ---- pestaña Clips (feed vertical de curiosidades; ver js/curiosidades.js) ----

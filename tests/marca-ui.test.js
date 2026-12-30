@@ -62,7 +62,7 @@ test('evaluaciones y superficies neutras llevan el azul de acción; el avance es
 
 test('el Inicio trae la lección que sigue del último curso abierto', () => {
   const ini = read('js/inicio.js');
-  assert.match(ini, /\$\{hmSigueHTML\(mine\)/);
+  assert.match(ini, /\$\{hmSigueHTML\(mine, sg\)/);
 });
 
 test('identidad de Zuka: la interfaz, los cursos, los mundos y los tableros usan la gama oficial', () => {
@@ -106,7 +106,7 @@ test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas 
 });
 
 test('platillos y láminas con la identidad: platos lisos y láminas sobre azul profundo', () => {
-  assert.match(css, /:is\(\.node, \.hc-plato, \.comp-plato, \.fin-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
+  assert.match(css, /:is\(\.node, \.hc-plato, \.fin-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
   assert.match(css, /\.node\.locked[^{]*\{ --pl-aro: linear-gradient\(var\(--pl\), var\(--pl\)\)/, 'el cerrado sigue gris');
   // el número se lee sobre el pozo en cada estado
   assert.ok(ratio('#f2f7ff', '#0c2344') >= 4.5 && ratio('#082344', '#ffffff') >= 4.5 && ratio('#082344', '#eaf8ff') >= 4.5 && ratio('#ffffff', '#082344') >= 4.5);
@@ -115,7 +115,7 @@ test('platillos y láminas con la identidad: platos lisos y láminas sobre azul 
 });
 
 test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {
-  assert.match(css, /\.hm-aro \.aro, \.pm-hoy \.aro \{ --c: var\(--hecho\); \}/, 'el anillo de la meta es avance: turquesa');
+  assert.match(css, /\.pm-hoy \.aro \{ --c: var\(--hecho\); \}/, 'el anillo de la meta es avance: turquesa');
   assert.match(css, /\.pm-l \{ background: var\(--hecho\); \}/);
   assert.match(css, /\.td-ahorro \{ background: #78e600; color: #082344; \}/);
   assert.ok(ratio('#082344', '#78e600') >= 4.5 && ratio('#ffffff', '#0066ff') >= 4.5);
@@ -146,6 +146,6 @@ test('tarjetas de curso: los nombres se ven completos (no se parten a mitad de p
   assert.match(css, /\.hm \.home-courses \{ grid-template-columns: repeat\(auto-fill, minmax\(330px, 1fr\)\)/);
   // celular: una fila por curso, con la figura a la izquierda y el nombre a todo lo ancho
   assert.match(css, /@media \(max-width: 599px\) \{[^@]*\.hm \.home-courses \{ grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(css, /@media \(max-width: 599px\) \{[^@]*\.hm \.hc-card, \.hm \.hc-card\.mio \{[^}]*grid-template-columns: 84px minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 599px\) \{[^@]*\.hm \.hc-card \{[^}]*grid-template-columns: 84px minmax\(0, 1fr\)/);
   assert.ok(fs.existsSync(path.join(ROOT, 'tests/robot-nombres.js')), 'robot que mide los nombres en la página');
 });

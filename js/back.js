@@ -37,7 +37,7 @@ function setupBack() {
     if (typeof portalAtras === 'function' && portalAtras()) { cover(); return; }   // js/portal.js
     const step = backStep({
       exitAsk, tab, dialog: dialogOpen(), tour: tourOpen(), guide: typeof guideOpen !== 'undefined' && !!guideOpen, sheet: sheetIsOpen,
-      lesson: !!lessonClose, world: (tab === 'learn' && (!!openWorld || !!openBlock)) || (tab === 'profile' && !!profileSub) || (tab === 'practicar' && !!prSub),   // Ajustes vuelve al Perfil por su [data-back]
+      lesson: !!lessonClose, world: (tab === 'learn' && ((!!openWorld && !esEscritorio()) || !!openBlock)) || (tab === 'profile' && !!profileSub) || (tab === 'practicar' && !!prSub),   // Ajustes vuelve al Perfil por su [data-back]
     });
     if (step === 'exit') { exitAsk = false; dismissDialog(); history.back(); return; }
     if (step === 'ask-exit') {

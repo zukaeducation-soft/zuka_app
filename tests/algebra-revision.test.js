@@ -26,7 +26,7 @@ test('ningún mundo de Álgebra tiene jefe, y la evaluación recoge sus retos', 
       assert.ok(GAMES[it.ex.game], it.ex.game);
     }
   }
-  assert.ok(app.includes('u.boss ?'), 'el camino dibuja el jefe solo si existe');
+  assert.ok(app.includes('u.boss && fila('), 'el mundo dibuja el jefe solo si existe');
 });
 
 test('el archivo de la revisión va después del taller y está en el service worker', () => {

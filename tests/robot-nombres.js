@@ -2,7 +2,7 @@
 // nombre de curso, mundo o lección que esté en pantalla se parta a mitad de palabra ni se corte con puntos suspensivos.
 // Devuelve una lista vacía si todo cabe. Para un texto: cada palabra debe caber entera en el ancho de su caja.
 (() => {
-  const SEL = '.hm .hc-body b, .hk-title, .wnode-label, .node-label, .course-head h1, .home-head h1, .mc-row b, .comp-body b, .cm-t b, .world-body h2';
+  const SEL = '.hm .hc-body b, .ap h1, .ap-sigue h2, .ap-ct b, .cu-cab h1, .cu-mt, .cu-mcab h2, .cu-ir b, .comp-body b, .cm-t b';
   const lienzo = document.createElement('canvas').getContext('2d');
   function mira(raiz = document.querySelector('#app') || document.body) {
     const mal = [];

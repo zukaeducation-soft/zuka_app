@@ -46,7 +46,7 @@
   async function run(curso = 'preuda') {
     const out = {}, tema0 = document.documentElement.dataset.theme;
     const quieto = document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '*, *::before, *::after { transition: none !important; animation: none !important; }' }));
-    const vistas = [['inicio', () => go('home')], ['mis cursos', () => go('cursos')], ['curso', () => openCourse(curso)], ['mundo', () => document.querySelector('.wnode, .comp-mundo')?.click()],
+    const vistas = [['inicio', () => go('home')], ['mis cursos', () => go('cursos')], ['curso', () => openCourse(curso)], ['mundo', () => document.querySelector('.cu-m, .comp-mundo')?.click()],
       ['practicar', () => go('practicar')], ['gimnasio', () => go('gym')], ['tutorías', () => go('tutorias')], ['tienda', () => go('tienda')], ['perfil', () => go('profile')]];
     for (const tema of ['light', 'dark']) {
       document.documentElement.dataset.theme = tema;

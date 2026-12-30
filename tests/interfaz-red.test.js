@@ -54,16 +54,13 @@ test('sobre el color de marca la tinta es --on-brand, no blanco fijo', () => {
   assert.match(block('.btn.brand'), /color:\s*var\(--btn-ink, var\(--on-brand\)\)/, 'el botón azul lleva su tinta (2026-12-28)');
 });
 
-test('el camino: cada nivel es un plato en 3D del color del mundo, cerrado en gris, y las aristas son finas', () => {
+test('el plato de un nivel (hoja, evaluación y resultados): del color del mundo y gris si está cerrado', () => {
   assert.match(block('.node'), /border-radius:\s*50%/);
   assert.match(block('.node'), /--pl:\s*var\(--c\)/, 'el plato toma el color del mundo');
   assert.match(block('.pl-lado'), /top:\s*8px/, 'el canto asoma debajo de la cara');
   assert.match(block('.node.done'), /--pl-pozo:/);
   assert.match(block('.node.locked'), /--pl:\s*color-mix\(in srgb, var\(--locked\)/);
   assert.match(block('.node.locked'), /box-shadow:\s*none/);
-  const w = Number((block('.trail path').match(/stroke-width:\s*([\d.]+)/) || [])[1]);
-  assert.ok(w > 0 && w <= 2, `arista de ${w}px`);
-  assert.doesNotMatch(block('.trail path') + block('.world-map .trail path'), /stroke-dasharray:\s*2 1\d/, 'sin puntos gordos');
 });
 
 // ---- la marca ----

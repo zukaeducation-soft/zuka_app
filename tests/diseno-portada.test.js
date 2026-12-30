@@ -43,14 +43,15 @@ test('el Inicio empieza por la lección que sigue, no por la fecha', () => {
   const r = ini.slice(ini.indexOf('function renderHome()'), ini.indexOf('function inclina('));
   assert.match(r, /<h1>\$\{hmSaludo\(now\.getHours\(\)\)\}/);
   const en = s => { const i = r.indexOf(s); assert.ok(i > 0, s); return i; };
-  assert.ok(en('hm-hero') < en('${hmSigueHTML(mine)') && en('${hmSigueHTML(mine)') < en('hm-dia'));
-  assert.ok(en('hm-dia') < en('hm-cursos') && en('hm-cursos') < en('${rutasHTML()}') && en('${rutasHTML()}') < en('install-banner'));
+  assert.ok(en('<h1>') < en('${hmSigueHTML(mine') && en('${hmSigueHTML(mine') < en('ap-sem'));
+  assert.ok(en('ap-sem') < en('hm-cursos') && en('hm-cursos') < en('${rutasHTML()}') && en('${rutasHTML()}') < en('install-banner'));
   assert.match(ini, /Elige tu primer curso/);
   assert.doesNotMatch(css, /--btn: var\(--paso\)/, '«Continuar» es azul: la lima solo dice «Aquí vas»');
 });
 
 test('página del curso: la lección que sigue va antes de los mundos', () => {
-  assert.match(css, /grid-template-areas: "back" "head" "cont" "main"/);
+  const r = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8'), l = r.slice(r.indexOf('function renderLearn()'));
+  assert.ok(l.indexOf('continueCardHTML(') > 0 && l.indexOf('continueCardHTML(') < l.indexOf('class="cu-tem"'));
   assert.doesNotMatch(css, /mk-flota/);
 });
 
