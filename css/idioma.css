@@ -15,7 +15,7 @@
 /* Botón de audio */
 .en-oye { display: inline-flex; gap: 8px; flex: none; }
 .en-voz { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer;
-  background: var(--grad-btn, var(--brand)); color: var(--on-brand, white); position: relative; }
+  background: var(--grad-btn, var(--brand)); color: var(--btn-ink, white); position: relative; }
 .en-voz::after { content: ''; position: absolute; inset: -4px; }
 .en-voz svg { width: 20px; height: 20px; fill: currentColor; }
 .en-voz svg .o { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }

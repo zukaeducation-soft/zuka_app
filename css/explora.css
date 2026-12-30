@@ -13,7 +13,7 @@
 .xp-segs b { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--c-ink); transition: width .45s cubic-bezier(.2,.8,.2,1); }
 .xp-segs i.now { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 45%, transparent); }
 .xp-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.xp-cap { font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--mute); }
+.xp-cap { font: 600 max(13px, var(--lm))/1 var(--font); letter-spacing: 0; color: var(--mute); }
 .xp-ideas { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
   font-size: 13px; font-weight: 600; color: var(--c-ink); }
 .xp-ideas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
@@ -573,6 +573,8 @@
 .xg-dos-radares .xg-lona .xp-svg { touch-action: none; cursor: grab; }
 .xg .xp-nota.aviso { color: color-mix(in srgb, var(--gold) 60%, var(--ink)); }
 .xg-perillas { display: grid; gap: 10px; }
+.xg-per .xp-svg .xp-halo { animation-name: xg-halo; }   /* corto: con varias perillas no tapa el rótulo de la vecina */
+@keyframes xg-halo { from { transform: scale(1); opacity: .9; } to { transform: scale(1.18); opacity: 0; } }
 .xg-per .xb-rule { stroke: var(--mute); stroke-width: 1.5; stroke-linecap: round; }
 .xg-per .xb-tk { stroke: var(--mute); stroke-width: 1.2; }
 .xg-per .xb-tk.z { stroke: var(--ink); stroke-width: 2; }

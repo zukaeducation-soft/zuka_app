@@ -22,7 +22,7 @@
 .auth-eslogan { margin: 0; font: 500 15.5px/1.35 var(--font); letter-spacing: .005em; color: var(--mute); }
 .auth-in .auth-cuerpo h1 { margin: 0; font: 600 clamp(26px, 6.6vw, 30px)/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); text-align: center; outline: 0; }
 .auth-acceso .acct-form { gap: 14px; padding: 0; }
-.auth-acceso .fld { color: var(--ink); font-size: 14px; gap: 8px; }
+.auth-acceso .fld { color: var(--ink); font-size: max(14px, var(--lm)); gap: 8px; }
 .auth-acceso .fld input, .auth-secreto input {
   width: 100%; min-width: 0; min-height: 54px; padding: 13px 15px; background: var(--bg);
   border: 1px solid var(--line); border-radius: 13px; color: var(--ink); font-size: 17px;
@@ -38,7 +38,7 @@
 .auth-entrar .i { width: 17px; height: 17px; }
 .auth-entrar[aria-busy] .i { display: none; }
 /* la única ayuda: una línea con su enlace */
-.auth-acceso .auth-guest { margin: 2px 0 0; padding: 0; border: 0; display: block; text-align: center; color: var(--mute); font-size: 14.5px; line-height: 1.5; text-wrap: balance; }
+.auth-acceso .auth-guest { margin: 2px 0 0; padding: 0; border: 0; display: block; text-align: center; color: var(--mute); font-size: max(14.5px, var(--lm)); line-height: 1.5; text-wrap: balance; }
 .auth-pedir { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand); font-weight: 600; text-decoration: none; border-radius: 8px; }
 a.auth-pedir:hover { text-decoration: underline; text-underline-offset: 3px; }
 a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -70,12 +70,12 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 }
 .fld select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; }
 .fld select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-.check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: max(14px, var(--lm)); line-height: 1.4; color: var(--ink); cursor: pointer; }
 .check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
 
 /* datos personales */
 .datos { gap: 12px; }
-.datos-paso { font-size: 13px; font-weight: 600; color: var(--mute); }
+.datos-paso { font-size: max(13px, var(--lm)); font-weight: 600; color: var(--mute); }
 .datos > .mini-bar { --c: var(--brand); display: block; margin: 0 0 4px; }
 .datos .form-links { justify-content: space-between; }
 
@@ -83,13 +83,13 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 .compra-lista { display: grid; gap: 10px; }
 .compra-op { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 12px 16px; text-align: left; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .compra-op b { display: block; font-size: 17px; }
-.compra-op small { color: var(--mute); font-size: 13.5px; }
+.compra-op small { color: var(--mute); font-size: max(13.5px, var(--lm)); }
 .compra-op strong { font-size: 16px; font-weight: 600; text-align: right; }
 .compra-op[aria-checked="true"] { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, var(--card)); box-shadow: inset 0 0 0 1px var(--brand); }
 .compra-op:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .compra-info { white-space: pre-line; }
 .compra-pie .btn { width: 100%; }
-.plan .btn { padding: 11px 14px; font-size: 14.5px; }
+.plan .btn { padding: 11px 14px; font-size: max(14.5px, var(--lm)); }
 
 /* «Mi plan» en Tú */
 .plan-cursos { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -102,11 +102,11 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 
 /* aviso dentro del curso */
 .acc-aviso { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin-top: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--card)); }
-.acc-aviso p { font-size: 14px; line-height: 1.4; }
-.acc-aviso .btn { flex: none; width: auto; --c: var(--brand); color: var(--on-brand); }
+.acc-aviso p { font-size: max(14px, var(--lm)); line-height: 1.4; }
+.acc-aviso .btn { flex: none; width: auto; --c: var(--brand); color: var(--btn-ink, var(--on-brand)); }
 @media (min-width: 1000px) { .cv-side .acc-aviso { margin: 0; } }
 
-.tu-vacio .btn { width: auto; justify-self: center; --c: var(--brand); color: var(--on-brand); }
+.tu-vacio .btn { width: auto; justify-self: center; --c: var(--brand); color: var(--btn-ink, var(--on-brand)); }
 
 /* atajos del administrador en «Tú» */
 .adm-atajos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -124,7 +124,7 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
    Al tocar «Plataforma virtual»: el cerebro llega, aparece ZUKA y el eslogan entra palabra por palabra sobre el azul profundo
    de la marca; una raya con el degradado marca cuánto falta. Después el formulario entra por partes. */
 .auth-anim { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; overflow: hidden; outline: 0;
-  background: radial-gradient(110% 80% at 50% 38%, #0c2a55 0%, #061630 46%, #030a14 100%); color: #f2f7ff; text-align: center;
+  background: radial-gradient(110% 80% at 50% 38%, #0e3468 0%, #08204a 46%, #05162e 100%); color: #f2f7ff; text-align: center;
   --zg0: #0066ff; --zg1: #00c9ef; --zg2: #00c9c0; --zg3: #00c990; --zg4: #4fdc40; --zg5: #78e600;
   transition: opacity .5s cubic-bezier(.4, 0, 1, 1), scale .5s cubic-bezier(.4, 0, 1, 1), visibility 0s .5s; }   /* = ENTRADA_SALIDA_MS (js/acceso.js) */
 .auth-anim.sale { opacity: 0; scale: 1.05; visibility: hidden; pointer-events: none; }
@@ -173,12 +173,12 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 .auth-listo .i { width: 15px; height: 15px; stroke-width: 3; }
 .auth-caja.ok .auth-listo { opacity: 1; scale: 1; }
 .auth-caja.ok input { border-color: var(--ok-ink); }
-.auth-pista { display: block; min-height: 1.4em; font-size: 13.5px; font-weight: 400; line-height: 1.4; color: var(--mute); transition: color .2s; }
+.auth-pista { display: block; min-height: 1.4em; font-size: max(13.5px, var(--lm)); font-weight: 400; line-height: 1.4; color: var(--mute); transition: color .2s; }
 .auth-caja.ok + .auth-pista { color: var(--ok-ink); }
 .auth-caja.tiembla, .auth-secreto.tiembla { animation: auth-tiembla .38s cubic-bezier(.36, .07, .19, .97); }
 @keyframes auth-tiembla { 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
 .auth-secreto { border-radius: 13px; transition: box-shadow .2s; } .auth-secreto:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent); }
-.auth-mayus { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 13.5px; color: var(--gold-ink); }
+.auth-mayus { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: max(13.5px, var(--lm)); color: var(--gold-ink); }
 .auth-mayus[hidden] { display: none; } .auth-mayus .i { width: 16px; height: 16px; flex: none; }
 /* botón: la flecha avanza al pasar el cursor y, mientras entra, gira un aro */
 .auth-entrar .i { transition: translate .2s cubic-bezier(.2, .8, .2, 1); }

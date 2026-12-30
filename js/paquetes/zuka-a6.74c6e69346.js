@@ -1423,7 +1423,7 @@ function applyTheme() {
   // La portada abre en claro; solo va oscura si alguien eligió el tema oscuro.
   const t = S.theme === 'system' ? (darkQuery.matches && !presentacionClara() ? 'dark' : 'light') : S.theme;
   document.documentElement.dataset.theme = t;
-  $('meta[name="theme-color"]').content = t === 'dark' ? '#07080f' : '#f4f6fb';
+  $('meta[name="theme-color"]').content = t === 'dark' ? '#05162e' : '#f5f8fc';
   setGameTheme(t);   // los minijuegos abiertos se repintan con la paleta del tema
 }
 darkQuery.addEventListener('change', () => S.theme === 'system' && applyTheme());
@@ -1841,12 +1841,6 @@ function renderLearn() {
     ${courseHeadHTML(c, block)}
     ${cur ? continueCardHTML(c, cur, ls) : ''}${accesoAvisoHTML(c)}</div>
     <div class="cv-main">
-    ${installEvt && !S.hideInstall ? `<section class="install-banner">
-      <img src="icons/zuka-color-192.png" alt="" width="44" height="44">
-      <div><b>Instala Zuka</b><p>Ábrela como app, incluso sin conexión.</p></div>
-      <button class="btn brand sm" data-install>Instalar</button>
-      <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
-    </section>` : ''}
     ${typeof libroBloqueHTML === 'function' ? libroBloqueHTML(block) : ''}
     <h2 class="dk cv-title">${block ? 'Mundos del componente' : 'Mundos del curso'}</h2>
     <div class="world-map" role="list">
@@ -1854,7 +1848,7 @@ function renderLearn() {
       ${idx.map((ui, k) => {
         const u = c.units[ui], { w, wDone, all, closed } = worldInfo(c, u), here = !!cur && u.lessons.includes(cur);
         return `<div class="wnode-wrap${closed ? ' closed' : ''}${all ? ' complete' : ''}" role="listitem" style="--x:${W_OFFSETS[k % W_OFFSETS.length]}px;--c:${mundoColor(c, ui)}">
-          ${here ? '<span class="start-bubble" aria-hidden="true">AQUÍ VAS</span>' : ''}
+          ${here ? '<span class="start-bubble" aria-hidden="true">Aquí vas</span>' : ''}
           <button class="wnode${here ? ' current' : ''}" data-world="${ui}" style="--p:${wDone / u.lessons.length}"
             aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${u.lessons.length} niveles${here ? ', aquí vas' : ''}">
             <span class="wnode-art">${w.art}</span>
@@ -1866,7 +1860,13 @@ function renderLearn() {
     </div>
     ${soonHTML(c, block)}${typeof gvaPruebasHTML === 'function' ? gvaPruebasHTML(c) : ''}${typeof cursoPruebasHTML === 'function' ? cursoPruebasHTML(c) : ''}
     ${cur ? '' : block ? `<div class="course-done">${ICON.star}<div><b>${soonOf(c, block).length ? 'Vas al día: terminaste los mundos publicados' : '¡Componente completado!'}</b><p>Repasa cualquier lección o vuelve a los componentes.</p></div></div>`
-      : `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>`}</div>
+      : `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>`}
+    ${installEvt && !S.hideInstall ? `<section class="install-banner">
+      <img src="icons/zuka-color-192.png" alt="" width="44" height="44">
+      <div><b>Instala Zuka</b><p>Ábrela como app, incluso sin conexión.</p></div>
+      <button class="btn brand sm" data-install>Instalar</button>
+      <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
+    </section>` : ''}</div>
     ${gymFabHTML(c, courseLevelUi(c, block, { done: S.done, last: S.lastLesson }))}
   </div>`;
   view.querySelectorAll('.wnode').forEach(b => b.onclick = () => {
@@ -1925,7 +1925,7 @@ function renderWorld(c, ui) {
         const st = planMotivo(l.id) ? 'locked plan' : isDone(l) ? 'done' : l === cur ? 'current' : isUnlocked(c, l) ? 'open' : 'locked';
         const icon = st === 'done' ? ICON.check : st.startsWith('locked') ? ICON.lock : `<b class="node-n">${li + 1}</b>`;
         return `<div class="node-wrap" style="--x:${xs[li]}px">
-          ${st === 'current' ? '<span class="start-bubble">EMPIEZA</span>' : ''}
+          ${st === 'current' ? '<span class="start-bubble">Empieza</span>' : ''}
           <button class="node ${st}" data-id="${l.id}" aria-label="Nivel ${worldNo(c, ui)}-${li + 1}: ${esc(l.title)}">${plato(icon)}</button>
           <span class="node-label"><small>Nivel ${worldNo(c, ui)}-${li + 1}</small>${esc(l.title)}${dkLeccionHTML(l)}</span></div>`;
       }).join('')}
@@ -1939,7 +1939,7 @@ function renderWorld(c, ui) {
         ${u.exam ? (() => {
           const best = S.exams[u.exam.id]?.best, st = planMotivo(u.exam.id) ? 'locked' : best != null ? 'done' : examUnlocked(u) ? 'open' : 'locked';
           return `<div class="node-wrap" style="--x:${xs[xs.length - 1]}px">
-          ${st === 'open' && u.lessons.every(isDone) ? '<span class="start-bubble">EVALÚATE</span>' : ''}
+          ${st === 'open' && u.lessons.every(isDone) ? '<span class="start-bubble">Evalúate</span>' : ''}
           <button class="node exam ${st}" data-exam aria-label="Evaluación del mundo ${worldNo(c, ui)}${best != null ? `, mejor resultado ${best}%` : ''}">${plato(st === 'locked' ? ICON.lock : ICON.trophy)}</button>
           <span class="node-label"><small>Evaluación · ${u.exam.minutes} min</small>${best != null ? `Mejor resultado: ${best}%` : 'Pon a prueba el mundo'}</span></div>`;
         })() : ''}</div></section>

@@ -2243,8 +2243,8 @@ const PALETTE = { ...PALETTES.dark };
 const LECCION_PALETA = {
   // Identidad de Zuka (2026-12-01): cian (azul en claro) de acento, turquesa y lima de apoyo, sobre las superficies de la interfaz.
   dark: {
-    brand: '#00C9EF', bg: '#030A14', card: '#081830', line: '#143258', ink: '#F2F7FF', mute: '#A6B8D6',
-    mint: '#00C990', sky: '#78E600', cream: '#F2F7FF', creamD: '#A6B8D6', night: '#030A14', star: '#0C2344', halo: '#05101F',
+    brand: '#00C9EF', bg: '#05162E', card: '#0B2648', line: '#1D4372', ink: '#F2F7FF', mute: '#AEBFDA',
+    mint: '#00C990', sky: '#78E600', cream: '#F2F7FF', creamD: '#AEBFDA', night: '#05162E', star: '#113058', halo: '#071C3A',
   },
   light: {
     brand: '#0061F2', bg: '#F5F8FC', card: '#FFFFFF', line: '#E1E8F2', ink: '#082344', mute: '#55678A',
@@ -2256,8 +2256,8 @@ const COURSE_PALETTES = Object.fromEntries(
 // Lecciones con explicación Explora (js/explora.js): sus juegos usan el fondo, las superficies, las líneas y la tinta de la
 // interfaz (los mismos valores de css/marca-ui.css :root; --ok y --bad, de css/styles.css) para verse como la explicación; el acento sigue siendo el del curso.
 const EXPLORA_TOKENS = {
-  dark: { bg: '#030a14', card: '#081830', line: '#143258', ink: '#f2f7ff', mute: '#a6b8d6', ok: '#3ddc97', bad: '#ff6178',
-    night: '#030a14', halo: '#081830', star: '#143258' },
+  dark: { bg: '#05162e', card: '#0B2648', line: '#1D4372', ink: '#f2f7ff', mute: '#aebfda', ok: '#3ddc97', bad: '#ff6178',
+    night: '#05162e', halo: '#0B2648', star: '#1D4372' },
   light: { bg: '#f5f8fc', card: '#ffffff', line: '#e1e8f2', ink: '#082344', mute: '#55678a', ok: '#12a865', bad: '#e23d5b',
     night: '#082344', halo: '#eef3fa', star: '#e1e8f2' },
 };

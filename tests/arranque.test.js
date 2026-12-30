@@ -10,11 +10,12 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const index = read('index.html'), css = read('css/styles.css'), app = read('js/app.js');
 const manifest = JSON.parse(read('manifest.json'));
 const darkBg = css.match(/:root\s*\{[^}]*--bg:\s*(#[0-9a-f]{6})/i)[1].toLowerCase();
+const icono = '#07080f';   // fondo del icono: la pantalla de inicio de la app instalada lo sigue (2026-12-28)
 const lightBg = css.match(/:root\[data-theme="light"\]\s*\{[^}]*--bg:\s*(#[0-9a-f]{6})/i)[1].toLowerCase();
 const inline = (index.match(/<style>([^<]*)<\/style>/) || [])[1] || '';
 
-test('la pantalla de inicio de Android tiene el fondo del icono: el negro azulado del tema oscuro', () => {
-  assert.equal(manifest.background_color.toLowerCase(), darkBg);
+test('la pantalla de inicio de Android tiene el fondo del icono', () => {
+  assert.equal(manifest.background_color.toLowerCase(), icono);
 });
 
 test('la portada #boot está en el HTML antes de #app y tiene su estilo en línea', () => {
@@ -32,7 +33,7 @@ test('la portada y el documento usan exactamente el --bg de cada tema', () => {
 });
 
 test('en la app instalada la portada sigue la pantalla de inicio (fondo del icono) y no lleva un segundo icono', () => {
-  assert.ok(inline.includes(`@media (display-mode:standalone){#boot,html[data-theme="light"] #boot{background:${darkBg}}}`));
+  assert.ok(inline.includes(`@media (display-mode:standalone){#boot,html[data-theme="light"] #boot{background:${icono}}}`));
   const boot = index.slice(index.indexOf('id="boot"'), index.indexOf('</div>', index.indexOf('id="boot"')));
   assert.doesNotMatch(boot, /<img/, 'un icono propio no coincide con el de Android y parece que salta');
   assert.doesNotMatch(index, /rel="preload" as="image" href="icons\/icon-192\.png"/);

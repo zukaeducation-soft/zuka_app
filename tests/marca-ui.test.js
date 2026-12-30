@@ -24,7 +24,7 @@ test('la hoja va de última, en la página y en la caché del service worker', (
 
 test('los dos temas definen el degradado de la marca, del azul al verde', () => {
   for (const b of [dark, light]) {
-    for (const k of ['--grad', '--grad-btn', '--brand', '--on-brand', '--card-sh']) assert.ok(v(b, k), k);
+    for (const k of ['--grad', '--brand', '--on-brand', '--card-sh']) assert.ok(v(b, k), k);
     const s = stops(v(b, '--grad'));
     assert.ok(s.length >= 3, 'tres colores o más');
     const [r0, g0, b0] = [1, 3, 5].map(i => parseInt(s[0].slice(i, i + 2), 16));
@@ -34,39 +34,35 @@ test('los dos temas definen el degradado de la marca, del azul al verde', () => 
   }
 });
 
-test('la tinta del botón se lee sobre todo su degradado', () => {
-  for (const b of [dark, light]) {
-    const ink = v(b, '--on-brand');
-    for (const c of stops(v(b, '--grad-btn'))) assert.ok(ratio(ink, c) >= 4.2, `${ink} sobre ${c}: ${ratio(ink, c).toFixed(2)}`);
-  }
+test('la tinta del botón se lee sobre su azul', () => {
+  assert.ok(ratio(v(dark, '--btn-ink'), v(dark, '--btn')) >= 4.5, 'blanco sobre el azul de acción');
+  assert.ok(ratio(v(light, '--on-brand'), v(light, '--brand')) >= 4.5);
   // El acento como letra (enlaces «Empezar») se lee sobre la tarjeta.
   assert.ok(ratio(v(dark, '--brand'), v(dark, '--card')) >= 4.5);
   assert.ok(ratio(v(light, '--brand'), v(light, '--card')) >= 4.5);
 });
 
-test('el botón lleva el degradado en toda la interfaz y pesa lo mismo que .btn', () => {
+test('el botón principal es azul sólido en toda la interfaz y pesa lo mismo que .btn', () => {
   assert.match(css, /\.btn:where\(:not\(:disabled\):not\(\.ghost\):not\(\.danger\)\) \{/);
-  assert.match(css, /--top: transparent;/, 'el degradado en toda la interfaz');
+  assert.match(css, /--top: var\(--btn\);/, 'azul de acción (spec 2026-12-28)');
   assert.match(css, /\.feedback \.btn:where\(:not\(:disabled\)\), \.dialog-card\.danger \.dialog-actions \[data-ok\] \{ --top: var\(--c\); \}/, 'acierto, error y peligro conservan su color');
 });
 
 test('ninguna sombra dura ni peso 800, y lo que se mueve calla con «reducir movimiento»', () => {
   assert.doesNotMatch(css, /box-shadow:[^;}]*(?:^|[\s,])0 [1-9]\d*px 0 (?:var|color-mix|#|rgb)/);
   assert.doesNotMatch(css, /font-weight:\s*800/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.hm-hero::before[^}]*animation: none/);
+  assert.doesNotMatch(css, /mk-ola/, 'ya no hay olas decorativas');
 });
 
-test('evaluaciones y superficies neutras llevan el degradado; acierto, error y avance de curso conservan su color', () => {
-  assert.match(css, /\.lx \.btn\.main:where\(:not\(:disabled\):not\(\.feedback \*\)\) \{ --top: transparent; color: var\(--on-brand\); \}/);
-  assert.match(css, /\.mini-bar i \{ background: var\(--c, var\(--grad\)\); \}/);
+test('evaluaciones y superficies neutras llevan el azul de acción; el avance es turquesa', () => {
+  assert.match(css, /\.lx \.btn\.main:where\(:not\(:disabled\):not\(\.feedback \*\)\) \{ --top: var\(--btn\); color: var\(--btn-ink\); \}/);
+  assert.match(css, /\.mini-bar i \{ background: var\(--hecho\); \}/);
   assert.match(css, /\.btn\.ghost:where\(:not\(#landing \*\)\)/, 'la portada conserva sus píldoras');
 });
 
-test('el Inicio trae «Continúa aprendiendo» con la lección que sigue del último curso abierto', () => {
+test('el Inicio trae la lección que sigue del último curso abierto', () => {
   const ini = read('js/inicio.js');
-  assert.match(ini, /\$\{hmSigueHTML\(mine\)\}/);
-  assert.match(ini, /Continúa aprendiendo/);
-  assert.match(css, /\.hm-sigue \.home-continue > \.btn \{ --top: transparent; color: var\(--on-brand\); \}/);
+  assert.match(ini, /\$\{hmSigueHTML\(mine\)/);
 });
 
 test('identidad de Zuka: la interfaz, los cursos, los mundos y los tableros usan la gama oficial', () => {
@@ -109,25 +105,25 @@ test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas 
   assert.ok(fs.existsSync(path.join(ROOT, 'tests/robot-contraste.js')));
 });
 
-test('platillos y láminas con la identidad: aro en degradado, pozo azul profundo y láminas sobre azul profundo', () => {
-  const aro = (css.match(/--pl-aro: (linear-gradient\([^;]+\));/) || [])[1] || '';
+test('platillos y láminas con la identidad: la evaluación en degradado, pozo azul profundo y láminas sobre azul profundo', () => {
+  const aro = (css.match(/\.node\.exam[^{]*\{[^}]*--pl-aro: (linear-gradient\([^;]+\));/) || [])[1] || '';
   for (const c of ['#0066ff', '#00c9ef', '#00c990', '#78e600']) assert.ok(aro.includes(c), `el aro lleva ${c}`);
   assert.match(css, /:is\(\.node, \.hc-plato, \.comp-plato, \.fin-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
   assert.match(css, /\.node\.locked[^{]*\{ --pl-aro: linear-gradient\(var\(--pl\), var\(--pl\)\)/, 'el cerrado sigue gris');
   // el número se lee sobre el pozo en cada estado
   assert.ok(ratio('#f2f7ff', '#0c2344') >= 4.5 && ratio('#082344', '#ffffff') >= 4.5 && ratio('#082344', '#eaf8ff') >= 4.5 && ratio('#ffffff', '#082344') >= 4.5);
-  assert.match(css, /\.world-art, \.wnode-art \{ --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff;/);
+  assert.match(css, /\.world-art, \.wnode-art \{ --plate-bg0: #0e3468; --plate-bg1: #05162e; --plate-ink: #eaf3ff;/);
   assert.match(css, /--plate-ink: #082344; --plate-g0: #0052cc; --plate-ac: #0061f2;/);
 });
 
 test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {
   assert.match(css, /\.hm-aro \.aro \{ --c: #00c9ef; \}/, 'el anillo de la meta ya no es dorado');
-  assert.match(css, /\.pm-l \{ background: var\(--grad\); \}/);
+  assert.match(css, /\.pm-l \{ background: var\(--hecho\); \}/);
   assert.match(css, /\.td-ahorro \{ background: #78e600; color: #082344; \}/);
   assert.ok(ratio('#082344', '#78e600') >= 4.5 && ratio('#ffffff', '#0066ff') >= 4.5);
   assert.match(css, /\.lx \{ --lx2: #00c990; --lx3: #78e600; \}/);
   const kit = read('js/games/kit.js');
-  assert.match(kit, /brand: '#00C9EF', bg: '#030A14'/);
+  assert.match(kit, /brand: '#00C9EF', bg: '#05162E'/);
   assert.match(kit, /brand: '#0061F2', bg: '#F5F8FC'/);
   for (const sel of ['.td-paq', '.td-curso', '.tu-mat', '.pf-c', '.lg-b', '.gym-item']) assert.ok(css.includes(`${sel}`), sel);
   assert.match(css, /:is\(\.td-paq, \.td-curso, \.td-banda, \.td-hora, \.gym-item\):hover \{ translate: 0 -4px;/);

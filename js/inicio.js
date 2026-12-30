@@ -57,12 +57,12 @@ function openCourse(id) {
 // ---- Inicio ----
 // «Sigue aprendiendo» va dentro de cada curso, no en el Inicio ni en Mis cursos (pedido del 2026-11-19): la lección que toca
 // en ese curso (o en su componente), el mundo, el avance y «Continuar». ls: las lecciones que cuenta el avance.
-function continueCardHTML(c, cur, ls) {
+function continueCardHTML(c, cur, ls, conCurso = false) {
   const ui = c.units.findIndex(u => u.lessons.includes(cur)), u = c.units[ui], w = WORLDS[u.world] || { name: u.title };
   const blockName = c.blocks?.find(b => b.id === u.block)?.name, d = ls.filter(isDone).length;
   const i = ls.indexOf(cur), nx = ls[i + 1], next = nx && c.units.find(x => x.lessons.includes(nx))?.block === u.block ? nx : null;
   return `<section class="home-continue" aria-label="Sigue aprendiendo">
-    <div class="hk-top">${courseArt(c, 'lg')}<div><p class="hk-eyebrow">${d ? 'Sigue aprendiendo' : 'Empieza aquí'}${blockName ? ` · ${esc(blockName)}` : ''}</p>
+    <div class="hk-top">${courseArt(c, 'lg')}<div><p class="hk-eyebrow">${conCurso ? `${d ? 'Sigue en' : 'Empieza'} ${esc(c.name)}` : d ? 'Sigue aprendiendo' : 'Empieza aquí'}${blockName ? ` · ${esc(blockName)}` : ''}</p>
       <b class="hk-title">${esc(cur.title)}</b><span class="hk-sub">Mundo ${worldNo(c, ui)} · ${esc(w.name)}</span></div></div>
     <div class="hk-prog"><span class="mini-bar"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d}/${ls.length}</small></div>
     ${next ? `<p class="hk-next">Después: ${esc(next.title)}</p>` : ''}
@@ -70,18 +70,23 @@ function continueCardHTML(c, cur, ls) {
   </section>`;
 }
 
-// «Continúa aprendiendo» del Inicio (referencia del 2026-12-01): la lección que sigue en el último curso abierto, si es
-// uno de los suyos. Sin curso o sin lección pendiente, no sale.
-const hmSigue = mine => { const c = typeof courseById === 'function' && courseById(S.course); if (!c || !mine.includes(c)) return null; const cur = currentLesson(c); return cur ? { c, cur } : null; };
+// La lección que sigue en el último curso abierto o, si ya lo terminó, en otro de los suyos: va dentro del campo azul de la bienvenida (spec
+// 2026-12-28-diseno-como-la-portada). Sin curso o sin lección pendiente, invita a elegir uno.
+const hmSigue = mine => {
+  const c = typeof courseById === 'function' && courseById(S.course), orden = [...mine].sort((x, y) => (y === c) - (x === c));
+  for (const x of orden) { const cur = currentLesson(x); if (cur) return { c: x, cur }; }   // terminado el último, sigue otro de los suyos
+  return null;
+};
 function hmSigueHTML(mine) {
-  const sg = hmSigue(mine); if (!sg) return '';
+  const sg = hmSigue(mine);
+  if (!sg) return `<div class="hm-primer"><h2>${mine.length ? '¿Qué quieres aprender ahora?' : 'Elige tu primer curso'}</h2><p>${mine.length ? 'Vas al día. Abre otro curso o repasa uno tuyo.' : 'Cada lección se aprende moviendo las cosas, desde cero.'}</p><button class="btn" type="button" data-hm-cursos>Ver los cursos</button></div>`;
   const blk = typeof blockOf === 'function' && sg.c.blocks ? blockOf(sg.c, sg.cur) : null, ls = lessonsOf(sg.c).filter(l => !blk || blockOf(sg.c, l) === blk);
-  return `<section class="hm-sigue" style="--c:${sg.c.color}"><div class="hm-fila"><h2 class="home-h2">Continúa aprendiendo</h2><button class="hm-vertodos" type="button" data-dk-cursos>Ver todos mis cursos ${ICON.right}</button></div>${continueCardHTML(sg.c, sg.cur, ls)}</section>`;
+  return `<div class="hm-sigue" style="--c:${sg.c.color}">${continueCardHTML(sg.c, sg.cur, ls, true)}<button class="hm-vertodos" type="button" data-dk-cursos>Ver todos mis cursos ${ICON.right}</button></div>`;
 }
 
 // Saludo según la hora. Pura.
 const hmSaludo = h => (h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches');
-// Título del Inicio: el día de hoy («Domingo 30 de noviembre»). Pura.
+// El día de hoy, arriba del saludo («Domingo 30 de noviembre»). Pura.
 const hmFecha = d => { const t = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return t[0].toUpperCase() + t.slice(1); };
 // Filtros del Inicio: para qué sirve cada curso. Pura.
 const HM_FILTROS = [['todos', 'Todos'], ['entrar', 'Entrar a la U', ['preuda', 'preicfes']], ['carrera', 'Para la carrera', ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis']]];
@@ -100,7 +105,7 @@ const aroHTML = (p, dentro, cls = '') => `<span class="aro ${cls}" style="--p:${
 function renderHome() {
   if (rolEquipo()) return renderHomeEquipo();   // js/equipo.js: docentes y gestores
   const mine = cursosInscritos(), now = new Date(), hoy = todayXP(), goalP = Math.min(1, hoy / S.goal), name = (S.name || '').trim().split(/\s+/)[0], racha = streakNow();
-  const y = $('.hm', view) ? view.scrollTop : 0, sem = dkSemana(dkActive(now), now), b = activeTutorias(S.tutorias, +now)[0], nx = b ? null : nextFree(+now, []);
+  const y = $('.hm', view) ? view.scrollTop : 0, sem = dkSemana(dkActive(now), now).map(x => (x.today && hoy ? { ...x, lit: true } : x)), b = activeTutorias(S.tutorias, +now)[0], nx = b ? null : nextFree(+now, []);
   const tarjeta = c => {
     const ls = lessonsOf(c), d = ls.filter(isDone).length, inscrito = mine.includes(c);
     return `<button class="hc-card${inscrito ? ' mio' : ''}" data-open="${c.id}" data-inclina style="--c:${c.color}" aria-label="${esc(c.name)}${inscrito ? `, ${d} de ${ls.length} lecciones` : ''}">
@@ -112,30 +117,33 @@ function renderHome() {
       </button>`;
   };
   view.innerHTML = `<div class="home"><div class="hm">
-    <section class="hm-hero"><div class="hm-hola"><header class="home-head"><p>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</p><h1>${hmFecha(now)}</h1></header>
-        <p class="hm-meta">${goalP >= 1 ? '<b>¡Meta cumplida!</b> Todo lo que sigue es ganancia.' : hoy ? `Te faltan <b>${S.goal - hoy} XP</b> para tu meta de hoy.` : `Tu meta de hoy: <b>${S.goal} XP</b>, más o menos ${Math.ceil(S.goal / 10)} lecciones.`}</p>
-        <ol class="hm-sem" aria-label="Tu semana">${sem.map(x => hmDia(x, x.today ? hoy : (S.days || {})[x.k])).join('')}</ol>
+    <section class="hm-hero"><header class="home-head"><p>${hmFecha(now)}</p><h1>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</h1></header>
+      <span class="hm-robot" aria-hidden="true">${mascotSVG(goalP >= 1 ? 'cheer' : 'hola')}</span>
+      ${hmSigueHTML(mine)}</section>
+    <section class="hm-dia" aria-label="Tu día">
+      <button class="hm-aro" type="button" data-dk="streak" data-inclina aria-label="Meta de hoy: ${hoy} de ${S.goal} XP. Ver tu actividad">${aroHTML(goalP, `<span class="hm-xp"><b>${hoy}</b> de ${S.goal} XP</span>`, goalP >= 1 ? 'lleno' : '')}</button>
+      <div class="hm-dia-t"><p class="hm-meta">${goalP >= 1 ? '<b>¡Meta cumplida!</b> Todo lo que sigue es ganancia.' : hoy ? `Te faltan <b>${S.goal - hoy} XP</b> para tu meta de hoy.` : `Tu meta de hoy: <b>${S.goal} XP</b>, más o menos ${Math.ceil(S.goal / 10)} lecciones.`}</p>
         <div class="hm-chips"><button class="hm-racha" type="button" data-dk="streak">${ICON.flame}<span>${racha ? `<b>${racha} ${racha === 1 ? 'día' : 'días'}</b> de racha` : 'Empieza tu racha hoy'}</span>${ICON.right}</button><span class="hm-total" title="Experiencia total">${ICON.bolt}<span><b>${shortNum(S.xp)} XP</b><span class="hm-tl"> en total</span></span></span></div></div>
-      <button class="hm-aro" type="button" data-dk="streak" data-inclina aria-label="Meta de hoy: ${hoy} de ${S.goal} XP. Ver tu actividad">${aroHTML(goalP, goalP >= 1 ? mascotSVG('cheer', 'm-hello') : mascotSVG('hola', 'm-hello'), goalP >= 1 ? 'lleno' : '')}<span class="hm-xp"><b>${hoy}</b> / ${S.goal} XP</span></button></section>
+      <ol class="hm-sem" aria-label="Tu semana">${sem.map(x => hmDia(x, x.today ? hoy : (S.days || {})[x.k])).join('')}</ol></section>
+    ${diagIcfInicioHTML()}${simulacrosHTML()}${metasHTML()}
+    <section class="hm-cursos"><div class="hm-fila"><h2 class="home-h2">Cursos</h2><div class="hm-filtros" role="group" aria-label="Filtrar cursos">${HM_FILTROS.filter(f => cursosVisibles().some(c => hmPasa(c, f[0]))).map(f => `<button type="button" data-hm="${f[0]}" aria-pressed="${f[0] === hmFiltro}">${f[1]}</button>`).join('')}</div></div>
+      <div class="home-courses"></div></section>
+    ${rutasHTML()}
+    <section class="hm-ase"><span class="hm-cal" aria-hidden="true">${(() => { const d = b ? tuDate(b.date) : nx ? tuDate(nx.date) : now; return `<small>${TU_MON[d.getMonth()]}</small><b>${d.getDate()}</b>`; })()}</span><div><h2>${b ? 'Tu próxima asesoría' : '¿Te enredas con un tema?'}</h2>
+        <p>${b ? `<b>${esc(dayLabel(b.date, +now))}, ${hourLabel(b.time)}</b> · ${esc(tuCourse(b.course)?.name || 'Asesoría')}` : nx ? `Hay cupo con un profe: <b>${esc(dayLabel(nx.date, +now))}, ${hourLabel(nx.time)}</b>` : 'No quedan cupos esta semana.'}</p>
+        <button class="btn ghost" type="button" data-dk="tutorias">${b ? 'Ver mi asesoría' : 'Separar asesoría'}</button></div></section>
     ${installEvt && !S.hideInstall ? `<section class="install-banner">
       <img src="icons/zuka-color-192.png" alt="" width="44" height="44">
       <div><b>Instala Zuka</b><p>Ábrela como app, incluso sin conexión.</p></div>
       <button class="btn brand sm" data-install>Instalar</button>
       <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
     </section>` : ''}
-    ${diagIcfInicioHTML()}${simulacrosHTML()}${metasHTML()}
-    <section class="hm-cursos"><div class="hm-fila"><h2 class="home-h2">Cursos</h2><div class="hm-filtros" role="group" aria-label="Filtrar cursos">${HM_FILTROS.filter(f => cursosVisibles().some(c => hmPasa(c, f[0]))).map(f => `<button type="button" data-hm="${f[0]}" aria-pressed="${f[0] === hmFiltro}">${f[1]}</button>`).join('')}</div></div>
-      <div class="home-courses"></div></section>
-    ${hmSigueHTML(mine)}
-    ${rutasHTML()}
-    <section class="hm-ase"><span class="hm-cal" aria-hidden="true">${(() => { const d = b ? tuDate(b.date) : nx ? tuDate(nx.date) : now; return `<small>${TU_MON[d.getMonth()]}</small><b>${d.getDate()}</b>`; })()}</span><div><h2>${b ? 'Tu próxima asesoría' : '¿Te enredas con un tema?'}</h2>
-        <p>${b ? `<b>${esc(dayLabel(b.date, +now))}, ${hourLabel(b.time)}</b> · ${esc(tuCourse(b.course)?.name || 'Asesoría')}` : nx ? `Hay cupo con un profe: <b>${esc(dayLabel(nx.date, +now))}, ${hourLabel(nx.time)}</b>` : 'No quedan cupos esta semana.'}</p>
-        <button class="btn ghost" type="button" data-dk="tutorias">${b ? 'Ver mi asesoría' : 'Separar asesoría'}</button></div></section>
   </div></div>`;
   metasBind(view); simulacrosBind(view); simIcfBind(view);
   const sg = hmSigue(mine);
   $('.hm-sigue [data-continue]', view)?.addEventListener('click', () => startLesson(sg.c, sg.cur));
   $('.hm-sigue [data-dk-cursos]', view)?.addEventListener('click', () => go('cursos'));
+  $('[data-hm-cursos]', view)?.addEventListener('click', () => $('.hm-cursos', view).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   const pintaCursos = () => {
     if (!cursosVisibles().some(c => hmPasa(c, hmFiltro))) hmFiltro = 'todos';
     // primero los cursos que ya está estudiando (ocupan una fila ancha)
@@ -145,7 +153,7 @@ function renderHome() {
     inclina($('.home-courses', view));
   };
   view.querySelectorAll('[data-hm]').forEach(k => k.onclick = () => { hmFiltro = k.dataset.hm; pintaCursos(); });
-  pintaCursos(); rutasBind(view); dkBind(view); inclina($('.hm-hero', view));
+  pintaCursos(); rutasBind(view); dkBind(view); inclina($('.hm-dia', view));
   $('[data-install]', view)?.addEventListener('click', promptInstall);
   $('[data-hide-install]', view)?.addEventListener('click', () => { S.hideInstall = true; save(); renderHome(); });
   view.scrollTop = y;
