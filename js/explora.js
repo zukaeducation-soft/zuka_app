@@ -180,6 +180,12 @@ XP.capas = {
   },
   sol(p) { let s = XP.capas.ini(p); while (!XP.capas.ok(s)) s = XP.capas.aplica(s, XP.capas.sigue(s.toks)); return s; },
   lee: () => '',
+  // Con «Comprobar» (p.revisa) se elige la operación que sigue, `sel`, y aquí se mira: la que toca se hace; la otra dice por qué no.
+  comprueba(s) {
+    const n = XP.capas.sigue(s.toks);
+    if (s.sel == null) return { nota: 'Toca primero la operación que harías ahora.', gratis: true };
+    return s.sel === n ? { s: XP.capas.aplica(s, n), bien: 'Esa era la que seguía. ¿Cuál va ahora?' } : { nota: XP_CAPA[XP.capas.capa(s.toks, n)] };
+  },
   dice(s) {
     const n = s.toks.filter(t => typeof t === 'string' && '+-*/^'.includes(t)).length;
     return n ? `${n === 1 ? 'Queda una operación' : `Quedan ${n} operaciones`}.` : 'Quedó un solo número: ese es el resultado.';
@@ -214,9 +220,27 @@ XP.conjunto = {
     if (!u) return 'Arrastra adentro lo que cumple la regla. Toca un elemento para sacarlo.';
     if (u.que === 'dup') return `${u.lab} ya estaba adentro: en un conjunto nada se repite.`;
     if (u.que === 'out') return `${u.lab} salió del conjunto: ahora ${u.lab} ∉ ${N}.`;
+    if (p.revisa) return `Ahora ${u.lab} ∈ ${N}. ¿Cumple la regla?`;
     return p.meta.includes(u.lab) ? `${u.lab} cumple la regla: ${u.lab} ∈ ${N}.` : `${u.lab} no cumple la regla: no va en ${N}.`;
   },
 };
+
+// Lo que se dice al tocar «Comprobar» y no estar bien (pasos con `revisa`, Aritmética; spec 2026-12-30-aritmetica-mover-y-comprobar):
+// primero la escena (p.ayuda) y, si ya está, la respuesta elegida (p.no[k]). Nunca trae la respuesta.
+function xpFalla(s, p) {
+  const ayuda = p.ayuda || p.pista || 'Mira otra vez lo que pide el enunciado y compáralo con la escena.';
+  if (p.tipo === 'simula') {
+    if (!p.cumple(s.v)) return ayuda;
+    if (s.pred == null) return 'La escena ya está. Ahora elige tu respuesta.';
+    return p.no?.[s.pred] || ayuda;
+  }
+  if (p.tipo === 'conjunto') {
+    const de = XP.conjunto.elems(s, p), sobra = de.find(x => !p.meta.includes(x));
+    return `${sobra != null ? `${sobra} no cumple la regla.` : de.length ? 'Lo que pusiste cumple la regla, pero falta alguien.' : 'El conjunto está vacío.'} ${ayuda}`;
+  }
+  if (p.tipo === 'casillas' && s.puesto.includes(null)) return `Quedan casillas vacías. ${ayuda}`;
+  return ayuda;
+}
 
 // ------------------------------------------------------------------------------------------------------------------
 // Dibujo. Nada de lo que sigue corre al cargar el archivo (las pruebas lo cargan sin navegador).
@@ -504,25 +528,30 @@ XPD.predice = (stage, p, s, api) => {
 // Explicación por momentos: arranca sola y pasa sola de un momento al siguiente, dejando tiempo para leer.
 // La escena no se toca; al final queda «Ver otra vez».
 XPD.muestra = (stage, p, s, api) => {
-  stage.innerHTML = `<div class="xp-watch" inert></div><div class="xp-dots" aria-hidden="true">${p.momentos.map(() => '<i></i>').join('')}</div>
+  // Con `recorre` (Aritmética) los puntos son un deslizador: se arrastra para adelantar, devolver o detener la animación.
+  stage.innerHTML = `<div class="xp-watch" inert></div>${p.recorre
+    ? `<input type="range" class="xp-reco" min="0" max="${p.momentos.length}" step="0.01" value="0" style="--n:${p.momentos.length}" aria-label="Recorre la animación">`
+    : `<div class="xp-dots" aria-hidden="true">${p.momentos.map(() => '<i></i>').join('')}</div>`}
     <button type="button" class="xp-sigue" hidden></button>`;
-  const box = stage.firstChild, btn = stage.lastElementChild, total = p.momentos.length, mudo = { set() {}, nota() {}, memo: {} };
+  const box = stage.firstChild, btn = stage.lastElementChild, reco = stage.querySelector('.xp-reco'), total = p.momentos.length, mudo = { set() {}, nota() {}, memo: {} };
   const dots = [...stage.querySelectorAll('.xp-dots i')];
   const puntos = n => dots.forEach((d, k) => { d.className = k < n - 1 ? 'done' : k === n - 1 ? 'now' : ''; });
-  let escena = null, stop = null, busy = false, timer = 0;
+  let escena = null, stop = null, busy = false, timer = 0, stopR = null, turno = 0;   // turno: lo que quedaba de una animación detenida ya no cuenta
+  const lleva = u => { if (reco) { reco.value = u; reco.style.setProperty('--u', u / total); reco.setAttribute('aria-valuetext', `Momento ${Math.max(1, Math.ceil(u - 0.001))} de ${total}`); } };
   const en = { ...p.en, momentos: p.momentos };
   const monta = () => { escena?.(); escena = XPD[p.escena](box, en, XP[p.escena].ini(en), mudo); };
   const espera = t => { btn.textContent = t; btn.hidden = false; };
   function play(n) {
-    const m = p.momentos[n];
+    const m = p.momentos[n], mio = ++turno;
     busy = true; btn.hidden = true;
+    stopR?.(); if (reco) stopR = xpTween(+reco.value, n + 1, m.ms || 1200, lleva, () => {});
     s = { n: n + 1, fin: false }; api.set(s, true); puntos(n + 1);
     if (n) XS.page();
     // El momento sigue cuando terminan la animación y la frase. Con voz, la frase es la voz (y un respiro corto);
     // sin voz, el tiempo de lectura de siempre.
     let anim = false, oido = false;
     const sigue = () => {
-      if (!anim || !oido) return;
+      if (!anim || !oido || mio !== turno) return;
       timer = setTimeout(() => {
         if (n + 1 < total) return play(n + 1);
         busy = false; s = { n: total, fin: true }; api.set(s); puntos(total + 1); espera('Ver otra vez');
@@ -535,14 +564,33 @@ XPD.muestra = (stage, p, s, api) => {
     else if (m.a == null || m.a === m.de) { escena.mover(m.a ?? m.de, m); done(); }
     else { escena.mover(m.de, m); stop = xpTween(m.de, m.a, m.ms || 1500, x => escena.mover(x, m), done); }
   }
-  btn.onclick = () => { if (busy) return; xpTick(); monta(); play(0); };
+  btn.onclick = () => {
+    if (busy) return; xpTick();
+    if (reco && +reco.value < total - 0.02) return play(Math.floor(+reco.value));
+    monta(); lleva(0); play(0);
+  };
   monta();
+  if (reco) reco.oninput = () => {
+    turno++; clearTimeout(timer); stop?.(); stopR?.(); busy = false; api.calla();
+    const u = +reco.value, fin = u >= total - 0.02;
+    lleva(u); escena.pon(u); xpTick();
+    s = { n: Math.max(1, Math.ceil(u - 0.001)), fin: s.fin || fin, u };
+    api.set(s, true); if (fin) api.set({ n: total, fin: true });
+    espera(fin ? 'Ver otra vez' : 'Continuar');
+  };
+  // Con el teclado se avanza medio momento por toque.
+  if (reco) reco.onkeydown = e => {
+    const d = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key]; if (!d) return;
+    e.preventDefault(); reco.value = +reco.value + d; reco.oninput();
+  };
   if (s.fin) {   // ya vista: queda en su último cuadro y se puede repetir
     const u = p.momentos[total - 1];
     if (!escena.anima) escena.mover(u.a ?? u.de, u); else escena.salta?.(p.momentos);
-    puntos(total + 1); espera('Ver otra vez');
-  } else if (!api.decir(p.texto, () => { timer = setTimeout(() => play(0), 250); })) timer = setTimeout(() => play(0), 500);
-  return () => { clearTimeout(timer); stop?.(); escena(); };
+    puntos(total + 1); lleva(total); espera('Ver otra vez');
+  } else if (reco && s.u) {   // se dejó a mitad: sigue donde iba
+    turno++; lleva(s.u); escena.pon(s.u); espera('Continuar');
+  } else if (!api.decir(p.texto, () => { if (!turno) timer = setTimeout(() => play(0), 250); })) timer = setTimeout(() => play(0), 500);
+  return () => { turno++; clearTimeout(timer); stop?.(); stopR?.(); escena(); };
 };
 
 XPD.signos =(stage, p, s, api) => {
@@ -585,14 +633,15 @@ XPD.capas = (stage, p, s, api) => {
         const par = t[i] < 0 && (i > 0 || t[i + 1] === '^');
         h.push(`<span class="xp-n${i === nuevo ? ' new' : ''}">${par ? '(' : ''}${xpMenos(t[i])}${par ? ')' : ''}</span>`);
       } else if (t[i] === '^') {   // el exponente va pegado a su base: no se separan al partir el renglón
-        h.push(`<span class="xp-grp">${h.pop()}<button type="button" class="xp-op pow" data-i="${i}">${t[i + 1]}</button></span>`); i++;
+        h.push(`<span class="xp-grp">${h.pop()}<button type="button" class="xp-op pow${s.sel === i ? ' now' : ''}" data-i="${i}"${p.revisa ? ` aria-label="Elevar a la ${t[i + 1]}" aria-pressed="${s.sel === i}"` : ''}>${t[i + 1]}</button></span>`); i++;
       } else if (t[i] === '(' || t[i] === ')') h.push(`<span class="xp-par">${t[i]}</span>`);
-      else h.push(`<button type="button" class="xp-op" data-i="${i}">${OP[t[i]]}</button>`);
+      else h.push(`<button type="button" class="xp-op${s.sel === i ? ' now' : ''}" data-i="${i}"${p.revisa ? ` aria-pressed="${s.sel === i}"` : ''}>${OP[t[i]]}</button>`);
     }
     stage.innerHTML = `<div class="xp-expr${XP.capas.ok(s) ? ' done' : ''}">${h.join('')}</div>`;
   }
   stage.onclick = e => {
     const b = e.target.closest('.xp-op'); if (!b || XP.capas.ok(s)) return;
+    if (p.revisa) { s = { ...s, sel: +b.dataset.i }; xpTick(); XS.pop(); api.set(s); draw(); return stage.querySelector('.xp-op.now')?.focus({ preventScroll: true }); }
     const i = +b.dataset.i, r = XP.capas.toca(s, i);
     if (r.fallo) {
       s = { toks: r.toks, fallos: r.fallos }; api.nota(XP_CAPA[r.fallo]); XS.nope();
@@ -605,7 +654,7 @@ XPD.capas = (stage, p, s, api) => {
   };
   draw();
   // anima(): en una explicación, señala la operación que sigue y la funde sola.
-  return Object.assign(() => {}, { anima(m, done) {
+  return Object.assign(() => {}, { pon(ns) { const de = s.toks.length - ns.toks.length === 4 ? s.sel - 2 : s.sel - 1; s = ns; XS.merge(); draw(de); }, anima(m, done) {
     const i = XP.capas.sigue(s.toks);
     let t2 = 0;
     stage.querySelector(`.xp-op[data-i="${i}"]`)?.classList.add('now'); XS.pop();
@@ -632,16 +681,20 @@ XPD.casillas = (stage, p, s, api) => {
     else if (slot && s.puesto[+slot.dataset.slot] != null) s = { puesto: s.puesto.map((x, k) => (k === +slot.dataset.slot ? null : x)) };
     else return;
     xpTick(); XS.pop(); api.nota(''); api.set(s);
-    if (!s.puesto.includes(null) && !XP.casillas.ok(s, p)) {
-      XS.nope();
-      malas = p.filas.map((f, i) => (s.puesto[i] === f.r ? -1 : i)).filter(i => i >= 0);
-      api.nota(p.pista || 'Casi. Mira otra vez las que tiemblan.');
-      timer = setTimeout(() => { s = { puesto: s.puesto.map((x, k) => (malas.includes(k) ? null : x)) }; malas = []; api.set(s); draw(); }, 900);
+    if (!p.revisa && !s.puesto.includes(null) && !XP.casillas.ok(s, p)) {
+      XS.nope(); api.nota(p.pista || 'Casi. Mira otra vez las que tiemblan.');
+      saca();
     }
     draw();
   };
+  // Las que no son tiemblan y vuelven a la bandeja.
+  function saca() {
+    malas = p.filas.map((f, i) => (s.puesto[i] === f.r || s.puesto[i] == null ? -1 : i)).filter(i => i >= 0);
+    clearTimeout(timer); if (!malas.length) return;
+    timer = setTimeout(() => { s = { puesto: s.puesto.map((x, k) => (malas.includes(k) ? null : x)) }; malas = []; api.set(s); draw(); }, 900);
+  }
   draw();
-  return () => clearTimeout(timer);
+  return Object.assign(() => clearTimeout(timer), { falla() { saca(); draw(); }, ocupada: () => !!malas.length });
 };
 
 XPD.conjunto = (stage, p, s, api) => {
@@ -678,7 +731,7 @@ XPD.conjunto = (stage, p, s, api) => {
       const fund = dentro(k) && primero(p.items[k]) !== k;
       c.classList.toggle('in', dentro(k) && !fund);
       c.classList.toggle('gone', fund);
-      c.classList.toggle('bad', !!p.meta && dentro(k) && !fund && !p.meta.includes(p.items[k]));
+      c.classList.toggle('bad', !!p.meta && !p.revisa && dentro(k) && !fund && !p.meta.includes(p.items[k]));
       c.classList.toggle('mark', k === marcado);
       c.setAttribute('aria-pressed', String(dentro(k)));
       if (arr?.el !== c) c.style.transform = `translate(${pos[k][0]}px, ${pos[k][1]}px)${fund ? ' scale(.4)' : ''}`;
@@ -689,7 +742,7 @@ XPD.conjunto = (stage, p, s, api) => {
     const dup = primero(p.items[k]) != null;
     s = { en: [...s.en, k], ult: { lab: p.items[k], que: dup ? 'dup' : 'in' } };
     if (!dup) orden.push(k);
-    if (!quieto) dup ? XS.merge() : p.meta && !p.meta.includes(p.items[k]) ? XS.nope() : XS.pop();
+    if (!quieto) dup ? XS.merge() : p.meta && !p.revisa && !p.meta.includes(p.items[k]) ? XS.nope() : XS.pop();
   }
   function sacar(k, quieto) {
     if (!dentro(k)) return;
@@ -890,12 +943,14 @@ function exploraPlayer(host, lesson, course, opts) {
       <div class="xp-meta"><span class="xp-cap"></span><span class="xp-ia" hidden title="La narración de esta lección se generó con inteligencia artificial">Voz con IA</span><button type="button" class="xp-snd" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="xp-ideas" aria-label="Ideas que llevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b></button></div>
     </header>
     <div class="xp-step"><p class="xp-text"></p><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p>
-      <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p></div></div>
+      <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p><button type="button" class="xp-ver" hidden>Ver cómo era</button></div></div>
     <footer class="xp-foot"><button type="button" class="xp-back" aria-label="Paso anterior">‹</button><button type="button" class="btn xp-next" disabled>Seguir</button></footer>
     <div class="xp-sheet" hidden><div class="xp-sheet-in"><h4>Lo que llevas construido</h4><ol></ol><button type="button" class="btn ghost xp-sheet-x">Volver</button></div></div>
   </div>`;
   const $x = q => host.querySelector(q);
   const root = $x(".explora"), step = $x('.xp-step'), stage = $x('.xp-stage'), read = $x('.xp-read'), nota = $x('.xp-nota');
+  const rotulo = $x('.xp-idea > span'), frase = $x('.xp-idea > p'), ver = $x('.xp-ver');
+  let comprueba = null, tocado = false, ganado = 0;   // pasos con `revisa`: se mueve, se responde y solo «Comprobar» califica
   const idea = $x('.xp-idea'), next = $x('.xp-next'), back = $x('.xp-back'), sheet = $x('.xp-sheet');
   // La lección pasa de video a ejercicios deslizando: aquí el dedo es para la escena, así que el gesto no sale.
   root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
@@ -914,14 +969,21 @@ function exploraPlayer(host, lesson, course, opts) {
     $x('.xp-cap').textContent = def.caps[p.cap];
     $x('.xp-ideas b').textContent = ideas().length;
     back.disabled = i === lo;
-    next.disabled = !hechos[i];
-    next.textContent = i !== hi ? 'Seguir' : opts.clip?.fin ? 'Terminar' : 'A practicar';
-    idea.classList.toggle('show', !!hechos[i]);
+    const pide = p.revisa && !hechos[i];
+    next.disabled = pide ? !tocado : !hechos[i];
+    next.textContent = pide ? 'Comprobar' : i !== hi ? 'Seguir' : opts.clip?.fin ? 'Terminar' : 'A practicar';
+    idea.classList.toggle('show', !!hechos[i] || idea.classList.contains('falla'));
     // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.
     if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), rango: [lo, hi], ir: k => { if (k !== i && k >= lo && k <= hi) { const d = k > i ? 1 : -1; i = k; show(d); } } });
   }
+  // El recuadro de abajo: la idea del paso o, tras un fallo, qué revisar.
+  function dice(t, falla) {
+    rotulo.textContent = falla ? 'Todavía no' : 'Idea'; frase.innerHTML = tex(t);
+    idea.classList.toggle('falla', !!falla); idea.classList.remove('gana'); ver.hidden = !(falla > 1);
+  }
   function cumple(first) {
     hechos[i] = true;
+    dice(def.pasos[i].idea);
     if (first) {
       XS.idea();
       xpChispas(stage);
@@ -939,7 +1001,7 @@ function exploraPlayer(host, lesson, course, opts) {
     let s = estados[i] ?? t.ini(p);
     $x('.xp-text').innerHTML = (def.molde && p.conecta ? `<span class="xp-lazo">${xpLazoDe(p.conecta)}</span>` : '') + xpPalabras(p.texto, 22);
     XS.whoosh(dir);
-    idea.lastElementChild.innerHTML = tex(p.idea); idea.classList.remove('gana');
+    dice(p.idea); tocado = !!estados[i];
     nota.textContent = '';
     stage.onclick = null; stage.className = `xp-stage t-${p.tipo}`;
     // Renglón de la cuenta y frase con que la escena responde (un aviso de error la tapa hasta el siguiente movimiento).
@@ -955,12 +1017,28 @@ function exploraPlayer(host, lesson, course, opts) {
     };
     const api = {
       memo, ideas,
+      calla: () => { if (k === i) silencio(); },
       decir: (txt, fin) => (k === i ? decir(txt, ok => { if (k === i) fin(ok); }) : false),
       nota: m => { if (k !== i) return; if (!m) return leer(); nota.classList.add('aviso'); nota.textContent = m; },
       // vivo: el dedo sigue arrastrando; se actualiza el renglón pero la meta se mira al soltar.
-      set(ns, vivo) { if (k !== i) return; s = estados[k] = ns; leer(); if (!vivo && !hechos[k] && t.ok(s, p)) cumple(true); },
+      set(ns, vivo) { if (k !== i) return; if (p.revisa && !hechos[k] && ns.pred !== s.pred) { dice(p.idea); idea.classList.remove('show'); } s = estados[k] = ns; leer(); if (p.revisa && !hechos[k] && !tocado) { tocado = true; next.disabled = false; } if (!p.revisa && !vivo && !hechos[k] && t.ok(s, p)) cumple(true); },
     };
-    clean = XPD[p.tipo](stage, p, s, api) || null;
+    const monta = () => { clean = XPD[p.tipo](stage, p, s, api) || null; };
+    monta();
+    let fallos = 0;
+    const gana = first => { ganado = Date.now(); s = estados[k] = { ...s, fin: true }; clean?.fin?.(s); leer(); cumple(first); idea.scrollIntoView?.({ block: 'nearest', behavior: xpStill() ? 'auto' : 'smooth' }); };
+    comprueba = () => {
+      if (clean?.ocupada?.()) return;   // las que no eran todavía están volviendo a la bandeja
+      if (t.comprueba) {   // por pasos (el orden de las operaciones): lo que está bien se hace y se sigue
+        const r = t.comprueba(s, p);
+        if (r.s) { s = estados[k] = r.s; clean.pon(s); leer(); if (t.ok(s, p)) return gana(true); fallos = 0; dice(p.idea); chrome(); nota.textContent = r.bien; ya.dice = null; return; }
+        XS.nope(); dice(r.nota, r.gratis ? Math.max(1, fallos) : ++fallos); return chrome();
+      }
+      if (t.ok(s, p)) return gana(true);
+      XS.nope(); dice(xpFalla(s, p), ++fallos); clean?.falla?.(s); chrome();
+      idea.scrollIntoView?.({ block: 'nearest', behavior: xpStill() ? 'auto' : 'smooth' });
+    };
+    ver.onclick = () => { clean?.(); s = t.sol(p); monta(); gana(false); next.focus({ preventScroll: true }); };
     if (p.tipo !== 'muestra') decir(p.texto, () => {});   // en la práctica se dice el enunciado; la explicación dice lo suyo
     // La frase siguiente, lista antes de llegar.
     if (voces) for (const q of [def.pasos[i + 1]].filter(Boolean)) [q.texto, ...(q.momentos || []).map(m => m.dice)].forEach(x => voces[x] && XS.carga(vozBase + voces[x].f));
@@ -970,7 +1048,8 @@ function exploraPlayer(host, lesson, course, opts) {
     if (!xpStill()) step.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
     step.scrollTop = 0;
   }
-  next.onclick = () => { if (i === hi) return opts.onEnd?.(); i++; show(1); };
+  next.onclick = e => { if (e.detail > 1 && Date.now() - ganado < 500) return;   // el segundo toque de un doble toque no se salta el porqué
+    if (def.pasos[i].revisa && !hechos[i]) return comprueba?.(); if (i === hi) return opts.onEnd?.(); i++; show(1); };
   back.onclick = () => { if (i > lo) { i--; show(-1); } };
   $x('.xp-ideas').onclick = () => {
     const l = ideas();

@@ -157,7 +157,7 @@
           ['Cuando el residuo es cero, la división es exacta.', { n: 60, n0: 0, c: 6 }, '$60 \\div 6 = 10$'],
         ], 'División **exacta**: residuo cero. Si sobra, basta quitar el residuo.'),
         simHaz('nr-dv-filas', 'Hay **52 cántaros** y van en filas de **6**. Quita desde el último **lo menos posible** para que no sobre ninguno.',
-          { v: { n: 52, n0: 52, c: 6 }, mueve: ['n'], hasta: (c, v) => v.n === 48, sol: { n: 48 }, predice: { q: '¿Con cuántos cántaros saldrá exacto?', ops: ['50', '44', '48'], bien: 2, porque: 'En 52 caben 8 filas de 6, que son 48. Se quita el residuo: 4.' } }, 'Se quita el **residuo**, ni uno más.')],
+          { v: { n: 52, n0: 52, c: 6 }, mueve: ['n'], hasta: (c, v) => v.n === 48, sol: { n: 48 }, predice: { q: '¿Con cuántos cántaros sale exacto?', ops: ['50', '44', '48'], bien: 2, porque: 'En 52 caben 8 filas de 6, que son 48. Se quita el residuo: 4.' } }, 'Se quita el **residuo**, ni uno más.')],
       ['Divisor: cabe justo', ['dv-rectangulos'],
         simMira('nr-dv-hora', 'Ahora reparte **una hora**. El círculo tiene 60 rayitas, una por minuto.', { m: 30 }, [
           ['Media hora son 30 minutos: cabe dos veces, justo.', {}, '$60 = 2 \\cdot 30$'],
@@ -397,7 +397,7 @@
           ['438 es par y suma 15. Pasa las dos.', { n: 438 }, '$438 = 6 \\cdot 73$'],
         ], 'Entre **6**: el número es par **y** sus cifras suman un múltiplo de 3.'),
         xpLazo('ari-divisibilidad-1', simHaz('nr-dv-puertas', 'Empieza en **440** y avanza hasta el **primer múltiplo de 6** que encuentres.',
-          { v: { n: 440 }, hasta: (c, v) => v.n === 444, sol: { n: 444 }, predice: { q: '¿Cuál será?', ops: ['441', '442', '444'], bien: 2, porque: '441 es impar; 442 suma 10. 444 es par y suma 12.' } }, 'El siguiente queda 6 más adelante: 450. Los **múltiplos** van de 6 en 6.'))],
+          { v: { n: 440 }, hasta: (c, v) => v.n === 444, sol: { n: 444 }, predice: { q: '¿Cuál es?', ops: ['441', '442', '444'], bien: 2, porque: '441 es impar; 442 suma 10. 444 es par y suma 12.' } }, 'El siguiente queda 6 más adelante: 450. Los **múltiplos** van de 6 en 6.'))],
       ['Una sí, una no: 11', ['dv-once-zigzag'],
         simMira('nr-dv-once', 'El vigilante de los libros usa el **11**. Pesa las cifras del número 5 357.', { m: 5, c: 3, d: 5, u: 7, sig: 0, pesa: 0, hueco: 0 }, [
           ['Un 100 es 99 y sobra 1. A un 10 le falta 1 para ser 11.', { sig: 0.01 }, '$100 = 99 + 1 \\quad 10 = 11 - 1$'],
@@ -550,7 +550,7 @@
       return s + H.l(GX(2), 164, GX(20), 164, 'li') + [2, 5, 10, 15, 20].map(k => H.t(GX(k), 150, k, 's hm')).join('');
     },
     lee: (v, c) => `$${v.n} = ${c.p} \\cdot ${c.q}${c.r ? ` + ${c.r}` : ''}$`,
-    dice: (v, c) => (c.r ? `La llave ${c.p} no abre: sobran ${c.r}.` : `¡Abrió! ${v.n} = ${c.p} · ${c.q}: esos eran los dos primos.`),
+    dice: (v, c) => (c.r ? `La llave ${c.p} no abre: ${c.r === 1 ? 'sobra' : 'sobran'} ${c.r}.` : `¡Abrió! ${v.n} = ${c.p} · ${c.q}: esos eran los dos primos.`),
   };
   M['nr-dv-v3'] = hisVueltas([
     () => H.suelo(136, 180) + H.arbol(80, 140, 1.1) + H.arbol(268, 140, 0.95).replace('data-xk="arbol"', 'data-xk="arb2"') + H.cigarra(150, 84, 1.3) + H.cigarra(206, 112, 1).replace('data-xk="cigarra"', 'data-xk="cig2"') + H.t(170, 168, '13 años · 17 años', 'b ho'),
@@ -589,7 +589,7 @@
           ['Siempre toca el siguiente que sigue sin tachar. Ese es primo.', { k: 1 }, '$7$'],
         ], '**Criba**: deja el primo y tacha sus múltiplos. Lo que nadie tacha es primo.'),
         simHaz('nr-dv-criba', 'Turno del **7**. Salta por sus múltiplos hasta el primero que **nadie había tachado**.',
-          { v: { t: 3, k: 1 }, hasta: (c, v) => v.k === 7, sol: { k: 7 }, predice: { q: '¿Cuál será?', ops: ['14', '35', '49'], bien: 2, porque: '14 cayó con el 2 y 35 con el 5. El 49 es 7 · 7.' } }, 'Los múltiplos más chicos de 7 ya tenían dueño. El primero nuevo es **7 · 7**.')],
+          { v: { t: 3, k: 1 }, hasta: (c, v) => v.k === 7, sol: { k: 7 }, predice: { q: '¿Cuál es?', ops: ['14', '35', '49'], bien: 2, porque: '14 cayó con el 2 y 35 con el 5. El 49 es 7 · 7.' } }, 'Los múltiplos más chicos de 7 ya tenían dueño. El primero nuevo es **7 · 7**.')],
       ['¿Hasta dónde probar?', ['dv-hasta-raiz'],
         simMira('nr-dv-cuadrado', '¿Es primo el **101**? Para saberlo no hay que probar con todos los números.', { n: 101, p: 2 }, [
           ['Los divisores van en parejas: si uno es grande, el otro es pequeño.', {}, '$101 = 2 \\cdot 50 + 1$'],
@@ -770,7 +770,7 @@
           ['Lado 8: todo cubierto con 15. De ahí en adelante, ninguna sirve.', { s: 8 }, '$\\text{MCD}(40, 24) = 8$'],
         ], '**MCD**: el máximo común divisor, el más grande de los divisores comunes.'),
         simHaz('nr-dv-patio', 'Patio de **50 por 30**. Agranda la baldosa hasta la **mayor** que lo cubre todo.',
-          { v: { w: 50, h: 30, s: 5 }, hasta: (c, v) => v.s === 10, sol: { s: 10 }, predice: { q: '¿Qué lado tendrá?', ops: ['5', '10', '15'], bien: 1, porque: '15 cabe en 30, pero no en 50. El 10 cabe en los dos.' } }, 'MCD(50, 30) = **10**: salen 5 por 3 baldosas.'),
+          { v: { w: 50, h: 30, s: 5 }, hasta: (c, v) => v.s === 10, sol: { s: 10 }, predice: { q: '¿Qué lado tiene?', ops: ['5', '10', '15'], bien: 1, porque: '15 cabe en 30, pero no en 50. El 10 cabe en los dos.' } }, 'MCD(50, 30) = **10**: salen 5 por 3 baldosas.'),
         simMira('nr-dv-canastas', 'El MCD también dice en **cuántos grupos** iguales se puede repartir. Hay 20 higos y 12 panes.', { g: 2 }, [
           ['Dos canastas iguales: 10 higos y 6 panes en cada una.', {}, '$20 \\div 2 \\quad 12 \\div 2$'],
           ['Tres canastas: los panes van bien, pero sobran 2 higos.', { g: 3 }, '$20 = 6 \\cdot 3 + 2$'],
@@ -797,7 +797,7 @@
           ['Uno de 10 y, por fin, dos de 5. No sobra nada.', { k: 6 }, '$15 = 10 + 5 \\quad 10 = 2 \\cdot 5$'],
         ], 'Recorta el cuadrado más grande y repite. El **último** da el MCD: aquí, 5.'),
         xpLazo('ari-operar-4', simHaz('nr-dv-euclides', 'Hazlo con **44 por 16**. Recorta cuadrados hasta que no quede nada.',
-          { v: { w: 44, h: 16, k: 0 }, hasta: c => c.fin, sol: { k: 6 }, predice: { q: '¿Qué lado tendrá el último cuadrado?', ops: ['2', '4', '12'], bien: 1, porque: 'Salen de 16, de 12 y de 4. Los de 4 llenan lo que quedaba.' } }, 'Cada paso es una división: el **residuo** pasa a ser el lado siguiente.'))],
+          { v: { w: 44, h: 16, k: 0 }, hasta: c => c.fin, sol: { k: 6 }, predice: { q: '¿Qué lado tiene el último cuadrado?', ops: ['2', '4', '12'], bien: 1, porque: 'Salen de 16, de 12 y de 4. Los de 4 llenan lo que quedaba.' } }, 'Cada paso es una división: el **residuo** pasa a ser el lado siguiente.'))],
       ['Cuando solo queda el 1', ['dv-primos-entre-si'],
         simMira('nr-dv-vara', 'A veces dos números **no comparten** casi nada. Mira el 9 y el 16.', { a: 9, b: 16, s: 3 }, [
           ['La vara de 3 mide el 9, pero no el 16.', {}, '$16 = 5 \\cdot 3 + 1$'],
@@ -806,7 +806,7 @@
           ['Se llaman primos entre sí. Ninguno es primo, pero no comparten ladrillos.', { s: 1.4 }, '$9 = 3 \\cdot 3 \\quad 16 = 2 \\cdot 2 \\cdot 2 \\cdot 2$'],
         ], '**Primos entre sí**: su MCD es 1.'),
         simHaz('nr-dv-vara', 'Las cuerdas de **20** y **25** comparten el 5. Estira la segunda hasta el primer largo **primo entre sí** con 20.',
-          { v: { a: 20, b: 25, auto: 1, bmax: 30 }, mueve: ['b'], hasta: (c, v) => v.b === 27, sol: { b: 27 }, predice: { q: '¿Cuál será?', ops: ['26', '27', '28'], bien: 1, porque: '26 y 28 son pares, como 20. El 27 solo tiene ladrillos de 3.' } }, '27 no es primo, y aun así es **primo entre sí** con 20.')],
+          { v: { a: 20, b: 25, auto: 1, bmax: 30 }, mueve: ['b'], hasta: (c, v) => v.b === 27, sol: { b: 27 }, predice: { q: '¿Cuál es?', ops: ['26', '27', '28'], bien: 1, porque: '26 y 28 son pares, como 20. El 27 solo tiene ladrillos de 3.' } }, '27 no es primo, y aun así es **primo entre sí** con 20.')],
     ],
     aparece: simMira('nr-dv-v4', 'Buscar lo que dos números comparten, o que **no compartan nada**, sirve en muchos lugares.', {}, [
       ['Muchos girasoles forman 34 espirales hacia un lado y 55 hacia el otro. Son primos entre sí.', {}, '$\\text{MCD}(34, 55) = 1$'],
@@ -818,7 +818,7 @@
       { v: { a: 36, b: 60, s: 2 }, mueve: ['s'], hasta: (c, v) => v.s === 12, sol: { s: 12 }, predice: { q: '¿Cuál es el MCD de 36 y 60?', ops: ['6', '12', '120'], bien: 1, porque: '36 = 3 · 12 y 60 = 5 · 12. Un divisor de 36 nunca pasa de 36.' } }, 'No pares en el primero. Y si el menor cabe en el mayor, **él** es el MCD: MCD(14, 42) = 14.'),
     errorJuegos: ['dv-reparte-trozos'],
     problema: simHaz('nr-dv-euclides', 'Una pantalla tiene **1 920 por 1 080** puntos. Usa los cuadrados de Euclides para hallar su MCD.',
-      { v: { w: 1920, h: 1080, k: 0 }, hasta: c => c.fin, sol: { k: 7 }, predice: { q: '¿Qué lado tendrá el último cuadrado?', ops: ['60', '120', '240'], bien: 1, porque: 'Van 1 080, 840, 240 y 120. En 240 caben dos de 120, justo.' } }, '1 920 ÷ 120 = 16 y 1 080 ÷ 120 = 9: por eso se dice pantalla **16 : 9**.'),
+      { v: { w: 1920, h: 1080, k: 0 }, hasta: c => c.fin, sol: { k: 7 }, predice: { q: '¿Qué lado tiene el último cuadrado?', ops: ['60', '120', '240'], bien: 1, porque: 'Van 1 080, 840, 240 y 120. En 240 caben dos de 120, justo.' } }, '1 920 ÷ 120 = 16 y 1 080 ÷ 120 = 9: por eso se dice pantalla **16 : 9**.'),
     final: simMira('nr-dv-alejandria', 'Vuelve al patio de **56 por 35** y resuélvelo como Euclides.', { patio: 1, libro: 1 }, [
       ['Cabe un cuadrado de 35. Queda una tira de 21 por 35.', { k: 1 }, '$56 = 35 + 21$'],
       ['Luego uno de 21, y uno de 14 en lo que queda.', { k: 3 }, '$35 = 21 + 14 \\quad 21 = 14 + 7$'],
@@ -981,7 +981,7 @@
           ['Año 60: otra vez. Las citas siguen, de 30 en 30, sin acabarse.', { t: 60 }, '$30, 60, 90, 120, \\ldots$'],
         ], '**Múltiplo común**: está en las dos tablas. Aquí, un año en que los dos vuelven a la salida.'),
         simHaz('nr-dv-orbitas', 'Estos tardan **8** y **10** años. Mueve el tiempo hasta que los dos vuelvan **a la salida** por primera vez.',
-          { v: { a: 8, b: 10, t: 0, max: 60 }, hasta: (c, v) => v.t === 40, sol: { t: 40 }, predice: { q: '¿En qué año será?', ops: ['18', '40', '80'], bien: 1, porque: '40 = 5 · 8 = 4 · 10. El 80 sirve, pero es la segunda cita.' } }, 'La siguiente será en 80: las citas también van a **saltos iguales**.')],
+          { v: { a: 8, b: 10, t: 0, max: 60 }, hasta: (c, v) => v.t === 40, sol: { t: 40 }, predice: { q: '¿En qué año es?', ops: ['18', '40', '80'], bien: 1, porque: '40 = 5 · 8 = 4 · 10. El 80 sirve, pero es la segunda cita.' } }, 'La siguiente será en 80: las citas también van a **saltos iguales**.')],
       ['La primera: MCM', ['dv-engranajes'],
         simMira('nr-dv-trenes', 'No hay que esperar años. Pon vagones de **15** y pregunta si el tren también se arma con vagones de **9**.', { a: 9, b: 15, n: 1 }, [
           ['Un vagón de 15: con los de 9 no se completa.', {}, '$15 = 1 \\cdot 9 + 6$'],
@@ -998,7 +998,7 @@
           ['Con 48 vuelven las dos: 4 vueltas de la pequeña y 3 de la grande.', { n: 4 }, '$48 = 12 \\cdot 4 = 16 \\cdot 3$'],
         ], 'MCM ÷ dientes de una rueda = sus **vueltas**.'),
         simHaz('nr-dv-ruedas', 'Ruedas de **10** y **14** dientes. Dale vueltas a la pequeña hasta que las dos marcas vuelvan arriba.',
-          { v: { a: 10, b: 14, n: 0 }, hasta: (c, v) => v.n === 7, sol: { n: 7 }, predice: { q: '¿Cuántas vueltas dará la pequeña?', ops: ['5', '7', '70'], bien: 1, porque: 'Pasan MCM(10, 14) = 70 dientes, y 70 ÷ 10 = 7 vueltas.' } }, '70 dientes: **7** vueltas de la pequeña y **5** de la grande.')],
+          { v: { a: 10, b: 14, n: 0 }, hasta: (c, v) => v.n === 7, sol: { n: 7 }, predice: { q: '¿Cuántas vueltas da la pequeña?', ops: ['5', '7', '70'], bien: 1, porque: 'Pasan MCM(10, 14) = 70 dientes, y 70 ÷ 10 = 7 vueltas.' } }, '70 dientes: **7** vueltas de la pequeña y **5** de la grande.')],
       ['Con los ladrillos', ['exponentes-mcd'],
         simMira('nr-dv-recetas', 'Pon lado a lado los ladrillos del **20** y del **50**.', { na: 20, nb: 50, a: 0, b: 0, c: 0, ver: 0 }, [
           ['El 20 lleva dos 2 y un 5. El numerito dice cuántas veces va cada primo.', {}, '$20 = 2^{2} \\cdot 5 \\quad 50 = 2 \\cdot 5^{2}$'],
@@ -1035,7 +1035,7 @@
           ['El MCM da minutos, no la hora. Falta sumarlos: 6:10.', { t: 50.02 }, '$5{:}20 + 50 \\text{ min} = 6{:}10$'],
         ], 'El MCM dice **cuánto falta** para coincidir.'),
         simHaz('nr-dv-buses', 'A las **6:30** salen juntos dos buses. Pasan cada **8** y cada **20** minutos. Mueve el tiempo hasta que coincidan otra vez.',
-          { v: { a: 8, b: 20, h0: 390, t: 0 }, hasta: (c, v) => v.t === 40, sol: { t: 40 }, predice: { q: '¿A qué hora será?', ops: ['6:58', '7:10', '9:10'], bien: 1, porque: 'MCM(8, 20) = 40 minutos, y 6:30 más 40 minutos son las 7:10.' } }, 'Primero el **MCM**; después, la **hora**.')],
+          { v: { a: 8, b: 20, h0: 390, t: 0 }, hasta: (c, v) => v.t === 40, sol: { t: 40 }, predice: { q: '¿A qué hora es?', ops: ['6:58', '7:10', '9:10'], bien: 1, porque: 'MCM(8, 20) = 40 minutos, y 6:30 más 40 minutos son las 7:10.' } }, 'Primero el **MCM**; después, la **hora**.')],
     ],
     aparece: simMira('nr-dv-v5', 'No solo pasa con los planetas: hay **ritmos** que se repiten en muchas partes.', {}, [
       ['Mientras Ganímedes da una vuelta a Júpiter, Europa da casi justo dos e Ío, casi justo cuatro.', {}],
@@ -1047,7 +1047,7 @@
       { v: { a: 12, b: 15, n: 1 }, hasta: (c, v) => v.n === 4, sol: { n: 4 }, predice: { q: '¿Cuánto vale MCM(12, 15)?', ops: ['27', '60', '180'], bien: 1, porque: '60 = 5 · 12 = 4 · 15. Como comparten un 3, llegan antes de 180.' } }, 'Multiplicar sirve si son **primos entre sí**. Y si el mayor es múltiplo del menor, él es el MCM: MCM(5, 20) = 20.'),
     errorJuegos: [],
     problema: simHaz('nr-dv-orbitas', 'Con números redondos, Júpiter tarda **12 años** en su vuelta y Saturno, **30**. Salen juntos: ¿cuándo vuelven los dos a la salida?',
-      { v: { a: 12, b: 30, t: 0, max: 72 }, hasta: (c, v) => v.t === 60, sol: { t: 60 }, predice: { q: '¿En qué año será?', ops: ['42', '60', '360'], bien: 1, porque: '60 = 5 · 12 = 2 · 30. El 360 llega mucho después.' } }, 'Cinco vueltas de Júpiter y dos de Saturno: **60 años**.'),
+      { v: { a: 12, b: 30, t: 0, max: 72 }, hasta: (c, v) => v.t === 60, sol: { t: 60 }, predice: { q: '¿En qué año es?', ops: ['42', '60', '360'], bien: 1, porque: '60 = 5 · 12 = 2 · 30. El 360 llega mucho después.' } }, 'Cinco vueltas de Júpiter y dos de Saturno: **60 años**.'),
     final: simMira('nr-dv-voyager', 'Con cuatro planetas la cita es mucho más rara. Alguien tenía que **aprovecharla**.', { pers: 0, al: 1, ruta: 0 }, [
       ['Los ritmos reales no son números redondos. Por eso la cita es aproximada: unos 175 años.', {}],
       ['En 1977 despegaron las dos naves Voyager.', { ruta: 1, s: 0.08 }],

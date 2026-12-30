@@ -78,10 +78,11 @@ function simMira(nombre, texto, v, momentos, idea) {
 
 XP.simula = {
   ini: p => ({ v: { ...p.v }, pred: null }),
-  ok: (s, p) => (!p.predice || s.pred != null) && p.cumple(s.v),
+  ok: (s, p) => (!p.predice || (p.revisa ? s.pred === p.predice.bien : s.pred != null)) && p.cumple(s.v),
   sol: p => ({ v: { ...p.v, ...p.sol }, pred: p.predice ? p.predice.bien : null }),
   lee: (s, p) => p.lee(s.v),
   dice(s, p) {
+    if (p.revisa) return s.fin && p.cumple(s.v) ? p.predice?.porque || p.dice(s.v) : p.dice(s.v);   // se mueve libre: el porqué sale tras «Comprobar»
     if (p.predice && s.pred == null) return 'Antes de mover nada, elige qué crees que va a pasar.';
     if (p.predice && p.cumple(s.v)) return `${s.pred === p.predice.bien ? 'Lo viste venir.' : 'No era eso.'} ${p.predice.porque}`;
     return p.dice(s.v);
@@ -89,26 +90,32 @@ XP.simula = {
 };
 
 XPD.simula = (stage, p, s, api) => {
-  const pre = p.predice;
-  stage.innerHTML = `${pre ? `<div class="xs-pre"><p>${tex(pre.q)}</p><div class="xs-ops">${pre.ops.map((o, k) => `<button type="button" class="xs-op" data-k="${k}">${tex(o)}</button>`).join('')}</div></div>` : ''}<div class="xs-esc"></div>`;
-  const box = stage.lastElementChild;
+  // Con `revisa` (Aritmética) la escena va primero y viva: se mueve cuanto se quiera, se elige debajo y se comprueba.
+  const pre = p.predice, libre = p.revisa, esc = '<div class="xs-esc"></div>';
+  const pregunta = pre ? `<div class="xs-pre"><p>${tex(pre.q)}</p><div class="xs-ops">${pre.ops.map((o, k) => `<button type="button" class="xs-op" data-k="${k}">${tex(o)}</button>`).join('')}</div></div>` : '';
+  stage.innerHTML = libre ? esc + pregunta : pregunta + esc;
+  const box = stage.querySelector('.xs-esc');
+  let mala = null;
   const pinta = () => {
     if (!pre) return;
-    const fin = XP.simula.ok(s, p);
+    const fin = libre ? !!s.fin : XP.simula.ok(s, p);
     stage.querySelectorAll('.xs-op').forEach((b, k) => {
-      b.classList.toggle('on', s.pred === k); b.disabled = s.pred != null;
-      b.classList.toggle('bien', fin && k === pre.bien); b.classList.toggle('mal', fin && s.pred === k && k !== pre.bien);
+      b.classList.toggle('on', s.pred === k); b.disabled = libre ? fin : s.pred != null;
+      if (libre) b.setAttribute('aria-pressed', String(s.pred === k));
+      b.classList.toggle('bien', fin && k === pre.bien); b.classList.toggle('mal', libre ? !fin && mala === k && s.pred === k : fin && s.pred === k && k !== pre.bien);
     });
+    if (libre) return;
     box.classList.toggle('xs-espera', s.pred == null); box.inert = s.pred == null;
   };
   const limpia = XPD.dibujo(box, p, { v: { ...s.v } }, { ...api, set(ns, vivo) { s = { ...s, v: ns.v }; api.set(s, vivo); if (!vivo) pinta(); } });
   stage.onclick = e => {
-    const b = e.target.closest('.xs-op'); if (!b || s.pred != null) return;
-    s = { ...s, pred: +b.dataset.k }; xpTick(); XS.pop(); api.set(s); pinta();
+    const b = e.target.closest('.xs-op'); if (!b || (libre ? s.fin : s.pred != null)) return;
+    s = { ...s, pred: +b.dataset.k }; mala = null; xpTick(); XS.pop(); api.set(s); pinta();
+    if (libre) return;
     box.querySelector('svg')?.focus?.({ preventScroll: true });
   };
   pinta();
-  return () => limpia?.();
+  return Object.assign(() => limpia?.(), { fin(ns) { s = ns; pinta(); }, falla() { if (p.cumple(s.v)) mala = s.pred; pinta(); } });
 };
 
 // ------------------------------------------------------------------------------------------------- línea de tiempo

@@ -303,6 +303,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `js/explora-ari-<mundo>.js`. **Fotos de una lección entera**: `node tools/foto-leccion.js <id> [--claro] [--ancho 375] [--alto 760]
   [--pasos 0-5] [--sale carpeta]` abre un Chrome propio, deja hojas con cada momento y lista lo que se pisa, se sale o no cabe. El estado
   inicial de un paso con `predice` no puede mostrar la respuesta. Faltan los demás cursos; se pasan por mundos.
+- **Aritmética: mover primero, responder después y siempre «Comprobar»** (pedido del 2026-12-30: «no quiero que al mover y dar con la
+  respuesta califique automáticamente»; spec `2026-12-30-aritmetica-mover-y-comprobar`, pruebas `tests/ari-comprobar.test.js` con
+  `ARI=<mundo>`, robot `tests/robot-comprobar.js`: `await __comp.todo()`). `xpNarra` marca los pasos con `revisa` (la escena viva arriba,
+  la pregunta debajo, nada se cumple hasta «Comprobar»; al fallar, «Todavía no» con `ayuda` o `no[k]`, y desde el segundo fallo «Ver cómo
+  era») y las explicaciones con `recorre` (un deslizador adelanta y devuelve la animación). Los avisos van en
+  `js/explora-ari-avisos-<mundo>.js` con `xpAvisa`; lección nueva = sus avisos (`node tools/ari-avisos.js <mundo>` lista los pasos). Las
+  preguntas van en presente, no en futuro. Los juegos de lanzar salen con «Probar», no al soltar (`GAMES[n].aparte`, lo pone `ariGuia`).
+  Los demás cursos siguen con predicción y meta automática hasta que el usuario lo pida.
 - **Gimnasio de Aritmética por niveles** (pedido del 2026-12-28: «que sean adecuados según el nivel»; spec y guía
   `2026-12-28-gimnasio-aritmetica`, pruebas `tests/gimnasio-aritmetica.test.js` con `ARI=<mundo>`): Calentamiento = dos ejercicios
   nuevos y fáciles por lección (`ARI.calienta(id, [ex, ex])` al final de `js/courses/aritmetica-<mundo>.js`, campo `lesson.gym`);

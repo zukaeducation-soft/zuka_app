@@ -35,7 +35,7 @@ ARI_MUNDOS.push((() => {
     x('pb-trampa-promedios', 'En **once A** hay **10** estudiantes con promedio **4.0** y en **once B**, **30** con promedio **3.0**. Corre el apoyo de la balanza hasta el **promedio de los 40** juntos.', { g: [[10, 400, 'once A'], [30, 300, 'once B']] },
       'Se juntan todas las notas: $10 \\cdot 4.0 + 30 \\cdot 3.0 = 40 + 90 = 130$, y se reparten entre 40: $130 \\div 40 = 3.25$. No es 3.5: el grupo grande pesa más.',
       'El grupo con más estudiantes jala el promedio hacia su lado: no te quedes en la mitad entre 3.0 y 4.0.'),
-    x('pb-tiro-promedio', 'Los vasos se van a conectar por abajo y el jugo quedará al mismo nivel. Estira hasta ese **nivel** antes de soltar. Puedes fallar **una** vez.', { tiros: [
+    x('pb-tiro-promedio', 'Los vasos se van a conectar por abajo y el jugo quedará al mismo nivel. Estira hasta ese **nivel** y toca **Probar**. Puedes fallar **una** vez.', { tiros: [
       { q: 'Tres vasos con $4$, $10$ y $7$', h: [4, 10, 7] },
       { q: 'Cuatro vasos con $2$, $9$, $5$ y $8$', h: [2, 9, 5, 8] },
       { q: 'Cinco vasos con $12$, $3$, $6$, $11$ y $8$', h: [12, 3, 6, 11, 8] }] },
