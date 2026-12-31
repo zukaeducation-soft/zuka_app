@@ -110,3 +110,24 @@ test('pantalla final: qué sigue y volver al curso, sin tres fichas ni platos', 
   assert.match(s, /a la primera/);
   assert.match(s, /startLesson\(c, l, \{ desde: /, 'repasar abre la lección en ese capítulo');
 });
+
+test('un doble toque no se salta el aviso ni borra el resultado', () => {
+  const src = read('js/leccion.js').match(/const lecCalma = .*;/)[0];
+  const realNow = Date.now; let t = 1000, n = 0;
+  try {
+    Date.now = () => t;
+    const f = new Function(`${src} return lecCalma;`)()(() => { n++; }, 600);
+    t = 1040; f(); assert.equal(n, 0, 'el segundo toque, no');
+    t = 1700; f(); assert.equal(n, 1);
+  } finally { Date.now = realNow; }
+  assert.match(read('js/exam.js'), /skip\.onclick = lecCalma\(\(\) => \{ close\(\); startExam/);
+  assert.match(app, /\$\('\.btn', fb\)\.onclick = lecCalma\(/);
+});
+
+test('Enter sobre otro botón hace lo de ese botón; repasar un capítulo no pregunta al salir ni da la experiencia de la lección entera', () => {
+  const s = app.slice(app.indexOf('function startLesson('), app.indexOf('function renderProfile('));
+  assert.match(s, /otro !== target && !fb\.contains\(otro\) && \(finished \|\| !body\.contains\(otro\)\)\) return/);
+  assert.match(s, /!finished && pos > inicio/);
+  assert.match(s, /desde != null \? 2 :/);
+  assert.match(css, /\.ex-head, \.ex-hint\) \{[^}]*padding-bottom: 14px; margin-bottom: -14px/);
+});

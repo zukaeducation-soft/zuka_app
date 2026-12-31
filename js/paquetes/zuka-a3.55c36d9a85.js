@@ -949,7 +949,7 @@ function exploraPlayer(host, lesson, course, opts) {
       <div class="xp-lienzo"><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p>
         <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p><button type="button" class="xp-ver" hidden>Ver cómo era</button></div></div></div>
     <footer class="xp-foot"><button type="button" class="xp-back" aria-label="Paso anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="btn xp-next" disabled>Seguir</button></footer>
-    <div class="xp-sheet" hidden role="dialog" aria-label="Capítulos e ideas"><div class="xp-sheet-in"><h4>Capítulos</h4><ol class="xr-caps"></ol><h4>Lo que llevas construido</h4><ol class="xp-hechas"></ol><button type="button" class="btn ghost xp-sheet-x">Volver</button></div></div>
+    <div class="xp-sheet" hidden role="dialog" aria-modal="true" aria-label="Capítulos e ideas"><div class="xp-sheet-in"><h4>Capítulos</h4><ol class="xr-caps"></ol><h4>Lo que llevas construido</h4><ol class="xp-hechas"></ol><button type="button" class="btn ghost xp-sheet-x">Volver</button></div></div>
   </div>`;
   // El botón de los capítulos y las ideas va en la cabecera de la lección (js/leccion.js), junto al sonido.
   const libro = document.createElement('button');

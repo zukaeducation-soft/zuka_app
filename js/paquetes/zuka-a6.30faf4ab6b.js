@@ -1437,12 +1437,20 @@ function lecPie(root) {
 }
 const lecPieLimpia = root => { root.querySelector('.lesson-foot .ex-tools')?.remove(); root.querySelector('.lesson-foot').classList.remove('con-ayuda'); };
 
+// Un botón que aparece donde estaba otro («Continuar» sobre «Comprobar», «Repetir» sobre «Saltar») no hace caso al segundo toque
+// de un doble toque: espera `ms` desde que se puso.
+const lecCalma = (fn, ms = 350) => { const t = Date.now(); return () => { if (Date.now() - t >= ms) fn(); }; };
+
 // Sitio para el aviso de acierto o error: en celular tapa la parte de abajo, así que el ejercicio se puede deslizar para verlo;
 // en computador va en la columna del enunciado, que se acorta lo que mide (--fb).
+let lecAviso = null;
 const lecAvisoSitio = (body, fb, foot) => {
+  lecAviso = { body, fb, foot };
   if (esEscritorio()) { body.style.paddingBottom = ''; body.style.setProperty('--fb', `${(fb.querySelector('.fb-txt') || fb).offsetHeight}px`); }
   else body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - foot.offsetHeight) + 24}px`;
 };
+// Si con el aviso abierto se gira la tableta o cambia la ventana, su sitio se vuelve a medir.
+if (typeof addEventListener === 'function') addEventListener('resize', () => { if (lecAviso?.fb.isConnected && lecAviso.fb.classList.contains('show')) lecAvisoSitio(lecAviso.body, lecAviso.fb, lecAviso.foot); });
 
 // ---- la escena llena el lienzo (computador) ----
 // Busca el ancho más grande con el que el contenido cabe en el alto libre. `mide(w)` pone el ancho y dice cuánto mide.
@@ -2176,6 +2184,7 @@ function startLesson(c, l, { desde = null } = {}) {
   const tramos = lecTramos(queue, def && queue.some(q => q.k === 'clip') ? { caps: def.caps, pasos: def.pasos, cortes: ruta === l ? null : def.cortes } : null);
   const bien = new Set(), mal = new Set(), vistos = new Set();
   let pos = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null, soltarEscena = null;
+  let inicio = 0, antes = 0;   // al repasar un capítulo: dónde se empezó y cuántos segmentos van antes (ya estaban hechos)
   // Aprendizaje activo (spec 2026-12-04, piloto): el primer fallo no muestra la solución; dice por qué esa idea falla y deja
   // intentar otra vez. `intento` = fallos en el ejercicio que está en pantalla; `enCurso`, ese ejercicio mientras no se cierra.
   const activo = activoEn(l.id);
@@ -2209,7 +2218,7 @@ function startLesson(c, l, { desde = null } = {}) {
   const revPos = $('.rev-pos', ov);
   const updateBar = () => {
     const mem = def && XP_MEM[l.id];
-    lecPinta(root, lecAvance(tramos, { hechos: mem?.hechos, ex: bien, clips: vistos, ahora: finished ? null : queue[pos], paso: mem?.i ?? 0 }), tramos);
+    lecPinta(root, lecAvance(tramos, { hechos: mem?.hechos, ex: bien, clips: vistos, ahora: finished ? null : queue[pos], paso: mem?.i ?? 0 }).map((a, k) => (k < antes ? { ...a, p: 1 } : a)), tramos);
     hearts.textContent = S.hearts;
     if (revPos) revPos.textContent = `${Math.min(pos + 1, queue.length)}/${queue.length}`;
   };
@@ -2217,7 +2226,7 @@ function startLesson(c, l, { desde = null } = {}) {
 
   // `to`: pestaña a la que ir al salir (al tocar el menú inferior); si no, la de origen.
   function close(to) {
-    if (!finished && pos > 0) {
+    if (!finished && pos > inicio) {
       return ask({ title: '¿Salir de la lección?', text: 'Perderás el progreso de esta lección.', ok: 'Salir', cancel: 'Seguir aprendiendo', danger: true })
         .then(yes => { if (yes && lessonClose === close) { finished = true; close(to); } });
     }
@@ -2395,15 +2404,15 @@ function startLesson(c, l, { desde = null } = {}) {
     lecAvisoSitio(body, fb, foot);
     const pulsa = () => $('.hint-open[aria-expanded="false"]', foot)?.classList.add('hint-late');
     const otra = $('[data-otra]', fb);
-    if (otra) otra.onclick = () => {
+    if (otra) otra.onclick = lecCalma(() => {
       cierraAviso();
       // «Comprobar» espera a que se cambie algo: la misma respuesta no se comprueba dos veces.
       previo = foto(); espera = previo !== 'null' && previo !== '';   // sin estado que comparar no se puede esperar
       btn.disabled = espera || !listo;
       handle.sigue?.();
       pulsa();
-    };
-    $('[data-nuevo]', fb).onclick = () => { cierraAviso(); monta(ex, item); pulsa(); };
+    });
+    $('[data-nuevo]', fb).onclick = lecCalma(() => { cierraAviso(); monta(ex, item); pulsa(); });
   }
 
   function check(ex, item) {
@@ -2430,19 +2439,19 @@ function startLesson(c, l, { desde = null } = {}) {
     // La retroalimentación tapa la parte de abajo: se deja ese espacio para poder desplazar el
     // ejercicio y verlo completo (en un juego largo, lo que quedó mal puede estar abajo).
     lecAvisoSitio(body, fb, foot);
-    $('.btn', fb).onclick = () => {
+    $('.btn', fb).onclick = lecCalma(() => {
       fb.classList.remove('show');
       ov.tabIndex = -1; ov.focus({ preventScroll: true });   // el botón se esconde: el foco vuelve a la lección, no al aire
       if (S.hearts <= 0 && !S.unlockAll) return outOfHearts();
       pos++; step();
-    };
+    });
   }
 
   function finish() {
     finished = true; enCurso = null;
     if (typeof medidaSube === 'function') medidaSube();
     const first = !isDone(l), perfect = mistakes === 0;
-    const xp = (first ? 10 : 5) + (perfect ? 5 : 0);
+    const xp = desde != null ? 2 : (first ? 10 : 5) + (perfect ? 5 : 0);   // repasar un capítulo suelto suma, pero no como la lección entera
     S.done[l.id] = true; addXP(xp);
     cuentaProgreso(l.id, { completada: true });   // avance en la nube (js/cuenta.js)
     const newStreak = markStreak();
@@ -2457,7 +2466,7 @@ function startLesson(c, l, { desde = null } = {}) {
       <div class="fin-txt"><h2>${esc(logro.h)}</h2>${logro.p ? `<p class="fin-de">${esc(logro.p)}</p>` : ''}
       ${total && !l.lab ? `<p class="muted">${primera === total ? (total === 1 ? 'El ejercicio salió a la primera' : `Los ${total} ejercicios salieron a la primera`) : `${primera} de ${total} ${total === 1 ? 'ejercicio' : 'ejercicios'} a la primera`}</p>` : ''}</div>
       <ul class="fin-lista">
-        <li><span class="fin-ico${meta ? ' hecho' : ''}">${meta ? ICON.check : ICON.bolt}</span><span><b>Meta de hoy</b><small>+${xp} XP con esta lección</small></span><em>${Math.min(hoy, 9999)} de ${S.goal} XP</em></li>
+        <li><span class="fin-ico${meta ? ' hecho' : ''}">${meta ? ICON.check : ICON.bolt}</span><span><b>Meta de hoy</b><small>+${xp} XP con ${desde != null ? 'este repaso' : 'esta lección'}</small></span><em>${Math.min(hoy, 9999)} de ${S.goal} XP</em></li>
         ${newStreak ? `<li><span class="fin-ico racha">${ICON.flame}</span><span><b>Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}</b><small>${S.streak === 1 ? 'Vuelve mañana para que crezca' : 'Hoy ya cuenta'}</small></span></li>` : ''}
         ${repaso.map(r => `<li><button type="button" data-repasa="${r.cap ?? ''}"><span class="fin-ico">${ICON.bulb}</span><span><b>Para repasar</b><small>${r.t ? esc(r.t) : `${r.n} ${r.n === 1 ? 'ejercicio que falló' : 'ejercicios que fallaron'}`}</small></span>${ICON.right}</button></li>`).join('')}
       </ul>
@@ -2467,7 +2476,7 @@ function startLesson(c, l, { desde = null } = {}) {
     // Al pie: lo que sigue (de una vez, sin pasar por su hoja) y volver al curso.
     const vuelve = () => { S.course = c.id; close('learn'); };
     btn.textContent = sigue ? `Siguiente: ${sigue.t}` : 'Volver al curso'; btn.disabled = false;
-    btn.onclick = !sigue ? vuelve : () => { close(); if (sigue.u) openExamSheet(c, sigue.u); else startLesson(c, sigue.l); };
+    btn.onclick = lecCalma(!sigue ? vuelve : () => { close(); if (sigue.u) openExamSheet(c, sigue.u); else startLesson(c, sigue.l); }, 600);
     if (sigue) { btn.insertAdjacentHTML('afterend', '<button class="btn ghost fin-vuelve" type="button">Volver al curso</button>'); $('.fin-vuelve', foot).onclick = vuelve; }
     Sfx.win();
     if (perfect) requestAnimationFrame(() => confetti($('.confetti', body)));
@@ -2483,12 +2492,15 @@ function startLesson(c, l, { desde = null } = {}) {
       <button class="btn ghost" type="button" data-gym>Ir al gimnasio</button></div>`;
     root.classList.remove('fb-open'); body.scrollTop = 0;
     $('[data-gym]', body).onclick = () => close('gym');
-    btn.textContent = 'Salir'; btn.disabled = false; btn.onclick = close;
+    btn.textContent = 'Salir'; btn.disabled = false; btn.onclick = lecCalma(() => close(), 600);
   }
 
   function onKey(e) {
     if (e.key === 'Enter') {
       const target = fb.classList.contains('show') ? (fb.contains(document.activeElement) && document.activeElement.closest('.btn')) || $('.btn', fb) : !btn.disabled && btn;
+      // Enter sobre otro botón (volver al curso, repasar, la pista, el sonido) hace lo de ese botón.
+      const otro = e.target.closest?.('button, summary, a, details');
+      if (otro && otro !== target && !fb.contains(otro) && (finished || !body.contains(otro))) return;
       if (target) { e.preventDefault(); target.click(); }
     } else if (/^[1-9]$/.test(e.key) && e.target.tagName !== 'INPUT' && !fb.classList.contains('show')) {
       handle?.key?.(e.key);
@@ -2505,7 +2517,7 @@ function startLesson(c, l, { desde = null } = {}) {
   // Repaso de un capítulo: se abre en la parte de la explicación que lo tiene, desde su primer paso.
   if (def && desde != null) {
     const paso = def.pasos.findIndex(p => p.cap === desde), n = ruta === l ? 0 : (def.cortes || []).filter(c => c <= desde).length;
-    if (paso >= 0) { (XP_MEM[l.id] ||= { memo: {}, estados: [], hechos: [], i: 0 }).i = paso; pos = Math.max(0, queue.findIndex(q => q.k === 'clip' && q.n === n)); }
+    if (paso >= 0) { (XP_MEM[l.id] ||= { memo: {}, estados: [], hechos: [], i: 0 }).i = paso; inicio = pos = Math.max(0, queue.findIndex(q => q.k === 'clip' && q.n === n)); antes = desde; }
   }
   step();
 }
@@ -2725,8 +2737,6 @@ const BOCETO = (() => {
     if (!m) return;
     svg.setAttribute('viewBox', `${m.x} ${m.y} ${m.w} ${m.h}`);
     svg.style.maxHeight = 'calc(50 * var(--dvh, 1vh))';
-    // En computador el alto llega a 2/5 de la ventana (el tope que js/escritorio.js respeta; allá usa 1/3 para todas).
-    svg.style.setProperty('--xp-wz', `min(760px, calc(${Math.round(m.w / m.h * 4000) / 100} * var(--dvh, 1vh)))`);   // css/escritorio.css
     svg.dataset.zoom = Math.round(m.z * 100) / 100;
     acerca.set(svg, m.z);
   }

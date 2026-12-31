@@ -440,7 +440,7 @@ function startReto(c, r) {
       <p class="gym-wrap">${tex(r.wrap)}</p>
       <section class="gym-notes"><h3>Tu procedimiento</h3><ol>${notes.map(n => `<li>${tex(n)}</li>`).join('')}</ol></section>
     </div>`;
-    btn.textContent = 'Volver al gimnasio'; btn.disabled = false; btn.onclick = () => close();
+    btn.textContent = 'Volver al gimnasio'; btn.disabled = false; btn.onclick = lecCalma(() => close(), 600);
     Sfx.win();
     requestAnimationFrame(() => confetti($('.confetti', body)));
   }

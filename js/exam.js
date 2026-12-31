@@ -195,8 +195,8 @@ function startExam(c, u) {
             ${it.ex.explain ? `<p class="fb-exp">${tex(it.ex.explain)}</p>` : ''}</div></details>`; }).join('')}
       </div></section></div>
     </div>`;
-    skip.textContent = 'Repetir'; skip.classList.add('er-again'); skip.onclick = () => { close(); startExam(c, u); };
-    btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = () => close();
+    skip.textContent = 'Repetir'; skip.classList.add('er-again'); skip.onclick = lecCalma(() => { close(); startExam(c, u); }, 600);
+    btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = lecCalma(() => close(), 600);
     body.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => {
       const found = findLesson(b.dataset.lesson); close(); if (found) startLesson(found.c, found.l);
     });

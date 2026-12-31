@@ -77,12 +77,20 @@ function lecPie(root) {
 }
 const lecPieLimpia = root => { root.querySelector('.lesson-foot .ex-tools')?.remove(); root.querySelector('.lesson-foot').classList.remove('con-ayuda'); };
 
+// Un botón que aparece donde estaba otro («Continuar» sobre «Comprobar», «Repetir» sobre «Saltar») no hace caso al segundo toque
+// de un doble toque: espera `ms` desde que se puso.
+const lecCalma = (fn, ms = 350) => { const t = Date.now(); return () => { if (Date.now() - t >= ms) fn(); }; };
+
 // Sitio para el aviso de acierto o error: en celular tapa la parte de abajo, así que el ejercicio se puede deslizar para verlo;
 // en computador va en la columna del enunciado, que se acorta lo que mide (--fb).
+let lecAviso = null;
 const lecAvisoSitio = (body, fb, foot) => {
+  lecAviso = { body, fb, foot };
   if (esEscritorio()) { body.style.paddingBottom = ''; body.style.setProperty('--fb', `${(fb.querySelector('.fb-txt') || fb).offsetHeight}px`); }
   else body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - foot.offsetHeight) + 24}px`;
 };
+// Si con el aviso abierto se gira la tableta o cambia la ventana, su sitio se vuelve a medir.
+if (typeof addEventListener === 'function') addEventListener('resize', () => { if (lecAviso?.fb.isConnected && lecAviso.fb.classList.contains('show')) lecAvisoSitio(lecAviso.body, lecAviso.fb, lecAviso.foot); });
 
 // ---- la escena llena el lienzo (computador) ----
 // Busca el ancho más grande con el que el contenido cabe en el alto libre. `mide(w)` pone el ancho y dice cuánto mide.

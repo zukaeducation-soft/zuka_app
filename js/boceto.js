@@ -83,8 +83,6 @@ const BOCETO = (() => {
     if (!m) return;
     svg.setAttribute('viewBox', `${m.x} ${m.y} ${m.w} ${m.h}`);
     svg.style.maxHeight = 'calc(50 * var(--dvh, 1vh))';
-    // En computador el alto llega a 2/5 de la ventana (el tope que js/escritorio.js respeta; allá usa 1/3 para todas).
-    svg.style.setProperty('--xp-wz', `min(760px, calc(${Math.round(m.w / m.h * 4000) / 100} * var(--dvh, 1vh)))`);   // css/escritorio.css
     svg.dataset.zoom = Math.round(m.z * 100) / 100;
     acerca.set(svg, m.z);
   }

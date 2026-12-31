@@ -140,7 +140,8 @@
 .fin-ico.racha { background: color-mix(in srgb, var(--fire) 16%, transparent); color: var(--fire-ink); }
 
 /* final de un reto del gimnasio: la columna de la lección */
-.lesson .gym-done { width: 100%; max-width: 520px; margin-inline: auto; }
+.lesson .gym-done { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 520px; margin-inline: auto; } .gym-done .gb-win { max-width: 100%; }
+.fin-eyebrow { font-size: max(14px, var(--lm)); font-weight: 600; color: var(--c-ink); }
 .gym-done .gb-mono .mascot { min-height: 150px; }
 
 /* ---- informe de la evaluación ---- */
@@ -190,7 +191,8 @@
   .lesson-body:has(> .ex, > .gym-step) { padding: 24px var(--orilla); overflow: hidden; }
   .lesson-body > .ex { height: 100%; min-height: 0; display: grid; grid-template-columns: var(--lado) minmax(0, 1fr); grid-template-rows: minmax(0, auto) minmax(0, 1fr) 0; gap: 16px 32px; }
   .lesson-body > .ex > * { grid-column: 1; min-height: 0; }
-  .lesson-body > .ex > :is(.ex-head, .ex-hint) { overflow: auto; scrollbar-width: thin; }
+  /* el relleno de abajo da sitio a las palabras que entran subiendo y a las fracciones: sin él salía una barra por 1 a 8 px */
+  .lesson-body > .ex > :is(.ex-head, .ex-hint) { overflow: auto; scrollbar-width: thin; padding-bottom: 14px; margin-bottom: -14px; }
   .lesson-body > .ex > .ex-area { grid-column: 2; grid-row: 1 / -1; overflow: auto; scrollbar-width: thin; align-content: safe center; }
   .lesson.fb-open .lesson-body > .ex { grid-template-rows: minmax(0, auto) minmax(0, 1fr) var(--fb, 0px); }
   .ex-q { font-size: 25px; line-height: 1.3; }

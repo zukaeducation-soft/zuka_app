@@ -496,8 +496,8 @@ function startExam(c, u) {
             ${it.ex.explain ? `<p class="fb-exp">${tex(it.ex.explain)}</p>` : ''}</div></details>`; }).join('')}
       </div></section></div>
     </div>`;
-    skip.textContent = 'Repetir'; skip.classList.add('er-again'); skip.onclick = () => { close(); startExam(c, u); };
-    btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = () => close();
+    skip.textContent = 'Repetir'; skip.classList.add('er-again'); skip.onclick = lecCalma(() => { close(); startExam(c, u); }, 600);
+    btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = lecCalma(() => close(), 600);
     body.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => {
       const found = findLesson(b.dataset.lesson); close(); if (found) startLesson(found.c, found.l);
     });
@@ -650,7 +650,7 @@ function setupBack() {
     else if (step === 'tour') endTour();
     else if (step === 'guide') closeGuide();
     else if (step === 'sheet') closeSheet();
-    else if (step === 'lesson') lessonClose();
+    else if (step === 'lesson') { const hoja = document.querySelector('.xp-sheet:not([hidden]) .xp-sheet-x'); hoja ? hoja.click() : lessonClose(); }   // la hoja de capítulos se cierra primero
     else if (step === 'world') { const b = $('[data-back]', view); if (b) b.click(); else if (tab === 'profile') { profileSub = null; renderProfile(); } else { openWorld = null; openBlock = null; renderLearn(); } }   // como «Mundos» o «Componentes»: un paso atrás
     else go(tab === 'learn' ? menuActivo('learn', panelGestor()) : tab === 'gym' ? 'practicar' : 'home');
   });
@@ -1818,7 +1818,7 @@ function startReto(c, r) {
       <p class="gym-wrap">${tex(r.wrap)}</p>
       <section class="gym-notes"><h3>Tu procedimiento</h3><ol>${notes.map(n => `<li>${tex(n)}</li>`).join('')}</ol></section>
     </div>`;
-    btn.textContent = 'Volver al gimnasio'; btn.disabled = false; btn.onclick = () => close();
+    btn.textContent = 'Volver al gimnasio'; btn.disabled = false; btn.onclick = lecCalma(() => close(), 600);
     Sfx.win();
     requestAnimationFrame(() => confetti($('.confetti', body)));
   }
