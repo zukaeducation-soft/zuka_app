@@ -60,16 +60,10 @@
   /* ---- Inicio y Mis cursos: tarjetas en rejilla ---- */
 
   /* ---- Tutorías ---- */
-  .tu-head p { font-size: 17px; }
 
   /* ---- Tú ---- */
 
   /* ---- Ajustes: grupos en tarjetas, en dos columnas ---- */
-  .settings { display: block; columns: 2; column-gap: 24px; }
-  .set-head { column-span: all; }
-  .set-group { break-inside: avoid; margin-bottom: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
-  .set-ico { background: var(--bg); }
-  .tu-head h1 { font-size: 34px; }
   .gym { padding: 32px var(--gut) 80px; gap: 22px; }
   .gym-top { grid-template-columns: 1fr auto; align-items: end; } .gym-top .world-back { grid-column: 1 / -1; } .gym-tit h1 { font-size: 34px; } .gh-art { width: 72px; height: 72px; } .gh-stats { gap: 30px; padding-bottom: 8px; } .gh-stats b { font-size: 28px; }
   .gym-hero { grid-template: "esc txt" 1fr "esc niv" auto / minmax(0, 1.05fr) minmax(0, 1fr); }

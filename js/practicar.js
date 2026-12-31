@@ -52,6 +52,7 @@ function renderPracticar() {
   const retos = gymRetos(c).flatMap(g => g.retos);
   const filas = prFilas({ retos: retos.length, hechos: retos.filter(r => mine[r.id]).length, examen: u?.exam ? { nombre: prMundo(c, ui), best: S.exams[u.exam.id]?.best ?? null } : null,
     diag: c.id === 'preicfes', diagN: c.id === 'preicfes' ? diagHechas().length : 0, sims: prPruebas(c), simsDe: c.id === 'preicfes' ? 'simulacro' : 'prueba' });
+  if (cuentaDeColegio()) filas.push({ id: 'clips', ico: 'clips', t: 'Curiosidades', s: 'Videos cortos sobre matemáticas y ciencia' });   // su menú no tiene Explorar
   view.innerHTML = `<div class="pr">
     <header class="pr-cab"><h1>Practicar</h1>${cs.length > 1 ? `<div class="pr-cursos" role="group" aria-label="Curso">${cs.map(x => `<button type="button" data-pr-c="${x.id}" aria-pressed="${x === c}">${esc(x.name)}</button>`).join('')}</div>` : `<p>${esc(c.name)}</p>`}</header>
     <section class="pr-hoy"><span class="pr-lam wnode-art" aria-hidden="true">${(WORLDS[c.units[rUi]?.world] || {}).art || ''}</span>
@@ -62,6 +63,7 @@ function renderPracticar() {
   view.querySelectorAll('[data-pr-c]').forEach(b => { b.onclick = () => { S.course = b.dataset.prC; save(); renderPracticar(); $(`[data-pr-c="${S.course}"]`, view)?.focus({ preventScroll: true }); }; });
   const h = $('[data-pr-hoy]', view); if (h) h.onclick = () => { S.course = c.id; save(); if (hoy.tipo === 'reto') startReto(c, hoy.item); else startLesson(c, cur); };
   const A = {
+    clips: () => { feedFilter = 'all'; go('clips'); },
     gimnasio: () => { S.course = c.id; save(); gymFocus = { course: c.id, ui }; go('gym'); view.scrollTop = 0; },
     examen: () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)),
     diagnostico: () => { const D = diagD(), sig = SIM_PRUEBAS.find(([k]) => D.curso?.[k]) || SIM_PRUEBAS.find(([k]) => D.pruebas[k]?.estado !== 'hecha'); if (sig) diagAbre(sig[0]); else diagInforme(); },

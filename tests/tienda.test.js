@@ -66,7 +66,7 @@ test('la tienda es una pestaña con cursos, paquetes, libros, asesorías y pedid
   assert.match(read('index.html'), /<button data-tab="tienda">Explorar<\/button>/);
   assert.match(read('js/app.js'), /tienda: renderTienda,/);
   assert.match(read('js/pwa.js'), /'tienda'/);
-  for (const v of ['todo', 'cursos', 'libros', 'asesorias', 'pedidos']) assert.ok(s.includes(`['${v}', `), v);
+  for (const v of ['todo', 'libros', 'asesorias', 'pedidos']) assert.ok(s.includes(`['${v}', `), v);
   assert.match(s, /function tiendaCapa\(paso\)/);
 });
 test('el ahorro de un paquete es de verdad: suma lo que se vende aparte y, si algo no se vende, no promete nada', () => {
@@ -89,18 +89,10 @@ test('los libros solo se venden en paquete y su precio sale de sus páginas', ()
 });
 
 // ---- tienda viva (spec 2026-11-24-tienda-viva) ----
-test('la rueda no se sale y el reloj cae en la opción más cercana', () => {
-  const c = f('tiendaCerca'), h = f('tiendaHoraCerca');
-  assert.equal([c(-.6, 5), c(1.6, 5), c(9, 5)].join(), '0,2,4');
-  assert.equal([h(.5, [1, 4, 8]), h(3, [1, 4, 8]), h(6.5, [1, 4, 8]), h(12, [1, 4, 8])].join(), '0,1,2,2');
-});
 test('añadir no redibuja la página y todo se puede hacer sin arrastrar', () => {
   const s = read('js/tienda.js');
-  for (const k of ['data-ctl', 'tiendaRefresca', 'data-carrito', 'ArrowRight', 'data-hora', 'aria-valuetext']) assert.ok(s.includes(k), k);
-  assert.match(read('css/tienda.css'), /prefers-reduced-motion: reduce\) \{ \.vt-fondo/);
-});
-test('el botón de la vitrina no queda blanco sobre blanco', () => {
-  assert.match(read('css/tienda.css'), /\.tienda \.vt \.vt-acc \.btn\.main\.brand \{ background: #f7f9ff; color: #0b1226; \}/);
+  for (const k of ['data-ctl', 'tiendaRefresca', 'data-carrito', 'ArrowRight', 'data-hora', 'aria-checked']) assert.ok(s.includes(k), k);
+  assert.match(read('css/tienda.css'), /prefers-reduced-motion: reduce\)/);
 });
 
 // ---- los libros vienen con el curso (2026-11-30) ----

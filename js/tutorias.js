@@ -152,7 +152,7 @@ async function asesoriasCarga() {
   return true;
 }
 
-// ---- arma tu clase (spec 2026-11-25-tutorias-agenda): materia, hora y temas en la misma página, y un boleto que se llena ----
+// ---- arma tu clase (spec 2026-11-25-tutorias-agenda): materia, hora y temas en la misma página, y al lado lo que se lleva elegido (spec 2026-12-30-interfaz-nueva, etapa 4) ----
 // Lo que falta para una asesoría: { d, h, m } o null si ya empezó. Pura.
 function tuFalta(ms) {
   if (ms <= 0) return null;
@@ -184,19 +184,22 @@ const tuHuso = () => (new Date().getTimezoneOffset() === 300 ? '' : ' · hora de
 function tuProximaHTML(mine, now) {
   if (!mine.length) return '';
   const una = (b, grande) => {
-    const c = tuCourse(b.course), titles = tuTitles(b), n = c?.name || 'Asesoría';
-    return `<article class="tu-prox${grande ? ' grande' : ''}" style="--c:${c?.color || 'var(--brand)'}">
-      ${c ? courseArt(c, grande ? 'xl' : 'lg') : ''}<div class="tp-txt">${grande ? '<p class="tp-eyebrow">Tu próxima clase</p>' : ''}<h2>${esc(n)}</h2><p class="tp-cuando"><b>${esc(dayLabel(b.date, now))}, ${hourLabel(b.time)}</b>${tuHuso()}${b.ok ? '<span class="tu-ok">Confirmada</span>' : ''}</p>
+    const c = tuCourse(b.course), titles = tuTitles(b), n = c?.name || 'Asesoría', entra = /^https:/.test(b.enlace || '');
+    return `<article class="tu-prox${grande ? ' grande' : ''}">
+      ${c ? courseArt(c, 'lg') : ''}<div class="tp-txt">${grande ? '<p class="tp-eyebrow">Tu próxima clase</p>' : ''}<h2>${esc(n)}</h2><p class="tp-cuando"><b>${esc(dayLabel(b.date, now))}, ${hourLabel(b.time)}</b>${tuHuso()}${b.ok ? '<span class="tu-ok">Confirmada</span>' : ''}</p>
         ${titles.length || b.note ? `<p class="tp-temas">${esc(titles.join(' · '))}${b.note ? `${titles.length ? ' · ' : ''}«${esc(b.note)}»` : ''}</p>` : ''}
-        <div class="tp-acts">${/^https:/.test(b.enlace || '') ? `<a class="btn brand" href="${esc(b.enlace)}" target="_blank" rel="noopener">Entrar a la reunión</a>` : ''}<a class="tu-link" href="${esc(tuCalendario(b, `Asesoría Zuka: ${n}`, titles.join('; ')))}" target="_blank" rel="noopener">Guardar en mi calendario</a><button class="tu-link mal" type="button" data-cancel="${esc(b.id)}" aria-label="Cancelar la asesoría de ${esc(n)}">Cancelar</button></div></div>
-      ${grande ? `<div class="tp-reloj" data-inicio="${tuStart(b)}" role="timer" aria-label="Lo que falta"></div>` : ''}</article>`;
+        ${grande ? `<p class="tp-reloj" data-inicio="${tuStart(b)}" role="timer"></p>` : ''}
+        <div class="tp-acts">${entra ? `<a class="btn${grande ? '' : ' ghost'}" href="${esc(b.enlace)}" target="_blank" rel="noopener">Entrar a la reunión</a>` : ''}<a class="tu-link" href="${esc(tuCalendario(b, `Asesoría Zuka: ${n}`, titles.join('; ')))}" target="_blank" rel="noopener">Guardar en mi calendario</a><button class="tu-link" type="button" data-cancel="${esc(b.id)}" aria-label="Cancelar la asesoría de ${esc(n)}">Cancelar</button></div></div></article>`;
   };
   return `<section class="tu-mias" aria-label="Tus asesorías">${una(mine[0], true)}${mine.length > 1 ? `<div class="tu-otras">${mine.slice(1).map(b => una(b, false)).join('')}</div>` : ''}</section>`;
 }
-function tuRelojPinta(el) {
-  const f = tuFalta(+el.dataset.inicio - Date.now());
-  el.innerHTML = f ? [[f.d, f.d === 1 ? 'día' : 'días'], [f.h, f.h === 1 ? 'hora' : 'horas'], [f.m, 'min']].filter((x, i) => i || x[0]).map(([n, t]) => `<span><b>${n}</b><small>${t}</small></span>`).join('') : '<span class="ya"><b>¡Ya empezó!</b></span>';
+// «Faltan 2 días y 3 horas»: las dos medidas más grandes. Pura.
+function tuFaltaTexto(f) {
+  if (!f) return 'Ya empezó';
+  const x = [[f.d, 'día', 'días'], [f.h, 'hora', 'horas'], [f.m, 'minuto', 'minutos']].filter(y => y[0]).slice(0, 2);
+  return `${x[0][0] === 1 ? 'Falta' : 'Faltan'} ${x.map(([n, u, v]) => `${n} ${n === 1 ? u : v}`).join(' y ')}`;
 }
+const tuRelojPinta = el => { el.textContent = tuFaltaTexto(tuFalta(+el.dataset.inicio - Date.now())); };
 let tuReloj = 0;
 
 function renderTutorias() {
@@ -207,13 +210,13 @@ function renderTutorias() {
   const nota = $('#tu-nota', view), sel = nota && document.activeElement === nota ? [nota.selectionStart, nota.selectionEnd] : null, y = $('.tu', view) ? view.scrollTop : 0;
   const courses = tuCursos(), srv = tuServidor();
   if (!courses.some(c => c.id === tuB.c)) { if (courses[0]) tuElige(courses[0]); else tuB.c = ''; }
-  const fichas = (n, t) => `<span class="tu-saldo"><span aria-hidden="true">${Array.from({ length: Math.min(8, n) }, () => ICON.clock).join('')}</span><b>${n}</b> ${t}</span>`;
+  const saldo = [[Tienda.saldo.general, Tienda.saldo.general === 1 ? 'hora general' : 'horas generales'], [Tienda.saldo.universidad, 'de universidad']].filter((x, i) => x[0] || !i);
   view.innerHTML = `<div class="tutorias"><div class="tu">
     <header class="tu-head"><div><h1>Tutorías</h1><p class="muted">Una hora con un profe, en vivo, sobre lo que más te cuesta.</p></div>
-      ${srv && (courses.length || Tienda.saldo.general + Tienda.saldo.universidad) ? `<div class="tu-horas">${fichas(Tienda.saldo.general, Tienda.saldo.general === 1 ? 'hora general' : 'horas generales')}${Tienda.saldo.universidad ? fichas(Tienda.saldo.universidad, 'de universidad') : ''}<button class="btn sm ghost" type="button" data-horas>Comprar horas</button></div>` : ''}</header>
+      ${srv && (courses.length || Tienda.saldo.general + Tienda.saldo.universidad) ? `<div class="tu-horas"><p>${saldo.map(([n, t]) => `<b>${n}</b> ${t}`).join(' · ')}</p><button class="btn sm ghost" type="button" data-horas>Comprar horas</button></div>` : ''}</header>
     ${tuProximaHTML(mine, now)}
-    ${courses.length ? `<section class="tu-arma" aria-label="Arma tu clase"><h2 class="tu-t">${mine.length ? 'Arma otra clase' : 'Arma tu clase'}</h2><div class="tu-cols"><div class="tu-pasos"></div><aside class="tu-boleto" aria-label="Tu boleto"></aside></div></section>`
-    : `<div class="m-empty tu-vacio">${mascotSVG('duda')}<p>Las asesorías son de los cursos que tienes comprados. Compra uno y sepáralas aquí.</p><button class="btn brand" type="button" data-cursos>Ver los cursos</button></div>`}
+    ${courses.length ? `<section class="tu-arma" aria-label="Separa una clase"><h2 class="tu-t">${mine.length ? 'Separa otra clase' : 'Separa una clase'}</h2><div class="tu-cols"><div class="tu-pasos"></div><aside class="tu-boleto" aria-label="Tu asesoría"></aside></div></section>`
+    : `<div class="m-empty tu-vacio">${mascotSVG('duda')}<p>Las asesorías son de los cursos que tienes comprados. Compra uno y sepáralas aquí.</p><button class="btn" type="button" data-cursos>Ver los cursos</button></div>`}
     ${srv || tutoriaLink('x') ? '' : '<p class="tu-note">Por ahora la asesoría se guarda solo en este dispositivo.</p>'}
   </div></div>`;
   $('[data-cursos]', view)?.addEventListener('click', () => openTienda('cursos'));
@@ -244,26 +247,25 @@ function tuCancela(id) {
       S.tutorias = cancelTutoria(S.tutorias, bk.id); save(); if (tab === 'tutorias') renderTutorias(); toast('Asesoría cancelada.');
     });
 }
-// Los tres pasos y el boleto. Cambiar algo redibuja solo lo suyo.
+// Los tres pasos y, al lado, la asesoría. Cambiar algo redibuja solo lo suyo.
 function tuPinta(courses) {
   const pasos = $('.tu-pasos', view), boleto = $('.tu-boleto', view), now = Date.now(), days = tutoriaDays(now, S.tutorias), R = tuRejilla(days);
   const lleno = activeTutorias(S.tutorias, now).length >= TUTORIAS.max, c = () => tuCourse(tuB.c);
   const dia = () => days.find(d => d.date === tuB.date), sigue = () => dia()?.slots.some(s => s.time === tuB.time && s.free);
   if (!tuB.hecha && tuB.time && !sigue()) { tuB.date = tuB.time = null; }
   const hayCupo = R.dias.some(d => d.slots.some(s => s.free));
-  pasos.innerHTML = `<section class="tu-paso"><h3><i>1</i>La materia</h3><div class="tu-materias" role="radiogroup" aria-label="Materia">${courses.map(x => `<button type="button" class="tu-mat" role="radio" data-mat="${x.id}" style="--c:${x.color}">${courseArt(x, 'lg')}<b>${esc(x.name)}</b></button>`).join('')}</div></section>
-    <section class="tu-paso"><h3><i>2</i>El día y la hora<small>${tuHuso().slice(3)}</small></h3>${lleno ? `<p class="tu-aviso">Ya tienes ${TUTORIAS.max} asesorías pendientes. Cancela una para separar otra.</p>` : !hayCupo ? '<p class="tu-aviso">No quedan cupos esta semana.</p>' : `<div class="tu-ficha-fila"><span class="tu-ficha" aria-hidden="true"></span><p>Toca una casilla, o arrastra la ficha hasta la hora que te sirva.</p></div>
-      <div class="tu-semana" role="group" aria-label="Horas de la semana" style="--n:${R.dias.length}"><span></span>${R.dias.map(d => { const x = tuDate(d.date), l = dayLabel(d.date, now); return `<span class="ts-dia${l === 'Hoy' ? ' hoy' : ''}"><small>${l === 'Hoy' ? 'hoy' : TU_DOW[x.getDay()]}</small><b>${x.getDate()}</b></span>`; }).join('')}
-      ${R.filas.map(t => `<span class="ts-hora">${hourLabel(t).replace(':00', '').replace('a. m.', 'am').replace('p. m.', 'pm')}</span>${R.dias.map(d => { const e = R.celda(d, t); return e === 'libre' ? `<button type="button" class="ts-c" data-d="${d.date}" data-t="${t}" aria-label="${esc(dayLabel(d.date, now))}, ${hourLabel(t)}"></button>` : `<span class="ts-c ${e}"${e ? ` title="Ya tienes una asesoría a esa hora"` : ''}></span>`; }).join('')}`).join('')}</div>`}</section>
-    <section class="tu-paso"><h3><i>3</i>Los temas<small class="tu-cuenta"></small></h3><div class="tu-unis" role="group" aria-label="Mundo"></div><div class="tu-lecs" role="group" aria-label="Temas"></div>
+  pasos.innerHTML = `<section class="tu-paso"><h3>Materia</h3><div class="tu-materias" role="radiogroup" aria-label="Materia">${courses.map(x => `<button type="button" class="tu-mat" role="radio" data-mat="${x.id}">${courseArt(x, 'md')}<b>${esc(x.name)}</b></button>`).join('')}</div></section>
+    <section class="tu-paso"><h3>Día y hora<small>${tuHuso().slice(3)}</small></h3>${lleno ? `<p class="tu-aviso">Ya tienes ${TUTORIAS.max} asesorías pendientes. Cancela una para separar otra.</p>` : !hayCupo ? '<p class="tu-aviso">No quedan cupos esta semana.</p>' : `<div class="tu-semana" role="group" aria-label="Horas de la semana" style="--n:${R.dias.length}"><span></span>${R.dias.map(d => { const x = tuDate(d.date), l = dayLabel(d.date, now); return `<span class="ts-dia${l === 'Hoy' ? ' hoy' : ''}"><small>${l === 'Hoy' ? 'hoy' : TU_DOW[x.getDay()]}</small><b>${x.getDate()}</b></span>`; }).join('')}
+      ${R.filas.map(t => `<span class="ts-hora">${hourLabel(t).replace(':00', '').replace('a. m.', 'am').replace('p. m.', 'pm')}</span>${R.dias.map(d => { const e = R.celda(d, t); return e === 'libre' ? `<button type="button" class="ts-c" data-d="${d.date}" data-t="${t}" aria-label="${esc(dayLabel(d.date, now))}, ${hourLabel(t)}"></button>` : `<span class="ts-c ${e}"${e ? ` title="Ya tienes una asesoría a esa hora"` : ''}></span>`; }).join('')}`).join('')}</div>
+      <p class="tu-leyenda" aria-hidden="true"><span class="li"></span>Libre<span class="el"></span>Tu hora</p>`}</section>
+    <section class="tu-paso"><h3>Temas<small class="tu-cuenta"></small></h3><label class="hm-sr" for="tu-mundo">Mundo</label><select id="tu-mundo" class="tu-mundo"></select><div class="tu-lecs" role="group" aria-label="Temas"></div>
       <label class="tu-nota" for="tu-nota">¿Algo más que deba saber el profe? (opcional)</label><textarea id="tu-nota" class="ag-topic" rows="2" maxlength="140" placeholder="Ej.: tengo parcial el viernes y me enredo con los signos">${esc(tuB.note)}</textarea></section>`;
   const q = s => $(s, pasos), qa = s => [...pasos.querySelectorAll(s)];
-  const pintaMat = () => { qa('[data-mat]').forEach(b => { const on = b.dataset.mat === tuB.c; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); $('.tu-arma', view).style.setProperty('--c', c().color); const f = q('.tu-ficha'); if (f) f.innerHTML = courseArt(c(), 'md'); };
-  const pintaHora = () => qa('button.ts-c').forEach(b => { const on = !tuB.hecha && b.dataset.d === tuB.date && b.dataset.t === tuB.time; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = on ? courseArt(c(), 'md') : ''; });
+  const pintaMat = () => qa('[data-mat]').forEach(b => { const on = b.dataset.mat === tuB.c; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  const pintaHora = () => qa('button.ts-c').forEach(b => { const on = !tuB.hecha && b.dataset.d === tuB.date && b.dataset.t === tuB.time; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = on ? ICON.check : ''; });
   const pintaTemas = () => {
-    const us = c().units, x = q('.tu-unis').scrollLeft, lleno4 = tuB.topics.length >= TUTORIAS.maxTopics;
-    q('.tu-unis').innerHTML = us.map((u, i) => { const w = WORLDS[u.world] || { name: u.title }, n = u.lessons.filter(l => tuB.topics.includes(l.id)).length; return `<button type="button" class="tu-uni" data-uni="${i}" aria-pressed="${i === tuB.unit}" style="--c:${c().color}"><span class="world-art" aria-hidden="true">${w.art || ''}</span><span>${esc(w.name)}</span>${n ? `<b>${n}<span class="tu-sr"> elegidos</span></b>` : ''}</button>`; }).join('');
-    q('.tu-unis').scrollLeft = x;
+    const us = c().units, lleno4 = tuB.topics.length >= TUTORIAS.maxTopics;
+    q('.tu-mundo').innerHTML = us.map((u, i) => { const w = WORLDS[u.world] || { name: u.title }, n = u.lessons.filter(l => tuB.topics.includes(l.id)).length; return `<option value="${i}"${i === tuB.unit ? ' selected' : ''}>${esc(w.name)}${n ? ` (${n})` : ''}</option>`; }).join('');
     q('.tu-lecs').innerHTML = us[tuB.unit].lessons.map(l => { const on = tuB.topics.includes(l.id); return `<button type="button" class="tu-lec" data-lec="${l.id}" aria-pressed="${on}"${!on && lleno4 ? ' disabled' : ''}><i>${on ? ICON.check : ''}</i><span>${esc(l.title)}</span></button>`; }).join('');
     q('.tu-cuenta').textContent = `${tuB.topics.length} de ${TUTORIAS.maxTopics}`;
   };
@@ -271,14 +273,13 @@ function tuPinta(courses) {
     if (tuOcupado) { if (!boleto.firstChild) boleto.innerHTML = '<p role="status">Separando tu asesoría…</p>'; return; }   // el boleto no cambia
     const h = tuB.hecha, b = h || tuB, x = h ? tuCourse(h.course) : c(), sin = tuServidor() && !h && tuSaldo(x.id) < 1, ts = h ? tuTitles(h) : tuB.topics.map(id => findLesson(id)?.l.title || '');
     const fecha = b.date && b.time, falta = lleno ? 'Ya tienes el máximo de asesorías.' : sin ? 'No te quedan horas para esta materia.' : !fecha ? 'Elige el día y la hora.' : !tuB.topics.length ? 'Elige al menos un tema.' : '';
-    boleto.style.setProperty('--c', x.color); boleto.classList.toggle('listo', !h && !falta); boleto.classList.toggle('hecha', !!h);
-    boleto.innerHTML = `<div class="tb-cab">${courseArt(x, 'lg')}<div><small>Asesoría virtual · ${b.mins || TUTORIAS.mins} min</small><b>${esc(x.name)}</b></div></div>
-      <div class="tb-corte" aria-hidden="true"></div>
-      <dl><div class="${nuevo === 'hora' ? 'pop' : ''}"><dt>Cuándo</dt><dd>${fecha ? `<b>${esc(dayLabel(b.date, now))}</b>, ${hourLabel(b.time)}` : '<i>Por elegir</i>'}</dd></div></dl>
-      <ul class="tb-temas" aria-label="Temas">${Array.from({ length: h ? ts.length : TUTORIAS.maxTopics }, (_, i) => (ts[i] ? `<li class="${nuevo === 'tema' && i === ts.length - 1 ? 'pop' : ''}"><span>${esc(ts[i])}</span>${h ? '' : `<button type="button" data-quita="${esc(tuB.topics[i])}" aria-label="Quitar ${esc(ts[i])}">${ICON.x}</button>`}</li>` : `<li class="hueco"><span>${i ? '' : 'Tu primer tema'}</span></li>`)).join('')}</ul>
-      ${h ? `<span class="tb-sello" aria-hidden="true">Separada</span><div class="tb-pie" role="status"><p><b class="tu-fin" tabindex="-1">¡Asesoría separada!</b> ${h.wa ? 'Avísale a coordinación por WhatsApp para confirmar tu cupo y recibir el enlace.' : h.srv ? 'Te confirmamos y te enviamos el enlace. Lo verás arriba.' : 'Quedó guardada en este dispositivo. Todavía no le avisa a ningún tutor.'}</p>
-        ${h.wa ? `<a class="btn brand" href="${esc(h.wa)}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ''}<button class="btn ghost" type="button" data-otra>Armar otra</button></div>`
-        : `<div class="tb-pie"><p role="status">${falta || 'Todo listo.'}</p>${sin ? '<button class="btn brand" type="button" data-horas2>Comprar horas</button>' : `<button class="btn brand" type="button" data-ok${falta ? ' disabled' : ''}>Separar asesoría</button>`}</div>`}`;
+    boleto.classList.toggle('hecha', !!h);
+    boleto.innerHTML = `<h3>Tu asesoría</h3><dl><div><dt>Materia</dt><dd>${esc(x.name)}</dd></div>
+      <div class="${nuevo === 'hora' ? 'pop' : ''}"><dt>Cuándo</dt><dd>${fecha ? `${esc(dayLabel(b.date, now))}, ${hourLabel(b.time)}` : '<i>Por elegir</i>'}<small>Virtual, ${b.mins || TUTORIAS.mins} minutos</small></dd></div>
+      <div><dt>Temas</dt><dd>${ts.length ? `<ul class="tb-temas">${ts.map((t, i) => `<li class="${nuevo === 'tema' && i === ts.length - 1 ? 'pop' : ''}"><span>${esc(t)}</span>${h ? '' : `<button type="button" data-quita="${esc(tuB.topics[i])}" aria-label="Quitar ${esc(t)}">${ICON.x}</button>`}</li>`).join('')}</ul>` : '<i>Por elegir</i>'}</dd></div></dl>
+      ${h ? `<div class="tb-pie" role="status"><p><b class="tu-fin" tabindex="-1">Asesoría separada</b> ${h.wa ? 'Avísale a coordinación por WhatsApp para confirmar tu cupo y recibir el enlace.' : h.srv ? 'Te confirmamos y te enviamos el enlace. Lo verás arriba.' : 'Quedó guardada en este dispositivo. Todavía no le avisa a ningún tutor.'}</p>
+        ${h.wa ? `<a class="btn" href="${esc(h.wa)}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ''}<button class="btn ghost" type="button" data-otra>Separar otra</button></div>`
+        : `<div class="tb-pie"><p role="status">${falta || (tuServidor() ? 'Usa una hora de tu saldo.' : 'Todo listo.')}</p>${sin ? '<button class="btn" type="button" data-horas2>Comprar horas</button>' : `<button class="btn" type="button" data-ok${falta ? ' disabled' : ''}>Separar asesoría</button>`}</div>`}`;
     const z = s => $(s, boleto);
     boleto.querySelectorAll('[data-quita]').forEach(k => { k.onclick = () => { if (tuOcupado) return; tuB.topics = toggleTopic(tuB.topics, k.dataset.quita); pintaTemas(); pintaBoleto(); (z('[data-quita]') || q('.tu-lec:not(:disabled)'))?.focus({ preventScroll: true }); }; });
     if (z('[data-ok]')) z('[data-ok]').onclick = () => tuSepara();
@@ -286,14 +287,13 @@ function tuPinta(courses) {
     if (z('[data-otra]')) z('[data-otra]').onclick = () => { tuB = { ...tuB, hecha: null, topics: [], date: null, time: null, note: '' }; renderTutorias(); $('.tu-mat[aria-checked="true"]', view)?.focus({ preventScroll: true }); };
   };
   const limpia = () => { if (tuB.hecha) tuB.hecha = null; };
-  const mat = id => { if (tuOcupado) return; tuElige(tuCourse(id)); pintaMat(); pintaHora(); pintaTemas(); pintaBoleto(); q('.tu-unis').scrollLeft = Math.max(0, (q('.tu-uni[aria-pressed="true"]')?.offsetLeft || 0) - q('.tu-unis').offsetLeft - 16); };
+  const mat = id => { if (tuOcupado) return; tuElige(tuCourse(id)); pintaMat(); pintaHora(); pintaTemas(); pintaBoleto(); };
   const hora = (d, t) => { if (tuOcupado) return; limpia(); tuB.date = d; tuB.time = t; pintaHora(); pintaBoleto('hora'); };
   pasos.onclick = e => {
     const b = e.target.closest('button'); if (!b || b.disabled || tuOcupado) return;
     const d = b.dataset;
     if (d.mat) return mat(d.mat);
     if (d.t) return hora(d.d, d.t);
-    if (d.uni) { tuB.unit = +d.uni; pintaTemas(); return q(`[data-uni="${d.uni}"]`).focus({ preventScroll: true }); }
     if (d.lec) { limpia(); const n = tuB.topics.length; tuB.topics = toggleTopic(tuB.topics, d.lec); pintaTemas(); pintaBoleto(tuB.topics.length > n ? 'tema' : ''); q(`[data-lec="${d.lec}"]`)?.focus({ preventScroll: true }); }
   };
   q('.tu-materias').onkeydown = e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); const i = (courses.findIndex(x => x.id === tuB.c) + k + courses.length) % courses.length; mat(courses[i].id); q(`[data-mat="${courses[i].id}"]`).focus({ preventScroll: true }); };
@@ -304,21 +304,9 @@ function tuPinta(courses) {
     e.preventDefault(); let x = R.dias.findIndex(d => d.date === b.dataset.d), y = R.filas.indexOf(b.dataset.t);
     for (let n = 0; n < 12; n++) { x += k[0]; y += k[1]; if (x < 0 || y < 0 || x >= R.dias.length || y >= R.filas.length) return; const o = q(`button.ts-c[data-d="${R.dias[x].date}"][data-t="${R.filas[y]}"]`); if (o) return o.focus(); }
   };
+  q('.tu-mundo').onchange = e => { tuB.unit = +e.target.value; pintaTemas(); };
   $('#tu-nota', pasos).oninput = e => { tuB.note = e.target.value; };
-  // La ficha se arrastra a una casilla.
-  const f = q('.tu-ficha');
-  if (f) {
-    let id = null, cop = null, sobre = null;
-    const marca = o => { if (sobre === o) return; sobre?.classList.remove('sobre'); sobre = o; sobre?.classList.add('sobre'); };
-    const fin = e => { if (e.pointerId !== id) return; id = null; cop?.remove(); cop = null; f.classList.remove('fuera'); sem.classList.remove('espera'); const o = e.type === 'pointerup' ? sobre : null; marca(null); if (o) hora(o.dataset.d, o.dataset.t); };
-    f.onpointerdown = e => { if (e.button) return; id = e.pointerId; f.setPointerCapture(id); cop = f.cloneNode(true); cop.classList.add('vuela'); document.body.append(cop); f.classList.add('fuera'); sem.classList.add('espera'); f.onpointermove(e); };
-    f.onpointermove = e => { if (e.pointerId !== id || !cop) return; if (!f.isConnected) { cop.remove(); cop = null; id = null; return; } cop.style.left = `${e.clientX / zk()}px`; cop.style.top = `${e.clientY / zk()}px`; marca(document.elementFromPoint(e.clientX, e.clientY)?.closest('button.ts-c') || null); };
-    f.onpointerup = fin; f.onpointercancel = fin; f.onlostpointercapture = fin;
-    f.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
-  }
-  document.querySelectorAll('body > .tu-ficha').forEach(x => x.remove());
   pintaMat(); pintaHora(); pintaTemas(); pintaBoleto();
-  q('.tu-unis').scrollLeft = Math.max(0, (q('.tu-uni[aria-pressed="true"]')?.offsetLeft || 0) - q('.tu-unis').offsetLeft - 16);
 }
 async function tuSepara() {
   const c = tuCourse(tuB.c), ok = $('.tu-boleto [data-ok]', view), n = Date.now();

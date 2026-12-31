@@ -66,7 +66,7 @@ test('WhatsApp: celular de Colombia sin indicativo, mensaje con curso, duración
   const link = f('waLink'), wa = f('WA');
   assert.strictEqual(link('', 'x'), '');
   assert.ok(link('300 123 4567', 'a b').startsWith('https://wa.me/573001234567?text=a%20b'));
-  assert.match(wa.compra({ curso: 'Trigonometría', meses: 6, precio: 90000, codigo: 'ABCDEFGH23', nombre: 'Ana' }), /Trigonometría por 6 meses \(\$ 90\.000\).*Ana.*ABCDE-FGH23/);
+  assert.match(wa.compra({ curso: 'Trigonometría', meses: 6, precio: 90000, codigo: 'ABCDEFGH23', nombre: 'Ana' }), /Trigonometría por 6 meses \(\$\s90\.000\).*Ana.*ABCDE-FGH23/);
   assert.match(wa.envio({ nombre: '', codigo: 'ABCDEFGH23', cursos: 'X', prueba: true, dias: null, url: 'u' }), /primer mundo/);
 });
 
@@ -86,8 +86,8 @@ test('cada error del canje tiene un mensaje claro', () => {
 });
 
 test('precios en pesos y fechas cortas', () => {
-  assert.strictEqual(f('cop')(20000), '$ 20.000');
-  assert.strictEqual(f('cop')(299000), '$ 299.000');
+  assert.strictEqual(f('cop')(20000), '$\u00a020.000');
+  assert.strictEqual(f('cop')(299000), '$\u00a0299.000');
   assert.strictEqual(f('fechaCorta')('2026-12-17T15:00:00Z'), '17 dic 2026');
   assert.strictEqual(f('fechaCorta')(null), '—');
   assert.strictEqual(f('diasTexto')(1), '1 día');
@@ -135,7 +135,7 @@ test('solo el administrador ve todo abierto; a los demás se les abre de a una l
   const cuenta = read('js/cuenta.js'), app = read('js/app.js');
   assert.match(cuenta, /function cuentaRol\(\) \{\s+if \(SIN_CANDADOS\) return;\s+S\.unlockAll = cuentaEsAdmin\(\) \|\| \(Cuenta\.perfil \|\| \{\}\)\.rol === 'gestor';/, 'el admin y quien enseña; nadie más');
   assert.match(app, /cuentaInit\(\);[^\n]*\ngo\(tabFromURL/, 'el rol se aplica antes de pintar la primera pantalla');
-  assert.match(app, /\$\{SIN_CANDADOS \? `<section class="set-group">\s*<h3 class="eyebrow">Administración<\/h3>\s*<button class="set-row" data-set="unlockAll"/, 'el interruptor solo existe en el computador de desarrollo');
+  assert.match(app, /\$\{SIN_CANDADOS \? `<section class="set-group">\s*<h2>Administración<\/h2>\s*<button class="set-row" data-set="unlockAll"/, 'el interruptor solo existe en el computador de desarrollo');
   assert.match(app, /: cuentaEsAdmin\(\) \? `<section class="set-group">[\s\S]{0,200}Acceso total/, 'el admin ve que tiene acceso total, sin interruptor para apagarlo');
   // Sin modo revisión, una lección se abre al completar la anterior, también entre un mundo y el siguiente.
   assert.match(app, /return i <= 0 \|\| blockStart\(c, l\) \|\| isDone\(l\) \|\| isDone\(ls\[i - 1\]\);/);

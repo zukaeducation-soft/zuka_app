@@ -63,7 +63,7 @@ test('atrás: en un curso vuelve a Aprender, en el gimnasio a Practicar, en otra
   assert.equal(backStep({ tab: 'home' }), 'ask-exit');
   assert.equal(backStep({ tab: 'learn' }), 'tab');
   assert.equal(backStep({ tab: 'cursos' }), 'tab');
-  assert.match(read('js/back.js'), /go\(tab === 'learn' \? menuActivo\('learn', panelGestor\(\)\) : tab === 'gym' \? 'practicar' : 'home'\)/);
+  assert.match(read('js/back.js'), /go\(tab === 'learn' \? menuActivo\('learn', panelGestor\(\)\) : tab === 'gym' \? 'practicar' : tab === 'clips' \? menuActivo\('clips', panelGestor\(\), cuentaDeColegio\(\)\) : 'home'\)/);
 });
 
 test('estilos: portada del curso y tarjetas del inicio', () => {

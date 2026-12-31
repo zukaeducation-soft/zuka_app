@@ -115,16 +115,14 @@ test('platillos y láminas con la identidad: platos lisos y láminas sobre azul 
 });
 
 test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {
-  assert.match(css, /\.pm-hoy \.aro \{ --c: var\(--hecho\); \}/, 'el anillo de la meta es avance: turquesa');
-  assert.match(css, /\.pm-l \{ background: var\(--hecho\); \}/);
-  assert.match(css, /\.td-ahorro \{ background: #78e600; color: #082344; \}/);
+  assert.match(read('css/perfil.css'), /\.py-barra i \{[^}]*background: var\(--hecho\)/, 'la meta es avance: turquesa');
   assert.ok(ratio('#082344', '#78e600') >= 4.5 && ratio('#ffffff', '#0066ff') >= 4.5);
   assert.match(css, /\.lx \{ --lx2: #00c990; --lx3: #78e600; \}/);
   const kit = read('js/games/kit.js');
   assert.match(kit, /brand: '#8FBCFF', bg: '#13263F'/);
   assert.match(kit, /brand: '#0057D9', bg: '#FFFFFF'/);
-  for (const sel of ['.td-paq', '.td-curso', '.tu-mat', '.pf-c', '.lg-b', '.gym-item']) assert.ok(css.includes(`${sel}`), sel);
-  assert.match(css, /:is\(\.td-paq, \.td-curso, \.td-banda, \.td-hora, \.gym-item\):hover \{ translate: 0 -4px;/);
+  for (const sel of ['.gym-item', '.gym-lv']) assert.ok(css.includes(`${sel}`), sel);
+  assert.match(css, /:is\(\.td-banda, \.gym-item\):hover \{ translate: 0 -4px;/);
   for (const f of ['tests/robot-gama.js', 'tests/robot-contraste.js']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
 });
 

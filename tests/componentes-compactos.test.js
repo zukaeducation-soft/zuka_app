@@ -69,7 +69,7 @@ test('por ahora la tienda no ofrece libros: ni artículos con libros, ni pestañ
   assert.equal(con({ da: { fisicos: [1, 2, 3, 4] } }), true); assert.equal(con({ da: { libros: [5] } }), true); assert.equal(con({ da: { cursos: ['preicfes'] } }), false); assert.equal(con({}), false);
   assert.match(js, /listo\(x\) && \(LIBROS_VER\.venta \|\| !artConLibros\(x\)\)/, 'no entran al catálogo');
   assert.match(js, /\.filter\(v => LIBROS_VER\.venta \|\| v\[0\] !== 'libros'\)/, 'sin pestaña');
-  assert.match(js, /tiendaSec\('Libros', LIBROS_VER\.venta && tiendaBandas\(\)/, 'sin sección');
+  assert.match(js, /LIBROS_VER\.venta \? tiendaSec\('Libros', tiendaBandas\(\)/, 'sin sección');
   assert.match(js, /LIBROS_VER\.venta && cursoTraeLibros\(c\.id\)/);
 });
 

@@ -64,7 +64,7 @@
 .pz-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .pz-ctas .btn { width: auto; flex: 1 1 auto; border-radius: 999px; padding: 15px 16px; font-size: 16px; white-space: nowrap; }
 .pz-tinta .btn.brand { background: #082344; color: #f7f9ff; box-shadow: none; } .pz-tinta .btn.ghost { background: transparent; color: #082344; border: 1.5px solid #082344; box-shadow: none; }
-@media (max-width: 359px) { .pz-ctas .btn { font-size: 15px; padding: 14px 8px; } }
+@media (max-width: 359px) { #landing .pz-hero .pz-ctas { flex-wrap: wrap; gap: 8px; } #landing .pz-hero .pz-ctas .btn { flex: 1 1 100%; min-height: 44px; } #landing .pz-hero .pz-disp { width: min(100%, 230px); } }
 /* la mancha con el celular (o los libros) */
 .pz-mancha { position: relative; display: grid; justify-items: center; width: min(100%, 330px); height: 270px; overflow: hidden; border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%; background: #082344; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .pz-celu { display: block; width: 190px; margin-top: 34px; border-radius: 26px; border: 5px solid #2a3150; overflow: hidden; background: #082344; box-shadow: 0 24px 50px rgb(0 0 0 / .55); }
@@ -457,7 +457,7 @@
 @media (min-width: 1000px) and (max-width: 1190px) { .pz-nav, .pz-bar.abre .pz-nav { gap: 15px; } .pz-nav a { font-size: 14.5px; } .pz-plat { padding: 0 20px; } }
 
 /* ---- Capa Holcim (2026-11-28, spec 2026-11-28-portada-holcim): el lenguaje de holcim.com.co con los colores del logo. Azul noche,
-   blanco y un acento; títulos en mayúsculas; esquinas rectas; botones en píldora. Va al final para mandar sobre lo anterior. ---- */
+   blanco y un acento. Títulos, tarjetas y botones los pone la capa «interfaz nueva», al final del archivo. ---- */
 #landing {
   --hz-noche: #001634; --hz-tinta: #082344; --hz-titulo: #082344; --hz-acento: #0061f2; --hz-borde: #082344; --hz-suave: #eef2f7;
   --hz-lima: #78e600;
@@ -480,7 +480,7 @@
 
 /* carrusel: siempre azul noche (manda sobre el color de cada lámina) */
 #landing .pz-hero { background-color: var(--hz-noche) !important; }
-#landing :is(.pz-hero h1, .pz-hero h2) { color: #ffffff; font-weight: 700; text-transform: uppercase; letter-spacing: 0; line-height: 1.04; }
+#landing :is(.pz-hero h1, .pz-hero h2) { color: #ffffff; font-weight: 700; line-height: 1.04; }
 #landing .pz-hero em { color: var(--hz-lima); text-decoration: none; }
 #landing .pz-hero .pz-lead { color: #dfe7f4; }
 #landing .pz-lam-k { background: none; padding: 0; color: var(--hz-lima); font-weight: 700; letter-spacing: .02em; }
@@ -511,8 +511,8 @@
 #landing .pz-selector { color: #ffffff; }
 #landing .pz-transporte button { color: #ffffff; }
 
-/* títulos de sección: mayúsculas, gruesos, azul noche */
-#landing h2, #landing .pz-head h2 { color: var(--hz-titulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0; line-height: 1.06; font-size: clamp(28px, 3.4vw, 46px); }
+/* títulos de sección: gruesos, azul noche */
+#landing h2, #landing .pz-head h2 { color: var(--hz-titulo); font-weight: 700; line-height: 1.06; font-size: clamp(28px, 3.4vw, 46px); }
 #landing h2 em { color: var(--hz-acento); }
 #landing .pz-franja h2, #landing .pz-foot h2, #landing .pz-prog-inst :is(h2, h3) { color: #ffffff; }
 #landing .pz-franja h2 em, #landing .pz-prog-inst em { color: var(--hz-lima); }
@@ -538,9 +538,7 @@
 
 /* pie */
 #landing .pz-foot { background: var(--hz-noche); }
-#landing .pz-foot b { text-transform: uppercase; font-weight: 700; letter-spacing: .02em; font-size: 14px; }
-/* esquinas rectas también en las tarjetas de Quiénes somos, el camino y la sección de colegios (los celulares de muestra conservan las suyas) */
-#landing :is(.pz-tres > article, .pz-ruta, .pz-panel, .pz-inst-c, .pz-inst-v) { border-radius: 0; }
+#landing .pz-foot b { font-weight: 700; font-size: 15px; }
 
 /* ---- Capa encaje (2026-11-28, spec 2026-11-28-portada-encaja): cada sección del menú cabe en la pantalla al llegar a ella. Medidas
    que siguen al alto de la ventana (--pz-alto: lo que queda bajo la barra), menos aire arriba de cada sección y carriles que se
@@ -738,3 +736,52 @@ section:not(.pz-carril-lleno) .pz-carril-ctl { visibility: hidden; }
 /* Identidad de Zuka (2026-12-01, spec 2026-12-01-identidad-zuka): la portada usa la gama oficial (azul #0066FF, cian #00C9EF,
    turquesa #00C990, lima #78E600) y el azul profundo #082344 donde antes iba negro. El rótulo de la franja de colegios (sobre azul noche) va en lima: en azul daba 2.78 : 1. */
 #landing .pz-prog-inst .pz-prog-k { color: #78e600; background: none; }
+
+/* ---- Capa «interfaz nueva» (2026-12-30, spec 2026-12-30-interfaz-nueva, «Etapa 4»): la portada toma las reglas de la app. Títulos en
+   minúscula, tarjetas blancas de 16 px sin borde, nada torcido, solo la gama; azul = lo que se toca. Va al final: manda sobre lo anterior. ---- */
+#landing, :root[data-theme="light"] #landing { --b: #0066ff; }
+:root[data-theme="dark"] #landing { --b: #00c9ef; }
+#landing :is(h1, h2, h3) { text-transform: none; letter-spacing: -.02em; }
+#landing :is(h1, h2) { line-height: 1.1; text-wrap: balance; }
+#landing .btn { border-radius: 12px; }
+:root[data-theme] #landing .pz-sec .btn.main, :root[data-theme] #landing .pz-final .btn.brand, :root[data-theme] #landing .pz-capa .btn { background: #0066ff; color: #ffffff; }
+:root[data-theme] #landing .pz-pasos li::before { color: var(--ink); }
+:root[data-theme="dark"] #landing .pz-final { --ink: #f1f6ff; --mute: #c3cfe3; --line: rgb(255 255 255 / .16); color: var(--ink); }
+#landing .pz-sec .btn.ghost, #landing .pz-final .btn.ghost { border: 1.5px solid var(--line-ctl); background: transparent; color: var(--ink); }
+/* carrusel */
+#landing .pz-lam-txt { border-radius: 16px; }
+#landing .pz-mancha:not(.pz-foto), #landing .pz-disp-f { border-radius: 16px; }
+#landing .pz-mini { rotate: none; transform: none; } #landing .pz-mini .pz-ip { border-radius: 16px; }
+/* tarjetas */
+#landing :is(.pz-prog, .pz-prog-inst, .pz-fa article, .pz-capa, .pz-tres > article, .pz-ruta, .pz-panel, .pz-inst-c, .pz-inst-v, .pz-ip) { border: 0; border-radius: 16px; }
+#landing :is(.pz-prog, .pz-fa article, .pz-capa, .pz-ruta, .pz-panel, .pz-inst-v) { background: var(--card); box-shadow: none; }
+@media (min-width: 1000px) { #landing .pz-prog:not(.pz-prog-fund) { grid-template-rows: clamp(160px, 35vh, 330px) 1fr; } }   /* la de Fundamentación es más alta: en las demás crece la foto, no un hueco */
+#landing .pz-prog-d span:not(:nth-child(3)) { border-radius: 8px; background: var(--bg); }
+:root[data-theme] #landing .pz-inst-c .btn.main { background: #ffffff; color: #0052cc; } #landing .pz-inst-c .btn.ghost { border-color: rgb(255 255 255 / .7); color: #ffffff; }
+#landing .pz-prog-b .btn { border-radius: 12px; background: color-mix(in srgb, #0066ff 12%, var(--card)); color: var(--brand); }
+#landing .pz-prog-inst .pz-prog-b .btn { background: #ffffff; color: #082344; } #landing .pz-prog-inst .pz-prog-b .btn.ghost { background: transparent; color: #ffffff; border: 1.5px solid rgb(255 255 255 / .6); }
+#landing .pz-prog-b .pz-wa-i { color: inherit; fill: currentColor; }
+#landing .pz-prog-b .pz-wa { border-radius: 12px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-ctl); }
+#landing .pz-prog-ase .pz-agenda, #landing .pz-prog-inst .pz-ip { rotate: none; transform: none; } #landing .pz-prog-ase .pz-agenda { --brand: #ffffff; --on-brand: #082344; border-radius: 16px; background: #082344; }
+#landing .pz-fa h3 { padding: 0; border: 0; } #landing .pz-fa-i { border: 1.5px dashed var(--line-ctl); border-radius: 10px; }
+#landing .pz-fcs :is(button, li.pronto) { border-radius: 12px; }
+/* quiénes somos */
+#landing .pz-somos-k { padding: 0; border-radius: 0; background: none; color: var(--hz-lima); font-size: 16px; rotate: none; }
+#landing .pz-globo { border-radius: 16px; rotate: none; } #landing .pz-globo b { color: #0057d9; }
+#landing .pz-tres article { padding: clamp(18px, 2.6vh, 28px); background: #0a2550; color: #ffffff; rotate: none; transform: none; }
+#landing .pz-tres svg, #landing .pz-tres svg [opacity] { fill: var(--c); } #landing .pz-tres svg { margin-left: 0; } #landing .pz-tres p { color: #dfe7f4; }
+@media (hover: hover) and (pointer: fine) { #landing .pz-tres article:hover { rotate: none; scale: none; } #landing .pz-tres article:hover svg { transform: none; } }
+#landing .pz-tut-fotos img { border-radius: 16px; } #landing .pz-tut-l li::before { border-radius: 50%; }
+#landing .pz-ep li, #landing .pz-inst-cs button { border-radius: 10px; }
+/* cómo se aprende: los celulares muestran la app de hoy, en claro */
+#landing .pz-clip { border: 0; border-radius: 28px; padding: 6px; box-shadow: none; } #landing .pz-clip img { border-radius: 22px; background: #eff4fa; }
+#landing .pz-foot .pz-wa-i { color: #25d366; fill: currentColor; }
+/* celular: donde una lámina o tarjeta es más baja que la de al lado, crece la foto y no queda un hueco */
+@media (max-width: 899px) {
+  #landing .pz-lam-txt { border-radius: 0; }
+  #landing .pz-lamina:has(.pz-foto) .pz-lam-in { grid-template-rows: minmax(clamp(120px, 21vh, 220px), 1fr) auto; align-content: stretch; } #landing .pz-lamina:has(.pz-foto) .pz-lam-fig { position: relative; }
+  #landing .pz-lamina:has(.pz-foto) .pz-mancha.pz-foto { position: absolute; inset: 0; height: 100%; }
+  #landing .pz-progs { align-items: stretch; } #landing .pz-prog { grid-template-rows: minmax(clamp(90px, 14vh, 150px), 1fr) auto; }
+}
+@media (max-width: 899px) { #landing .pz-lam-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 359px) { #landing .pz-hero .pz-ctas { flex-wrap: wrap; gap: 8px; } #landing .pz-hero .pz-ctas .btn { flex: 1 1 100%; min-height: 44px; } #landing .pz-hero .pz-disp { width: min(100%, 230px); } }

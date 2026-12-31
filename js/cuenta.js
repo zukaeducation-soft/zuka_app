@@ -594,13 +594,14 @@ async function cuentaTienda() {
   if (aj.data) Cuenta.ajustes = Object.fromEntries(aj.data.map(x => [x.clave, x.valor]));
   try { localStorage.setItem('zuka-tienda', JSON.stringify({ productos: Cuenta.productos, ajustes: Cuenta.ajustes })); } catch (e) { /* sin espacio */ }
 }
-async function openComprar(id, elegido) {
+// `ficha`: lo que trae el curso, cuando se llega desde Explorar (tiendaFicha, js/tienda.js).
+async function openComprar(id, elegido, ficha = '') {
   if (!Cuenta.user) return openEntrar();
   if (cuentaDeColegio()) return colegioAvisa();
   id = cursoQueSeCompra(id, Cuenta.productos);   // Aritmética se compra con Álgebra
   const a = accesoCurso(Cuenta.accesos, id), renueva = !accesoCursoFila(id)?.institucion && (a.estado === 'pago' || a.estado === 'vencido'), curso = cursoNombre(id);
   const trae = cursosIncluidosEn(id).map(cursoNombre).join(' y ');
-  openSheet(`<div class="acct-form compra"><h3 class="sheet-title">${renueva ? 'Renovar' : 'Comprar'} ${esc(curso)}</h3>${trae ? `<p class="muted">Incluye el curso de ${esc(trae)}.</p>` : ''}
+  openSheet(`<div class="acct-form compra"><h3 class="sheet-title">${ficha ? '' : renueva ? 'Renovar ' : 'Comprar '}${esc(curso)}</h3>${ficha}${trae ? `<p class="muted">Incluye el curso de ${esc(trae)}.</p>` : ''}
     <p class="muted">${a.estado === 'pago' ? `Te quedan ${diasTexto(a.dias)}: los que compres se suman.` : 'Se activa en tu mismo código y sigues donde vas: no pierdes nada de tu avance.'}</p>
     <div class="compra-lista" role="radiogroup" aria-label="Duración">${silueta('opciones', 3)}</div>
     <p class="form-msg" role="alert" hidden></p></div>`);
@@ -649,7 +650,7 @@ function openBloqueo(id) {
     ${motivo === 'sesion' ? '<button class="btn main" type="button" data-a="entrar">Entrar con mi código</button>'
     : motivo === 'bloqueado' ? waBoton(WA.ayuda(Cuenta.codigo), 'Escribir por WhatsApp', 'main')
     : `<button class="btn main" type="button" data-a="compra">${motivo === 'vencido' ? 'Renovar' : compra ? 'Comprar acceso' : 'Comprar horas'}</button>
-      ${motivo === 'tutorias' ? '' : '<button class="btn ghost" type="button" data-a="paquetes">Ver paquetes y libros</button><button class="link-btn" type="button" data-a="canje">Ya tengo otro código</button>'}`}</div>`,
+      ${motivo === 'tutorias' ? '' : '<button class="btn ghost" type="button" data-a="paquetes">Ver paquetes y cursos</button><button class="link-btn" type="button" data-a="canje">Ya tengo otro código</button>'}`}</div>`,
   sh => sh.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => ({ entrar: openEntrar, canje: openCanje, paquetes: () => openTienda(), compra: () => (compra ? openComprar(rec.curso) : openTienda('asesorias')) })[b.dataset.a](); }));
 }
 // Aviso dentro del curso (portada): prueba, plan por vencer o vencido, con su botón.
@@ -675,16 +676,17 @@ function cuentaCard() {
   const p = Cuenta.perfil || {}, admin = p.rol === 'admin', mios = Cuenta.accesos || [], gestor = p.rol === 'gestor', de = Cuenta.inst.nombres;
   return `<section class="card acct-card"><div class="acct-head"><h3>${admin ? 'Administración' : 'Mi plan'}</h3></div>
     ${gestor ? '<p class="muted">Esta es una cuenta de gestión. En el portal registras a tus estudiantes y sigues su avance.</p><button class="btn brand" type="button" data-acct="portal">Abrir el portal</button>' : de.length ? `<p class="acct-inst">Estudias con <b>${esc(de.join(' y '))}</b>. Sus docentes ven tu avance y tu tiempo de estudio.</p>` : ''}
+    ${Cuenta.codigo ? `<p class="acct-cod"><span>Tu código</span><b>${muestraCodigo(Cuenta.codigo)}</b><button class="btn sm ghost" type="button" data-acct="copia" aria-label="Copiar mi código">Copiar</button></p>` : ''}
     ${admin ? '<p class="muted">Tienes todo el contenido abierto. Entra directo a lo que necesites:</p>'
     : mios.length ? `<ul class="plan-cursos">${mios.map(x => {
       const a = accesoCurso(mios, x.curso);
       const cu = COURSES.find(k => k.id === x.curso);
-      return `<li style="--c:${cu?.color || 'var(--brand)'}">${cu ? aroHTML(pfQueda(x, a), courseArt(cu, 'md')) : ''}<div class="acct-head"><b>${esc(cursoNombre(x.curso))}</b>${accesoPill(a)}</div>
+      return `<li>${cu ? courseArt(cu, 'md') : ''}<div class="acct-head"><b>${esc(cursoNombre(x.curso))}</b>${accesoPill(a)}</div>
         <p class="muted">${a.estado === 'pago' ? `Del ${fechaCorta(a.desde)} al ${fechaCorta(a.hasta)} · <b class="${a.dias <= 7 ? 'warn' : ''}">${a.dias === 1 ? 'queda' : 'quedan'} ${diasTexto(a.dias)}</b>`
         : a.estado === 'prueba' ? `Primer mundo abierto${a.hasta ? ` hasta el ${fechaCorta(a.hasta)}` : ''}.` : `Terminó el ${fechaCorta(a.hasta)}. Tu avance sigue guardado.`}</p>
-        ${x.institucion ? `<p class="muted">Con ${esc(x.institucion)}</p>` : x.incluido ? `<p class="muted">Incluido con ${esc(cursoNombre(x.incluido))}.</p>` : `<button class="btn sm ${a.estado === 'pago' ? 'ghost' : 'main brand'}" type="button" data-acct="comprar" data-curso="${esc(x.curso)}">${x.tipo === 'pago' ? 'Renovar' : 'Comprar acceso'}</button>`}</li>`;
-    }).join('')}</ul>` : '<p class="muted">Aún no tienes cursos en tu cuenta.</p>'}
-    ${admin ? `<nav class="adm-atajos" aria-label="Administración">${[['estudiantes', 'Estudiantes', 'user'], ['codigos', 'Códigos', 'lock'], ['solicitudes', 'Solicitudes', 'bag'], ['pedidos', 'Pedidos', 'doc'], ['asesorias', 'Asesorías', 'calendar'], ['ventas', 'Ventas', 'trophy']].map(([h, t, i]) => `<a href="admin/#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav><a class="btn brand" href="admin/">Panel de administración</a>` : `<div class="acct-actions"><button class="btn brand" data-acct="tienda">Explorar cursos</button><button class="btn ghost" data-acct="canje">Añadir código</button></div>`}
+        ${x.institucion ? `<p class="muted">Con ${esc(x.institucion)}</p>` : x.incluido ? `<p class="muted">Incluido con ${esc(cursoNombre(x.incluido))}.</p>` : `<button class="btn sm ghost" type="button" data-acct="comprar" data-curso="${esc(x.curso)}">${x.tipo === 'pago' ? 'Renovar' : 'Comprar acceso'}</button>`}</li>`;
+    }).join('')}</ul>` : '<p class="muted">Aún no tienes cursos en tu cuenta.</p><button class="btn brand" type="button" data-acct="tienda">Explorar cursos</button>'}
+    ${admin ? `<nav class="adm-atajos" aria-label="Administración">${[['estudiantes', 'Estudiantes', 'user'], ['codigos', 'Códigos', 'lock'], ['solicitudes', 'Solicitudes', 'bag'], ['pedidos', 'Pedidos', 'doc'], ['asesorias', 'Asesorías', 'calendar'], ['ventas', 'Ventas', 'trophy']].map(([h, t, i]) => `<a href="admin/#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav><a class="btn brand" href="admin/">Panel de administración</a>` : `<div class="acct-actions"><button class="btn ghost" data-acct="canje">Añadir un código</button></div>`}
     <div class="acct-foot">${admin || cuentaFija() ? '<span></span>' : '<button class="link-btn" data-acct="datos">Mis datos</button>'}<button class="link-btn" data-acct="salir">Cerrar sesión</button></div></section>`;
 }
 async function cuentaSalir() {

@@ -158,7 +158,7 @@ let tab = 'learn', cleanup = null;
 let lessonClose = null;
 // Qué botón del menú se marca (spec 2026-12-30-interfaz-nueva): un curso y la lista de cursos son «Aprender» (para el gestor de un colegio,
 // cuyo Inicio es su panel, «Cursos»); el gimnasio es parte de «Practicar».
-const menuActivo = (t, gestor) => (t === 'learn' || t === 'cursos' ? (gestor ? 'cursos' : 'home') : t === 'gym' ? 'practicar' : t);
+const menuActivo = (t, gestor, cole) => (t === 'learn' || t === 'cursos' ? (gestor ? 'cursos' : 'home') : t === 'gym' ? 'practicar' : t === 'clips' ? (cole ? 'practicar' : 'tienda') : t);
 function go(t) {
   if (['tienda', 'tutorias'].includes(t) && cuentaDeColegio()) t = 'home';   // un estudiante de colegio no compra ni separa asesorías
   if (t === 'home' && typeof panelGestor === 'function' && panelGestor()) t = 'portal';   // el Inicio del gestor es su panel de gestión
@@ -167,7 +167,7 @@ function go(t) {
   cleanup?.(); cleanup = null;
   tab = t;
   document.body.dataset.tab = t;
-  document.querySelectorAll('#tabbar button').forEach(b => { const on = b.dataset.tab === menuActivo(t, panelGestor()); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('#tabbar button').forEach(b => { const on = b.dataset.tab === menuActivo(t, panelGestor(), cuentaDeColegio()); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   renderTop();
   ({ home: renderHome, cursos: renderMyCourses, learn: renderLearn, practicar: renderPracticar, gym: renderGym, clips: renderClips, tienda: renderTienda, portal: renderPortal, tutorias: renderTutorias, profile: renderProfile })[t]();
 }
@@ -1021,13 +1021,11 @@ function renderProfile() {
   if (profileSub === 'settings') return renderSettings();
   if (rolEquipo()) return renderTuEquipo();   // js/equipo.js
   const saved = Object.keys(S.saved).filter(id => S.saved[id]).map(id => findCurio(id) || findLesson(id)).filter(x => x && (x.l.fact || cursoVisible(x.c)));   // nada guardado de un curso oculto
-  if ($('.pm-riel.mano', view)) { pfVer.pend = true; return; }   // se está arrastrando la meta: se repinta al soltar
   const sigue = pfGuarda();   // un repintado desde afuera no mueve la página, ni el foco, ni borra el nombre a medias
   view.innerHTML = `<div class="profile"><div class="pf">
-    ${pfCarneHTML()}${tuInstHTML()}${pfMetaHTML()}${pfMapaHTML()}${pfLogrosHTML()}${pfCursosHTML()}
-    <div class="pf-cuenta">${cuentaCard()}</div>${librosHTML()}
+    ${pfCabHTML()}<div class="pf-cuenta">${tuInstHTML()}${cuentaCard()}</div><div class="pf-izq">${pfActividadHTML()}${pfLogrosHTML()}${librosHTML()}
     ${saved.length ? `<section class="pf-c pf-saved"><div class="pf-cab"><h2>Clips guardados</h2></div>${saved.map(({ c, l }) =>
-      `<button class="saved-row" data-${l.fact ? 'curio' : 'lesson'}="${l.id}" style="--c:${c.color}">${ICON.bookmark}<span><b>${esc(l.title)}</b><small>${esc(c.name)}</small></span></button>`).join('')}</section>` : ''}
+      `<button class="saved-row" data-${l.fact ? 'curio' : 'lesson'}="${l.id}">${ICON.bookmark}<span><b>${esc(l.title)}</b><small>${esc(c.name)}</small></span>${ICON.right}</button>`).join('')}</section>` : ''}</div>
   </div></div>`;
   cuentaBind(view); dkBind(view); bindLibros(view); pfBind(view);   // el piñón (aria-label="Ajustes", data-settings) pone profileSub = 'settings'
   sigue();
@@ -1046,30 +1044,30 @@ function renderSettings() {
   const toggle = k => `<span class="toggle${S[k] ? ' on' : ''}"></span>`;
   const conCuenta = typeof Cuenta !== 'undefined' && !!Cuenta.user;   // con sesión, las lecciones hechas viven en la nube y vuelven
   view.innerHTML = `<div class="settings">
-    <header class="set-head"><button class="icon-btn" data-back aria-label="Volver a Tú">${ICON.back}</button><h2>Ajustes</h2></header>
+    <header class="set-head"><button class="icon-btn" data-back aria-label="Volver a Tú">${ICON.back}</button><h1>Ajustes</h1></header>
     <section class="set-group">
-      <h3 class="eyebrow">Aprendizaje</h3>
+      <h2>Aprendizaje</h2>
       <div class="set-row">${row('target', 'Meta diaria', `${todayXP()} de ${S.goal} XP hoy`)}</div>
       <div class="seg" role="group" aria-label="Meta diaria">${[10, 20, 30, 50].map(g => `<button data-goal="${g}" class="${S.goal === g ? 'on' : ''}" aria-pressed="${S.goal === g}">${g} XP</button>`).join('')}</div>
     </section>
     <section class="set-group">
-      <h3 class="eyebrow">Sonido</h3>
+      <h2>Sonido</h2>
       <button class="set-row" data-set="voice" role="switch" aria-checked="${!!S.voice}">${row('voice', 'Narración por voz', 'En las lecciones sin video', toggle('voice'))}</button>
       <button class="set-row" data-set="sfx" role="switch" aria-checked="${!!S.sfx}">${row('sound', 'Efectos de sonido', '', toggle('sfx'))}</button>
     </section>
     <section class="set-group">
-      <h3 class="eyebrow">Apariencia</h3>
+      <h2>Apariencia</h2>
       <div class="theme-cards" role="group" aria-label="Tema">${themes.map(([v, l, ic]) => `<button type="button" class="tc ${v}" data-theme-opt="${v}" aria-pressed="${S.theme === v}"><span class="tc-v" aria-hidden="true"><i></i><i></i><i></i></span><span class="tc-t">${ICON[ic]}${l}</span></button>`).join('')}</div>
     </section>
     ${SIN_CANDADOS ? `<section class="set-group">
-      <h3 class="eyebrow">Administración</h3>
+      <h2>Administración</h2>
       <button class="set-row" data-set="unlockAll" role="switch" aria-checked="${!!S.unlockAll}">${row('lock', 'Modo revisión', 'Todas las lecciones abiertas y sin perder vidas', toggle('unlockAll'))}</button>
     </section>` : cuentaEsAdmin() ? `<section class="set-group">
-      <h3 class="eyebrow">Administración</h3>
+      <h2>Administración</h2>
       <div class="set-row">${row('lock', 'Acceso total', 'Cuenta administradora: todos los cursos, mundos y lecciones abiertos, sin perder vidas')}</div>
     </section>` : ''}
     <section class="set-group">
-      <h3 class="eyebrow">App</h3>
+      <h2>App</h2>
       ${!installed && installEvt
         ? `<button class="set-row" data-install>${row('download', 'Instalar Zuka', 'En tu celular o computador, como una app más', ICON.right)}</button>`
         : `<div class="set-row">${row('download', installed ? 'Zuka está instalada' : 'Instalar Zuka', installed ? 'Ya la estás usando como app.' : installHelp())}</div>`}

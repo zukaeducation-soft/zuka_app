@@ -199,7 +199,7 @@ function fechaCorta(iso) {
   const d = new Date(iso);
   return iso && !Number.isNaN(d.getTime()) ? `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}` : '—';
 }
-const cop = n => `$ ${String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+const cop = n => `$\u00a0${String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 const diasTexto = n => (n === 1 ? '1 día' : `${n} días`);
 
 // Entrada única (spec 2026-11-26-entrada-unica): qué cuenta acaba de entrar y adónde va. La institución entra con el código

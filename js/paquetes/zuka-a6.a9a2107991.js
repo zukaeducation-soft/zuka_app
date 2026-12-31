@@ -1220,8 +1220,8 @@ function tuInstHTML() {
 }
 ;
 //#archivo js/perfil.js
-// Tú (spec 2026-11-25-tu): carné que se voltea, nivel, meta que se arrastra, mapa de actividad y logros. Lo arma renderProfile
-// (js/app.js); aquí, las cuentas puras (tests/perfil.test.js) y cada pieza.
+// Tú (spec 2026-12-30-interfaz-nueva, etapa 4): encabezado, plan, actividad y logros. Lo arma renderProfile (js/app.js); aquí, las
+// cuentas puras (tests/perfil.test.js, tests/etapa-4.test.js) y cada pieza.
 
 // ---------- cuentas puras ----------
 // XP para llegar al nivel n: 0, 50, 150, 300, 500…
@@ -1254,99 +1254,79 @@ const PF_LOGROS = [
 ];
 const pfLogros = x => PF_LOGROS.map(([id, icono, t, p, meta, f]) => { const v = Math.max(0, f(x) || 0); return { id, icono, t, p, meta, v: Math.min(meta, v), ok: v >= meta }; });
 
+// Los tres que están más cerca de conseguirse (con algo de avance van primero). Pura.
+const pfCercanos = xs => xs.filter(x => !x.ok).sort((a, b) => b.v / b.meta - a.v / a.meta).slice(0, 3);
+
 // ---------- piezas ----------
-const PF_COLORES = ['#6fd3ff', '#a3e635', '#b18cff', '#ff9d8c', '#ffd257', '#5eead4', '#f472b6', '#8fa8ff'];
-const PF_POSES = [['think', 'Pensando'], ['cheer', 'Celebrando'], ['letra', 'Tu inicial']];
-// Llega de la nube: solo se aceptan los colores y figuras de la lista.
-const pfCarne = (k = S.carne || {}) => ({ pose: PF_POSES.some(p => p[0] === k.pose) ? k.pose : 'think', color: PF_COLORES.includes(k.color) ? k.color : PF_COLORES[0] });
-// Parte del plan que queda (aro de «Mi plan»). x: acceso { desde, hasta }; a: accesoCurso.
-const pfQueda = (x, a) => { if (a.dias === 0) return 0; if (!x.hasta) return 1; const t = (new Date(x.hasta) - new Date(x.desde)) / 86400000; return t > 0 ? Math.min(1, a.dias / t) : 0; };
+const pfMiles = n => n.toLocaleString('es-CO');
+const PF_COLORES = ['#0066ff', '#00c9ef', '#00c990', '#78e600', '#082344'];   // la gama de Zuka
+const PF_COL_T = ['Azul', 'Cian', 'Turquesa', 'Lima', 'Azul profundo'];
+const PF_POSES = [['letra', 'Tu inicial'], ['think', 'Robot pensando'], ['cheer', 'Robot celebrando']];
+// Llega de la nube: solo se aceptan los colores y figuras de la lista (un color de la paleta vieja pasa al primero).
+const pfCarne = (k = S.carne || {}) => ({ pose: PF_POSES.some(p => p[0] === k.pose) ? k.pose : 'letra', color: PF_COLORES.includes(k.color) ? k.color : PF_COLORES[0] });
 // Antes de repintar: guarda foco, nombre a medias y desplazamientos; devuelve lo que los repone. Si no se veía Tú o cambió la cuenta, de cero.
 function pfGuarda() {
   const uid = Cuenta.user?.id || '', f = document.activeElement, dentro = $('.pf', view) && view.contains(f);
-  if (!$('.pm-mapa', view) || pfVer.uid !== uid) { pfVer = { atras: false, edita: false, dia: null, uid }; return () => {}; }
-  const y = view.scrollTop, x = $('.pm-mapa', view).scrollLeft, nom = $('.name-input', view), en = dentro && f === nom, v = nom.value, cur = en ? [nom.selectionStart, nom.selectionEnd] : null;
-  const sel = !dentro || en ? '' : ['.pm-riel', '.pm-mapa', '[data-settings]'].find(s => f.matches(s)) || [...f.attributes].filter(t => t.name.startsWith('data-') && t.value).map(t => `[${t.name}="${CSS.escape(t.value)}"]`).join('');
-  const vueltos = [...view.querySelectorAll('[data-logro][aria-expanded="true"]')].map(b => b.dataset.logro);
+  if (!$('.pm-mapa', view) || pfVer.uid !== uid) { pfVer = { edita: false, dia: null, uid }; return () => {}; }
+  const y = view.scrollTop, x = $('.pm-mapa', view).scrollLeft, nom = $('.name-input', view), en = dentro && f === nom, v = nom.value, cur = en ? [nom.selectionStart, nom.selectionEnd] : null, todos = $('.lg-mas', view)?.open;
+  const sel = !dentro || en ? '' : ['.pm-mapa', '.lg-mas > summary', '[data-settings]', '[data-ajustes]'].find(s => f.matches(s)) || [...f.attributes].filter(t => t.name.startsWith('data-') && t.value).map(t => `[${t.name}="${CSS.escape(t.value)}"]`).join('');
   return () => {
-    vueltos.forEach(id => $(`[data-logro="${id}"]`, view)?.setAttribute('aria-expanded', 'true'));
+    if (todos != null && $('.lg-mas', view)) $('.lg-mas', view).open = todos;
     $('.pm-mapa', view).scrollLeft = x; view.scrollTop = y;
     if (en) { const n = $('.name-input', view); n.value = v; n.focus({ preventScroll: true }); n.setSelectionRange(...cur); } else if (sel) $(sel, view)?.focus({ preventScroll: true });
   };
 }
-let pfVer = { atras: false, edita: false, dia: null, uid: null };   // lo que se mira; no se guarda
-const pfCara = k => (k.pose === 'letra' ? `<span class="cn-letra">${esc(([...(S.name || 'Z')][0]).toUpperCase())}</span>` : mascotSVG(k.pose));
+let pfVer = { edita: false, dia: null, uid: null };   // lo que se mira; no se guarda
+const pfCara = k => (k.pose === 'letra' ? `<span class="py-letra">${esc(([...(S.name || 'Z')][0]).toUpperCase())}</span>` : mascotSVG(k.pose));
 function pfDatos() {
   const all = cursosConAcceso().flatMap(lessonsOf), gym = Object.values(S.gym || {});
   return { total: all.length, hechas: all.filter(isDone).length, mundos: cursosConAcceso().flatMap(c => c.units).filter(u => u.lessons.length && u.lessons.every(isDone)).length, racha: Math.max(S.maxStreak || 0, streakNow()), xp: S.xp,
     retos: Object.keys(S.gym || {}).filter(id => !id.startsWith('cal-') && S.gym[id].best > 0).length, estrellas: gym.reduce((t, g) => t + (g.best || 0), 0), examenes: Object.values(S.exams || {}).filter(e => e.best >= 60).length, respondidas: S.answered, aciertos: S.correct };
 }
-function pfCarneHTML() {
-  const k = pfCarne(), v = pfNivel(S.xp), cod = typeof Cuenta !== 'undefined' && Cuenta.codigo, desde = typeof Cuenta !== 'undefined' && Cuenta.perfil?.creado_en;
-  return `<section class="cn-zona${pfVer.atras ? ' atras' : ''}${pfVer.edita ? ' edita' : ''}" style="--c:${esc(k.color)}"><div class="cn" data-inclina><div class="cn-in">
-      <div class="cn-f cn-frente"><span class="cn-marca" aria-hidden="true">ZUKA</span><div class="cn-foto">${pfCara(k)}</div><div class="cn-d"><label class="cn-nom"><span class="hm-sr">Tu nombre</span><input class="name-input" value="${esc(S.name)}" placeholder="Tu nombre" maxlength="24" autocomplete="given-name"${cuentaFija() ? ' readonly title="Lo cambia tu institución"' : ''}></label>
-        <p class="cn-niv"><b>Nivel ${v.n}</b> ${v.titulo}</p><span class="cn-barra" role="img" aria-label="Te faltan ${v.falta} XP para el nivel ${v.n + 1}"><i style="width:${(v.p * 100).toFixed(1)}%"></i></span><p class="cn-xp">${S.xp} XP · faltan ${v.falta}</p></div></div>
-      <div class="cn-f cn-dorso"><span class="cn-marca" aria-hidden="true">ZUKA</span>${cod ? `<p>Mi código de acceso</p><button class="cn-cod" type="button" data-acct="copia" aria-label="Copiar mi código ${muestraCodigo(cod)}"><b>${muestraCodigo(cod)}</b><span>Copiar</span></button><p class="cn-nota">Con este código entras siempre y conservas tu avance.</p>` : '<p>Tu carné de Zuka</p><p class="cn-nota">Cuando tengas un código de acceso, lo verás aquí.</p>'}${desde ? `<p class="cn-nota">En Zuka desde el ${fechaCorta(desde)}</p>` : ''}</div></div></div>
-    <div class="cn-acts"><button class="cn-b" type="button" data-cn="voltea">${ICON.right}<span>${pfVer.atras ? 'Ver el frente' : cod ? 'Ver mi código' : 'Voltear'}</span></button><button class="cn-b" type="button" data-cn="edita" aria-expanded="${pfVer.edita}">${ICON.star}<span>Personalizar</span></button><button class="cn-b prof-gear" type="button" data-settings aria-label="Ajustes">${ICON.gear}<span>Ajustes</span></button></div>
-    ${pfVer.edita ? `<div class="cn-edita"><div class="cn-op" role="group" aria-label="Figura">${PF_POSES.map(([p, t]) => `<button type="button" data-pose="${p}" aria-pressed="${p === k.pose}" aria-label="${t}">${pfCara({ pose: p })}</button>`).join('')}</div>
-      <div class="cn-op" role="group" aria-label="Color">${PF_COLORES.map((c, i) => `<button type="button" class="col" data-color="${c}" style="--k:${c}" aria-pressed="${c === k.color}" aria-label="Color ${i + 1}"></button>`).join('')}</div></div>` : ''}</section>`;
+const pfFigHTML = k => `<span class="py-fig${['#0066ff', '#082344'].includes(k.color) ? ' claro' : ''}" style="--k:${esc(k.color)}">${pfCara(k)}</span>`;
+function pfCabHTML() {
+  const k = pfCarne(), v = pfNivel(S.xp), fija = cuentaFija();
+  return `<section class="pf-yo"><button type="button" class="py-cambia" data-cn="edita" aria-expanded="${pfVer.edita}" aria-label="Cambiar mi figura">${pfFigHTML(k)}<i aria-hidden="true">${ICON.edit}</i></button>
+    <div class="py-d"><h1 class="hm-sr">Tú</h1><label class="py-nom"><span class="hm-sr">Tu nombre</span><input class="name-input" value="${esc(S.name)}" placeholder="Escribe tu nombre" maxlength="24" autocomplete="given-name"${fija ? ' readonly title="Lo cambia tu institución"' : ''}></label>
+      <p class="py-niv"><b>Nivel ${v.n}</b> · ${v.titulo} · ${pfMiles(S.xp)} XP</p><span class="py-barra" role="img" aria-label="Te faltan ${v.falta} XP para el nivel ${v.n + 1}"><i style="width:${(v.p * 100).toFixed(1)}%"></i></span><p class="py-xp">Te faltan ${pfMiles(v.falta)} XP para el nivel ${v.n + 1}</p></div>
+    <button class="py-aj" type="button" data-settings aria-label="Ajustes">${ICON.gear}<span>Ajustes</span></button>
+    ${pfVer.edita ? `<div class="py-edita"><p>Figura</p><div class="py-op" role="group" aria-label="Figura">${PF_POSES.map(([p, t]) => `<button type="button" data-pose="${p}" aria-pressed="${p === k.pose}" aria-label="${t}">${pfFigHTML({ pose: p, color: k.color })}</button>`).join('')}</div>
+      <p>Color</p><div class="py-op" role="group" aria-label="Color">${PF_COLORES.map((c, i) => `<button type="button" class="col" data-color="${c}" style="--k:${c}" aria-pressed="${c === k.color}" aria-label="${PF_COL_T[i]}"></button>`).join('')}</div></div>` : ''}</section>`;
 }
-function pfMetaHTML() {
-  const hoy = todayXP(), i = Math.max(0, PF_METAS.indexOf(S.goal)), p = PF_METAS.includes(S.goal) ? i / (PF_METAS.length - 1) : 0;
-  return `<section class="pf-c pf-meta" style="--p:${p}"><div class="pf-cab"><h2>Meta diaria</h2><p>${hoy} de ${S.goal} XP hoy${hoy >= S.goal ? ' · <b>¡cumplida!</b>' : ''}</p></div>
-    <div class="pm-hoy">${aroHTML(hoy / S.goal, hoy >= S.goal ? ICON.check : ICON.bolt)}<p class="pm-n"><b>${S.goal}</b> XP <span>más o menos ${Math.ceil(S.goal / 10)} ${Math.ceil(S.goal / 10) === 1 ? 'lección' : 'lecciones'} al día</span></p></div>
-    <div class="pm-riel" role="slider" tabindex="0" aria-label="Meta diaria" aria-valuemin="${PF_METAS[0]}" aria-valuemax="${PF_METAS[PF_METAS.length - 1]}" aria-valuenow="${S.goal}" aria-valuetext="${S.goal} XP al día"><span class="pm-l"></span>${PF_METAS.map((g, k) => `<i style="left:${k / (PF_METAS.length - 1) * 100}%"></i>`).join('')}<span class="pm-k"></span></div>
-    <div class="pm-op" aria-hidden="true">${['Suave', 'Normal', 'Firme', 'Intensa'].map((t, k) => `<button type="button" style="left:${k / 3 * 100}%" tabindex="-1" data-meta="${PF_METAS[k]}">${t}</button>`).join('')}</div></section>`;
-}
-function pfMapaHTML() {
-  const now = new Date(), m = pfMapa(S.days, dkActive(now), now), n = streakNow(), dias = m.filter(x => x.lit).length;
+// La meta de hoy, la racha y el mapa de las últimas semanas. La meta se cambia en Ajustes.
+function pfActividadHTML() {
+  const hoy = todayXP(), ya = hoy >= S.goal, now = new Date(), m = pfMapa(S.days, dkActive(now), now), n = streakNow(), dias = m.filter(x => x.lit).length;
   const meses = Array.from({ length: 18 }, (_, s) => { const d = m[s * 7].d, a = s ? m[(s - 1) * 7].d : null; return !a || a.getMonth() !== d.getMonth() ? d.toLocaleDateString('es', { month: 'short' }).replace('.', '') : ''; });
-  return `<section class="pf-c pf-mapa"><div class="pf-cab"><h2>Actividad</h2><button class="dk-link pf-mas" type="button" data-dk="streak">Ver el mes</button></div>
-    <div class="pm-cifras"><p class="fuego">${ICON.flame}<b>${n}</b> ${n === 1 ? 'día' : 'días'} de racha</p><p>${ICON.trophy}<b>${Math.max(S.maxStreak || 0, n)}</b> la más larga</p><p>${ICON.calendar}<b>${dias}</b> ${dias === 1 ? 'día' : 'días'} en 18 semanas</p></div>
+  return `<section class="pf-c pf-act"><div class="pf-cab"><h2>Tu actividad</h2><button class="pf-mas" type="button" data-dk="streak">Ver el mes</button></div>
+    <div class="pm-hoy"><p><b>${ya ? 'Meta de hoy cumplida' : 'Meta de hoy'}</b><span>${hoy} de ${S.goal} XP</span></p><span class="py-barra" role="img" aria-label="${hoy} de ${S.goal} XP hoy"><i style="width:${Math.min(100, hoy / S.goal * 100).toFixed(1)}%"></i></span><button class="pf-mas" type="button" data-ajustes>Cambiar meta</button></div>
+    <dl class="pm-cifras"><div class="fuego"><dt>Racha</dt><dd>${n} ${n === 1 ? 'día' : 'días'}</dd></div><div><dt>La más larga</dt><dd>${Math.max(S.maxStreak || 0, n)} ${Math.max(S.maxStreak || 0, n) === 1 ? 'día' : 'días'}</dd></div><div><dt>En 18 semanas</dt><dd>${dias} ${dias === 1 ? 'día' : 'días'}</dd></div></dl>
     <div class="pm-mapa" tabindex="0" role="group" aria-label="Actividad por día. Usa las flechas."><div class="pm-meses" aria-hidden="true">${meses.map((t, s) => `<span style="grid-column:${s + 1}">${t}</span>`).join('')}</div><div class="pm-g">${m.map((x, i) => (x.futuro ? '<span class="no"></span>' : `<button type="button" tabindex="-1" data-dia="${i}" class="f${pfFuerza(x, S.goal)}${x.hoy ? ' hoy' : ''}" aria-label="${x.d.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })}: ${x.lit ? (x.xp ? `${x.xp} XP` : 'con actividad') : 'sin actividad'}"></button>`)).join('')}</div></div>
     <p class="pm-dia" role="status">Toca un día para ver cuánto hiciste.</p></section>`;
 }
 function pfLogrosHTML() {
-  const xs = pfLogros(pfDatos()), ok = xs.filter(x => x.ok).length;
-  return `<section class="pf-c pf-logros"><div class="pf-cab"><h2>Logros</h2><p>${ok} de ${xs.length}</p></div><ul class="pf-lg">${xs.map(x => `<li><button type="button" class="lg-b${x.ok ? ' ok' : ''}" data-logro="${x.id}" aria-expanded="false"><span class="lg-in"><span class="lg-f">${aroHTML(x.v / x.meta, ICON[x.icono] || ICON.star)}<b>${x.t}</b><small>${x.ok ? 'Conseguido' : `${x.v} de ${x.meta}`}</small></span><span class="lg-a" aria-hidden="true">${x.p}${x.ok ? '' : `<i>Te ${x.meta - x.v === 1 ? 'falta' : 'faltan'} ${x.meta - x.v}</i>`}</span></span><span class="hm-sr">. ${x.p}</span></button></li>`).join('')}</ul></section>`;
-}
-function pfCursosHTML() {
-  const mine = myCourses();
-  return `<section class="pf-c pf-cursos"><div class="pf-cab"><h2>Tus cursos</h2></div>${mine.length ? `<div class="pc-l">${mine.map(c => { const ls = lessonsOf(c), d = ls.filter(isDone).length; return `<button type="button" data-dk-open="${c.id}" style="--c:${c.color}">${aroHTML(d / ls.length, courseArt(c, 'md'))}<span><b>${esc(c.name)}</b><small>${d} de ${ls.length} lecciones</small></span>${ICON.right}</button>`; }).join('')}</div>` : cuentaDeColegio() ? '<p class="pc-no">Tu institución aún no te asigna cursos.</p>' : '<p class="pc-no">Aún no has comprado ningún curso.</p><button class="btn ghost" type="button" data-dk="tienda">Ver la tienda</button>'}</section>`;
+  const xs = pfLogros(pfDatos()), ok = xs.filter(x => x.ok), cerca = pfCercanos(xs), resto = [...ok, ...xs.filter(x => !x.ok && !cerca.includes(x))];
+  const fila = x => `<li class="${x.ok ? 'ok' : ''}"><span class="lg-i" aria-hidden="true">${x.ok ? ICON.check : ICON[x.icono] || ICON.star}</span><span class="lg-t"><b>${x.t}</b><small>${x.p}</small></span>
+    ${x.ok ? '<span class="lg-n">Conseguido</span>' : `<span class="lg-n">${pfMiles(x.v)} de ${pfMiles(x.meta)}</span><span class="py-barra" aria-hidden="true"><i style="width:${(x.v / x.meta * 100).toFixed(1)}%"></i></span>`}</li>`;
+  return `<section class="pf-c pf-logros"><div class="pf-cab"><h2>Logros</h2><p>${ok.length} de ${xs.length}</p></div>${cerca.length ? `<ul class="pf-lg">${cerca.map(fila).join('')}</ul>` : ''}
+    ${resto.length ? `<details class="lg-mas"${cerca.length ? '' : ' open'}><summary>${ok.length ? 'Ver todos los logros' : 'Ver los que siguen'}</summary><ul class="pf-lg">${resto.map(fila).join('')}</ul></details>` : ''}</section>`;
 }
 // ---------- vida ----------
 function pfBind(root) {
-  const zona = () => $('.cn-zona', root), q = s => $(s, root);
-  const carne = foco => { const t = document.createElement('template'); t.innerHTML = pfCarneHTML().trim(); const f = t.content.firstElementChild; f.classList.add('quieta'); zona().replaceWith(f); ligaCarne(); if (foco) q(foco)?.focus({ preventScroll: true }); };
-  const ligaCarne = () => {
-    const z = zona(), nom = $('.name-input', z), dorso = () => { $('.cn-frente', z).inert = pfVer.atras; $('.cn-dorso', z).inert = !pfVer.atras; };
-    dorso(); inclina(z); cuentaBind(z);
-    if (!nom.readOnly) nom.oninput = () => { S.name = nom.value.trim(); save(); menuLateral(); };   // el nombre del menú lateral se actualiza al escribir
-    if (!nom.readOnly) nom.onchange = () => { S.name = nom.value = nom.value.trim(); save(); menuLateral(); if (pfCarne().pose === 'letra') $('.cn-foto', z).innerHTML = pfCara(pfCarne()); };
+  const q = s => $(s, root), aAjustes = () => { profileSub = 'settings'; renderProfile(); view.scrollTop = 0; $('[data-back]', view).focus({ preventScroll: true }); };
+  const repinta = foco => { const t = document.createElement('template'); t.innerHTML = pfCabHTML().trim(); q('.pf-yo').replaceWith(t.content.firstElementChild); liga(); if (foco) q(foco)?.focus({ preventScroll: true }); };
+  const liga = () => {
+    const z = q('.pf-yo'), nom = $('.name-input', z);
+    if (!nom.readOnly) nom.oninput = () => { S.name = nom.value.trim(); save(); menuLateral(); const l = $('.py-cambia .py-letra', z); if (l) l.outerHTML = pfCara({ pose: 'letra' }); };   // el menú lateral y la inicial siguen lo que se escribe
+    if (!nom.readOnly) nom.onchange = () => { S.name = nom.value = nom.value.trim(); save(); menuLateral(); };
     nom.onkeydown = e => { if (e.key === 'Enter') nom.blur(); };
     z.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.cn === 'voltea') { pfVer.atras = !pfVer.atras; z.classList.toggle('atras', pfVer.atras); $('span', b).textContent = pfVer.atras ? 'Ver el frente' : Cuenta.codigo ? 'Ver mi código' : 'Voltear'; return dorso(); }
-      if (b.dataset.cn === 'edita') { pfVer.edita = !pfVer.edita; return carne('[data-cn="edita"]'); }
-      if (b.dataset.pose || b.dataset.color) { S.carne = { ...pfCarne(), ...(b.dataset.pose ? { pose: b.dataset.pose } : { color: b.dataset.color }), at: Date.now() }; save(); carne(b.dataset.pose ? `[data-pose="${b.dataset.pose}"]` : `[data-color="${b.dataset.color}"]`); }
+      if (b.dataset.cn === 'edita') { pfVer.edita = !pfVer.edita; return repinta('[data-cn="edita"]'); }
+      if (b.dataset.pose || b.dataset.color) { S.carne = { ...pfCarne(), ...(b.dataset.pose ? { pose: b.dataset.pose } : { color: b.dataset.color }), at: Date.now() }; save(); repinta(b.dataset.pose ? `[data-pose="${b.dataset.pose}"]` : `[data-color="${b.dataset.color}"]`); }
     };
-    $('[data-settings]', z).onclick = () => { profileSub = 'settings'; renderProfile(); view.scrollTop = 0; $('[data-back]', view).focus({ preventScroll: true }); };
+    $('[data-settings]', z).onclick = aAjustes;
   };
-  ligaCarne();
-  // Meta: se arrastra, con flechas o tocando el nombre. La app entera usa S.goal.
-  const pon = (g, foco) => { if (g === S.goal) return pintaMeta(); S.goal = g; save(); const t = document.createElement('template'); t.innerHTML = pfMetaHTML().trim(); q('.pf-meta').replaceWith(t.content.firstElementChild); ligaMeta(); if (foco) q('.pm-riel').focus({ preventScroll: true }); pintaMapa(); };
-  const pintaMeta = () => q('.pf-meta').style.setProperty('--p', Math.max(0, PF_METAS.indexOf(S.goal)) / (PF_METAS.length - 1));
-  const ligaMeta = () => {
-    const r = q('.pm-riel'), cerca = e => { const b = r.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)); return [p, PF_METAS[Math.round(p * (PF_METAS.length - 1))]]; };
-    let id = null;
-    r.onpointerdown = e => { if (e.button) return; id = e.pointerId; r.setPointerCapture(id); r.classList.add('mano'); r.onpointermove(e); };
-    r.onpointermove = e => { if (e.pointerId !== id) return; const [p, g] = cerca(e); q('.pf-meta').style.setProperty('--p', p.toFixed(3)); q('.pm-n b').textContent = g; };
-    const fin = e => { if (e.pointerId !== id) return; id = null; r.classList.remove('mano'); if (pfVer.pend) { pfVer.pend = false; setTimeout(() => { if (tab === 'profile' && !profileSub) renderProfile(); }); } if (e.type === 'pointerup') pon(cerca(e)[1], true); else { q('.pm-n b').textContent = S.goal; pintaMeta(); } };
-    r.onpointerup = fin; r.onpointercancel = fin;
-    r.onkeydown = e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, Home: -9, End: 9 }[e.key]; if (!k) return; e.preventDefault(); pon(PF_METAS[Math.max(0, Math.min(PF_METAS.length - 1, Math.max(0, PF_METAS.indexOf(S.goal)) + k))], true); };
-    root.querySelectorAll('[data-meta]').forEach(b => { b.onclick = () => pon(+b.dataset.meta, true); });
-  };
-  ligaMeta();
+  liga(); q('[data-ajustes]').onclick = aAjustes;
   const m = pfMapa(S.days, dkActive(new Date()), new Date()), caja = q('.pm-mapa');
   const pintaMapa = () => caja.querySelectorAll('[data-dia]').forEach(b => { const x = m[+b.dataset.dia]; b.className = `f${pfFuerza(x, S.goal)}${x.hoy ? ' hoy' : ''}${pfVer.dia === x.key ? ' on' : ''}`; });
   const dia = i => { const x = m[i]; if (!x || x.futuro) return; pfVer.dia = x.key; pintaMapa(); $('.pm-dia', root).innerHTML = `<b>${esc(x.d.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }))}</b>: ${x.lit ? (x.xp ? `${x.xp} XP${x.xp >= S.goal ? ', meta cumplida' : ''}` : 'con actividad') : 'sin actividad'}`; caja.querySelector(`[data-dia="${i}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
@@ -1354,7 +1334,6 @@ function pfBind(root) {
   caja.onkeydown = e => { const k = { ArrowRight: 7, ArrowLeft: -7, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); const i = m.findIndex(x => x.key === pfVer.dia); dia(i < 0 ? m.findIndex(x => x.hoy) : i + k); };
   caja.scrollLeft = caja.scrollWidth;
   const sel = m.findIndex(x => x.key === pfVer.dia); if (sel >= 0) dia(sel);
-  root.querySelectorAll('[data-logro]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); }; });
 }
 ;
 //#archivo js/leccion.js
@@ -1667,7 +1646,7 @@ let tab = 'learn', cleanup = null;
 let lessonClose = null;
 // Qué botón del menú se marca (spec 2026-12-30-interfaz-nueva): un curso y la lista de cursos son «Aprender» (para el gestor de un colegio,
 // cuyo Inicio es su panel, «Cursos»); el gimnasio es parte de «Practicar».
-const menuActivo = (t, gestor) => (t === 'learn' || t === 'cursos' ? (gestor ? 'cursos' : 'home') : t === 'gym' ? 'practicar' : t);
+const menuActivo = (t, gestor, cole) => (t === 'learn' || t === 'cursos' ? (gestor ? 'cursos' : 'home') : t === 'gym' ? 'practicar' : t === 'clips' ? (cole ? 'practicar' : 'tienda') : t);
 function go(t) {
   if (['tienda', 'tutorias'].includes(t) && cuentaDeColegio()) t = 'home';   // un estudiante de colegio no compra ni separa asesorías
   if (t === 'home' && typeof panelGestor === 'function' && panelGestor()) t = 'portal';   // el Inicio del gestor es su panel de gestión
@@ -1676,7 +1655,7 @@ function go(t) {
   cleanup?.(); cleanup = null;
   tab = t;
   document.body.dataset.tab = t;
-  document.querySelectorAll('#tabbar button').forEach(b => { const on = b.dataset.tab === menuActivo(t, panelGestor()); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('#tabbar button').forEach(b => { const on = b.dataset.tab === menuActivo(t, panelGestor(), cuentaDeColegio()); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   renderTop();
   ({ home: renderHome, cursos: renderMyCourses, learn: renderLearn, practicar: renderPracticar, gym: renderGym, clips: renderClips, tienda: renderTienda, portal: renderPortal, tutorias: renderTutorias, profile: renderProfile })[t]();
 }
@@ -2530,13 +2509,11 @@ function renderProfile() {
   if (profileSub === 'settings') return renderSettings();
   if (rolEquipo()) return renderTuEquipo();   // js/equipo.js
   const saved = Object.keys(S.saved).filter(id => S.saved[id]).map(id => findCurio(id) || findLesson(id)).filter(x => x && (x.l.fact || cursoVisible(x.c)));   // nada guardado de un curso oculto
-  if ($('.pm-riel.mano', view)) { pfVer.pend = true; return; }   // se está arrastrando la meta: se repinta al soltar
   const sigue = pfGuarda();   // un repintado desde afuera no mueve la página, ni el foco, ni borra el nombre a medias
   view.innerHTML = `<div class="profile"><div class="pf">
-    ${pfCarneHTML()}${tuInstHTML()}${pfMetaHTML()}${pfMapaHTML()}${pfLogrosHTML()}${pfCursosHTML()}
-    <div class="pf-cuenta">${cuentaCard()}</div>${librosHTML()}
+    ${pfCabHTML()}<div class="pf-cuenta">${tuInstHTML()}${cuentaCard()}</div><div class="pf-izq">${pfActividadHTML()}${pfLogrosHTML()}${librosHTML()}
     ${saved.length ? `<section class="pf-c pf-saved"><div class="pf-cab"><h2>Clips guardados</h2></div>${saved.map(({ c, l }) =>
-      `<button class="saved-row" data-${l.fact ? 'curio' : 'lesson'}="${l.id}" style="--c:${c.color}">${ICON.bookmark}<span><b>${esc(l.title)}</b><small>${esc(c.name)}</small></span></button>`).join('')}</section>` : ''}
+      `<button class="saved-row" data-${l.fact ? 'curio' : 'lesson'}="${l.id}">${ICON.bookmark}<span><b>${esc(l.title)}</b><small>${esc(c.name)}</small></span>${ICON.right}</button>`).join('')}</section>` : ''}</div>
   </div></div>`;
   cuentaBind(view); dkBind(view); bindLibros(view); pfBind(view);   // el piñón (aria-label="Ajustes", data-settings) pone profileSub = 'settings'
   sigue();
@@ -2555,30 +2532,30 @@ function renderSettings() {
   const toggle = k => `<span class="toggle${S[k] ? ' on' : ''}"></span>`;
   const conCuenta = typeof Cuenta !== 'undefined' && !!Cuenta.user;   // con sesión, las lecciones hechas viven en la nube y vuelven
   view.innerHTML = `<div class="settings">
-    <header class="set-head"><button class="icon-btn" data-back aria-label="Volver a Tú">${ICON.back}</button><h2>Ajustes</h2></header>
+    <header class="set-head"><button class="icon-btn" data-back aria-label="Volver a Tú">${ICON.back}</button><h1>Ajustes</h1></header>
     <section class="set-group">
-      <h3 class="eyebrow">Aprendizaje</h3>
+      <h2>Aprendizaje</h2>
       <div class="set-row">${row('target', 'Meta diaria', `${todayXP()} de ${S.goal} XP hoy`)}</div>
       <div class="seg" role="group" aria-label="Meta diaria">${[10, 20, 30, 50].map(g => `<button data-goal="${g}" class="${S.goal === g ? 'on' : ''}" aria-pressed="${S.goal === g}">${g} XP</button>`).join('')}</div>
     </section>
     <section class="set-group">
-      <h3 class="eyebrow">Sonido</h3>
+      <h2>Sonido</h2>
       <button class="set-row" data-set="voice" role="switch" aria-checked="${!!S.voice}">${row('voice', 'Narración por voz', 'En las lecciones sin video', toggle('voice'))}</button>
       <button class="set-row" data-set="sfx" role="switch" aria-checked="${!!S.sfx}">${row('sound', 'Efectos de sonido', '', toggle('sfx'))}</button>
     </section>
     <section class="set-group">
-      <h3 class="eyebrow">Apariencia</h3>
+      <h2>Apariencia</h2>
       <div class="theme-cards" role="group" aria-label="Tema">${themes.map(([v, l, ic]) => `<button type="button" class="tc ${v}" data-theme-opt="${v}" aria-pressed="${S.theme === v}"><span class="tc-v" aria-hidden="true"><i></i><i></i><i></i></span><span class="tc-t">${ICON[ic]}${l}</span></button>`).join('')}</div>
     </section>
     ${SIN_CANDADOS ? `<section class="set-group">
-      <h3 class="eyebrow">Administración</h3>
+      <h2>Administración</h2>
       <button class="set-row" data-set="unlockAll" role="switch" aria-checked="${!!S.unlockAll}">${row('lock', 'Modo revisión', 'Todas las lecciones abiertas y sin perder vidas', toggle('unlockAll'))}</button>
     </section>` : cuentaEsAdmin() ? `<section class="set-group">
-      <h3 class="eyebrow">Administración</h3>
+      <h2>Administración</h2>
       <div class="set-row">${row('lock', 'Acceso total', 'Cuenta administradora: todos los cursos, mundos y lecciones abiertos, sin perder vidas')}</div>
     </section>` : ''}
     <section class="set-group">
-      <h3 class="eyebrow">App</h3>
+      <h2>App</h2>
       ${!installed && installEvt
         ? `<button class="set-row" data-install>${row('download', 'Instalar Zuka', 'En tu celular o computador, como una app más', ICON.right)}</button>`
         : `<div class="set-row">${row('download', installed ? 'Zuka está instalada' : 'Instalar Zuka', installed ? 'Ya la estás usando como app.' : installHelp())}</div>`}

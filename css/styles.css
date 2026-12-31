@@ -176,7 +176,7 @@ body[data-tab=clips] #tabbar button.on .i { color: #fff; background: rgba(255, 2
 .act-grid li span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
 .act-grid li.out span { color: var(--mute); opacity: .45; }
 /* Día con actividad (cualquier XP): color de marca, no el de la racha, porque un día puede tener actividad sin sumar racha. */
-.act-grid li.lit span { background: color-mix(in srgb, var(--brand) 22%, transparent); box-shadow: inset 0 0 0 2px var(--brand); }
+.act-grid li.lit span { background: color-mix(in srgb, var(--hecho, var(--ok)) 30%, transparent); }
 .act-grid li.today span { outline: 2px solid var(--ink); outline-offset: 2px; }
 .act-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .act-tiles p { display: grid; justify-items: center; gap: 2px; padding: 12px 4px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-align: center; }
@@ -397,7 +397,7 @@ body[data-tab=clips] #tabbar button.on .i { color: #fff; background: rgba(255, 2
 .clip.loading .clip-play { opacity: 0; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .in-feed .clip-prog { top: 60px; }
-.in-feed .clip-head { top: 74px; right: 80px; }
+.in-feed .clip-head { top: 74px; right: 80px; } .in-feed .clip-course { color: color-mix(in srgb, var(--c) 45%, #ffffff); }
 .in-feed .clip-title { top: 22%; }
 .in-feed .clip-steps { top: 34%; }
 .in-feed .clip-text { right: 76px; bottom: 4%; }
@@ -535,7 +535,7 @@ body[data-tab=clips] .clip.in-feed .seek, body[data-tab=clips] .clip.in-feed .se
 .clip-host { height: 100%; display: flex; justify-content: center; }
 .feed-item .clip { height: 100%; width: 100%; max-width: calc(calc(100 * var(--dvh)) * 9 / 16); }
 .rail { position: absolute; right: 10px; bottom: 96px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.rail-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: max(12px, var(--lm)); font-weight: 600; text-shadow: 0 1px 4px #000; }
+.rail-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: var(--t2); font-weight: 600; text-shadow: 0 1px 4px #000; }
 .rail-btn .i { width: 32px; height: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
 .rail-btn.like .i { fill: rgba(255,255,255,.95); stroke: none; transition: transform .2s; }
 .rail-btn.like.on .i { fill: #ff3d68; transform: scale(1.15); }
@@ -544,7 +544,8 @@ body[data-tab=clips] .clip.in-feed .seek, body[data-tab=clips] .clip.in-feed .se
 .feed-cap { position: absolute; left: 14px; right: 76px; bottom: 96px; z-index: 3; opacity: 0; transition: opacity .2s, transform .25s; display: flex; flex-direction: column; gap: 3px; color: #fff; text-shadow: 0 1px 4px #000, 0 0 12px rgba(0,0,0,.6); pointer-events: none; }
 /* En pausa aparecen la barra de adelantar y el tiempo abajo a la izquierda: el pie sube para no quedar debajo. */
 .feed-item:has(.clip.paused) .feed-cap { opacity: 1; transform: translateY(calc(38px - var(--tabbar-h, 60px))); }   /* queda a 58 px sobre el menú */
-.feed-cap small { font-size: max(13px, var(--lm)); font-weight: 600; letter-spacing: 0; color: var(--c); }
+.rail-btn small { font-size: inherit; }
+.feed-cap small { font-size: var(--t2); font-weight: 600; color: rgba(255, 255, 255, .88); }
 .feed-cap b { font-size: 16px; line-height: 1.2; }
 .feed-cap span { font-size: max(13px, var(--lm)); line-height: 1.35; color: rgba(255,255,255,.88); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .rail-btn.practice .i { width: 50px; height: 50px; padding: 12px; border-radius: 50%; background: var(--c); color: #0b0d1a; filter: none; }
@@ -1130,15 +1131,6 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 
 /* ---------- pestaña Tutorías (js/tutorias.js) ---------- */
 .tutorias { padding: 20px 16px 48px; display: grid; gap: 16px; }
-.tu-head h1 { font-size: 26px; font-weight: 600; margin-bottom: 6px; }
-.tu-head p { font-size: max(14.5px, var(--lm)); line-height: 1.45; }
-.tu-mine-card h2, .tu-pick h2 { font-size: 17px; font-weight: 600; }
-.tu-pick { display: grid; gap: 10px; }
-.tu-course { background: var(--card); }
-.tu-course > .i { width: 18px; height: 18px; color: var(--mute); }
-.tu-course b { font-size: 15.5px; }
-.tu-course:disabled { opacity: .5; cursor: default; }
-.tu-note { color: var(--mute); font-size: max(13px, var(--lm)); line-height: 1.45; text-align: center; }
 
 /* hoja «Separar asesoría» */
 .ag { display: grid; gap: 10px; }
@@ -1155,8 +1147,8 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 /* ---------- cuenta, planes y candados por plan (js/cuenta.js) ---------- */
 .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: max(12px, var(--lm)); font-weight: 600; background: var(--card2); color: var(--mute); white-space: nowrap; }
 .pill.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok-ink); }
-.pill.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad-ink); }
-.pill.warn { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold-ink); }
+.pill.bad { background: color-mix(in srgb, var(--bad) 7%, transparent); color: var(--bad-ink); }
+.pill.warn { background: color-mix(in srgb, var(--gold) 13%, transparent); color: var(--gold-ink); }
 .link-btn { color: var(--brand); font-weight: 600; font-size: max(14px, var(--lm)); padding: 8px 4px; text-align: left; }
 .acct-card .muted { font-size: max(14px, var(--lm)); line-height: 1.45; }
 .acct-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1215,7 +1207,6 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 .settings { padding: 6px 16px 48px; }
 .set-head { display: flex; align-items: center; gap: 6px; padding: 8px 0 10px; margin-left: -8px; }
 .set-head .icon-btn { width: 44px; height: 44px; color: var(--ink); }
-.set-head h2 { font-size: 22px; font-weight: 600; }
 .set-group { display: grid; padding: 14px 0 10px; border-top: 1px solid var(--line); }
 .set-group > .eyebrow { margin-bottom: 4px; }
 .set-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 6px 0; text-align: left; color: var(--ink); }
@@ -1228,7 +1219,6 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 .set-row > .i { flex: none; width: 18px; height: 18px; color: var(--mute); }
 button.set-row:active { opacity: .7; }
 .set-row.danger b, .set-row.danger .set-ico { color: var(--bad); }
-.settings .seg { margin: 0 0 8px 54px; background: var(--card); }
 .theme-seg { flex: none; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--card2); }
 .theme-seg button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--mute); }
 .theme-seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
@@ -1464,13 +1454,9 @@ button.set-row:active { opacity: .7; }
    secciones en Jost 500, texto de apoyo en gris de 15 px, nombres de curso en Jakarta 600 de 17 px y el mismo margen. */
 .tutorias, .profile { padding: 10px 16px 56px; gap: 18px; }
 .settings { padding-top: 10px; }
-.tu-head h1, .set-head h2 { font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.15; margin: 2px 0 4px; }
-.tu-head p { font-size: 15px; color: var(--mute); }
-.tu-pick h2 { font-family: var(--display); font-weight: 500; font-size: 21px; }
-.tu-mine-card h2, .profile .card h3 { font-family: var(--display); font-weight: 500; font-size: 19px; }
+.profile .card h3 { font-family: var(--display); font-weight: 500; font-size: 19px; }
 .name-input { font-family: var(--display); font-weight: 500; font-size: 26px; }
-.tu-course b, .prog-row .pr-body b, .saved-row b { font-size: 17px; font-weight: 600; }
-.tu-course { padding: 16px; border-radius: 20px; }
+.prog-row .pr-body b, .saved-row b { font-size: 17px; font-weight: 600; }
 .stat b { font-family: var(--display); font-weight: 600; font-size: 22px; }
 
 /* Racha y experiencia solo dentro de un curso (su portada, sus mundos y su gimnasio); en las demás pestañas la barra no

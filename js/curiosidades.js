@@ -5,8 +5,8 @@
 // `clip` tiene la forma del clip de una lección: { video: 'media/clips/x.mp4' } mientras el video vive en el
 // repositorio, o { bunny: '<id>' } cuando ya está en Bunny; `duration` en segundos y `scenes` de respaldo.
 const CURIO_TOPICS = [
-  { id: 'mate', name: 'Matemáticas', color: '#a78bfa' },
-  { id: 'ciencia', name: 'Ciencia', color: '#22d3ee' },
+  { id: 'mate', name: 'Matemáticas', color: '#0066ff' },
+  { id: 'ciencia', name: 'Ciencia', color: '#00c990' },
 ];
 
 const CURIOS = [

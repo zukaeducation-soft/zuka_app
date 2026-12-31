@@ -77,34 +77,31 @@ function tiendaInerte(on) { ['#topbar', '#view', '#tabbar'].forEach(s => { const
 function openTienda(vista = 'todo') {
   if (cuentaDeColegio()) return colegioAvisa();
   closeSheet(false); tiendaCerrar();
-  Tienda.vista = vista;
+  Tienda.vista = vista === 'cursos' ? 'todo' : vista;
   go('tienda'); view.scrollTop = 0;
 }
 // La pinta go('tienda'); los datos se ponen al día cada vez que se entra.
 function renderTienda() {
-  tiendaPinta('', false);
+  Tienda.fallo = false; tiendaPinta('', false);
   tiendaCarga().catch(() => false).then(ok => {
     if (tab !== 'tienda' || lector || $('#tienda')) return;
-    if (ok || Tienda.cargada) tiendaPinta('', false);
-    else {
-      $('.td-in', view).innerHTML = '<p class="td-vacio">No se pudo cargar la tienda. Revisa tu conexión.</p><button class="btn ghost td-otra" type="button">Reintentar</button>';
-      $('.td-otra', view).onclick = renderTienda;
-    }
+    Tienda.fallo = !ok && !Tienda.cargada; tiendaPinta('', false);
   });
 }
 const tiendaPortada = (id, cls = '') => `<img class="td-portada ${cls}" src="brand/libros/${id}.webp" alt="" width="180" height="255" loading="lazy">`;
 // Las horas son para cursos comprados: se venden a quien tiene uno o lo lleva en el mismo pedido.
 const tiendaHorasOk = () => conPlan() || cuentaEsAdmin() || carroItems().some(x => (Tienda.arts.find(a => a.id === x.id).da.cursos || []).length);
-const tiendaBoton = a => `<span class="td-ctl" data-ctl="${esc(a.id)}">${tiendaBotonIn(a)}</span>`;
-function tiendaBotonIn(a) {
+// `suave`: botón con borde, para lo que no es lo principal de la pantalla (una sola acción en azul).
+const tiendaBoton = (a, suave = false) => `<span class="td-ctl" data-ctl="${esc(a.id)}"${suave ? ' data-suave' : ''}>${tiendaBotonIn(a, suave)}</span>`;
+function tiendaBotonIn(a, suave = false) {
   const n = Tienda.carro[a.id] || 0;
   // quien ya los lee por su curso no tiene por qué pagar el paquete digital
   if (a.tipo === 'digital' && !n && ((a.da || {}).libros || []).length) {
     const delCurso = librosDeCurso(Tienda.libros, Tienda.propios, Date.now()).map(l => l.id);
     if (a.da.libros.every(id => delCurso.includes(id))) return '<small class="td-plan td-solo">Ya los tienes con tu curso</small>';
   }
-  if (a.tipo === 'asesoria' && !n && !tiendaHorasOk()) return '<small class="td-plan td-solo">Con un curso comprado</small>';
-  if (!n) return `<button class="btn sm main brand td-add" type="button" data-mas="${a.id}">${TD_CARRITO}<span>Añadir</span><span class="td-sr"> ${esc(a.nombre)} al carrito</span></button>`;
+  if (a.tipo === 'asesoria' && !n && !tiendaHorasOk()) return '<small class="td-plan td-solo">Se separan con un curso comprado</small>';
+  if (!n) return `<button class="btn sm ${suave ? 'ghost' : 'main brand'} td-add" type="button" data-mas="${a.id}">${TD_CARRITO}<span>Añadir</span><span class="td-sr"> ${esc(a.nombre)} al carrito</span></button>`;
   return a.tipo === 'fisico' || a.tipo === 'asesoria'
     ? `<span class="td-cant" role="group" aria-label="Cantidad de ${esc(a.nombre)}"><button type="button" data-menos="${a.id}" aria-label="Quitar uno">−</button><b>${n}</b><button type="button" data-mas="${a.id}" aria-label="Añadir uno"${n >= 10 ? ' disabled' : ''}>+</button></span>`
     : `<span class="td-enc">${ICON.check}<span>En el carrito</span></span><button class="td-quita" type="button" data-menos="${a.id}" aria-label="Quitar ${esc(a.nombre)} del carrito">Quitar</button>`;
@@ -114,8 +111,6 @@ function tiendaPrecioHTML(a) {
   return `<strong class="td-precio">${p !== a.precio ? `<s>${cop(a.precio)}</s> ` : ''}${cop(p)}</strong>${a.precio_plan != null && !conPlan() ? `<small class="td-plan">${cop(a.precio_plan)} si ya tienes plan</small>` : ''}`;
 }
 const tiendaDe = tipo => Tienda.arts.filter(a => a.tipo === tipo);
-const tiendaPal = id => (typeof ART_PAL !== 'undefined' && ART_PAL[id]) || { blue: '#4f7cff', deep: '#24419c', soft: '#9db7ff', pale: '#dbe5ff', sun: '#6fd3ff' };
-const tiendaColor = id => { const p = tiendaPal(id); return `--a:${p.blue};--b:${p.deep};--d:${p.soft};--e:${p.sun};--f:${p.pale}`; };
 // Lo que costaría por separado lo que trae un paquete (0 si algo no se vende aparte): el ahorro es de verdad. Los libros cuentan como su paquete.
 function tiendaSuelto(a, arts, productos, plan = false) {
   const d = a.da || {}, vale = x => (x ? tiendaPrecio(x, plan) : NaN), juego = (tipo, k, ids) => vale(arts.find(x => x.id !== a.id && x.tipo === tipo && !((x.da || {}).cursos || []).length && ((x.da || {})[k] || []).join() === ids.join()));
@@ -131,36 +126,44 @@ const tiendaCheck = xs => `<ul class="td-check">${xs.filter(Boolean).map(x => `<
 // Pila de libros en perspectiva.
 const tiendaPila = ids => `<span class="td-pila" aria-hidden="true">${ids.map((id, i) => `<span class="td-tomo" style="--i:${i - (ids.length - 1) / 2}">${tiendaPortada(id)}</span>`).join('')}</span>`;
 
-// Paquete: banda de color con lo que trae, lista y precio con su ahorro.
-function tiendaPaqHTML(a) {
-  const d = a.da || {}, cs = (d.cursos || []).map(id => COURSES.find(c => c.id === id)).filter(Boolean), meses = Math.round((d.dias || 0) / 30);
-  return `<article class="td-paq${a.destacado ? ' top' : ''}${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" style="${tiendaColor((cs[0] || {}).id)}">
-    <div class="td-escena${(d.libros || d.fisicos || []).length ? '' : ' luz'}">${a.destacado ? '<span class="td-top">Recomendado</span>' : ''}${tiendaAhorroHTML(a)}
-      <span class="td-artes">${(d.libros || d.fisicos || []).length ? tiendaPila(d.libros || d.fisicos) : cs.map(c => courseArt(c, 'xl')).join('')}</span></div>
-    <div class="td-cont"><h3>${esc(a.nombre)}</h3>
+// Paquete: lo que trae y su precio. `top`: el recomendado, el único con el botón en azul.
+function tiendaPaqHTML(a, top) {
+  const d = a.da || {}, cs = (d.cursos || []).map(id => COURSES.find(c => c.id === id)).filter(Boolean), meses = Math.round((d.dias || 0) / 30), ls = d.libros || d.fisicos || [];
+  return `<article class="td-paq${top ? ' top' : ''}${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}">
+    <span class="td-figs" aria-hidden="true">${ls.length ? tiendaPila(ls) : cs.map(c => courseArt(c, 'xl')).join('')}</span>
+    <div class="td-cont">${top && a.destacado ? '<p class="td-rec">Recomendado</p>' : ''}<h3>${esc(a.nombre)}</h3>
       ${tiendaCheck([...cs.map(c => `${esc(c.name)}${tiendaTrae(c.id) ? ` y ${esc(tiendaTrae(c.id))}` : ''}${meses ? `, ${mesesTexto(meses)}` : ''}`), (d.fisicos || []).length && `${d.fisicos.length} ${d.fisicos.length === 1 ? 'libro impreso' : 'libros impresos'} a color, en tu casa`,
     (d.libros || []).length && `${d.libros.length} ${d.libros.length === 1 ? 'libro digital' : 'libros digitales'} para leer en la app`, d.horas && `${d.horas === 1 ? '1 hora' : `${d.horas} horas`} de asesoría`])}
-      <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div></article>`;
+      <div class="td-pie"><span>${tiendaPrecioHTML(a)}${tiendaAhorroHTML(a)}</span>${tiendaBoton(a, !top)}</div></div></article>`;
 }
-// Curso: su figura en grande sobre su color, qué trae y el tiempo, que se elige en la misma tarjeta.
+function tiendaPaquetesHTML() {
+  const ps = tiendaDe('paquete'), top = ps.find(a => a.destacado) || ps[0];
+  return top ? `<div class="td-paqs">${[top, ...ps.filter(a => a !== top)].map(a => tiendaPaqHTML(a, a === top)).join('')}</div>` : '';
+}
+// Curso: una fila (tarjeta en computador) que se toca entera y abre su ficha.
 function tiendaCursoHTML(c) {
-  const a = accesoCurso(Cuenta.accesos, c.id), ps = productosDe(c.id), sel = ps.find(p => p.id === (Tienda.plan || {})[c.id]) || ps[ps.length - 1];
-  const ex = c.units.reduce((t, u) => t + u.lessons.reduce((n, l) => n + l.ex.length, 0), 0), tiene = !accesoCursoFila(c.id)?.institucion && (a.estado === 'pago' || a.estado === 'vencido');
-  return `<article class="td-curso" data-curso="${esc(c.id)}" style="--c:${c.color};${tiendaColor(c.id)}"><div class="td-escena luz">${accesoPill(a)}<span class="td-artes">${courseArt(c, 'xl')}</span></div>
-    <div class="td-cont"><h3>${esc(c.name)}</h3><p>${esc(c.tagline || '')}</p>
-      <p class="td-datos"><span><b>${c.units.length}</b> ${c.units.length === 1 ? 'mundo' : 'mundos'}</span><span><b>${lessonsOf(c).length}</b> lecciones</span><span><b>${ex}</b> ejercicios</span></p>
-      ${LIBROS_VER.venta && cursoTraeLibros(c.id) ? '<p class="td-incluye">Incluye sus libros digitales mientras dure el curso.</p>' : ''}
-      ${tiendaTrae(c.id) ? `<p class="td-incluye">Incluye el curso de ${esc(tiendaTrae(c.id))}.</p>` : ''}
-      <div class="td-mundos" tabindex="0" role="group" aria-label="Mundos de ${esc(c.name)}">${c.units.slice(0, 14).map(u => { const w = WORLDS[u.world] || { name: u.title }; return `<figure><span class="world-art" aria-hidden="true">${w.art || ''}</span><figcaption>${esc(w.name)}</figcaption></figure>`; }).join('')}${c.units.length > 14 ? `<p>y ${c.units.length - 14} más</p>` : ''}</div>
-      ${ps.length > 1 ? `<div class="td-dur" role="radiogroup" aria-label="Duración de ${esc(c.name)}">${ps.map(p => `<button type="button" role="radio" aria-checked="${p === sel}" data-dur="${esc(p.id)}" data-de="${esc(c.id)}">${mesesTexto(p.meses)}</button>`).join('')}</div>` : ''}
-      <div class="td-pie"><span><strong class="td-precio" data-v-precio="${sel && sel.precio != null ? sel.precio : ''}">${sel && sel.precio != null ? cop(sel.precio) : 'Por WhatsApp'}</strong><small class="td-plan">${!sel ? '' : sel.precio != null && sel.meses > 1 ? `${mesesTexto(sel.meses)} · ${cop(sel.precio / sel.meses)} al mes` : mesesTexto(sel.meses)}</small></span>
-        <button class="btn ${a.estado === 'pago' ? 'ghost' : 'main brand'}" type="button" data-compra="${esc(c.id)}">${tiene ? 'Renovar' : 'Comprar'}</button></div></div></article>`;
+  const a = accesoCurso(Cuenta.accesos, c.id), pr = productosDe(c.id).filter(p => p.precio != null).sort((x, y) => x.precio / x.meses - y.precio / y.meses)[0];
+  return `<li><button type="button" class="td-curso" data-ficha="${esc(c.id)}">${courseArt(c, 'lg')}<span class="td-cn"><b>${esc(c.name)}</b><small>${esc(c.tagline || '')}</small></span>
+    <span class="td-cp">${accesoPill(a) || (pr ? `<small>Desde</small> <b>${cop(pr.precio / pr.meses)}</b> <small>al mes</small>` : '<small>Consultar precio</small>')}</span>${ICON.right}</button></li>`;
 }
+// Ficha de un curso: qué trae, sus mundos por nombre y, en la misma hoja, cuánto tiempo y cómo pagarlo (openComprar, js/cuenta.js).
+function tiendaFicha(id) {
+  const c = courseById(id); if (!c) return;
+  const n = lessonsOf(c).length, ex = c.units.reduce((t, u) => t + u.lessons.reduce((k, l) => k + l.ex.length, 0), 0), cuantos = `${c.units.length} ${c.units.length === 1 ? 'mundo' : 'mundos'}`;
+  const ficha = `<div class="td-ficha"><p class="td-fd">${courseArt(c, 'lg')}<span>${esc(c.tagline || '')}</span></p>
+    ${tiendaCheck([`${cuantos}, ${n} lecciones y ${ex} ejercicios`, 'Gimnasio, evaluaciones y tu avance guardado', LIBROS_VER.venta && cursoTraeLibros(c.id) && 'Sus libros digitales mientras dure el curso'])}
+    <details><summary>Ver los ${cuantos}</summary><ol>${c.units.map(u => `<li>${esc((WORLDS[u.world] || { name: u.title }).name)}</li>`).join('')}</ol></details></div>`;
+  if (Cuenta.user) return openComprar(id, null, ficha);
+  openSheet(`<div class="acct-form compra"><h3 class="sheet-title">${esc(c.name)}</h3>${ficha}<button class="btn main" type="button" data-entra>Entrar para comprarlo</button></div>`, sh => { $('[data-entra]', sh).onclick = openEntrar; });
+}
+const TIENDA_EXAMEN = ['preuda', 'preicfes'];
+// Los cursos en dos grupos; un grupo vacío no sale. Pura.
+const tiendaGrupos = cs => [['Para tu examen', cs.filter(c => TIENDA_EXAMEN.includes(c.id))], ['Para la universidad', cs.filter(c => !TIENDA_EXAMEN.includes(c.id))]].filter(g => g[1].length).map(([t, cs]) => ({ t, cs }));
 const tiendaJuegos = tipo => tiendaDe(tipo).filter(a => ((tipo === 'fisico' ? a.da.fisicos : a.da.libros) || []).length > 1);
 const librosPaginas = ls => ls.reduce((s, l) => s + (l.paginas || 0), 0);
 // Paquete de libros: banda ancha con los tomos abiertos en abanico y lo que trae.
-const tiendaJuegoHTML = a => { const ids = a.da.fisicos || a.da.libros || [], ls = Tienda.libros.filter(l => ids.includes(l.id)), pags = librosPaginas(ls); return `<article class="td-banda${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" style="${tiendaColor('preuda')}"><div class="td-cont"><span class="td-tipo">${a.tipo === 'fisico' ? 'Impresos, con envío' : 'Digitales, en la app'}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p>${tiendaCheck(ls.map(l => `${esc(l.titulo)}${l.paginas ? `, ${l.paginas} páginas` : ''}`))}${pags ? `<p class="td-pags"><b>${pags}</b> páginas a color en total</p>` : ''}
-  <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div><div class="td-escena">${tiendaPila(ids)}</div></article>`; };
+const tiendaJuegoHTML = a => { const ids = a.da.fisicos || a.da.libros || [], ls = Tienda.libros.filter(l => ids.includes(l.id)), pags = librosPaginas(ls); return `<article class="td-banda${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}"><div class="td-cont"><span class="td-tipo">${a.tipo === 'fisico' ? 'Impresos, con envío' : 'Digitales, en la app'}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p>${tiendaCheck(ls.map(l => `${esc(l.titulo)}${l.paginas ? `, ${l.paginas} páginas` : ''}`))}${pags ? `<p class="td-pags"><b>${pags}</b> páginas a color en total</p>` : ''}
+  <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a, true)}</div></div><div class="td-escena">${tiendaPila(ids)}</div></article>`; };
 const tiendaBandas = () => tiendaLista('td-bandas', [...tiendaJuegos('fisico'), ...tiendaJuegos('digital')].map(tiendaJuegoHTML).join(''));
 // Cada tomo se mira y se gira; se compra el paquete.
 function tiendaLibroHTML(l) {
@@ -170,107 +173,26 @@ function tiendaLibroHTML(l) {
 }
 // Libro en tres dimensiones: tapa, lomo, hojas y contratapa; gira con --g.
 const tiendaTomo3D = l => `<span class="lb3" data-gira aria-hidden="true"><span class="lb3-in"><span class="lb3-t">${tiendaPortada(l.id)}</span><span class="lb3-l"><i>${esc(l.titulo)}</i></span><span class="lb3-h"></span><span class="lb3-c"><i>ZUKA</i></span></span></span>`;
-// Asesoría: las horas en grande y cuánto sale cada una.
-function tiendaHoraHTML(a) {
-  const h = a.da.horas || 1, p = tiendaPrecio(a, conPlan());
-  return `<article class="td-hora${a.destacado ? ' top' : ''}${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}">${a.destacado ? '<span class="td-top">Recomendado</span>' : ''}
-    <div class="td-reloj" aria-hidden="true" style="--h:${Math.min(8, h)}"><b>${h}</b><small>${h === 1 ? 'hora' : 'horas'}</small></div>
-    <h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p><small class="td-plan">${h > 1 ? `${cop(p / h)} por hora` : ''}</small>${tiendaAhorroHTML(a)}
-    <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></article>`;
+// Asesorías: se elige cuántas horas en una lista y hay un solo botón. Tienda.horas: la elegida.
+function tiendaHorasHTML() {
+  const ops = tiendaDe('asesoria').slice().sort((x, y) => (x.da.horas_tipo || '').localeCompare(y.da.horas_tipo || '') || x.da.horas - y.da.horas);
+  if (!ops.length) return '';
+  const a = ops.find(x => x.id === Tienda.horas) || ops.find(x => x.destacado) || ops[0];
+  return `<div class="td-horas" data-art="${esc(a.id)}"><div class="compra-lista td-ops" role="radiogroup" aria-label="Cuántas horas">${ops.map(o => { const h = o.da.horas || 1, p = tiendaPrecio(o, conPlan()), n = tiendaAhorro(o);
+    return `<button type="button" class="compra-op" role="radio" aria-checked="${o === a}" tabindex="${o === a ? 0 : -1}" data-hora="${esc(o.id)}"><span><b>${esc(o.nombre)}</b><small>${h > 1 ? `${cop(p / h)} cada hora${n >= 1000 ? `, ahorras ${cop(n)}` : ''}` : 'Una hora virtual'}</small></span><strong>${cop(p)}</strong></button>`; }).join('')}</div>
+    <div class="td-pie"><p>${esc((a.detalle || '').replace(/\$ /g, '$\u00a0'))}</p>${tiendaBoton(a)}</div></div>`;
 }
 const tiendaSec = (t, html, v = '', sub = '') => (html ? `<section><div class="td-tit"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${v ? `<button class="link-btn" type="button" data-v="${v}">Ver todo</button>` : ''}</div>${html}</section>` : '');
 const tiendaLista = (cls, html) => (html ? `<div class="${cls}">${html}</div>` : '');
 // Los cursos que se venden: uno que viene dentro de otro (Aritmética en Álgebra) no tiene tarjeta mientras no tenga precio propio.
 const tiendaCursos = () => cursosVisibles().filter(c => cursoQueSeCompra(c.id, Cuenta.productos) === c.id);
 const tiendaTrae = id => cursosIncluidosEn(id).filter(h => cursoQueSeCompra(h, Cuenta.productos) === id).map(h => COURSES.find(c => c.id === h)?.name).filter(Boolean).join(' y ');
-const tiendaCursosHTML = () => tiendaLista('td-cursos', tiendaCursos().map(tiendaCursoHTML).join(''));
-
-// ---------- vitrina: los productos en una rueda que se desliza ----------
-// Qué sale y en qué orden: el Preuniversitario si no lo tiene, los paquetes, el juego impreso, los demás cursos y las horas.
-function tiendaVitrinaItems() {
-  const cs = cursosVisibles(), arts = tiendaDe('paquete').concat(tiendaJuegos('fisico')), curso1 = c => {
-    const pr = productosDe(c.id).filter(p => p.precio != null).sort((x, y) => x.precio / x.meses - y.precio / y.meses)[0];
-    return { k: 'curso', id: c.id, pal: c.id, t: c.name, p: c.tagline || '', fig: courseArt(c, 'xl'), precio: pr ? pr.precio / pr.meses : null, nota: pr ? `al mes, en el plan de ${mesesTexto(pr.meses)}` : '', desde: !!pr };
-  };
-  const noTiene = tiendaCursos().filter(c => !comprado(Cuenta.accesos, c.id, true)), primero = noTiene.filter(c => c.id === 'preuda'), otros = noTiene.filter(c => c.id !== 'preuda');
-  const libros = ids => tiendaPila(ids.slice(0, 4));
-  const art = a => { const c = cs.find(x => x.id === (a.da.cursos || [])[0]), ids = a.da.fisicos || a.da.libros || []; return { k: 'art', id: a.id, a, pal: (c || { id: 'preuda' }).id, t: a.nombre, p: a.detalle, fig: ids.length ? libros(ids) + (c ? `<span class="vt-mini">${courseArt(c, 'xl')}</span>` : '') : (a.da.cursos || []).map(id => cs.find(x => x.id === id)).filter(Boolean).map(x => courseArt(x, 'xl')).join(''), precio: tiendaPrecio(a, conPlan()), nota: '' }; };
-  const A = arts.map(art), B = otros.map(curso1), mez = [];   // intercalados: el color cambia de uno a otro
-  for (let i = 0; i < Math.max(A.length, B.length); i++) mez.push(...[B[i], A[i]].filter(Boolean));
-  return [...primero.map(curso1), ...mez].slice(0, 9);
-}
-// Índice más cercano de una rueda que no da la vuelta. Pura.
-const tiendaCerca = (x, n) => Math.max(0, Math.min(n - 1, Math.round(x)));
-function tiendaHeroHTML() {
-  const xs = tiendaVitrinaItems();
-  if (!xs.length) return '';
-  return `<section class="td-hero vt" aria-roledescription="carrusel" aria-label="Destacados"><div class="vt-fondo"></div><div class="vt-rueda" tabindex="0" role="group" aria-label="Desliza o usa las flechas">${xs.map((x, i) => `<div class="vt-it" data-i="${i}" style="${tiendaColor(x.pal)}"><div class="vt-cart">${x.fig}</div><span class="vt-piso"></span></div>`).join('')}</div>
-    <div class="vt-txt" aria-live="polite"></div>
-    <button class="vt-fl ant" type="button" aria-label="Anterior">${ICON.back}</button><button class="vt-fl sig" type="button" aria-label="Siguiente">${ICON.right}</button>
-    <div class="vt-ptos">${xs.map((x, i) => `<button type="button" data-pto="${i}" aria-label="${esc(x.t)}"></button>`).join('')}</div></section>`;
-}
-function tiendaVitrinaViva(el) {
-  const h = $('.vt', el); if (!h) return;
-  const xs = tiendaVitrinaItems(), rueda = $('.vt-rueda', h), its = [...h.querySelectorAll('.vt-it')], txt = $('.vt-txt', h), n = its.length, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let p = tiendaCerca(Tienda.vt || 0, n), meta = p, sel = -1, raf = 0, id = null, x0 = 0, y0 = 0, p0 = 0, movio = false;
-  const info = i => {
-    if (i === sel) return;
-    sel = Tienda.vt = i; const x = xs[i];
-    txt.innerHTML = `<h2>${esc(x.t)}</h2><p>${esc(x.p)}</p><div class="vt-acc">${x.precio != null ? `<span>${x.desde ? '<small>Desde</small>' : ''}<strong>${cop(x.precio)}</strong>${x.nota ? `<small>${x.nota}</small>` : ''}</span>` : ''}${x.k === 'curso' ? `<button class="btn main" type="button" data-compra="${esc(x.id)}">Comprar</button>` : tiendaBoton(x.a)}</div>${x.a ? tiendaAhorroHTML(x.a) : ''}`;
-    h.style.cssText = tiendaColor(x.pal);
-    h.querySelectorAll('[data-pto]').forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    $('.ant', h).disabled = i === 0; $('.sig', h).disabled = i === n - 1;
-  };
-  const pinta = () => {
-    its.forEach((e, i) => { const d = i - p, a = Math.abs(d); e.style.transform = `translateX(${(d * 72).toFixed(1)}%) translateZ(${(-a * 130).toFixed(0)}px) rotateY(${(Math.max(-1, Math.min(1, d)) * -32).toFixed(1)}deg)`; e.style.opacity = Math.max(0, 1 - Math.max(0, a - .4) * .42).toFixed(2); e.style.zIndex = 20 - Math.round(a * 4); e.style.visibility = a > 2.6 ? 'hidden' : ''; });
-    info(tiendaCerca(p, n));
-  };
-  const anda = () => { raf = 0; if (!h.isConnected) return; p += (meta - p) * .16; if (Math.abs(meta - p) < .002) p = meta; else raf = requestAnimationFrame(anda); pinta(); };
-  const va = i => { meta = Math.max(0, Math.min(n - 1, i)); if (quieto) { p = meta; pinta(); } else if (!raf) raf = requestAnimationFrame(anda); };
-  rueda.onpointerdown = e => { if (e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; p0 = p; movio = false; };
-  rueda.onpointermove = e => {
-    if (e.pointerId !== id) return;
-    if (!e.buttons) return suelta(e);
-    if (!movio && Math.abs(e.clientX - x0) > 7) { movio = true; rueda.setPointerCapture(id); h.classList.add('mano'); cancelAnimationFrame(raf); raf = 0; }
-    if (movio) { p = meta = Math.max(-.35, Math.min(n - .65, p0 - (e.clientX - x0) / zk() / (its[0].offsetWidth * .72))); pinta(); }
-  };
-  const suelta = e => { if (e.pointerId !== id) return; id = null; h.classList.remove('mano'); if (movio) va(tiendaCerca(p + Math.max(-.35, Math.min(.35, (x0 - e.clientX) / 260)), n)); };
-  rueda.onpointerup = suelta; rueda.onpointercancel = suelta;
-  rueda.onclick = e => { if (movio) { movio = false; return; } const it = e.target.closest('.vt-it'); if (it) va(+it.dataset.i); };
-  rueda.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); va(tiendaCerca(meta, n) + d); } };
-  $('.ant', h).onclick = () => va(tiendaCerca(meta, n) - 1); $('.sig', h).onclick = () => va(tiendaCerca(meta, n) + 1);
-  h.querySelectorAll('[data-pto]').forEach(b => { b.onclick = () => va(+b.dataset.pto); });
-  pinta();
-}
-
-// ---------- horas: el reloj se gira para elegir cuántas ----------
-const tiendaHorasGen = () => tiendaDe('asesoria').filter(a => a.da.horas_tipo === 'general' && a.da.horas <= 12).sort((x, y) => x.da.horas - y.da.horas);
-// La opción cuyas horas quedan más cerca. Pura.
-const tiendaHoraCerca = (h, ops) => ops.reduce((m, o, i) => (Math.abs(o - h) < Math.abs(ops[m] - h) ? i : m), 0);
-function tiendaDialHTML() {
-  const ops = tiendaHorasGen();
-  if (ops.length < 2) return tiendaLista('td-horas', tiendaDe('asesoria').map(tiendaHoraHTML).join(''));
-  const i = Math.max(0, ops.findIndex(a => a.id === Tienda.dial) >= 0 ? ops.findIndex(a => a.id === Tienda.dial) : ops.findIndex(a => a.destacado)), a = ops[i], h = a.da.horas, p = tiendaPrecio(a, conPlan());
-  return `<div class="td-dialc" data-art="${esc(a.id)}"><div class="td-dial" role="slider" tabindex="0" aria-label="Horas de asesoría" aria-valuemin="${ops[0].da.horas}" aria-valuemax="${ops[ops.length - 1].da.horas}" aria-valuenow="${h}" aria-valuetext="${h} ${h === 1 ? 'hora' : 'horas'}, ${cop(p)}" style="--f:${h / 12}">
-      <svg viewBox="0 0 220 220" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => { const t = (k + 1) * Math.PI / 6, r = ops.some(o => o.da.horas === k + 1); return `<circle class="${r ? 'op' : ''}${k + 1 <= h ? ' ll' : ''}" cx="${110 + 86 * Math.sin(t)}" cy="${110 - 86 * Math.cos(t)}" r="${r ? 9 : 4}"/>`; }).join('')}<circle class="riel" cx="110" cy="110" r="86" pathLength="12"/><circle class="arco" cx="110" cy="110" r="86" pathLength="12" style="stroke-dasharray:${h} 12"/><g class="ag" style="transform:rotate(${h * 30}deg)"><path d="M110 110V44"/><circle cx="110" cy="24" r="15"/></g></svg>
-      <div class="td-dial-n"><b>${h}</b><small>${h === 1 ? 'hora' : 'horas'}</small></div></div>
-    <div class="td-dial-t"><h3>${esc(a.nombre)} con un profe</h3><p>${esc(a.detalle)}</p>
-      <div class="td-dur" role="radiogroup" aria-label="Cuántas horas">${ops.map(o => `<button type="button" role="radio" aria-checked="${o === a}" tabindex="${o === a ? 0 : -1}" data-hora="${esc(o.id)}">${o.da.horas} h</button>`).join('')}</div>
-      ${h > 1 ? `<p class="td-cada"><b>${cop(p / h)}</b> cada hora</p>` : ''}${tiendaAhorroHTML(a)}<div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div></div>
-    ${tiendaLista('td-horas', tiendaDe('asesoria').filter(x => !ops.includes(x)).map(tiendaHoraHTML).join(''))}`;
-}
-function tiendaDialVivo(el) {
-  const d = $('.td-dial', el); if (!d) return;
-  const ops = tiendaHorasGen(), hs = ops.map(o => o.da.horas), i0 = hs.indexOf(+d.getAttribute('aria-valuenow'));
-  const pon = (i, foco) => { const k = Math.max(0, Math.min(ops.length - 1, i)); if (ops[k].id === (Tienda.dial || ops[i0].id) && k === i0) return; Tienda.dial = ops[k].id; const c = $('.td-dialhueco', el); c.innerHTML = tiendaDialHTML(); tiendaDialVivo(el); tiendaLigaRadios(c); if (foco) $(foco, c)?.focus({ preventScroll: true }); };
-  d.onkeydown = e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (k) { e.preventDefault(); pon(i0 + k, '.td-dial'); } };
-  let id = null; const ag = $('.ag', d);
-  const hora = e => { const r = d.getBoundingClientRect(); let t = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) / Math.PI * 6; if (t <= .4) t += 12; return t; };
-  d.onpointerdown = e => { if (e.button) return; id = e.pointerId; d.setPointerCapture(id); d.classList.add('mano'); d.onpointermove(e); };
-  d.onpointermove = e => { if (e.pointerId !== id) return; const t = hora(e); ag.style.transform = `rotate(${t * 30}deg)`; $('.arco', d).style.strokeDasharray = `${t} 12`; const h = hs[tiendaHoraCerca(t, hs)]; $('.td-dial-n b', d).textContent = h; $('.td-dial-n small', d).textContent = h === 1 ? 'hora' : 'horas'; };
-  const fin = e => { if (e.pointerId !== id) return; id = null; d.classList.remove('mano'); const k = e.type === 'pointerup' ? tiendaHoraCerca(hora(e), hs) : i0; if (k !== i0) return pon(k); ag.style.transform = `rotate(${hs[i0] * 30}deg)`; $('.arco', d).style.strokeDasharray = `${hs[i0]} 12`; $('.td-dial-n b', d).textContent = hs[i0]; };
-  d.onpointerup = fin; d.onpointercancel = fin;
-  d.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+const tiendaCursosHTML = () => tiendaGrupos(tiendaCursos()).map(g => tiendaSec(g.t, `<ul class="td-cursos">${g.cs.map(tiendaCursoHTML).join('')}</ul>`)).join('');
+// Lo demás que hay para explorar: asesorías y curiosidades (la entrada a los clips).
+function tiendaMasHTML() {
+  const h = tiendaDe('asesoria').filter(a => a.da.horas === 1).map(a => tiendaPrecio(a, conPlan())).sort((x, y) => x - y)[0];
+  return `<ul class="pr-lista">${tiendaDe('asesoria').length ? `<li><button type="button" data-v="asesorias"><i class="pr-i" aria-hidden="true">${ICON.calendar}</i><span><b>Asesorías con un profe</b><small>Una hora virtual, solo para ti${h ? `, desde ${cop(h)}` : ''}</small></span>${ICON.right}</button></li>` : ''}
+    <li><button type="button" data-td="clips"><i class="pr-i" aria-hidden="true">${ICON.clips}</i><span><b>Curiosidades</b><small>Videos cortos sobre matemáticas y ciencia</small></span>${ICON.right}</button></li></ul>`;
 }
 
 // ---------- carrito: lo que se lleva (spec 2026-12-01-tienda-carrito) ----------
@@ -332,7 +254,7 @@ function tiendaRefresca(suma = false) {
   view.querySelectorAll('[data-art]').forEach(x => x.classList.toggle('on', !!Tienda.carro[x.dataset.art]));
   const hueco = $('.td-carrohueco', view); hueco.innerHTML = tiendaCarroHTML();
   const arriba = $('.td-carritohueco', view); if (arriba) arriba.innerHTML = tiendaCarritoBtn();
-  view.querySelectorAll('[data-ctl]').forEach(x => { const a = Tienda.arts.find(y => y.id === x.dataset.ctl); if (a) x.innerHTML = tiendaBotonIn(a); });
+  view.querySelectorAll('[data-ctl]').forEach(x => { const a = Tienda.arts.find(y => y.id === x.dataset.ctl); if (a) x.innerHTML = tiendaBotonIn(a, 'suave' in x.dataset); });
   if (suma) { $('.td-carritob', view)?.classList.add('salta'); $('.td-bolsa', hueco)?.classList.add('salta'); }
   if (foco) { (enCarro ? hueco.querySelector(`[data-ctl="${CSS.escape(foco)}"] button:not(:disabled)`) : hueco0?.querySelector('button:not(:disabled)') || $('[data-carrito]:not(:disabled)', hueco) || $('.td-carritob', view) || $('.td-tabs [aria-current]', view))?.focus({ preventScroll: true }); } else if (bolsa) (Tienda.abierto ? $('.td-panel .icon-btn', hueco) : $('.td-carritob', view) || $('[data-carrito]', hueco))?.focus({ preventScroll: true });
 }
@@ -358,32 +280,14 @@ function tiendaGira(el) {
 }
 // Radios en fila: flechas para cambiar.
 function tiendaLigaRadios(el) {
-  el.querySelectorAll('.td-dur').forEach(d => { d.onkeydown = e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); const bs = [...d.querySelectorAll('button')], i = bs.findIndex(b => b.getAttribute('aria-checked') === 'true'); bs[(i + k + bs.length) % bs.length].click(); }; });
+  el.querySelectorAll('.td-ops').forEach(d => { d.onkeydown = e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); const bs = [...d.querySelectorAll('button')], i = bs.findIndex(b => b.getAttribute('aria-checked') === 'true'); bs[(i + k + bs.length) % bs.length].click(); }; });
 }
-// Cambia una tarjeta en su sitio; `foco`: lo que queda enfocado.
-function tiendaTarjeta(sel, html, foco) {
-  const v = $(sel, view); if (!v) return;
-  const antes = v.querySelector('[data-v-precio]')?.dataset.vPrecio, t = document.createElement('template'); t.innerHTML = html.trim();
-  const n = t.content.firstElementChild, sc = $('.td-mundos', v)?.scrollLeft || 0; n.classList.add('quieta'); v.replaceWith(n);
-  if ($('.td-mundos', n)) $('.td-mundos', n).scrollLeft = sc;
-  tiendaGira(n); tiendaLigaRadios(n); if (n.dataset.art) n.classList.toggle('on', !!Tienda.carro[n.dataset.art]);
-  const p = n.querySelector('[data-v-precio]'), a = +antes, b = +(p?.dataset.vPrecio || 0);   // el precio corre de un valor al otro
-  if (p && a && b && a !== b && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now(); const paso = now => { const u = Math.min(1, (now - t0) / 420); p.textContent = cop(u < 1 ? Math.round((a + (b - a) * (1 - (1 - u) ** 3)) / 100) * 100 : b); if (u < 1 && p.isConnected) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }
-  if (foco) n.querySelector(foco)?.focus({ preventScroll: true });
-}
-const TIENDA_CONFIA = [['lock', 'Pago con QR de Bre-B'], ['bolt', 'Se activa en tu mismo código'], ['check', 'Tu avance no se pierde'], ['download', 'Envíos a todo el país']];
-const tiendaConfiaHTML = () => `<ul class="td-confia">${TIENDA_CONFIA.map(([i, t]) => `<li>${ICON[i]}<span>${t}</span></li>`).join('')}</ul>`;
+const tiendaConfiaHTML = () => '<p class="td-nota">Pagas con el QR de Bre-B, se activa en tu mismo código y conservas todo tu avance.</p>';
 
 function tiendaVistaHTML() {
+  if (Tienda.fallo && !Tienda.cargada) return '<p class="td-vacio">No se pudo cargar la tienda. Revisa tu conexión.</p><button class="btn ghost td-otra" type="button" data-td="otra">Reintentar</button>';
   if (Tienda.vista === 'todo') {
-    return `${tiendaHeroHTML()}${tiendaConfiaHTML()}${Tienda.cargada ? '' : silueta('tarjetas', 3)}`
-      + tiendaSec('Paquetes', tiendaLista('td-paqs', tiendaDe('paquete').map(tiendaPaqHTML).join('')), '', 'Todo junto sale mejor.')
-      + tiendaSec('Cursos', tiendaCursosHTML(), 'cursos', 'Elige el tiempo y empieza hoy.')
-      + tiendaSec('Libros', LIBROS_VER.venta && tiendaBandas(), 'libros', 'Los del Preuniversitario en un paquete: impresos en tu casa o digitales en la app. Con el curso, los digitales ya vienen.')
-      + tiendaSec('Asesorías', tiendaDe('asesoria').length ? `<div class="td-dialhueco">${tiendaDialHTML()}</div>` : '', 'asesorias', 'Una hora con un profe, sobre lo que más te cuesta.');
-  }
-  if (Tienda.vista === 'cursos') {
-    return tiendaSec('Cursos', tiendaCursosHTML(), '', 'Elige el tiempo y empieza hoy.') + tiendaSec('Paquetes', tiendaLista('td-paqs', tiendaDe('paquete').map(tiendaPaqHTML).join('')), '', 'Todo junto sale mejor.') + tiendaConfiaHTML();
+    return `${Tienda.cargada ? '' : silueta('tarjetas', 3)}${tiendaPaquetesHTML()}${tiendaCursosHTML()}${LIBROS_VER.venta ? tiendaSec('Libros', tiendaBandas(), 'libros') : ''}${tiendaMasHTML()}${tiendaConfiaHTML()}`;
   }
   if (Tienda.vista === 'libros') {
     return `${tiendaBandas() || (Tienda.cargada ? '<p class="td-vacio">El paquete no está disponible por ahora. Escríbenos por WhatsApp y te avisamos.</p>' : '')}
@@ -392,51 +296,47 @@ function tiendaVistaHTML() {
   }
   if (Tienda.vista === 'asesorias') {
     const s = Tienda.saldo, hay = s.general + s.universidad;
-    return `<section class="td-saldo"><div><h2>${hay ? `Tienes ${hay} ${hay === 1 ? 'hora' : 'horas'}` : 'Aún no tienes horas'}</h2><p>${hay ? `${s.general} ${s.general === 1 ? 'general' : 'generales'} · ${s.universidad} de universidad${s.grupo ? ` · ${s.grupo} en grupo` : ''}` : 'Elige cuántas quieres y sepáralas cuando las necesites.'}</p></div>
-      ${hay && conPlan() ? '<button class="btn main brand td-ir" type="button" data-td="separar">Separar una asesoría</button>' : ''}</section>
-      <div class="td-dialhueco">${tiendaDialHTML()}</div>
+    return `<section class="td-saldo"><div><h2>${hay ? `Tienes ${hay} ${hay === 1 ? 'hora' : 'horas'}` : 'Aún no tienes horas'}</h2><p>${hay ? [s.general && `${s.general} ${s.general === 1 ? 'general' : 'generales'}`, s.universidad && `${s.universidad} de universidad`, s.grupo && `${s.grupo} en grupo`].filter(Boolean).join(' · ') : 'Elige cuántas quieres y sepáralas cuando las necesites.'}</p></div>
+      ${hay && conPlan() ? '<button class="btn ghost td-ir" type="button" data-td="separar">Separar una asesoría</button>' : ''}</section>
+      <div class="td-horashueco">${tiendaHorasHTML()}</div>
       <p class="td-nota">Las asesorías son de los cursos que tienes comprados. Cada una es virtual y dura 1 hora. Si cancelas con 12 horas o más de anticipación, la hora vuelve a tu saldo.</p>`;
   }
-  return `<section><h2>Mis pedidos</h2>${Tienda.pedidos.length ? `<div class="td-lista">${Tienda.pedidos.map(p => `<article class="td-pedido"><div class="acct-head"><b>Pedido ${p.id}</b><span class="pill ${PEDIDO_ESTADO[p.estado][0]}">${PEDIDO_ESTADO[p.estado][1]}</span></div>
+  return `<section>${Tienda.pedidos.length ? `<div class="td-lista">${Tienda.pedidos.map(p => `<article class="td-pedido"><div class="acct-head"><b>Pedido ${p.id}</b><span class="pill ${PEDIDO_ESTADO[p.estado][0]}">${PEDIDO_ESTADO[p.estado][1]}</span></div>
     <p>${p.items.map(x => `${x.cantidad > 1 ? `${x.cantidad} × ` : ''}${esc(x.nombre)}`).join(', ')}</p><p class="muted">${fechaCorta(p.creado_en)} · ${cop(p.total)}${p.envio ? ` (envío ${cop(p.envio)})` : ''}</p>
     ${p.guia ? `<p class="td-guia">${esc(p.transportadora)} · guía <b>${esc(p.guia)}</b></p>` : ''}
-    ${p.estado === 'pendiente' ? `<div class="acct-actions"><button class="btn main brand" type="button" data-pago="${p.id}">Pagar</button><button class="btn ghost" type="button" data-cancela="${p.id}">Cancelar pedido</button></div>` : ''}</article>`).join('')}</div>` : '<p class="td-vacio">Aún no tienes pedidos.</p>'}</section>`;
+    ${p.estado === 'pendiente' ? `<div class="acct-actions"><button class="btn main brand" type="button" data-pago="${p.id}">Pagar</button><button class="btn ghost" type="button" data-cancela="${p.id}">Cancelar pedido</button></div>` : ''}</article>`).join('')}</div>` : '<div class="td-vacio"><h2>Aún no tienes pedidos</h2><p>Cuando compres un paquete o unas horas, aquí verás en qué va y cómo pagarlo.</p><button class="btn" type="button" data-v="todo">Ver los cursos</button></div>'}</section>`;
 }
-const TD_ICO = { todo: 'bag', cursos: 'book', libros: 'doc', asesorias: 'calendar', pedidos: 'check' };
 function tiendaPinta(foco = '', mueve = true) {
   if (tab !== 'tienda') return;
   // Con el catálogo ya cargado se recupera el carrito guardado (una sola vez por cuenta).
   if (Tienda.cargada && !Tienda.leido && typeof S !== 'undefined') { Tienda.leido = true; if (!carroItems().length) Tienda.carro = carroLimpio(S.carro, Tienda.arts); }
   const el = view, y = $('.tienda', el) ? el.scrollTop : 0;
   const porPagar = Tienda.pedidos.filter(p => p.estado === 'pendiente').length;
-  const V = [['todo', 'Todo'], ['cursos', 'Cursos'], ['libros', 'Libros'], ['asesorias', 'Asesorías'], ['pedidos', `Mis pedidos${porPagar ? ` (${porPagar})` : ''}`]].filter(v => LIBROS_VER.venta || v[0] !== 'libros');
+  const V = [['todo', 'Cursos'], ['libros', 'Libros'], ['asesorias', 'Asesorías'], ['pedidos', `Mis pedidos${porPagar ? ` (${porPagar})` : ''}`]].filter(v => LIBROS_VER.venta || v[0] !== 'libros');
   if (!LIBROS_VER.venta && Tienda.vista === 'libros') Tienda.vista = 'todo';
-  const tabs = $('.td-tabs', el)?.scrollLeft || 0, FILAS = '.td-paqs, .td-cursos, .td-libros, .td-mundos', corrido = el.dataset.vista === Tienda.vista ? [...el.querySelectorAll(FILAS)].map(x => x.scrollLeft) : [];
-  el.dataset.vista = Tienda.vista;
+  const tabs = $('.td-tabs', el)?.scrollLeft || 0;
   el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Explorar</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
-    <nav class="td-tabs" aria-label="Secciones">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
+    <nav class="td-tabs" aria-label="Secciones">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
     <div class="td-in">${tiendaVistaHTML()}</div>
     <div class="td-carrohueco">${tiendaCarroHTML()}</div></div>`;
-  [...el.querySelectorAll(FILAS)].forEach((x, i) => { if (corrido[i]) x.scrollLeft = corrido[i]; });
   el.scrollTop = y; $('.td-tabs', el).scrollLeft = tabs;
-  const A = { pedir: tiendaPedir, separar: () => go('tutorias') };
+  const A = { otra: renderTienda, pedir: tiendaPedir, separar: () => go('tutorias'), clips: () => { feedFilter = 'all'; go('clips'); } };
   // Un solo manejador: los huecos cambian sin volver a ligar nada.
   $('.tienda', el).onclick = e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
-    const d = b.dataset, esc1 = () => b.closest('article, .td-dialc, .vt')?.querySelector('.td-escena, .td-dial, .vt-rueda') || b;
+    const d = b.dataset, esc1 = () => b.closest('article')?.querySelector('.td-figs, .td-escena') || b;
     if (d.td) return A[d.td]();
     if (d.mas) return tiendaCambia(d.mas, 1, esc1());
     if (d.menos) return tiendaCambia(d.menos, -1);
     if (d.leer) return openLector(+d.leer);
-    if (d.compra) return openComprar(d.compra, (Tienda.plan || {})[d.compra]);
-    if (d.dur) { Tienda.plan = { ...Tienda.plan, [d.de]: d.dur }; return tiendaTarjeta(`[data-curso="${d.de}"]`, tiendaCursoHTML(courseById(d.de)), '[data-dur][aria-checked="true"]'); }
-    if (d.hora) { Tienda.dial = d.hora; const c = $('.td-dialhueco', el); c.innerHTML = tiendaDialHTML(); tiendaDialVivo(el); tiendaLigaRadios(c); tiendaRefresca(); return $('[data-hora][aria-checked="true"]', c).focus({ preventScroll: true }); }
+    if (d.ficha) return tiendaFicha(d.ficha);
+    if (d.hora) { Tienda.horas = d.hora; const c = $('.td-horashueco', el); c.innerHTML = tiendaHorasHTML(); tiendaLigaRadios(c); return $('[data-hora][aria-checked="true"]', c).focus({ preventScroll: true }); }
     if ('carrito' in d) { Tienda.abierto = !Tienda.abierto && carroItems().length > 0; return tiendaRefresca(); }
     if ('vaciar' in d) { Tienda.carro = {}; Tienda.abierto = false; carroGuarda(); tiendaRefresca(); toast('Carrito vacío.'); return $('.td-carritob', el)?.focus({ preventScroll: true }); }
   };
   $('.tienda', el).onkeydown = e => { if (e.key === 'Escape' && Tienda.abierto) { e.stopPropagation(); Tienda.abierto = false; tiendaRefresca(); $('.td-carritob', el)?.focus({ preventScroll: true }); } };
-  tiendaVitrinaViva(el); tiendaDialVivo(el); tiendaGira(el); tiendaLigaRadios(el);
-  el.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { Tienda.vista = b.dataset.v; tiendaPinta(`.td-tabs [data-v="${b.dataset.v}"]`); el.scrollTop = 0; $('.td-tabs [aria-current]', el)?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }; });
+  tiendaGira(el); tiendaLigaRadios(el);
+  el.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { Tienda.vista = b.dataset.v; tiendaPinta(`.td-tabs [data-v="${b.dataset.v}"]`); el.scrollTop = 0; }; });
   el.querySelectorAll('[data-pago]').forEach(b => { b.onclick = () => { const p = Tienda.pedidos.find(x => x.id === +b.dataset.pago); if (p) openPago(p.total, pedidoTexto(p)); }; });
   el.querySelectorAll('[data-cancela]').forEach(b => { b.onclick = () => ask({ title: '¿Cancelar este pedido?', text: 'Si ya pagaste, no lo canceles: envíanos el comprobante.', ok: 'Sí, cancelar', cancel: 'Conservarlo', danger: true }).then(async si => {
     if (!si) return;

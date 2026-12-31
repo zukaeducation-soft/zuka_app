@@ -45,7 +45,7 @@ test('menú por intención: Aprender, Practicar, Tutorías, Explorar y Tú', () 
   assert.deepEqual(vis.filter(x => !x[1]).map(x => x[0]), ['home', 'practicar', 'tutorias', 'tienda', 'profile']);
   assert.deepEqual(vis.filter(x => !x[1]).slice(0, 4).map(x => x[2]), ['Aprender', 'Practicar', 'Tutorías', 'Explorar']);
   assert.ok(vis.some(x => x[0] === 'cursos' && x[1]), 'el gestor tiene su botón de cursos, escondido para los demás');
-  const act = (t, g) => new Function('t', 'gestor', `return ${app.match(/const menuActivo = \(t, gestor\) => (.*);/)[1]}`)(t, g);
+  const act = (t, g) => new Function('t', 'gestor', 'cole', `return ${app.match(/const menuActivo = \(t, gestor, cole\) => (.*);/)[1]}`)(t, g, false);
   assert.equal(act('learn', false), 'home'); assert.equal(act('cursos', false), 'home'); assert.equal(act('gym', false), 'practicar');
   assert.equal(act('learn', true), 'cursos'); assert.equal(act('tienda', false), 'tienda');
   assert.equal(get(loadScripts(['js/pwa.js']), 'tabFromURL')('?tab=practicar'), 'practicar');

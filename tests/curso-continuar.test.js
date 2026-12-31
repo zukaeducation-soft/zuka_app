@@ -21,11 +21,7 @@ test('la tarjeta va en la portada del curso, en la de sus componentes y en un co
   assert.doesNotMatch(fn(ini, 'renderMyCourses'), /continue/);
 });
 
-test('Tutorías y Perfil usan la letra de Inicio y Mis cursos', () => {
-  assert.match(css, /\.tu-head h1, \.set-head h2 \{ font-family: var\(--display\); font-weight: 500; font-size: 28px;/);
-  assert.match(css, /\.tu-pick h2 \{ font-family: var\(--display\); font-weight: 500; font-size: 21px; \}/);
-  assert.match(css, /\.tu-mine-card h2, \.profile \.card h3 \{ font-family: var\(--display\); font-weight: 500;/);
-  assert.match(css, /\.tu-course b, \.prog-row \.pr-body b, \.saved-row b \{ font-size: 17px; font-weight: 600; \}/);
+test('Tutorías y Perfil comparten márgenes con Inicio y Mis cursos (su letra, en tests/etapa-4.test.js)', () => {
   assert.match(css, /\.tutorias, \.profile \{ padding: 10px 16px 56px; gap: 18px; \}/);
   assert.match(css, /\.home, \.mycourses \{ padding: 10px 16px 56px; display: grid; gap: 18px; \}/);
 });

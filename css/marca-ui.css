@@ -179,7 +179,6 @@ h3 { font-weight: 600; }
 @media (min-width: 1000px) {  .dg-acc .btn { flex: 0 0 auto; width: auto; min-width: 260px; } }
 /* el mundo o el nivel que toca se anuncia en lima */
 .gt-acts .btn:not(.ghost) { color: var(--btn-ink); }
-.pf-lg .ok .lg-f small { color: var(--ink); }
 .glv-tag { background: var(--paso); color: var(--paso-ink); }
 .gym-hero { background: var(--card); border-color: var(--line); } .gb-luz { display: none; }
 
@@ -207,22 +206,22 @@ h3 { font-weight: 600; }
 
 /* movimiento con sentido: las listas entran escalonadas (40 ms por tarjeta, hasta 12) y salen de su estado más rápido de lo que llegan */
 @keyframes mk-entra { from { opacity: 0; translate: 0 12px; } }
-.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv { animation: mk-entra var(--mk-lento) var(--mk-llega) both; animation-delay: calc(min(var(--mk-i, 0), 12) * 40ms); }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(2) { --mk-i: 1; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(3) { --mk-i: 2; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(4) { --mk-i: 3; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(5) { --mk-i: 4; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(6) { --mk-i: 5; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(7) { --mk-i: 6; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(8) { --mk-i: 7; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(9) { --mk-i: 8; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(10) { --mk-i: 9; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(11) { --mk-i: 10; }
-:where(.hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(n + 12) { --mk-i: 11; }
+.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv { animation: mk-entra var(--mk-lento) var(--mk-llega) both; animation-delay: calc(min(var(--mk-i, 0), 12) * 40ms); }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(2) { --mk-i: 1; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(3) { --mk-i: 2; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(4) { --mk-i: 3; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(5) { --mk-i: 4; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(6) { --mk-i: 5; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(7) { --mk-i: 6; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(8) { --mk-i: 7; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(9) { --mk-i: 8; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(10) { --mk-i: 9; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(11) { --mk-i: 10; }
+:where(.hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv):nth-child(n + 12) { --mk-i: 11; }
 /* al pasar el cursor llega despacio; al soltar, vuelve rápido */
 .hm .hc-card { transition: transform var(--mk-medio) ease-out, translate var(--mk-medio) var(--mk-llega), scale var(--mk-rapido) var(--mk-sale), box-shadow var(--mk-medio), border-color var(--mk-medio); }
 @media (prefers-reduced-motion: reduce) {
-  .hm .hc-card, .comp-list > *, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv { animation: none; }
+  .hm .hc-card, .comp-list > *, .td-banda, .gym-item, .gym-lv { animation: none; }
   :where(.hm-filtros button, .comp-card):active, .hm .hc-card:active { scale: none; }
 }
 
@@ -281,45 +280,33 @@ img.mascot.gana { animation: m-hop 1.1s cubic-bezier(.3, .7, .3, 1) 2; }
 .m-win { filter: drop-shadow(0 10px 20px color-mix(in srgb, #00c9ef 30%, transparent)); }
 /* gimnasio: el robot bajo la barra, un poco más alto que el dibujo anterior */
 .gb-mono img.mascot { aspect-ratio: auto; height: auto; }
-/* perfil: en el carné va entero */
-.cn-foto img.mascot { width: 100%; height: 100%; aspect-ratio: auto; }
-/* meta de hoy: el anillo y el rayo de la experiencia */
-.pm-hoy .aro { --c: var(--hecho); } .pm-hoy .aro-in .i { color: var(--hecho); }
 /* calendario de la asesoría: cabecera azul, no roja */
 .hm-cal small { background: #0066ff; color: #ffffff; }
-/* perfil: el riel de la meta diaria */
-.pm-l { background: var(--hecho); } .pm-k { background: #00c9ef; } :root[data-theme="light"] .pm-k { background: #0066ff; }
 /* lección: las negritas de una explicación se turnan entre el acento, el turquesa y la lima (antes hielo, oro y naranja) */
 .lx { --lx2: #00c990; --lx3: #78e600; } :root[data-theme="light"] .lx { --lx2: #00755a; --lx3: #3f7a00; }
-/* tienda: la etiqueta de ahorro es buena noticia, va en lima */
-.td-ahorro { background: #78e600; color: #082344; }
-/* la vitrina de la Tienda va sobre el campo azul de la portada; el color del curso queda en su producto */
-.td-hero { background: #0a3068; } .vt-fondo { background: #0a3068; }
 #tienda .btn.main.brand, .tienda .btn.main.brand, #lector .btn.main.brand, .td-estante .btn.main { color: var(--btn-ink); }
-/* comprar es el siguiente paso de la vitrina */
 /* ---------- las demás vistas responden igual que el Inicio (Tienda, Tutorías, Perfil, Gimnasio, Mis cursos) ----------
    Misma superficie, mismo levantarse al pasar el cursor, misma respuesta al presionar y mismo anillo de foco. La entrada
    escalonada de arriba ya las incluye. */
-:is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .cn-zona) { border-color: var(--line); box-shadow: var(--card-sh); }
-:root[data-theme="light"] :is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .cn-zona) { border-color: transparent; }
-:is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .gym-item, .gym-lv, .lg-b) {
+:is(.td-banda, .gym-item) { border-color: var(--line); box-shadow: var(--card-sh); }
+:root[data-theme="light"] :is(.td-banda, .gym-item) { border-color: transparent; }
+:is(.td-banda, .gym-item, .gym-lv) {
   transition: translate var(--mk-medio) var(--mk-llega), scale var(--mk-rapido) var(--mk-sale), box-shadow var(--mk-medio), border-color var(--mk-medio), background-color var(--mk-medio); }
 @media (hover: hover) {
-  :is(.td-paq, .td-curso, .td-banda, .td-hora, .gym-item):hover { translate: 0 -4px; box-shadow: var(--card-sh-hi); border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); }
-  :is(.tu-mat, .gym-lv, .lg-b):hover { translate: 0 -2px; }
-  .tu-uni:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+  :is(.td-banda, .gym-item):hover { translate: 0 -4px; box-shadow: var(--card-sh-hi); border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); }
+  :is(.gym-lv):hover { translate: 0 -2px; }
   .set-row:hover { background: color-mix(in srgb, var(--brand) 6%, transparent); }
 }
-:is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row):active { scale: .985; }
-:where(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .tu-lec, .gym-item, .gym-lv, .lg-b, .set-row, .td-filtros button, .seg button):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-:where(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row) { -webkit-tap-highlight-color: transparent; }
+:is(.td-banda, .gym-item, .gym-lv, .set-row):active { scale: .985; }
+:where(.td-banda, .gym-item, .gym-lv, .set-row, .td-filtros button, .seg button):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+:where(.td-banda, .gym-item, .gym-lv, .set-row) { -webkit-tap-highlight-color: transparent; }
 /* títulos de sección de estas vistas, con el peso del Inicio */
 :is(.td, .tu, .pf, .gym) :is(h1, h2) { font-weight: 700; letter-spacing: -.012em; }
 /* hojas y diálogos: entran desde abajo frenando y el velo no tapa el foco */
 .sheet, .dialog-card { box-shadow: var(--card-sh-hi); }
 @media (prefers-reduced-motion: reduce) {
-  :is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .gym-item, .gym-lv, .lg-b) { transition: none; }
-  :is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row):active { scale: none; }
+  :is(.td-banda, .gym-item, .gym-lv) { transition: none; }
+  :is(.td-banda, .gym-item, .gym-lv, .set-row):active { scale: none; }
 }
 
 /* el rojo como letra usa su tinta (en claro, --bad daba 4.16 : 1 en «Reiniciar progreso» y en fichas marcadas como error) */

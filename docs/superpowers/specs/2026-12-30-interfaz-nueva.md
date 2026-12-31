@@ -95,3 +95,40 @@ derecha. El informe, en dos columnas en computador: el resultado y, al lado, qu�
 completada» y su nombre), cuántos ejercicios salieron a la primera, la meta de hoy, la racha si subió y, si hubo fallos, qué capítulo
 repasar (abre la lección en ese capítulo). Al pie, «Siguiente: …» (la lección que sigue, la evaluación o el mundo siguiente) y
 «Volver al curso».
+
+## Etapa 4 · Explorar, Tutorías, Tú y la entrada
+
+Pruebas: `tests/etapa-4.test.js` (y las de cada pantalla, puestas al día). No cambian precios, pagos, carrito, cupos ni avance.
+
+### Lo que se encontró
+
+- **Explorar.** El carrusel de arriba repetía los productos de abajo; unos diez botones azules «Comprar» a la vez; tarjetas altas con
+  una fila de mundos que se deslizaba dentro de otra fila que también se deslizaba; «Por WhatsApp» como precio junto a «Comprar»;
+  3428 px de alto en celular. «Mis pedidos» vacío no decía qué hacer.
+- **Clips** no tenía entrada: solo se llegaba por enlace o por un clip guardado. Sus colores (morado) no eran de la gama.
+- **Tutorías** se pintaba del color de cada curso, tenía dos filas que se cortaban en el borde, una ficha para arrastrar que no hacía
+  falta y un boleto lleno de huecos vacíos.
+- **Tú.** El carné ocupaba media pantalla; la meta, otra; los logros iban en dorado; «Tus cursos» repetía Aprender y «Mi plan», lo que
+  más se busca, quedaba al final.
+- **Portada.** Etiquetas y tarjetas torcidas, coral y amarillo fuera de la gama, botones de WhatsApp repetidos en cada tarjeta además
+  del flotante, títulos en mayúsculas y las grabaciones de «Cómo se aprende» con la interfaz vieja (negra).
+
+### Cómo queda
+
+- **Explorar** (`js/tienda.js`, `css/tienda.css`). Tres pestañas: Cursos, Asesorías y Mis pedidos (y Libros cuando
+  `LIBROS_VER.venta` vuelva). Arriba, el paquete recomendado con el único botón azul. Debajo, los cursos en dos grupos («Para tu
+  examen» y «Para la universidad»): cada uno es una fila de la lista (celular) o una tarjeta (computador) que se toca entera y abre su
+  **ficha** (`tiendaFicha`): qué trae, sus mundos por nombre, la duración con su precio y «Comprar». Sin precio no se ofrece comprar:
+  dice «Consultar». Al final, asesorías y curiosidades (Clips).
+- **Asesorías**: una lista para elegir cuántas horas y un solo botón. Fuera el reloj que se giraba.
+- **Clips** se abre desde Explorar (y desde Practicar en las cuentas de colegio, que no ven Explorar). El menú marca esa sección.
+- **Tutorías** (`js/tutorias.js`, `css/tutorias.css`). La próxima clase, en una tarjeta con cuánto falta. Para separar: materia en
+  fichas que pasan de renglón, semana en rejilla (azul = libre, azul lleno = elegida), mundo en un selector y temas en una lista. Al
+  lado (celular: debajo), «Tu asesoría» con lo elegido, lo que falta y el único botón azul.
+- **Tú** (`js/perfil.js`, `css/perfil.css`). Encabezado con inicial o robot, nombre, nivel y lo que falta; «Mi plan» de segundo, con el
+  código a la vista para copiarlo; «Tu actividad» une la meta de hoy, la racha y el mapa (turquesa = hecho); logros en lista, primero
+  los tres más cercanos y el resto plegado. La meta se cambia en Ajustes. Sin «Tus cursos». El color de la figura es de la gama.
+- **Ajustes**: los mismos controles, con interruptores que se distinguen apagados.
+- **Entrada.** El acceso conserva su animación y su tarjeta. La portada conserva la estructura, la foto y el azul noche, y toma las
+  reglas de la app: títulos en minúscula, tarjetas blancas de 16 px sin borde, nada torcido, solo colores de la gama, un WhatsApp
+  flotante y uno discreto por tarjeta, y grabaciones de la interfaz de hoy.
